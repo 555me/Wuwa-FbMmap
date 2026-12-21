@@ -57,6 +57,7 @@
       "e_8_159750045",
       "e_8_159750069",
       "e_8_120000032",
+      "e_8_159750077",
       "e_8_159750001",
       "e_8_328750008",
       "e_8_120000035"
@@ -67,6 +68,9 @@
       "e_8_159750053",
       "e_8_159750015",
       "e_8_159750048",
+      "e_8_165750361",
+      "e_8_325750021",
+      "e_8_284750873",
       "e_8_159750005",
       "e_8_159750019",
       "e_8_159750058",
@@ -81,6 +85,7 @@
       "e_8_159750055",
       "e_8_159750060",
       "e_8_159750061",
+      "e_8_150750994",
       "e_8_159750047",
       "e_8_159750071",
       "e_8_159750072",
@@ -99,8 +104,8 @@
       "e_8_159750012",
       "e_8_120000028",
       "e_8_120000031",
-      "e_8_159750046",
       "e_8_159750024",
+      "e_8_159750046",
       "e_8_159750025",
       "e_8_120000030",
       "e_8_159750027",
@@ -124,6 +129,7 @@
       "e_8_159750069",
       "e_8_687750000",
       "e_8_120000032",
+      "e_8_159750077",
       "e_8_159750013",
       "e_8_159750001",
       "e_8_159750026",
@@ -139,7 +145,6 @@
       "f_120000001_1",
       "f_120000001_2",
       "f_120000001_9",
-      "f_120000001_24",
       "f_120000001_25",
       "f_120000001_26",
       "f_120000001_27",
@@ -147,6 +152,10 @@
       "f_120000001_32"
     ],
     "WeakReference": [
+      "e_8_165750361",
+      "e_8_325750021",
+      "e_8_284750873",
+      "e_8_150750994",
       "q_159000002"
     ],
     "Type": "Main",
@@ -205,6 +214,18 @@
               "Type": "Sequence",
               "Id": 44,
               "Desc": "质问老爹",
+              "QuestBuffActiveRange": {
+                "QuestBuffActiveCenterRange": {
+                  "CheckPoint": {
+                    "X": 1143000.0,
+                    "Y": -310195.0,
+                    "Z": 2723.0,
+                    "NullMask": 7
+                  },
+                  "CheckEnterRange": 6500,
+                  "CheckLeaveRange": 6700
+                }
+              },
               "Children": [
                 {
                   "$type": "IChildQuestBtNode",
@@ -244,7 +265,10 @@
                             ],
                             "ExcludeEntities": [
                               159750052,
-                              159750053
+                              159750053,
+                              165750361,
+                              325750021,
+                              284750873
                             ],
                             "NullMask": 1
                           },
@@ -285,6 +309,20 @@
                       },
                       "ActionId": 3000170,
                       "ActionGuid": "c522516fa47b4afb833fedc5d44ef112",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "AddBuffToPlayer",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAddBuffToPlayer",
+                          "BuffIds": [
+                            640059007
+                          ]
+                        }
+                      },
+                      "ActionId": 3000190,
+                      "ActionGuid": "25c282328a1a4465a8866e0cb5d13fac",
                       "NullMask": 2
                     },
                     {
@@ -356,6 +394,18 @@
                   "TidTip": "Quest_120000002_ChildQuestTip_159_3",
                   "EnterActions": [],
                   "FinishActions": [
+                    {
+                      "Name": "SetWeather",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetWeather",
+                          "WeatherId": 1
+                        }
+                      },
+                      "ActionId": 3000052,
+                      "ActionGuid": "a544466734e443b59b6b3743bf4cc852",
+                      "NullMask": 2
+                    },
                     {
                       "Name": "GetItem",
                       "Params": {
@@ -445,7 +495,8 @@
                               159750058,
                               159750059,
                               159750060,
-                              159750061
+                              159750061,
+                              150750994
                             ],
                             "NullMask": 1
                           },
@@ -661,6 +712,18 @@
                           "ActionId": 3000012,
                           "ActionGuid": "0a30c82fbb3c4d8095295ea9f4f29759",
                           "NullMask": 3
+                        },
+                        {
+                          "Name": "GuideTrigger",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICompleteGuide",
+                              "GuideId": 34382
+                            }
+                          },
+                          "ActionId": 3000134,
+                          "ActionGuid": "a1a41782790b4ee1b54ebab0e37d2806",
+                          "NullMask": 3
                         }
                       ],
                       "TrackTarget": {
@@ -712,6 +775,18 @@
                           },
                           "ActionId": 3000013,
                           "ActionGuid": "67e136b3498b4918a06d538ba2d675cb",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "SetWeather",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ISetWeather",
+                              "WeatherId": 1
+                            }
+                          },
+                          "ActionId": 3000180,
+                          "ActionGuid": "b7a1f8d53707491eb353095fb807ae6d",
                           "NullMask": 2
                         },
                         {
@@ -938,7 +1013,8 @@
                                 "IsWaitForShow": true,
                                 "NullMask": 1
                               },
-                              "NullMask": 1536
+                              "HideUi": true,
+                              "NullMask": 3584
                             },
                             {
                               "$type": "IParallelSelectBtNode",
@@ -999,7 +1075,8 @@
                                       ]
                                     }
                                   },
-                                  "NullMask": 1536
+                                  "HideUi": true,
+                                  "NullMask": 3584
                                 }
                               ],
                               "Count": "Any"
@@ -1050,18 +1127,6 @@
                                       },
                                       "ActionId": 3000021,
                                       "ActionGuid": "186027486e7b4f1bbf19863fbd804da4",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "GuideTrigger",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "ICompleteGuide",
-                                          "GuideId": 34382
-                                        }
-                                      },
-                                      "ActionId": 3000134,
-                                      "ActionGuid": "fdfc6b6daadf44c0b52921927a35182b",
                                       "NullMask": 2
                                     },
                                     {
@@ -1193,6 +1258,20 @@
                                       },
                                       "ActionId": 3000125,
                                       "ActionGuid": "a1235301e8ea4c358d0fc0cbcee398b0",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "RemoveBuffFromPlayer",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IRemoveBuffFromPlayer",
+                                          "BuffIds": [
+                                            640059007
+                                          ]
+                                        }
+                                      },
+                                      "ActionId": 3000191,
+                                      "ActionGuid": "721eb12a3ae74cd5bc4270632f735d59",
                                       "NullMask": 2
                                     },
                                     {
@@ -1374,6 +1453,18 @@
                           },
                           "ActionId": 3000089,
                           "ActionGuid": "d286b1388cc249eaabd77d99e14046d5",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "SetWeather",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ISetWeather",
+                              "WeatherId": 1
+                            }
+                          },
+                          "ActionId": 3000181,
+                          "ActionGuid": "52369b785a884993b39e4b0bb9af94bf",
                           "NullMask": 2
                         }
                       ],
@@ -2210,7 +2301,13 @@
                               "A": -140.0,
                               "NullMask": 15
                             }
-                          }
+                          },
+                          "TransitionOption": {
+                            "$type": "ITeleportTransitionWithFadeInScreen",
+                            "Type": "FadeInScreen"
+                          },
+                          "IsBanMapSound": true,
+                          "NullMask": 4
                         }
                       },
                       "ActionId": 3000039,
@@ -2229,7 +2326,8 @@
                             159750055,
                             159750060,
                             159750061,
-                            159750076
+                            159750076,
+                            159750004
                           ]
                         }
                       },
@@ -2274,7 +2372,16 @@
                     ]
                   },
                   "NullMask": 1536
-                },
+                }
+              ],
+              "NullMask": 8
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 7,
+              "Desc": "",
+              "Children": [
                 {
                   "$type": "IChildQuestBtNode",
                   "Type": "ChildQuest",
@@ -2284,6 +2391,18 @@
                   "TidTip": "Quest_120000002_ChildQuestTip_120_2",
                   "EnterActions": [
                     {
+                      "Name": "SetWeather",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetWeather",
+                          "WeatherId": 1
+                        }
+                      },
+                      "ActionId": 3000006,
+                      "ActionGuid": "8e7e23e2029d42e7983163dacfeddc23",
+                      "NullMask": 2
+                    },
+                    {
                       "Name": "SetTime",
                       "Params": {
                         "Data0": {
@@ -2291,8 +2410,8 @@
                           "Hour": 20
                         }
                       },
-                      "ActionId": 3000175,
-                      "ActionGuid": "9d2635d103c74438bacea6b198850df5",
+                      "ActionId": 3000135,
+                      "ActionGuid": "31b9d7dc0dad40c68a8d2976341801d3",
                       "NullMask": 2
                     }
                   ],
@@ -2307,8 +2426,8 @@
                           "IsAll": true
                         }
                       },
-                      "ActionId": 3000135,
-                      "ActionGuid": "40b3c2788686412090404d19955753f2",
+                      "ActionId": 3000175,
+                      "ActionGuid": "4fad8b8491c14d629d719ad0fc2f92fb",
                       "NullMask": 2
                     },
                     {
@@ -2321,8 +2440,8 @@
                           "NullMask": 1
                         }
                       },
-                      "ActionId": 3000006,
-                      "ActionGuid": "2c2eadb2dba14558ba6ce6c3a5f6f15b",
+                      "ActionId": 3000182,
+                      "ActionGuid": "e74196a3027e4e3bb4e19d2cacd4964d",
                       "NullMask": 2
                     }
                   ],
@@ -2348,16 +2467,7 @@
                   },
                   "HideUiExceptTaskList": true,
                   "NullMask": 5648
-                }
-              ],
-              "NullMask": 8
-            },
-            {
-              "$type": "ISequenceBtNode",
-              "Type": "Sequence",
-              "Id": 7,
-              "Desc": "",
-              "Children": [
+                },
                 {
                   "$type": "IChildQuestBtNode",
                   "Type": "ChildQuest",
@@ -2416,6 +2526,11 @@
                       "IsExitDungeon": true,
                       "DungeonId": 1626,
                       "NullMask": 1
+                    }
+                  },
+                  "TrackCustomBoard": {
+                    "TrackReturnDungeon": {
+                      "DungeonId": 1626
                     }
                   },
                   "NullMask": 1540
@@ -2691,6 +2806,11 @@
                       "NullMask": 1
                     }
                   },
+                  "TrackCustomBoard": {
+                    "TrackReturnDungeon": {
+                      "DungeonId": 1661
+                    }
+                  },
                   "NullMask": 1536
                 },
                 {
@@ -2786,6 +2906,11 @@
                       "DungeonId": 1640
                     }
                   },
+                  "TrackCustomBoard": {
+                    "TrackReturnDungeon": {
+                      "DungeonId": 1640
+                    }
+                  },
                   "NullMask": 1536
                 }
               ]
@@ -2836,10 +2961,10 @@
                           "TelePortConfig": {
                             "$type": "IFixedPos",
                             "TargetPos": {
-                              "X": 1245310.0,
-                              "Y": -583989.0,
-                              "Z": 27496.599609375,
-                              "A": -162.0,
+                              "X": 1244555.0,
+                              "Y": -584142.0,
+                              "Z": 27567.30078125,
+                              "A": -106.0,
                               "NullMask": 15
                             }
                           }
@@ -2847,6 +2972,21 @@
                       },
                       "ActionId": 3000102,
                       "ActionGuid": "e37bb5b09a434adb8de331cc99e15c63",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "AwakeEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAwakeEntity",
+                          "EntityIds": [
+                            159750024,
+                            159750046
+                          ]
+                        }
+                      },
+                      "ActionId": 3000167,
+                      "ActionGuid": "6015217318be49e5a12a268a89dd9f86",
                       "NullMask": 2
                     },
                     {
@@ -2905,6 +3045,18 @@
                       "NullMask": 2
                     },
                     {
+                      "Name": "SetWeather",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetWeather",
+                          "WeatherId": 1
+                        }
+                      },
+                      "ActionId": 3000183,
+                      "ActionGuid": "7244025d7208472987df11d71e52682f",
+                      "NullMask": 2
+                    },
+                    {
                       "Name": "SetAreaTimeState",
                       "Params": {
                         "Data0": {
@@ -2935,10 +3087,10 @@
                           "TelePortConfig": {
                             "$type": "IFixedPos",
                             "TargetPos": {
-                              "X": 1246154.0,
-                              "Y": -583780.0,
-                              "Z": 27367.099609375,
-                              "A": -162.0,
+                              "X": 1244555.0,
+                              "Y": -584142.0,
+                              "Z": 27567.30078125,
+                              "A": -106.0,
                               "NullMask": 15
                             }
                           }
@@ -2973,21 +3125,6 @@
                       },
                       "ActionId": 3000140,
                       "ActionGuid": "291a7035d1bc4f00bd1e5ee485dc60e9",
-                      "NullMask": 2
-                    },
-                    {
-                      "Name": "AwakeEntity",
-                      "Params": {
-                        "Data0": {
-                          "$type": "IAwakeEntity",
-                          "EntityIds": [
-                            159750024,
-                            159750046
-                          ]
-                        }
-                      },
-                      "ActionId": 3000167,
-                      "ActionGuid": "57ee41480fb24566a0078f42bc17a4d3",
                       "NullMask": 2
                     }
                   ],
@@ -3201,21 +3338,6 @@
                               "NullMask": 2
                             },
                             {
-                              "Name": "PlayFlow",
-                              "Async": true,
-                              "Params": {
-                                "Data0": {
-                                  "$type": "IPlayFlow",
-                                  "FlowListName": "剧情_4_0_新联邦主线3",
-                                  "FlowId": 24,
-                                  "StateId": 1
-                                }
-                              },
-                              "ActionId": 3000052,
-                              "ActionGuid": "d9f95c45cdcc4980998f0babefe1f44b",
-                              "NullMask": 3
-                            },
-                            {
                               "Name": "SetPlayerOperationRestriction",
                               "Params": {
                                 "UnionIndex": 1,
@@ -3230,7 +3352,8 @@
                                   "SkillOption": {
                                     "$type": "IDisableSkillOperation",
                                     "Type": "Disable",
-                                    "NullMask": 1
+                                    "DisableSkillWheel": true,
+                                    "NullMask": 3
                                   },
                                   "CameraOption": {
                                     "$type": "IEnableCameraOperation"
@@ -3350,9 +3473,9 @@
                               "$type": "ITrackLocations",
                               "Locations": [
                                 {
-                                  "X": 1244622.0,
-                                  "Y": -585903.0,
-                                  "Z": 27620.48046875,
+                                  "X": 1244377.125,
+                                  "Y": -584953.125,
+                                  "Z": 27615.48046875,
                                   "NullMask": 7
                                 }
                               ]
@@ -3367,7 +3490,7 @@
                               "Z": 27627.41015625,
                               "NullMask": 7
                             },
-                            "Range": 1500
+                            "Range": 1400
                           },
                           "NullMask": 1552
                         },
@@ -3552,7 +3675,15 @@
                                       "A": 100.0,
                                       "NullMask": 15
                                     }
-                                  }
+                                  },
+                                  "TransitionOption": {
+                                    "$type": "ITeleportTransitionWithFadeInScreen",
+                                    "Type": "FadeInScreen",
+                                    "ScreenType": "Black",
+                                    "NullMask": 1
+                                  },
+                                  "IsBanMapSound": true,
+                                  "NullMask": 4
                                 }
                               },
                               "ActionId": 3000098,
@@ -3702,21 +3833,6 @@
                               "ActionId": 3000128,
                               "ActionGuid": "d8af0d06d2c0420a9f764b868f6132de",
                               "NullMask": 2
-                            },
-                            {
-                              "Name": "FadeOutScreen",
-                              "Params": {
-                                "Data0": {
-                                  "$type": "IFadeOutScreen",
-                                  "Ease": {
-                                    "Type": "InOutCubic",
-                                    "Duration": 1.0
-                                  }
-                                }
-                              },
-                              "ActionId": 3000145,
-                              "ActionGuid": "56f51314eea74769b6005feb638e7ec3",
-                              "NullMask": 2
                             }
                           ],
                           "TrackTarget": {
@@ -3784,6 +3900,18 @@
               "Type": "Sequence",
               "Id": 32,
               "Desc": "后日谈",
+              "QuestBuffActiveRange": {
+                "QuestBuffActiveCenterRange": {
+                  "CheckPoint": {
+                    "X": 1110175.375,
+                    "Y": -332939.0,
+                    "Z": 1313.699951171875,
+                    "NullMask": 7
+                  },
+                  "CheckEnterRange": 2500,
+                  "CheckLeaveRange": 3000
+                }
+              },
               "Children": [
                 {
                   "$type": "IChildQuestBtNode",
@@ -3792,6 +3920,21 @@
                   "Desc": "",
                   "TidTip": "Quest_120000002_ChildQuestTip_120_23",
                   "EnterActions": [
+                    {
+                      "Name": "AwakeEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAwakeEntity",
+                          "EntityIds": [
+                            120000032,
+                            159750077
+                          ]
+                        }
+                      },
+                      "ActionId": 3000029,
+                      "ActionGuid": "4412d67a0c8b4068be04ad758217a7c8",
+                      "NullMask": 2
+                    },
                     {
                       "Name": "SwitchDataLayers",
                       "Params": {
@@ -3805,20 +3948,6 @@
                       },
                       "ActionId": 3000074,
                       "ActionGuid": "17835834a6bf4b8f97ff5658e2468661",
-                      "NullMask": 2
-                    },
-                    {
-                      "Name": "AwakeEntity",
-                      "Params": {
-                        "Data0": {
-                          "$type": "IAwakeEntity",
-                          "EntityIds": [
-                            120000032
-                          ]
-                        }
-                      },
-                      "ActionId": 3000029,
-                      "ActionGuid": "4412d67a0c8b4068be04ad758217a7c8",
                       "NullMask": 2
                     },
                     {
@@ -3844,6 +3973,21 @@
                       },
                       "ActionId": 3000041,
                       "ActionGuid": "f4b62572b517494e9e5bb7cb2717128c",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "FadeOutScreen",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IFadeOutScreen",
+                          "Ease": {
+                            "Type": "InOutCubic",
+                            "Duration": 1.0
+                          }
+                        }
+                      },
+                      "ActionId": 3000188,
+                      "ActionGuid": "7e6c8feab92343f1b17130c1da30e6a8",
                       "NullMask": 2
                     }
                   ],
@@ -3921,6 +4065,20 @@
                   "TidTip": "Quest_120000002_ChildQuestTip_159_19",
                   "EnterActions": [
                     {
+                      "Name": "DestroyEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IDestroyEntity",
+                          "EntityIds": [
+                            159750077
+                          ]
+                        }
+                      },
+                      "ActionId": 3000186,
+                      "ActionGuid": "7a1a2bad59424ddbb6b136d51c262433",
+                      "NullMask": 2
+                    },
+                    {
                       "Name": "SetTime",
                       "Params": {
                         "Data0": {
@@ -3930,6 +4088,18 @@
                       },
                       "ActionId": 3000176,
                       "ActionGuid": "6e29d90590c94c81a3b4b7693c330938",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetWeather",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetWeather",
+                          "WeatherId": 1
+                        }
+                      },
+                      "ActionId": 3000184,
+                      "ActionGuid": "c45975cba5d4461d9a60fc510ee4d3bd",
                       "NullMask": 2
                     }
                   ],
@@ -4064,6 +4234,20 @@
                       "NullMask": 2
                     },
                     {
+                      "Name": "AddBuffToPlayer",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAddBuffToPlayer",
+                          "BuffIds": [
+                            640059007
+                          ]
+                        }
+                      },
+                      "ActionId": 3000145,
+                      "ActionGuid": "05ff7b358f9140b79b4cb46e55c5d34f",
+                      "NullMask": 2
+                    },
+                    {
                       "Name": "DestroyEntity",
                       "Params": {
                         "Data0": {
@@ -4124,6 +4308,18 @@
                       "ActionId": 3000177,
                       "ActionGuid": "f953d10b06cf4c3eb68e2a5b29fb63cd",
                       "NullMask": 2
+                    },
+                    {
+                      "Name": "SetWeather",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetWeather",
+                          "WeatherId": 1
+                        }
+                      },
+                      "ActionId": 3000185,
+                      "ActionGuid": "64ad0750ba4e4da7b00d243f6ca4c611",
+                      "NullMask": 2
                     }
                   ],
                   "FinishActions": [
@@ -4140,6 +4336,41 @@
                       },
                       "ActionId": 3000121,
                       "ActionGuid": "34570f04fa5144b4874fe7e96d63690a",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetPlayerPos",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetPlayerPos",
+                          "TelePortConfig": {
+                            "$type": "IFixedPos",
+                            "TargetPos": {
+                              "X": 1110273.5,
+                              "Y": -332617.59375,
+                              "Z": 1305.3499755859375,
+                              "A": -117.0,
+                              "NullMask": 15
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 3000187,
+                      "ActionGuid": "683016a6c0014db1b27ed5f159a7d1d6",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "RemoveBuffFromPlayer",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IRemoveBuffFromPlayer",
+                          "BuffIds": [
+                            640059007
+                          ]
+                        }
+                      },
+                      "ActionId": 3000189,
+                      "ActionGuid": "2a08d0b69b894787ac6ee406adf34229",
                       "NullMask": 2
                     },
                     {

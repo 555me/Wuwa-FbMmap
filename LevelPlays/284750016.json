@@ -7,6 +7,7 @@
     "ObjType": "LevelPlay",
     "Reference": [
       "e_8_284750844",
+      "e_8_284750871",
       "e_8_284750870",
       "e_8_284750846",
       "e_8_284750858",
@@ -19,7 +20,6 @@
     "Type": "Quest",
     "TidName": "LevelPlay_284750016_LevelPlayName_284_1",
     "LevelId": 8,
-    "OnlineType": "Multiplayer",
     "InternalDest": "",
     "LevelPlayEntityId": 284750844,
     "EnterRadius": 12000,
@@ -27,6 +27,21 @@
     "DelayRefresh": true,
     "DelayDestroy": true,
     "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayCloseActions": [
+      {
+        "Name": "ChangeEntityState",
+        "Params": {
+          "Data0": {
+            "$type": "IChangeEntityStateDirectly",
+            "EntityId": 284750871,
+            "State": "关卡.Common.状态.常态"
+          }
+        },
+        "ActionId": 4003135,
+        "ActionGuid": "e4404473c7be44c49d0af9e28f2f64ae",
+        "NullMask": 2
+      }
+    ],
     "LevelPlayTrack": {
       "TrackRadius": 2000,
       "TrackPriority": -5
@@ -125,6 +140,51 @@
                           "ActionId": 4003115,
                           "ActionGuid": "000168cc3b2d5e468b75bb47f5f13454",
                           "NullMask": 2
+                        },
+                        {
+                          "Name": "ChangeEntityState",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IChangeEntityStateDirectly",
+                              "EntityId": 284750871,
+                              "State": "关卡.Common.状态.激活"
+                            }
+                          },
+                          "ActionId": 4003133,
+                          "ActionGuid": "f6c71e1be7244146857f97a14bb14053",
+                          "NullMask": 2
+                        }
+                      ]
+                    },
+                    {
+                      "Condition": {
+                        "Conditions": [
+                          {
+                            "$type": "ISaveConfigEnterMethod",
+                            "Type": "SaveConfigEnterMethod",
+                            "Compare": "Ne"
+                          },
+                          {
+                            "$type": "ICompareEntityStateCondition",
+                            "Type": "CompareEntityState",
+                            "EntityId": 284750870,
+                            "State": "关卡.Common.状态.完成"
+                          }
+                        ]
+                      },
+                      "Action": [
+                        {
+                          "Name": "ChangeEntityState",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IChangeEntityStateDirectly",
+                              "EntityId": 284750871,
+                              "State": "关卡.Common.状态.完成"
+                            }
+                          },
+                          "ActionId": 4003134,
+                          "ActionGuid": "2e9f1adb368f41089a7dba75baee661a",
+                          "NullMask": 2
                         }
                       ]
                     }
@@ -158,7 +218,8 @@
                             "$type": "ICompareEntityStateCondition",
                             "Type": "CompareEntityState",
                             "EntityId": 284750870,
-                            "State": "关卡.Common.状态.激活"
+                            "Compare": "Ne",
+                            "State": "关卡.Common.状态.常态"
                           },
                           {
                             "$type": "ICheckEntitiesExist",
@@ -175,6 +236,82 @@
                     "NullMask": 2064
                   },
                   {
+                    "$type": "IConditionSelectorBtNode",
+                    "Type": "ConditionSelector",
+                    "Id": 32,
+                    "Desc": "恢复转椅姿态",
+                    "PendingClientResults": true,
+                    "Slots": [
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 284750870,
+                              "State": "关卡.Common.状态.激活"
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "IActionBtNode",
+                          "Type": "Action",
+                          "Id": 33,
+                          "Desc": "",
+                          "Actions": [
+                            {
+                              "Name": "ChangeEntityState",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IChangeEntityStateDirectly",
+                                  "EntityId": 284750871,
+                                  "State": "关卡.Common.状态.激活"
+                                }
+                              },
+                              "ActionId": 4003129,
+                              "ActionGuid": "2b1e940aba244ccab92da90fa2a6dee2",
+                              "NullMask": 2
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 284750870,
+                              "State": "关卡.Common.状态.完成"
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "IActionBtNode",
+                          "Type": "Action",
+                          "Id": 34,
+                          "Desc": "",
+                          "Actions": [
+                            {
+                              "Name": "ChangeEntityState",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IChangeEntityStateDirectly",
+                                  "EntityId": 284750871,
+                                  "State": "关卡.Common.状态.完成"
+                                }
+                              },
+                              "ActionId": 4003130,
+                              "ActionGuid": "0a03b6da0f01463aa3c6b28c3f0f98c9",
+                              "NullMask": 2
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "NullMask": 8192
+                  },
+                  {
                     "$type": "IParallelSelectBtNode",
                     "Type": "ParallelSelect",
                     "Id": 22,
@@ -187,6 +324,21 @@
                         "Desc": "退场",
                         "HideTip": true,
                         "TidTip": "LevelPlay_284750016_ChildQuestTip_284_2",
+                        "FinishActions": [
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 284750871,
+                                "State": "关卡.Common.状态.常态"
+                              }
+                            },
+                            "ActionId": 4003131,
+                            "ActionGuid": "c8a28b54b8244ea99dd28ae58d00541e",
+                            "NullMask": 2
+                          }
+                        ],
                         "Condition": {
                           "$type": "ICheckConditionGroupQuestCondition",
                           "Type": "CheckConditionGroup",
@@ -202,7 +354,7 @@
                           }
                         },
                         "HideUi": true,
-                        "NullMask": 2064
+                        "NullMask": 3088
                       },
                       {
                         "$type": "IAlwaysFalseBtNode",
@@ -215,6 +367,30 @@
                           "Id": 24,
                           "Desc": "",
                           "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 35,
+                              "Desc": "等待本时段可以转椅",
+                              "HideTip": true,
+                              "TidTip": "LevelPlay_284750016_ChildQuestTip_284_35",
+                              "Condition": {
+                                "$type": "ICheckConditionGroupQuestCondition",
+                                "Type": "CheckConditionGroup",
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareEntityStateCondition",
+                                      "Type": "CompareEntityState",
+                                      "EntityId": 284750870,
+                                      "State": "关卡.Common.状态.激活"
+                                    }
+                                  ]
+                                }
+                              },
+                              "HideUi": true,
+                              "NullMask": 2064
+                            },
                             {
                               "$type": "IChildQuestBtNode",
                               "Type": "ChildQuest",
@@ -989,6 +1165,19 @@
                                   "NullMask": 2
                                 },
                                 {
+                                  "Name": "ChangeEntityState",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IChangeEntityStateDirectly",
+                                      "EntityId": 284750871,
+                                      "State": "关卡.Common.状态.完成"
+                                    }
+                                  },
+                                  "ActionId": 4003132,
+                                  "ActionGuid": "14f2a197680f4edba5e009d144a346b3",
+                                  "NullMask": 2
+                                },
+                                {
                                   "Name": "SetVar",
                                   "Params": {
                                     "Data0": {
@@ -1058,6 +1247,6 @@
         }
       }
     },
-    "NullMask": 1026
+    "NullMask": 5122
   }
 }

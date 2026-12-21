@@ -23,6 +23,8 @@
       "e_1625_263750015",
       "e_1625_263750014",
       "e_1625_170750007",
+      "e_1625_170750026",
+      "e_1625_170750008",
       "l_1625_170000008"
     ],
     "Reference": [
@@ -43,6 +45,8 @@
       "e_1625_263750015",
       "e_1625_263750014",
       "e_1625_170750007",
+      "e_1625_170750026",
+      "e_1625_170750008",
       "e_8_263750046",
       "l_1625_170000008",
       "f_263750006_10",
@@ -97,6 +101,26 @@
                   },
                   "ActionId": 4000012,
                   "ActionGuid": "7a0254099a3b475e80d3527619680d0d",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Preload",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPreloadAction",
+                      "PreloadObjectType": {
+                        "$type": "IPreloadTrialCharacterForSkill",
+                        "CharacterGroupNew": [
+                          {
+                            "CharacterId": 7101001
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "ActionId": 4000047,
+                  "ActionGuid": "bc112f6c28c94967bb9a2ba9252b6c67",
                   "NullMask": 2
                 },
                 {
@@ -952,12 +976,37 @@
                           "NullMask": 2
                         },
                         {
+                          "Name": "SetPlayerPos",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ISetPlayerPos",
+                              "TelePortConfig": {
+                                "$type": "IFixedPos",
+                                "TargetPos": {
+                                  "X": 138481.1875,
+                                  "Y": -15017.2802734375,
+                                  "Z": 66404.8515625,
+                                  "A": 180.0,
+                                  "NullMask": 15
+                                }
+                              },
+                              "DisableAutoFadeInScreen": true,
+                              "NullMask": 1
+                            }
+                          },
+                          "ActionId": 4000019,
+                          "ActionGuid": "682e386dd17740619b71d3612067c89f",
+                          "NullMask": 2
+                        },
+                        {
                           "Name": "AwakeEntity",
                           "Params": {
                             "Data0": {
                               "$type": "IAwakeEntity",
                               "EntityIds": [
-                                170750007
+                                170750007,
+                                170750026,
+                                170750008
                               ]
                             }
                           },
@@ -967,6 +1016,74 @@
                         }
                       ],
                       "FinishActions": [
+                        {
+                          "Name": "AddBuffToPlayer",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IAddBuffToPlayer",
+                              "BuffIds": [
+                                640052013
+                              ]
+                            }
+                          },
+                          "ActionId": 4000031,
+                          "ActionGuid": "a3050071177b4f42b959ab5d1ffba934",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "AdjustPlayerCamera",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IAdjustPlayerCamera",
+                              "Option": {
+                                "$type": "IAdjustBasicCamera",
+                                "Priority": 100,
+                                "FadeInTime": 2.0,
+                                "FadeOutTime": 2.0,
+                                "ArmLength": 600.0,
+                                "MinumArmLength": 600.0,
+                                "MaxiumArmLength": 600.0,
+                                "Offset": {
+                                  "X": 200.0,
+                                  "Y": 90.0,
+                                  "Z": 75.0,
+                                  "NullMask": 7
+                                },
+                                "Fov": 30.0,
+                                "IsDisableResetFocus": true,
+                                "LockConfig": {
+                                  "LockTarget": {
+                                    "IsDisableSoftLock": true,
+                                    "Pos": {
+                                      "X": 112393.1484375,
+                                      "Y": -22418.75,
+                                      "Z": 40729.26953125,
+                                      "NullMask": 7
+                                    },
+                                    "NullMask": 1
+                                  },
+                                  "CameraParams": {
+                                    "RelativeRotationLagYawSpeedMin": 1.5,
+                                    "RelativeRotationLagYawSpeedMax": 1.5,
+                                    "RelativeRotationLagYawAngleRange": 30.0,
+                                    "RelativeRotationLagPitchSpeedMin": 1.5,
+                                    "RelativeRotationLagPitchSpeedMax": 1.5,
+                                    "RelativeRotationLagPitchAngleRange": 90.0,
+                                    "RelativeRotationLagRatioMin": 1.0,
+                                    "RelativeRotationLagRatioMax": 1.0,
+                                    "RelativeRotationLagDistanceRangeMin": 10.0,
+                                    "RelativeRotationLagDistanceRangeMax": 1000.0
+                                  }
+                                },
+                                "NullMask": 144
+                              }
+                            }
+                          },
+                          "ActionId": 4000048,
+                          "ActionGuid": "613e3a32422443a5ba5c3c65045417dc",
+                          "Timeout": 2.0,
+                          "NullMask": 10
+                        },
                         {
                           "Name": "EnableLevelPlay",
                           "Params": {
@@ -1008,43 +1125,6 @@
                           "NullMask": 2
                         },
                         {
-                          "Name": "LeisureInteract",
-                          "Params": {
-                            "Data0": {
-                              "$type": "ILeisureInteract",
-                              "Option": {
-                                "$type": "ICustomSkill",
-                                "SkillId": 900011
-                              }
-                            }
-                          },
-                          "ActionId": 4000019,
-                          "ActionGuid": "376084f508fe4c59ab6784d1c8a57d39",
-                          "NullMask": 2
-                        },
-                        {
-                          "Name": "ResetPlayerCameraFocus",
-                          "Params": {
-                            "Data0": {
-                              "$type": "IResetPlayerCameraFocus",
-                              "ResetType": {
-                                "$type": "IResetPlayerFocusToFixedDirection",
-                                "Type": "ResetToFixedDirection",
-                                "Direction": {
-                                  "Y": -58.95000076293945,
-                                  "Z": 178.55999755859375,
-                                  "NullMask": 6
-                                }
-                              },
-                              "FadeInTime": 0.5,
-                              "NullMask": 1
-                            }
-                          },
-                          "ActionId": 4000031,
-                          "ActionGuid": "9ea3e8011f084901955252e4d03394c9",
-                          "NullMask": 2
-                        },
-                        {
                           "Name": "Preload",
                           "Params": {
                             "UnionIndex": 1,
@@ -1083,6 +1163,26 @@
                       },
                       "HideUiExceptTaskList": true,
                       "NullMask": 5648
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 20,
+                      "Desc": "等待保底实体生效",
+                      "TidTip": "LevelPlay_120000000_ChildQuestTip_170_1",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "Condition": {
+                        "$type": "IAwakeAndLoadEntityCondition",
+                        "Type": "AwakeAndLoadEntity",
+                        "EntityIds": [
+                          170750026,
+                          170750008,
+                          170750007
+                        ],
+                        "NullMask": 1
+                      },
+                      "NullMask": 1536
                     },
                     {
                       "$type": "IChildQuestBtNode",
@@ -1194,7 +1294,7 @@
                       "TransitionOption": {
                         "$type": "ITeleportTransitionWithCustomLoading",
                         "Type": "CustomLoading",
-                        "ConfigId": 2020
+                        "ConfigId": 9271
                       },
                       "NullMask": 1
                     }

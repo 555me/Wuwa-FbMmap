@@ -85,25 +85,14 @@
                           "NullMask": 2
                         },
                         {
-                          "Name": "ChangeEntityPrefabPerformance",
-                          "Params": {
-                            "UnionIndex": 1,
-                            "Data1": {
-                              "$type": "IChangeTargetEntityPrefabPerformance",
-                              "EntityId": 284750862,
-                              "PerformanceTag": "关卡.Common.表现.音乐监听机关.状态二"
-                            }
-                          },
-                          "ActionId": 4003075,
-                          "ActionGuid": "81d5e5cd5e92550d9aebda600bbe505a",
-                          "NullMask": 2
-                        },
-                        {
                           "Name": "ExitMovieMode",
                           "Params": {
                             "UnionIndex": 1,
                             "Data1": {
                               "$type": "IExitMovieMode",
+                              "DurationType": {
+                                "$type": "IWaitMovieModeBorderAnimFinished"
+                              },
                               "NullMask": 1
                             }
                           },
@@ -132,30 +121,6 @@
                           },
                           "ActionId": 4003078,
                           "ActionGuid": "33fa7e926dd8544f8aa9de1fdb52c14d",
-                          "NullMask": 2
-                        },
-                        {
-                          "Name": "SetVar",
-                          "Params": {
-                            "Data0": {
-                              "$type": "ISetVar",
-                              "VarLeft": {
-                                "$type": "IGlobalVarRef",
-                                "Type": "Int",
-                                "Source": "Global",
-                                "Keyword": "4_0_精细化生态_安布罗斯调酒"
-                              },
-                              "VarRight": {
-                                "$type": "IConstVarRef",
-                                "Type": "Int",
-                                "Value": {
-                                  "$type": "IntValue"
-                                }
-                              }
-                            }
-                          },
-                          "ActionId": 4003073,
-                          "ActionGuid": "a1c7cce78ebe50beba60509b7e2bbf11",
                           "NullMask": 2
                         }
                       ]
@@ -261,18 +226,6 @@
                         "NullMask": 2
                       },
                       {
-                        "Name": "SetPlayerOperationRestriction",
-                        "Params": {
-                          "UnionIndex": 1,
-                          "Data1": {
-                            "$type": "IEnableAllPlayerOperation"
-                          }
-                        },
-                        "ActionId": 4003070,
-                        "ActionGuid": "167686037d495a30af4efa478dcabcdb",
-                        "NullMask": 2
-                      },
-                      {
                         "Name": "AddBuffToPlayer",
                         "Params": {
                           "Data0": {
@@ -321,6 +274,53 @@
                         "StateId": 3,
                         "FlowGuid": "19017d82620642ed9faf882e9e18e7e4"
                       }
+                    },
+                    "HideUi": true,
+                    "NullMask": 3600
+                  },
+                  {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 7,
+                    "Desc": "恢复调酒交互",
+                    "HideTip": true,
+                    "TidTip": "LevelPlay_284750019_ChildQuestTip_284_3",
+                    "EnterActions": [],
+                    "FinishActions": [
+                      {
+                        "Name": "SetPlayerOperationRestriction",
+                        "Params": {
+                          "UnionIndex": 1,
+                          "Data1": {
+                            "$type": "IEnableAllPlayerOperation"
+                          }
+                        },
+                        "ActionId": 4003070,
+                        "ActionGuid": "167686037d495a30af4efa478dcabcdb",
+                        "NullMask": 2
+                      }
+                    ],
+                    "Condition": {
+                      "$type": "ICompareVarConditionInChildQuest",
+                      "Type": "CompareVar",
+                      "Conditions": [
+                        {
+                          "Var1": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          },
+                          "Var2": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          }
+                        }
+                      ]
                     },
                     "HideUi": true,
                     "NullMask": 3600

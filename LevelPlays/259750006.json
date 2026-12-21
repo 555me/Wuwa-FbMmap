@@ -46,6 +46,13 @@
       "e_8_273752455",
       "e_8_273752456",
       "e_8_180750655",
+      "e_8_112750007",
+      "e_8_270753670",
+      "e_8_270753685",
+      "e_8_331750013",
+      "e_8_331750057",
+      "e_8_150751051",
+      "e_8_273750824",
       "e_8_180000013",
       "e_8_180750647",
       "e_8_180750646",
@@ -82,6 +89,9 @@
       "e_8_259750302",
       "e_8_180750645",
       "e_8_259750278",
+      "l_8_273750005",
+      "l_8_150750054",
+      "l_8_273750046",
       "q_259750002",
       "f_180750004_10",
       "f_180750004_11",
@@ -94,7 +104,17 @@
     ],
     "WeakReference": [
       "e_8_273752455",
-      "e_8_273752456"
+      "e_8_273752456",
+      "e_8_112750007",
+      "e_8_270753670",
+      "e_8_270753685",
+      "e_8_331750013",
+      "e_8_331750057",
+      "e_8_150751051",
+      "e_8_273750824",
+      "l_8_273750005",
+      "l_8_150750054",
+      "l_8_273750046"
     ],
     "Id": 259750006,
     "Key": "异象天气-穹泉山",
@@ -412,6 +432,30 @@
                           },
                           "HideUi": true,
                           "NullMask": 3584
+                        },
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 57,
+                          "Desc": "Repeater循环间隔2秒(防小于2秒告警与熔断)",
+                          "TidTip": "LevelPlay_259750006_ChildQuestTip_259_24",
+                          "EnterActions": [],
+                          "FinishActions": [],
+                          "TrackTarget": {
+                            "TrackType": {
+                              "$type": "ITrackLocations",
+                              "Locations": []
+                            }
+                          },
+                          "Condition": {
+                            "$type": "ITimerQuestCondition",
+                            "Type": "Timer",
+                            "Time": 2,
+                            "TimerType": "WaitTime",
+                            "NullMask": 1
+                          },
+                          "HideUi": true,
+                          "NullMask": 3584
                         }
                       ]
                     }
@@ -486,7 +530,9 @@
                               "EventConfig": {
                                 "$type": "IPostAkEventGlobal",
                                 "AkEvent": "/Game/Aki/WwiseAudio/Events/play_music_scene_shuipao.play_music_scene_shuipao"
-                              }
+                              },
+                              "IsBanVehicleRadio": true,
+                              "NullMask": 4
                             }
                           },
                           "ActionId": 4000100,
@@ -525,7 +571,22 @@
                                 "Type": "WorldEntityAndLevelPlay",
                                 "HideRangeEntities": [
                                   180750655
-                                ]
+                                ],
+                                "ExcludeEntities": [
+                                  112750007,
+                                  270753670,
+                                  270753685,
+                                  331750013,
+                                  331750057,
+                                  150751051,
+                                  273750824
+                                ],
+                                "ExcludeLevelPlays": [
+                                  273750005,
+                                  150750054,
+                                  273750046
+                                ],
+                                "NullMask": 3
                               },
                               "NullMask": 1
                             }
@@ -593,6 +654,72 @@
                           "ActionId": 4000076,
                           "ActionGuid": "eef761b0cfc44a4184451f9b94cf929c",
                           "NullMask": 3
+                        },
+                        {
+                          "Name": "FadeInScreen",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IFadeInScreen",
+                              "Ease": {
+                                "Type": "InOutCubic"
+                              },
+                              "ScreenType": "Black",
+                              "NullMask": 2
+                            }
+                          },
+                          "ActionId": 4000111,
+                          "ActionGuid": "cc3bd1b8a3bc40f1aa6a81cc67ab2878",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "SetPlayerPos",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ISetPlayerPos",
+                              "TelePortConfig": {
+                                "$type": "IFixedPos",
+                                "TargetPos": {
+                                  "X": 1142934.75,
+                                  "Y": -339912.375,
+                                  "Z": 3256.840087890625,
+                                  "A": -41.599998474121094,
+                                  "NullMask": 15
+                                }
+                              },
+                              "DisableAutoFadeInScreen": true,
+                              "NullMask": 1
+                            }
+                          },
+                          "ActionId": 4000110,
+                          "ActionGuid": "0369f6eb96cb4c66ad994beecfe63e35",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "Wait",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IWait",
+                              "Time": 1.0
+                            }
+                          },
+                          "ActionId": 4000112,
+                          "ActionGuid": "7ac63e64e37c4d0ba3c776c17f9d1787",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "FadeOutScreen",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IFadeOutScreen",
+                              "Ease": {
+                                "Type": "InOutCubic",
+                                "Duration": 0.5
+                              }
+                            }
+                          },
+                          "ActionId": 4000113,
+                          "ActionGuid": "54d74fe678104008ae197a6853d94b76",
+                          "NullMask": 2
                         }
                       ],
                       "TrackTarget": {
@@ -1120,7 +1247,9 @@
                               "EventConfig": {
                                 "$type": "IPostAkEventGlobal",
                                 "AkEvent": "/Game/Aki/WwiseAudio/Events/play_bgm_quest_baoyuji.play_bgm_quest_baoyuji"
-                              }
+                              },
+                              "IsBanVehicleRadio": true,
+                              "NullMask": 4
                             }
                           },
                           "ActionId": 4000053,
@@ -1385,7 +1514,23 @@
                     },
                     "NullMask": 7
                   },
-                  "FinishActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "PostAkEvent",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IPostAkEvent",
+                          "EventConfig": {
+                            "$type": "IPostAkEventGlobal",
+                            "AkEvent": "/Game/Aki/WwiseAudio/Events/stop_bgm_scene_yixiangtianqi.stop_bgm_scene_yixiangtianqi"
+                          }
+                        }
+                      },
+                      "ActionId": 4000035,
+                      "ActionGuid": "259801ab47224b99bd6443b8f7ef62c5",
+                      "NullMask": 2
+                    }
+                  ],
                   "NullMask": 16
                 }
               ],
@@ -1474,6 +1619,21 @@
                   },
                   "ActionId": 4000268,
                   "ActionGuid": "aa7a33316d324d65a71f327e49727275",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "PostAkEvent",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IPostAkEvent",
+                      "EventConfig": {
+                        "$type": "IPostAkEventGlobal",
+                        "AkEvent": "/Game/Aki/WwiseAudio/Events/stop_bgm_scene_yixiangtianqi.stop_bgm_scene_yixiangtianqi"
+                      }
+                    }
+                  },
+                  "ActionId": 4000087,
+                  "ActionGuid": "3c0c87290b494c2cb7ce9efa41bdf045",
                   "NullMask": 2
                 }
               ],

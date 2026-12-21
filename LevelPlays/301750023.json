@@ -224,7 +224,6 @@
                     "Type": "Sequence",
                     "Id": 1,
                     "Desc": "梦境内存档与回退：到达 Mark A 时结束",
-                    "DisableOnline": true,
                     "SaveConfig": {
                       "PosRollbackCfg": {
                         "RangeEntityId": 301750457,
@@ -350,12 +349,24 @@
                             "NullMask": 2
                           },
                           {
-                            "Name": "EnableTemporaryTeleport",
+                            "Name": "SetPlayerOperationRestriction",
                             "Params": {
                               "UnionIndex": 1,
                               "Data1": {
-                                "$type": "IEnableTemporaryTeleport",
-                                "RangeEntity": 301750457
+                                "$type": "IDisableModulePlayerOperation",
+                                "Type": "DisableModule",
+                                "SkillOption": {
+                                  "$type": "IDisableSectionalSkillOperation",
+                                  "Type": "DisableSection",
+                                  "DisplayMode": "Disable",
+                                  "DisableExploreSkill": {
+                                    "ExploreSkillList": [
+                                      "PlaceTemporaryTeleport"
+                                    ],
+                                    "NullMask": 4
+                                  },
+                                  "NullMask": 1
+                                }
                               }
                             },
                             "ActionId": 4000047,
@@ -392,6 +403,7 @@
                         "Type": "ParallelSelect",
                         "Id": 181,
                         "Desc": "梦境后段：主流程与结算前出界监听并行",
+                        "DisableOnline": true,
                         "Children": [
                           {
                             "$type": "ISequenceBtNode",
@@ -5835,10 +5847,10 @@
                             }
                           }
                         ],
-                        "Count": "Any"
+                        "Count": "Any",
+                        "NullMask": 8
                       }
-                    ],
-                    "NullMask": 8
+                    ]
                   }
                 }
               ],
@@ -5871,7 +5883,7 @@
                       }
                     }
                   },
-                  "ActionId": 4001018,
+                  "ActionId": 4000092,
                   "NullMask": 2
                 }
               ]
@@ -6107,7 +6119,7 @@
                       "State": "关卡.Common.状态.完成"
                     }
                   },
-                  "ActionId": 4001016,
+                  "ActionId": 4000104,
                   "NullMask": 2
                 },
                 {
@@ -6119,7 +6131,7 @@
                       "State": "关卡.Common.状态.完成"
                     }
                   },
-                  "ActionId": 4001017,
+                  "ActionId": 4000119,
                   "NullMask": 2
                 },
                 {

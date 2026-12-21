@@ -21,6 +21,7 @@
       "e_8_259750177",
       "e_8_259750315",
       "e_8_259750320",
+      "e_8_180750658",
       "e_8_259750316",
       "e_8_259750317",
       "l_8_259750005",
@@ -348,7 +349,7 @@
                                   "FixProcessor": {
                                     "FixActions": [
                                       {
-                                        "Timing": "Default",
+                                        "Timing": "OnProgress",
                                         "Condition": {
                                           "Conditions": [
                                             {
@@ -738,6 +739,30 @@
                                     }
                                   ]
                                 }
+                              },
+                              "HideUi": true,
+                              "NullMask": 3584
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 110,
+                              "Desc": "Repeater循环间隔2秒(防小于2秒告警与熔断)",
+                              "TidTip": "Quest_259750002_ChildQuestTip_259_30",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ITimerQuestCondition",
+                                "Type": "Timer",
+                                "Time": 2,
+                                "TimerType": "WaitTime",
+                                "NullMask": 1
                               },
                               "HideUi": true,
                               "NullMask": 3584
@@ -1312,6 +1337,36 @@
                                   "ActionId": 3000112,
                                   "ActionGuid": "f5b6ee12f6ae4fa7a35bb31a352fbfc8",
                                   "NullMask": 2
+                                },
+                                {
+                                  "Name": "PostAkEvent",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IPostAkEvent",
+                                      "EventConfig": {
+                                        "$type": "IPostAkEventGlobal",
+                                        "AkEvent": "/Game/Aki/WwiseAudio/Events/stop_music_quest_parkour.stop_music_quest_parkour"
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 3000114,
+                                  "ActionGuid": "235b07f0b696495c996524c5af20c920",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "PostAkEvent",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IPostAkEvent",
+                                      "EventConfig": {
+                                        "$type": "IPostAkEventGlobal",
+                                        "AkEvent": "/Game/Aki/WwiseAudio/Events/stop_music_battle_scene_ufo.stop_music_battle_scene_ufo"
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 3000115,
+                                  "ActionGuid": "8b2e343cac0b434fab0eaff22b99fc49",
+                                  "NullMask": 2
                                 }
                               ],
                               "TrackTarget": {
@@ -1363,6 +1418,30 @@
                                     }
                                   ]
                                 }
+                              },
+                              "HideUi": true,
+                              "NullMask": 3584
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 111,
+                              "Desc": "Repeater循环间隔2秒(防小于2秒告警与熔断)",
+                              "TidTip": "Quest_259750002_ChildQuestTip_259_31",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ITimerQuestCondition",
+                                "Type": "Timer",
+                                "Time": 2,
+                                "TimerType": "WaitTime",
+                                "NullMask": 1
                               },
                               "HideUi": true,
                               "NullMask": 3584
@@ -1534,8 +1613,52 @@
                           "Id": 94,
                           "Desc": "（可选）在目标点等待",
                           "TidTip": "Quest_259750002_ChildQuestTip_180_1",
-                          "EnterActions": [],
+                          "EnterActions": [
+                            {
+                              "Name": "AwakeEntity",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IAwakeEntity",
+                                  "EntityIds": [
+                                    180750658
+                                  ]
+                                }
+                              },
+                              "ActionId": 3000010,
+                              "ActionGuid": "0b62aac00b0b4062906074d9af4356e0",
+                              "NullMask": 2
+                            }
+                          ],
                           "FinishActions": [
+                            {
+                              "Name": "FadeInScreen",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IFadeInScreen",
+                                  "Ease": {
+                                    "Type": "InOutCubic",
+                                    "Duration": 1.0
+                                  },
+                                  "ScreenType": "Black",
+                                  "NullMask": 2
+                                }
+                              },
+                              "ActionId": 3000028,
+                              "ActionGuid": "04083dfefd744724adb3dff68812e085",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "Wait",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IWait",
+                                  "Time": 2.0
+                                }
+                              },
+                              "ActionId": 3000029,
+                              "ActionGuid": "f215787fd52c43a296eb10ef3d5ec277",
+                              "NullMask": 2
+                            },
                             {
                               "Name": "SetPlayerPos",
                               "Params": {
@@ -1550,7 +1673,9 @@
                                       "A": 89.12000274658203,
                                       "NullMask": 15
                                     }
-                                  }
+                                  },
+                                  "DisableAutoFadeInScreen": true,
+                                  "NullMask": 1
                                 }
                               },
                               "ActionId": 3000034,

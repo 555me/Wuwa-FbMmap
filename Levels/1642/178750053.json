@@ -34,12 +34,23 @@
           "Value": {
             "$type": "IRangeComponent",
             "Shape": {
-              "$type": "ISphereTriggerShape",
-              "Type": "Sphere",
+              "$type": "IBoxTriggerShape",
               "Center": {
+                "X": 5333.6201171875,
+                "Y": -578.010009765625,
+                "Z": 321.7300109863281,
                 "NullMask": 7
               },
-              "Radius": 600
+              "Size": {
+                "X": 5538.5,
+                "Y": 1382.0,
+                "Z": 856.5,
+                "NullMask": 7
+              },
+              "Rotator": {
+                "Z": -8.819999694824219,
+                "NullMask": 4
+              }
             }
           }
         },
@@ -81,6 +92,30 @@
             "OnTriggerEnter": {
               "MaxTriggerTimes": 1,
               "Actions": [
+                {
+                  "Name": "EnableSplineMoveModel",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IEnableSplineMoveModel",
+                      "Config": {
+                        "$type": "IOpenSplineMove",
+                        "Target": {
+                          "$type": "IPlayerEntity",
+                          "Type": "Player",
+                          "PlayerTargetType": "CurrentTeam",
+                          "NullMask": 1
+                        },
+                        "SplineEntityId": 178750054,
+                        "Pattern": {
+                          "$type": "IPathLineMove"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 3,
+                  "NullMask": 2
+                },
                 {
                   "Name": "LeisureInteract",
                   "Params": {
@@ -125,30 +160,6 @@
                   "NullMask": 2
                 },
                 {
-                  "Name": "EnableSplineMoveModel",
-                  "Params": {
-                    "UnionIndex": 1,
-                    "Data1": {
-                      "$type": "IEnableSplineMoveModel",
-                      "Config": {
-                        "$type": "IOpenSplineMove",
-                        "Target": {
-                          "$type": "IPlayerEntity",
-                          "Type": "Player",
-                          "PlayerTargetType": "CurrentTeam",
-                          "NullMask": 1
-                        },
-                        "SplineEntityId": 178750054,
-                        "Pattern": {
-                          "$type": "IPathLineMove"
-                        }
-                      }
-                    }
-                  },
-                  "ActionId": 3,
-                  "NullMask": 2
-                },
-                {
                   "Name": "LeisureInteract",
                   "Params": {
                     "Data0": {
@@ -168,14 +179,26 @@
             "OnTriggerExit": {
               "Actions": [
                 {
-                  "Name": "Log",
+                  "Name": "EnableSplineMoveModel",
                   "Params": {
-                    "Data0": {
-                      "$type": "ILog",
-                      "Level": "Info",
-                      "Content": "客户端触发器：离开"
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IEnableSplineMoveModel",
+                      "Config": {
+                        "$type": "ICloseSplineMove",
+                        "Type": "Close",
+                        "Target": {
+                          "$type": "IPlayerEntity",
+                          "Type": "Player",
+                          "PlayerTargetType": "CurrentTeam",
+                          "NullMask": 1
+                        },
+                        "SplineEntityId": 178750054
+                      }
                     }
-                  }
+                  },
+                  "ActionId": 5,
+                  "NullMask": 2
                 }
               ]
             }

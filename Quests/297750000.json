@@ -70,8 +70,8 @@
       "e_8_297750077",
       "e_8_297750012",
       "e_8_297750014",
-      "e_8_297750103",
       "e_8_297750104",
+      "e_8_297750103",
       "e_8_297750110",
       "e_8_297750017",
       "e_8_297750024",
@@ -1403,36 +1403,143 @@
                   "Desc": "",
                   "Children": [
                     {
-                      "$type": "IChildQuestBtNode",
-                      "Type": "ChildQuest",
-                      "Id": 101,
-                      "Desc": "跟随肖瓦恩",
-                      "TidTip": "Quest_297750000_ChildQuestTip_297_47",
-                      "EnterActions": [],
-                      "FinishActions": [],
-                      "TrackTarget": {
-                        "TrackType": {
-                          "$type": "ITrackEntities",
-                          "Type": "Entities",
-                          "EntityIds": [
-                            297750022
-                          ]
-                        }
-                      },
-                      "Condition": {
-                        "$type": "IReachAreaQuestCondition",
-                        "Type": "ReachArea",
-                        "Pos": {
-                          "X": 1182382.375,
-                          "Y": -351644.625,
-                          "Z": 3972.719970703125,
-                          "NullMask": 7
+                      "$type": "ISequenceBtNode",
+                      "Type": "Sequence",
+                      "Id": 117,
+                      "Desc": "跟随肖瓦恩并私聊",
+                      "Children": [
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 101,
+                          "Desc": "跟随肖瓦恩",
+                          "TidTip": "Quest_297750000_ChildQuestTip_297_47",
+                          "ShowTipBeforeEnterActions": true,
+                          "EnterActions": [
+                            {
+                              "Name": "MoveWithSpline",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IMoveWithSpline",
+                                  "MoveTarget": {
+                                    "$type": "IEntitySplineMoveTarget",
+                                    "EntityId": 297750022
+                                  },
+                                  "SplineEntityId": 297750104
+                                }
+                              },
+                              "ActionId": 3000046,
+                              "ActionGuid": "c5c20250cfc348908419eba203455a3a",
+                              "NullMask": 3
+                            },
+                            {
+                              "Name": "EntityTurnTo",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IEntityTurnTo",
+                                  "EntityId": 297750022,
+                                  "Target": {
+                                    "$type": "IActorTurnToPositionData",
+                                    "Type": "Position",
+                                    "Pos": {
+                                      "X": 1182338.75,
+                                      "Y": -351700.125,
+                                      "Z": 3977.3798828125,
+                                      "NullMask": 7
+                                    }
+                                  }
+                                }
+                              },
+                              "ActionId": 3000129,
+                              "ActionGuid": "f33276e1f0154697919e043632dc8f8f",
+                              "Timeout": 5.0,
+                              "NullMask": 10
+                            }
+                          ],
+                          "FinishActions": [],
+                          "TrackTarget": {
+                            "TrackType": {
+                              "$type": "ITrackEntities",
+                              "Type": "Entities",
+                              "EntityIds": [
+                                297750022
+                              ]
+                            }
+                          },
+                          "Condition": {
+                            "$type": "IReachAreaQuestCondition",
+                            "Type": "ReachArea",
+                            "Pos": {
+                              "X": 1182382.375,
+                              "Y": -351644.625,
+                              "Z": 3972.719970703125,
+                              "NullMask": 7
+                            },
+                            "Range": 250,
+                            "EntityId": 297750022,
+                            "NullMask": 1
+                          },
+                          "NullMask": 1568
                         },
-                        "Range": 250,
-                        "EntityId": 297750022,
-                        "NullMask": 1
-                      },
-                      "NullMask": 1536
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 35,
+                          "Desc": "与肖瓦恩私聊",
+                          "TidTip": "Quest_297750000_ChildQuestTip_297_12",
+                          "EnterActions": [],
+                          "FinishActions": [
+                            {
+                              "Name": "DestroyEntity",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IDestroyEntity",
+                                  "EntityIds": [
+                                    297750011
+                                  ]
+                                }
+                              },
+                              "ActionId": 3000037,
+                              "ActionGuid": "ed72f60d7aa34751bb666bd395ad7235",
+                              "NullMask": 2
+                            }
+                          ],
+                          "TrackTarget": {
+                            "TrackType": {
+                              "$type": "ITrackEntities",
+                              "Type": "Entities",
+                              "EntityIds": [
+                                297750022
+                              ]
+                            }
+                          },
+                          "Condition": {
+                            "$type": "IDoInteractQuestCondition",
+                            "AddOptions": [
+                              {
+                                "Option": {
+                                  "Guid": "4934098b13974e388dd88f539bd420d7",
+                                  "Type": {
+                                    "$type": "IInteractFlow",
+                                    "Flow": {
+                                      "FlowListName": "剧情_4_0_支线_天堂之日",
+                                      "FlowId": 14,
+                                      "StateId": 1
+                                    }
+                                  },
+                                  "TidContent": "Quest_297750000_InteractContent_297_5",
+                                  "OptionLockTypeList": [
+                                    "OnMotor"
+                                  ],
+                                  "NullMask": 21
+                                },
+                                "EntityId": 297750022
+                              }
+                            ]
+                          },
+                          "NullMask": 1536
+                        }
+                      ]
                     },
                     {
                       "$type": "IAlwaysFalseBtNode",
@@ -1493,122 +1600,11 @@
                           }
                         ]
                       }
-                    },
-                    {
-                      "$type": "IAlwaysFalseBtNode",
-                      "Type": "AlwaysFalse",
-                      "Id": 104,
-                      "Desc": "",
-                      "Child": {
-                        "$type": "IActionBtNode",
-                        "Type": "Action",
-                        "Id": 102,
-                        "Desc": "肖瓦恩NPC移动",
-                        "Actions": [
-                          {
-                            "Name": "MoveWithSpline",
-                            "Params": {
-                              "Data0": {
-                                "$type": "IMoveWithSpline",
-                                "MoveTarget": {
-                                  "$type": "IEntitySplineMoveTarget",
-                                  "EntityId": 297750022
-                                },
-                                "SplineEntityId": 297750104
-                              }
-                            },
-                            "ActionId": 3000046,
-                            "ActionGuid": "c5c20250cfc348908419eba203455a3a",
-                            "NullMask": 3
-                          },
-                          {
-                            "Name": "EntityTurnTo",
-                            "Params": {
-                              "Data0": {
-                                "$type": "IEntityTurnTo",
-                                "EntityId": 297750022,
-                                "Target": {
-                                  "$type": "IActorTurnToPositionData",
-                                  "Type": "Position",
-                                  "Pos": {
-                                    "X": 1182338.75,
-                                    "Y": -351700.125,
-                                    "Z": 3977.3798828125,
-                                    "NullMask": 7
-                                  }
-                                }
-                              }
-                            },
-                            "ActionId": 3000129,
-                            "ActionGuid": "f33276e1f0154697919e043632dc8f8f",
-                            "Timeout": 5.0,
-                            "NullMask": 10
-                          }
-                        ]
-                      }
                     }
                   ],
                   "Count": "Any"
                 }
               ]
-            },
-            {
-              "$type": "IChildQuestBtNode",
-              "Type": "ChildQuest",
-              "Id": 35,
-              "Desc": "与肖瓦恩私聊",
-              "TidTip": "Quest_297750000_ChildQuestTip_297_12",
-              "EnterActions": [],
-              "FinishActions": [
-                {
-                  "Name": "DestroyEntity",
-                  "Params": {
-                    "Data0": {
-                      "$type": "IDestroyEntity",
-                      "EntityIds": [
-                        297750011
-                      ]
-                    }
-                  },
-                  "ActionId": 3000037,
-                  "ActionGuid": "ed72f60d7aa34751bb666bd395ad7235",
-                  "NullMask": 2
-                }
-              ],
-              "TrackTarget": {
-                "TrackType": {
-                  "$type": "ITrackEntities",
-                  "Type": "Entities",
-                  "EntityIds": [
-                    297750022
-                  ]
-                }
-              },
-              "Condition": {
-                "$type": "IDoInteractQuestCondition",
-                "AddOptions": [
-                  {
-                    "Option": {
-                      "Guid": "4934098b13974e388dd88f539bd420d7",
-                      "Type": {
-                        "$type": "IInteractFlow",
-                        "Flow": {
-                          "FlowListName": "剧情_4_0_支线_天堂之日",
-                          "FlowId": 14,
-                          "StateId": 1
-                        }
-                      },
-                      "TidContent": "Quest_297750000_InteractContent_297_5",
-                      "OptionLockTypeList": [
-                        "OnMotor"
-                      ],
-                      "NullMask": 21
-                    },
-                    "EntityId": 297750022
-                  }
-                ]
-              },
-              "NullMask": 1536
             },
             {
               "$type": "IParallelSelectBtNode",
@@ -2213,6 +2209,10 @@
                     "Type": "WaitTime",
                     "Days": 1
                   },
+                  "ModifyTrackAreaText": {
+                    "Show": true,
+                    "Tid": "Quest_297750000_QuestScheduleTrackAreaText_297_1"
+                  },
                   "NullMask": 1536
                 },
                 {
@@ -2292,6 +2292,10 @@
                               "PhoneMessageId": 40029,
                               "ProgressType": {},
                               "NullMask": 1
+                            },
+                            "ModifyTrackAreaText": {
+                              "Show": true,
+                              "Tid": "Quest_297750000_QuestScheduleTrackAreaText_297_2"
                             },
                             "TrackCustomBoard": {
                               "TrackPhoneMessageBoard": {

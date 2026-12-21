@@ -5,11 +5,15 @@
   "source": "273750005.bytes",
   "data": {
     "ObjType": "LevelPlay",
+    "Children": [
+      "e_8_273750804",
+      "e_8_273753413"
+    ],
     "Reference": [
       "e_8_273750812",
-      "e_8_273750824",
-      "e_8_273753413",
       "e_8_273750804",
+      "e_8_273753413",
+      "e_8_273750824",
       "q_120000002",
       "f_273750000_1",
       "f_273750000_9"
@@ -24,8 +28,8 @@
     "LevelId": 8,
     "InternalDest": "",
     "LevelPlayEntityId": 273750812,
-    "EnterRadius": 6000,
-    "LeaveRadius": 7000,
+    "EnterRadius": 11000,
+    "LeaveRadius": 12000,
     "DelayRefresh": true,
     "DelayDestroy": true,
     "AutoRestoreTreeAddedPlayerBuff": true,
@@ -80,10 +84,64 @@
           "Desc": "",
           "Children": [
             {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 23,
+              "Desc": "唤醒状态记录和音频实体",
+              "Actions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        273750804,
+                        273753413
+                      ]
+                    }
+                  },
+                  "ActionId": 4000280,
+                  "ActionGuid": "3fbd054885444c2d8394a58b5cf09c5b",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 12,
+              "Desc": "等待捡起乐谱",
+              "TidTip": "LevelPlay_273750005_ChildQuestTip_273_14",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckEntitiesExist",
+                      "Type": "CheckEntitesExist",
+                      "EntityIds": [
+                        273750824
+                      ]
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
               "$type": "IConditionSelectorBtNode",
               "Type": "ConditionSelector",
               "Id": 2,
-              "Desc": "首次收集？",
+              "Desc": "捡起后分流",
               "PendingClientResults": true,
               "Slots": [
                 {
@@ -104,492 +162,420 @@
                             "$type": "IntValue"
                           }
                         }
+                      },
+                      {
+                        "$type": "IQuestStateEqualCondition",
+                        "Type": "CompareQuestState",
+                        "QuestId": 120000002,
+                        "State": "Finish",
+                        "Compare": "Ne"
                       }
                     ]
                   },
                   "Node": {
-                    "$type": "ISequenceBtNode",
-                    "Type": "Sequence",
-                    "Id": 5,
-                    "Desc": "是",
-                    "Children": [
+                    "$type": "IActionBtNode",
+                    "Type": "Action",
+                    "Id": 11,
+                    "Desc": "主线前首次",
+                    "Actions": [
                       {
-                        "$type": "IConditionSelectorBtNode",
-                        "Type": "ConditionSelector",
-                        "Id": 6,
-                        "Desc": "完成主线？",
-                        "PendingClientResults": true,
-                        "Slots": [
-                          {
-                            "Condition": {
-                              "Conditions": [
-                                {
-                                  "$type": "IQuestStateEqualCondition",
-                                  "Type": "CompareQuestState",
-                                  "QuestId": 120000002,
-                                  "State": "Finish",
-                                  "Compare": "Ne"
-                                }
-                              ]
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IGlobalVarRef",
+                              "Source": "Global",
+                              "Keyword": "songplotend"
                             },
-                            "Node": {
-                              "$type": "ISequenceBtNode",
-                              "Type": "Sequence",
-                              "Id": 11,
-                              "Desc": "否",
-                              "Children": [
-                                {
-                                  "$type": "IChildQuestBtNode",
-                                  "Type": "ChildQuest",
-                                  "Id": 12,
-                                  "Desc": "",
-                                  "TidTip": "LevelPlay_273750005_ChildQuestTip_273_14",
-                                  "EnterActions": [],
-                                  "FinishActions": [
-                                    {
-                                      "Name": "SetVar",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "ISetVar",
-                                          "VarLeft": {
-                                            "$type": "IGlobalVarRef",
-                                            "Source": "Global",
-                                            "Keyword": "songplotend"
-                                          },
-                                          "VarRight": {
-                                            "$type": "IConstVarRef",
-                                            "Value": {
-                                              "$type": "BooleanValue"
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "ActionId": 4000232,
-                                      "ActionGuid": "02c031c586b544aaa5dc0b8e38d2214f",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "CalculateVar",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "ICalculateVar",
-                                          "Var1": {
-                                            "$type": "IGlobalVarRef",
-                                            "Type": "Int",
-                                            "Source": "Global",
-                                            "Keyword": "songcollect"
-                                          },
-                                          "Op": "Add",
-                                          "Var2": {
-                                            "$type": "IConstVarRef",
-                                            "Type": "Int",
-                                            "Value": {
-                                              "$type": "IntValue",
-                                              "Value": 1
-                                            }
-                                          },
-                                          "Result": {
-                                            "$type": "IGlobalVarRef",
-                                            "Type": "Int",
-                                            "Source": "Global",
-                                            "Keyword": "songcollect"
-                                          }
-                                        }
-                                      },
-                                      "ActionId": 4000101,
-                                      "ActionGuid": "627128838fa44d229d8daff1d329039b",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "ChangeEntityState",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IChangeEntityStateDirectly",
-                                          "EntityId": 273753413,
-                                          "State": "关卡.Common.状态.常态"
-                                        }
-                                      },
-                                      "ActionId": 4000179,
-                                      "ActionGuid": "d17a67c062f245dcbe3304a5aaf3d4a0",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "PlayFlow",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IPlayFlow",
-                                          "FlowListName": "剧情_4_0_支线_未尽之曲",
-                                          "FlowId": 1,
-                                          "StateId": 1
-                                        }
-                                      },
-                                      "ActionId": 4000097,
-                                      "ActionGuid": "6668f285fff246dd9d5f6ddd707d4ad6",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "ChangeEntityState",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IChangeEntityStateDirectly",
-                                          "EntityId": 273750804,
-                                          "State": "关卡.Common.状态.激活"
-                                        }
-                                      },
-                                      "ActionId": 4000098,
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "PlayFlow",
-                                      "Async": true,
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IPlayFlow",
-                                          "FlowListName": "剧情_4_0_支线_未尽之曲",
-                                          "FlowId": 9,
-                                          "StateId": 1
-                                        }
-                                      },
-                                      "ActionId": 4000099,
-                                      "NullMask": 3
-                                    },
-                                    {
-                                      "Name": "Wait",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IWait",
-                                          "Time": 44.5
-                                        }
-                                      },
-                                      "ActionId": 4000233,
-                                      "ActionGuid": "2f50478ec8c04a5e97ef084aa6be8907",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "ChangeEntityState",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IChangeEntityStateDirectly",
-                                          "EntityId": 273750804,
-                                          "State": "关卡.Common.状态.常态"
-                                        }
-                                      },
-                                      "ActionId": 4000100,
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "SetVar",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "ISetVar",
-                                          "VarLeft": {
-                                            "$type": "IGlobalVarRef",
-                                            "Source": "Global",
-                                            "Keyword": "songplotend"
-                                          },
-                                          "VarRight": {
-                                            "$type": "IConstVarRef",
-                                            "Value": {
-                                              "$type": "BooleanValue",
-                                              "Value": true
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "ActionId": 4000234,
-                                      "ActionGuid": "56bbeb46af84462bb2c031a305d97f44",
-                                      "NullMask": 2
-                                    }
-                                  ],
-                                  "TrackTarget": {
-                                    "TrackType": {
-                                      "$type": "ITrackLocations",
-                                      "Locations": []
-                                    }
-                                  },
-                                  "Condition": {
-                                    "$type": "ICheckConditionGroupQuestCondition",
-                                    "Type": "CheckConditionGroup",
-                                    "Condition": {
-                                      "Conditions": [
-                                        {
-                                          "$type": "ICheckEntitiesExist",
-                                          "Type": "CheckEntitesExist",
-                                          "EntityIds": [
-                                            273750824
-                                          ]
-                                        }
-                                      ]
-                                    }
-                                  },
-                                  "NullMask": 1536
-                                }
-                              ]
-                            }
-                          },
-                          {
-                            "Condition": {
-                              "Conditions": [
-                                {
-                                  "$type": "IQuestStateEqualCondition",
-                                  "Type": "CompareQuestState",
-                                  "QuestId": 120000002,
-                                  "State": "Finish"
-                                }
-                              ]
-                            },
-                            "Node": {
-                              "$type": "ISequenceBtNode",
-                              "Type": "Sequence",
-                              "Id": 9,
-                              "Desc": "是",
-                              "Children": [
-                                {
-                                  "$type": "IChildQuestBtNode",
-                                  "Type": "ChildQuest",
-                                  "Id": 10,
-                                  "Desc": "",
-                                  "TidTip": "LevelPlay_273750005_ChildQuestTip_273_15",
-                                  "EnterActions": [],
-                                  "FinishActions": [
-                                    {
-                                      "Name": "SetVar",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "ISetVar",
-                                          "VarLeft": {
-                                            "$type": "IGlobalVarRef",
-                                            "Source": "Global",
-                                            "Keyword": "songplotend"
-                                          },
-                                          "VarRight": {
-                                            "$type": "IConstVarRef",
-                                            "Value": {
-                                              "$type": "BooleanValue"
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "ActionId": 4000235,
-                                      "ActionGuid": "012ea4514f5c4f23ae6a3b00f1cef012",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "CalculateVar",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "ICalculateVar",
-                                          "Var1": {
-                                            "$type": "IGlobalVarRef",
-                                            "Type": "Int",
-                                            "Source": "Global",
-                                            "Keyword": "songcollect"
-                                          },
-                                          "Op": "Add",
-                                          "Var2": {
-                                            "$type": "IConstVarRef",
-                                            "Type": "Int",
-                                            "Value": {
-                                              "$type": "IntValue",
-                                              "Value": 1
-                                            }
-                                          },
-                                          "Result": {
-                                            "$type": "IGlobalVarRef",
-                                            "Type": "Int",
-                                            "Source": "Global",
-                                            "Keyword": "songcollect"
-                                          }
-                                        }
-                                      },
-                                      "ActionId": 4000107,
-                                      "ActionGuid": "951f57e6c35c4e62aeb014768136a9ff",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "CalculateVar",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "ICalculateVar",
-                                          "Var1": {
-                                            "$type": "IGlobalVarRef",
-                                            "Type": "Int",
-                                            "Source": "Global",
-                                            "Keyword": "songback"
-                                          },
-                                          "Op": "Add",
-                                          "Var2": {
-                                            "$type": "IConstVarRef",
-                                            "Type": "Int",
-                                            "Value": {
-                                              "$type": "IntValue",
-                                              "Value": 1
-                                            }
-                                          },
-                                          "Result": {
-                                            "$type": "IGlobalVarRef",
-                                            "Type": "Int",
-                                            "Source": "Global",
-                                            "Keyword": "songback"
-                                          }
-                                        }
-                                      },
-                                      "ActionId": 4000108,
-                                      "ActionGuid": "f1a121481c214d33a4aba459ae93541e",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "SetVar",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "ISetVar",
-                                          "VarLeft": {
-                                            "$type": "IGlobalVarRef",
-                                            "Source": "Global",
-                                            "Keyword": "aftersong"
-                                          },
-                                          "VarRight": {
-                                            "$type": "IConstVarRef",
-                                            "Value": {
-                                              "$type": "BooleanValue",
-                                              "Value": true
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "ActionId": 4000161,
-                                      "ActionGuid": "72fb26cb362944c881823690b36ec2a6",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "ChangeEntityState",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IChangeEntityStateDirectly",
-                                          "EntityId": 273753413,
-                                          "State": "关卡.Common.状态.常态"
-                                        }
-                                      },
-                                      "ActionId": 4000180,
-                                      "ActionGuid": "757debafa1b44924a0ca22051018bcb3",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "PlayFlow",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IPlayFlow",
-                                          "FlowListName": "剧情_4_0_支线_未尽之曲",
-                                          "FlowId": 1,
-                                          "StateId": 1
-                                        }
-                                      },
-                                      "ActionId": 4000103,
-                                      "ActionGuid": "ae41a27a333e4f09bc16d469a725a555",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "ChangeEntityState",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IChangeEntityStateDirectly",
-                                          "EntityId": 273750804,
-                                          "State": "关卡.Common.状态.激活"
-                                        }
-                                      },
-                                      "ActionId": 4000104,
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "PlayFlow",
-                                      "Async": true,
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IPlayFlow",
-                                          "FlowListName": "剧情_4_0_支线_未尽之曲",
-                                          "FlowId": 9,
-                                          "StateId": 1
-                                        }
-                                      },
-                                      "ActionId": 4000105,
-                                      "NullMask": 3
-                                    },
-                                    {
-                                      "Name": "Wait",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IWait",
-                                          "Time": 44.5
-                                        }
-                                      },
-                                      "ActionId": 4000236,
-                                      "ActionGuid": "4fe6792e9fbe4c73adb72d41f8593924",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "ChangeEntityState",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IChangeEntityStateDirectly",
-                                          "EntityId": 273750804,
-                                          "State": "关卡.Common.状态.常态"
-                                        }
-                                      },
-                                      "ActionId": 4000106,
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "SetVar",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "ISetVar",
-                                          "VarLeft": {
-                                            "$type": "IGlobalVarRef",
-                                            "Source": "Global",
-                                            "Keyword": "songplotend"
-                                          },
-                                          "VarRight": {
-                                            "$type": "IConstVarRef",
-                                            "Value": {
-                                              "$type": "BooleanValue",
-                                              "Value": true
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "ActionId": 4000237,
-                                      "ActionGuid": "66b93c4f0ee94bf88a61f2cadb760791",
-                                      "NullMask": 2
-                                    }
-                                  ],
-                                  "TrackTarget": {
-                                    "TrackType": {
-                                      "$type": "ITrackLocations",
-                                      "Locations": []
-                                    }
-                                  },
-                                  "Condition": {
-                                    "$type": "ICheckConditionGroupQuestCondition",
-                                    "Type": "CheckConditionGroup",
-                                    "Condition": {
-                                      "Conditions": [
-                                        {
-                                          "$type": "ICheckEntitiesExist",
-                                          "Type": "CheckEntitesExist",
-                                          "EntityIds": [
-                                            273750824
-                                          ]
-                                        }
-                                      ]
-                                    }
-                                  },
-                                  "NullMask": 1536
-                                }
-                              ]
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue"
+                              }
                             }
                           }
-                        ],
-                        "NullMask": 8192
+                        },
+                        "ActionId": 4000232,
+                        "ActionGuid": "02c031c586b544aaa5dc0b8e38d2214f",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "CalculateVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ICalculateVar",
+                            "Var1": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "songcollect"
+                            },
+                            "Op": "Add",
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 1
+                              }
+                            },
+                            "Result": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "songcollect"
+                            }
+                          }
+                        },
+                        "ActionId": 4000101,
+                        "ActionGuid": "627128838fa44d229d8daff1d329039b",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 273753413,
+                            "State": "关卡.Common.状态.常态"
+                          }
+                        },
+                        "ActionId": 4000179,
+                        "ActionGuid": "d17a67c062f245dcbe3304a5aaf3d4a0",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "PlayFlow",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IPlayFlow",
+                            "FlowListName": "剧情_4_0_支线_未尽之曲",
+                            "FlowId": 1,
+                            "StateId": 1
+                          }
+                        },
+                        "ActionId": 4000097,
+                        "ActionGuid": "6668f285fff246dd9d5f6ddd707d4ad6",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 273750804,
+                            "State": "关卡.Common.状态.激活"
+                          }
+                        },
+                        "ActionId": 4000098,
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "PlayFlow",
+                        "Async": true,
+                        "Params": {
+                          "Data0": {
+                            "$type": "IPlayFlow",
+                            "FlowListName": "剧情_4_0_支线_未尽之曲",
+                            "FlowId": 9,
+                            "StateId": 1
+                          }
+                        },
+                        "ActionId": 4000099,
+                        "NullMask": 3
+                      },
+                      {
+                        "Name": "Wait",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IWait",
+                            "Time": 44.5
+                          }
+                        },
+                        "ActionId": 4000233,
+                        "ActionGuid": "2f50478ec8c04a5e97ef084aa6be8907",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 273750804,
+                            "State": "关卡.Common.状态.常态"
+                          }
+                        },
+                        "ActionId": 4000100,
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IGlobalVarRef",
+                              "Source": "Global",
+                              "Keyword": "songplotend"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue",
+                                "Value": true
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 4000234,
+                        "ActionGuid": "56bbeb46af84462bb2c031a305d97f44",
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "IGlobalVarRef",
+                          "Type": "Int",
+                          "Source": "Global",
+                          "Keyword": "songcollect"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue"
+                          }
+                        }
+                      },
+                      {
+                        "$type": "IQuestStateEqualCondition",
+                        "Type": "CompareQuestState",
+                        "QuestId": 120000002,
+                        "State": "Finish"
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "IActionBtNode",
+                    "Type": "Action",
+                    "Id": 9,
+                    "Desc": "主线后首次（含找到口琴的乐谱）",
+                    "Actions": [
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IGlobalVarRef",
+                              "Source": "Global",
+                              "Keyword": "songplotend"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue"
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 4000235,
+                        "ActionGuid": "012ea4514f5c4f23ae6a3b00f1cef012",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "CalculateVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ICalculateVar",
+                            "Var1": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "songcollect"
+                            },
+                            "Op": "Add",
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 1
+                              }
+                            },
+                            "Result": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "songcollect"
+                            }
+                          }
+                        },
+                        "ActionId": 4000107,
+                        "ActionGuid": "951f57e6c35c4e62aeb014768136a9ff",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "CalculateVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ICalculateVar",
+                            "Var1": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "songback"
+                            },
+                            "Op": "Add",
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 1
+                              }
+                            },
+                            "Result": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "songback"
+                            }
+                          }
+                        },
+                        "ActionId": 4000108,
+                        "ActionGuid": "f1a121481c214d33a4aba459ae93541e",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IGlobalVarRef",
+                              "Source": "Global",
+                              "Keyword": "aftersong"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue",
+                                "Value": true
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 4000161,
+                        "ActionGuid": "72fb26cb362944c881823690b36ec2a6",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 273753413,
+                            "State": "关卡.Common.状态.常态"
+                          }
+                        },
+                        "ActionId": 4000180,
+                        "ActionGuid": "757debafa1b44924a0ca22051018bcb3",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "PlayFlow",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IPlayFlow",
+                            "FlowListName": "剧情_4_0_支线_未尽之曲",
+                            "FlowId": 1,
+                            "StateId": 1
+                          }
+                        },
+                        "ActionId": 4000103,
+                        "ActionGuid": "ae41a27a333e4f09bc16d469a725a555",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 273750804,
+                            "State": "关卡.Common.状态.激活"
+                          }
+                        },
+                        "ActionId": 4000104,
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "PlayFlow",
+                        "Async": true,
+                        "Params": {
+                          "Data0": {
+                            "$type": "IPlayFlow",
+                            "FlowListName": "剧情_4_0_支线_未尽之曲",
+                            "FlowId": 9,
+                            "StateId": 1
+                          }
+                        },
+                        "ActionId": 4000105,
+                        "NullMask": 3
+                      },
+                      {
+                        "Name": "Wait",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IWait",
+                            "Time": 44.5
+                          }
+                        },
+                        "ActionId": 4000236,
+                        "ActionGuid": "4fe6792e9fbe4c73adb72d41f8593924",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 273750804,
+                            "State": "关卡.Common.状态.常态"
+                          }
+                        },
+                        "ActionId": 4000106,
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IGlobalVarRef",
+                              "Source": "Global",
+                              "Keyword": "songplotend"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue",
+                                "Value": true
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 4000237,
+                        "ActionGuid": "66b93c4f0ee94bf88a61f2cadb760791",
+                        "NullMask": 2
                       }
                     ]
                   }
@@ -613,479 +599,404 @@
                             "$type": "IntValue"
                           }
                         }
+                      },
+                      {
+                        "$type": "IQuestStateEqualCondition",
+                        "Type": "CompareQuestState",
+                        "QuestId": 120000002,
+                        "State": "Finish"
+                      },
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "IGlobalVarRef",
+                          "Source": "Global",
+                          "Keyword": "aftersong"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Value": {
+                            "$type": "BooleanValue"
+                          }
+                        }
                       }
                     ]
                   },
                   "Node": {
-                    "$type": "ISequenceBtNode",
-                    "Type": "Sequence",
-                    "Id": 7,
-                    "Desc": "否",
-                    "Children": [
+                    "$type": "IActionBtNode",
+                    "Type": "Action",
+                    "Id": 20,
+                    "Desc": "主线后首次（无找到口琴的乐谱）",
+                    "Actions": [
                       {
-                        "$type": "IConditionSelectorBtNode",
-                        "Type": "ConditionSelector",
-                        "Id": 8,
-                        "Desc": "主线后首次？",
-                        "PendingClientResults": true,
-                        "Slots": [
-                          {
-                            "Condition": {
-                              "Conditions": [
-                                {
-                                  "$type": "IQuestStateEqualCondition",
-                                  "Type": "CompareQuestState",
-                                  "QuestId": 120000002,
-                                  "State": "Finish"
-                                },
-                                {
-                                  "$type": "ICompareVarCondition",
-                                  "Var1": {
-                                    "$type": "IGlobalVarRef",
-                                    "Source": "Global",
-                                    "Keyword": "aftersong"
-                                  },
-                                  "Var2": {
-                                    "$type": "IConstVarRef",
-                                    "Value": {
-                                      "$type": "BooleanValue"
-                                    }
-                                  }
-                                }
-                              ]
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IGlobalVarRef",
+                              "Source": "Global",
+                              "Keyword": "songplotend"
                             },
-                            "Node": {
-                              "$type": "ISequenceBtNode",
-                              "Type": "Sequence",
-                              "Id": 20,
-                              "Desc": "主线后首次收集",
-                              "Children": [
-                                {
-                                  "$type": "IChildQuestBtNode",
-                                  "Type": "ChildQuest",
-                                  "Id": 21,
-                                  "Desc": "",
-                                  "TidTip": "LevelPlay_273750005_ChildQuestTip_273_16",
-                                  "EnterActions": [],
-                                  "FinishActions": [
-                                    {
-                                      "Name": "SetVar",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "ISetVar",
-                                          "VarLeft": {
-                                            "$type": "IGlobalVarRef",
-                                            "Source": "Global",
-                                            "Keyword": "songplotend"
-                                          },
-                                          "VarRight": {
-                                            "$type": "IConstVarRef",
-                                            "Value": {
-                                              "$type": "BooleanValue"
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "ActionId": 4000238,
-                                      "ActionGuid": "5f694e17097a44d798457a6342a11bb3",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "CalculateVar",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "ICalculateVar",
-                                          "Var1": {
-                                            "$type": "IGlobalVarRef",
-                                            "Type": "Int",
-                                            "Source": "Global",
-                                            "Keyword": "songback"
-                                          },
-                                          "Op": "Add",
-                                          "Var2": {
-                                            "$type": "IConstVarRef",
-                                            "Type": "Int",
-                                            "Value": {
-                                              "$type": "IntValue",
-                                              "Value": 1
-                                            }
-                                          },
-                                          "Result": {
-                                            "$type": "IGlobalVarRef",
-                                            "Type": "Int",
-                                            "Source": "Global",
-                                            "Keyword": "songback"
-                                          }
-                                        }
-                                      },
-                                      "ActionId": 4000114,
-                                      "ActionGuid": "be885f6b09f44e89aa7c7a36e9cb5b9f",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "CalculateVar",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "ICalculateVar",
-                                          "Var1": {
-                                            "$type": "IGlobalVarRef",
-                                            "Type": "Int",
-                                            "Source": "Global",
-                                            "Keyword": "songcollect"
-                                          },
-                                          "Op": "Add",
-                                          "Var2": {
-                                            "$type": "IConstVarRef",
-                                            "Type": "Int",
-                                            "Value": {
-                                              "$type": "IntValue",
-                                              "Value": 1
-                                            }
-                                          },
-                                          "Result": {
-                                            "$type": "IGlobalVarRef",
-                                            "Type": "Int",
-                                            "Source": "Global",
-                                            "Keyword": "songcollect"
-                                          }
-                                        }
-                                      },
-                                      "ActionId": 4000113,
-                                      "ActionGuid": "5e86ffe0e18948828decaecf267e156c",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "SetVar",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "ISetVar",
-                                          "VarLeft": {
-                                            "$type": "IGlobalVarRef",
-                                            "Source": "Global",
-                                            "Keyword": "aftersong"
-                                          },
-                                          "VarRight": {
-                                            "$type": "IConstVarRef",
-                                            "Value": {
-                                              "$type": "BooleanValue",
-                                              "Value": true
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "ActionId": 4000115,
-                                      "ActionGuid": "38e7c2af505b41d5b406c929432c64a3",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "ChangeEntityState",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IChangeEntityStateDirectly",
-                                          "EntityId": 273753413,
-                                          "State": "关卡.Common.状态.常态"
-                                        }
-                                      },
-                                      "ActionId": 4000181,
-                                      "ActionGuid": "6c600f6ecb434959a948ff6133337e0f",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "ChangeEntityState",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IChangeEntityStateDirectly",
-                                          "EntityId": 273750804,
-                                          "State": "关卡.Common.状态.激活"
-                                        }
-                                      },
-                                      "ActionId": 4000110,
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "PlayFlow",
-                                      "Async": true,
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IPlayFlow",
-                                          "FlowListName": "剧情_4_0_支线_未尽之曲",
-                                          "FlowId": 9,
-                                          "StateId": 1
-                                        }
-                                      },
-                                      "ActionId": 4000111,
-                                      "NullMask": 3
-                                    },
-                                    {
-                                      "Name": "Wait",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IWait",
-                                          "Time": 44.5
-                                        }
-                                      },
-                                      "ActionId": 4000239,
-                                      "ActionGuid": "aab0cea6904b41dbb8abafc592298750",
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "ChangeEntityState",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "IChangeEntityStateDirectly",
-                                          "EntityId": 273750804,
-                                          "State": "关卡.Common.状态.常态"
-                                        }
-                                      },
-                                      "ActionId": 4000112,
-                                      "NullMask": 2
-                                    },
-                                    {
-                                      "Name": "SetVar",
-                                      "Params": {
-                                        "Data0": {
-                                          "$type": "ISetVar",
-                                          "VarLeft": {
-                                            "$type": "IGlobalVarRef",
-                                            "Source": "Global",
-                                            "Keyword": "songplotend"
-                                          },
-                                          "VarRight": {
-                                            "$type": "IConstVarRef",
-                                            "Value": {
-                                              "$type": "BooleanValue",
-                                              "Value": true
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "ActionId": 4000240,
-                                      "ActionGuid": "49729ba144f14eb48827b8765b41c667",
-                                      "NullMask": 2
-                                    }
-                                  ],
-                                  "TrackTarget": {
-                                    "TrackType": {
-                                      "$type": "ITrackLocations",
-                                      "Locations": []
-                                    }
-                                  },
-                                  "Condition": {
-                                    "$type": "ICheckConditionGroupQuestCondition",
-                                    "Type": "CheckConditionGroup",
-                                    "Condition": {
-                                      "Conditions": [
-                                        {
-                                          "$type": "ICheckEntitiesExist",
-                                          "Type": "CheckEntitesExist",
-                                          "EntityIds": [
-                                            273750824
-                                          ]
-                                        }
-                                      ]
-                                    }
-                                  },
-                                  "NullMask": 1536
-                                }
-                              ]
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue"
+                              }
                             }
                           }
-                        ],
-                        "NullMask": 8192
+                        },
+                        "ActionId": 4000238,
+                        "ActionGuid": "5f694e17097a44d798457a6342a11bb3",
+                        "NullMask": 2
                       },
                       {
-                        "$type": "IChildQuestBtNode",
-                        "Type": "ChildQuest",
-                        "Id": 22,
-                        "Desc": "",
-                        "TidTip": "LevelPlay_273750005_ChildQuestTip_273_17",
-                        "EnterActions": [],
-                        "FinishActions": [
-                          {
-                            "Name": "SetVar",
-                            "Params": {
-                              "Data0": {
-                                "$type": "ISetVar",
-                                "VarLeft": {
-                                  "$type": "IGlobalVarRef",
-                                  "Source": "Global",
-                                  "Keyword": "songplotend"
-                                },
-                                "VarRight": {
-                                  "$type": "IConstVarRef",
-                                  "Value": {
-                                    "$type": "BooleanValue"
-                                  }
-                                }
+                        "Name": "CalculateVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ICalculateVar",
+                            "Var1": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "songback"
+                            },
+                            "Op": "Add",
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 1
                               }
                             },
-                            "ActionId": 4000266,
-                            "ActionGuid": "021c8538d38d4a8691e0c0ed3de198ba",
-                            "NullMask": 2
-                          },
-                          {
-                            "Name": "SetVar",
-                            "Params": {
-                              "Data0": {
-                                "$type": "ISetVar",
-                                "VarLeft": {
-                                  "$type": "IGlobalVarRef",
-                                  "Source": "Global",
-                                  "Keyword": "songplaying"
-                                },
-                                "VarRight": {
-                                  "$type": "IConstVarRef",
-                                  "Value": {
-                                    "$type": "BooleanValue",
-                                    "Value": true
-                                  }
-                                }
-                              }
-                            },
-                            "ActionId": 4000267,
-                            "ActionGuid": "7ff7042d2a0448fe8325b1eed6688b87",
-                            "NullMask": 2
-                          },
-                          {
-                            "Name": "CalculateVar",
-                            "Params": {
-                              "Data0": {
-                                "$type": "ICalculateVar",
-                                "Var1": {
-                                  "$type": "IGlobalVarRef",
-                                  "Type": "Int",
-                                  "Source": "Global",
-                                  "Keyword": "songcollect"
-                                },
-                                "Op": "Add",
-                                "Var2": {
-                                  "$type": "IConstVarRef",
-                                  "Type": "Int",
-                                  "Value": {
-                                    "$type": "IntValue",
-                                    "Value": 1
-                                  }
-                                },
-                                "Result": {
-                                  "$type": "IGlobalVarRef",
-                                  "Type": "Int",
-                                  "Source": "Global",
-                                  "Keyword": "songcollect"
-                                }
-                              }
-                            },
-                            "ActionId": 4000120,
-                            "ActionGuid": "c1cd3c08c4914d848c02e334b9ae3c34",
-                            "NullMask": 2
-                          },
-                          {
-                            "Name": "ChangeEntityState",
-                            "Params": {
-                              "Data0": {
-                                "$type": "IChangeEntityStateDirectly",
-                                "EntityId": 273753413,
-                                "State": "关卡.Common.状态.常态"
-                              }
-                            },
-                            "ActionId": 4000182,
-                            "ActionGuid": "10e793169db5426fae475a7a59f8b7f3",
-                            "NullMask": 2
-                          },
-                          {
-                            "Name": "ChangeEntityState",
-                            "Params": {
-                              "Data0": {
-                                "$type": "IChangeEntityStateDirectly",
-                                "EntityId": 273750804,
-                                "State": "关卡.Common.状态.激活"
-                              }
-                            },
-                            "ActionId": 4000117,
-                            "NullMask": 2
-                          },
-                          {
-                            "Name": "PlayFlow",
-                            "Async": true,
-                            "Params": {
-                              "Data0": {
-                                "$type": "IPlayFlow",
-                                "FlowListName": "剧情_4_0_支线_未尽之曲",
-                                "FlowId": 9,
-                                "StateId": 1
-                              }
-                            },
-                            "ActionId": 4000118,
-                            "NullMask": 3
-                          },
-                          {
-                            "Name": "Wait",
-                            "Params": {
-                              "Data0": {
-                                "$type": "IWait",
-                                "Time": 44.5
-                              }
-                            },
-                            "ActionId": 4000241,
-                            "ActionGuid": "57095d336b414462a4e345520af11028",
-                            "NullMask": 2
-                          },
-                          {
-                            "Name": "ChangeEntityState",
-                            "Params": {
-                              "Data0": {
-                                "$type": "IChangeEntityStateDirectly",
-                                "EntityId": 273750804,
-                                "State": "关卡.Common.状态.常态"
-                              }
-                            },
-                            "ActionId": 4000119,
-                            "NullMask": 2
-                          },
-                          {
-                            "Name": "SetVar",
-                            "Params": {
-                              "Data0": {
-                                "$type": "ISetVar",
-                                "VarLeft": {
-                                  "$type": "IGlobalVarRef",
-                                  "Source": "Global",
-                                  "Keyword": "songplaying"
-                                },
-                                "VarRight": {
-                                  "$type": "IConstVarRef",
-                                  "Value": {
-                                    "$type": "BooleanValue"
-                                  }
-                                }
-                              }
-                            },
-                            "ActionId": 4000268,
-                            "ActionGuid": "e01d3a6177014299ab1523906853dcd7",
-                            "NullMask": 2
-                          }
-                        ],
-                        "TrackTarget": {
-                          "TrackType": {
-                            "$type": "ITrackLocations",
-                            "Locations": []
+                            "Result": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "songback"
+                            }
                           }
                         },
-                        "Condition": {
-                          "$type": "ICheckConditionGroupQuestCondition",
-                          "Type": "CheckConditionGroup",
-                          "Condition": {
-                            "Conditions": [
-                              {
-                                "$type": "ICheckEntitiesExist",
-                                "Type": "CheckEntitesExist",
-                                "EntityIds": [
-                                  273750824
-                                ]
+                        "ActionId": 4000114,
+                        "ActionGuid": "be885f6b09f44e89aa7c7a36e9cb5b9f",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "CalculateVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ICalculateVar",
+                            "Var1": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "songcollect"
+                            },
+                            "Op": "Add",
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 1
                               }
-                            ]
+                            },
+                            "Result": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "songcollect"
+                            }
                           }
                         },
-                        "NullMask": 1536
+                        "ActionId": 4000113,
+                        "ActionGuid": "5e86ffe0e18948828decaecf267e156c",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IGlobalVarRef",
+                              "Source": "Global",
+                              "Keyword": "aftersong"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue",
+                                "Value": true
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 4000115,
+                        "ActionGuid": "38e7c2af505b41d5b406c929432c64a3",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 273753413,
+                            "State": "关卡.Common.状态.常态"
+                          }
+                        },
+                        "ActionId": 4000181,
+                        "ActionGuid": "6c600f6ecb434959a948ff6133337e0f",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 273750804,
+                            "State": "关卡.Common.状态.激活"
+                          }
+                        },
+                        "ActionId": 4000110,
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "PlayFlow",
+                        "Async": true,
+                        "Params": {
+                          "Data0": {
+                            "$type": "IPlayFlow",
+                            "FlowListName": "剧情_4_0_支线_未尽之曲",
+                            "FlowId": 9,
+                            "StateId": 1
+                          }
+                        },
+                        "ActionId": 4000111,
+                        "NullMask": 3
+                      },
+                      {
+                        "Name": "Wait",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IWait",
+                            "Time": 44.5
+                          }
+                        },
+                        "ActionId": 4000239,
+                        "ActionGuid": "aab0cea6904b41dbb8abafc592298750",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 273750804,
+                            "State": "关卡.Common.状态.常态"
+                          }
+                        },
+                        "ActionId": 4000112,
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IGlobalVarRef",
+                              "Source": "Global",
+                              "Keyword": "songplotend"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue",
+                                "Value": true
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 4000240,
+                        "ActionGuid": "49729ba144f14eb48827b8765b41c667",
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": []
+                  },
+                  "Node": {
+                    "$type": "IActionBtNode",
+                    "Type": "Action",
+                    "Id": 22,
+                    "Desc": "普通收集",
+                    "Actions": [
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IGlobalVarRef",
+                              "Source": "Global",
+                              "Keyword": "songplotend"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue"
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 4000266,
+                        "ActionGuid": "021c8538d38d4a8691e0c0ed3de198ba",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IGlobalVarRef",
+                              "Source": "Global",
+                              "Keyword": "songplaying"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue",
+                                "Value": true
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 4000267,
+                        "ActionGuid": "7ff7042d2a0448fe8325b1eed6688b87",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "CalculateVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ICalculateVar",
+                            "Var1": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "songcollect"
+                            },
+                            "Op": "Add",
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 1
+                              }
+                            },
+                            "Result": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "songcollect"
+                            }
+                          }
+                        },
+                        "ActionId": 4000120,
+                        "ActionGuid": "c1cd3c08c4914d848c02e334b9ae3c34",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 273753413,
+                            "State": "关卡.Common.状态.常态"
+                          }
+                        },
+                        "ActionId": 4000182,
+                        "ActionGuid": "10e793169db5426fae475a7a59f8b7f3",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 273750804,
+                            "State": "关卡.Common.状态.激活"
+                          }
+                        },
+                        "ActionId": 4000117,
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "PlayFlow",
+                        "Async": true,
+                        "Params": {
+                          "Data0": {
+                            "$type": "IPlayFlow",
+                            "FlowListName": "剧情_4_0_支线_未尽之曲",
+                            "FlowId": 9,
+                            "StateId": 1
+                          }
+                        },
+                        "ActionId": 4000118,
+                        "NullMask": 3
+                      },
+                      {
+                        "Name": "Wait",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IWait",
+                            "Time": 44.5
+                          }
+                        },
+                        "ActionId": 4000241,
+                        "ActionGuid": "57095d336b414462a4e345520af11028",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 273750804,
+                            "State": "关卡.Common.状态.常态"
+                          }
+                        },
+                        "ActionId": 4000119,
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IGlobalVarRef",
+                              "Source": "Global",
+                              "Keyword": "songplaying"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue"
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 4000268,
+                        "ActionGuid": "e01d3a6177014299ab1523906853dcd7",
+                        "NullMask": 2
                       }
                     ]
                   }
@@ -1098,13 +1009,29 @@
               "Type": "QuestSucceed",
               "Id": 3,
               "Desc": "",
-              "FinishActions": [],
+              "FinishActions": [
+                {
+                  "Name": "DestroyEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IDestroyEntity",
+                      "EntityIds": [
+                        273750804,
+                        273753413
+                      ]
+                    }
+                  },
+                  "ActionId": 4000281,
+                  "ActionGuid": "776cb64b4b6c4dafbfec2cb147764c0a",
+                  "NullMask": 2
+                }
+              ],
               "NullMask": 4
             }
           ]
         }
       }
     },
-    "NullMask": 5126
+    "NullMask": 5127
   }
 }

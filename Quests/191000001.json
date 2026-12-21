@@ -15,7 +15,8 @@
       "e_8_191750072",
       "e_8_191750063",
       "e_8_191000006",
-      "e_8_191000081"
+      "e_8_191000081",
+      "e_8_191750177"
     ],
     "Reference": [
       "e_8_191000045",
@@ -38,6 +39,7 @@
       "e_8_191000083",
       "e_8_191750066",
       "e_8_191750162",
+      "e_8_191750177",
       "q_120000002",
       "f_191000001_3",
       "f_191000001_4",
@@ -67,6 +69,7 @@
     "TidDesc": "Quest_191000001_QuestDesc_191_1",
     "RewardId": 42386,
     "RegionId": "Region29",
+    "ChapterId": 3017,
     "DistributeType": "System",
     "ProvideType": {
       "Conditions": [
@@ -366,7 +369,7 @@
                       "SplineEntityId": 191750086,
                       "NpcFollow": {
                         "PerformerWhenEnter": {
-                          "Range": 60,
+                          "Range": 600,
                           "Actions": []
                         },
                         "PerformerWhenExit": {
@@ -484,6 +487,7 @@
                       "Id": 38,
                       "Desc": "",
                       "TidTip": "Quest_191000001_ChildQuestTip_191_36",
+                      "ShowTipBeforeEnterActions": true,
                       "EnterActions": [
                         {
                           "Name": "AwakeEntity",
@@ -569,7 +573,7 @@
                         },
                         "Range": 2000
                       },
-                      "NullMask": 1536
+                      "NullMask": 1568
                     },
                     {
                       "$type": "IChildQuestBtNode",
@@ -579,6 +583,20 @@
                       "TidTip": "Quest_191000001_ChildQuestTip_191_58",
                       "EnterActions": [],
                       "FinishActions": [
+                        {
+                          "Name": "DestroyEntity",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IDestroyEntity",
+                              "EntityIds": [
+                                191750072
+                              ]
+                            }
+                          },
+                          "ActionId": 3000013,
+                          "ActionGuid": "9793ed09f73c402e8adc465ac07c44a7",
+                          "NullMask": 2
+                        },
                         {
                           "Name": "PlayFlow",
                           "Async": true,
@@ -605,20 +623,6 @@
                           },
                           "ActionId": 3000030,
                           "ActionGuid": "7fb84cdd138e4e0ab07526fa52e27986",
-                          "NullMask": 2
-                        },
-                        {
-                          "Name": "DestroyEntity",
-                          "Params": {
-                            "Data0": {
-                              "$type": "IDestroyEntity",
-                              "EntityIds": [
-                                191750072
-                              ]
-                            }
-                          },
-                          "ActionId": 3000013,
-                          "ActionGuid": "9793ed09f73c402e8adc465ac07c44a7",
                           "NullMask": 2
                         }
                       ],
@@ -713,6 +717,7 @@
                       "Id": 6,
                       "Desc": "",
                       "TidTip": "Quest_191000001_ChildQuestTip_191_6",
+                      "ShowTipBeforeEnterActions": true,
                       "EnterActions": [
                         {
                           "Name": "MoveWithSpline",
@@ -726,7 +731,7 @@
                               "SplineEntityId": 191750092,
                               "NpcFollow": {
                                 "PerformerWhenEnter": {
-                                  "Range": 500,
+                                  "Range": 600,
                                   "Actions": []
                                 },
                                 "PerformerWhenExit": {
@@ -837,7 +842,7 @@
                         },
                         "Range": 1000
                       },
-                      "NullMask": 1536
+                      "NullMask": 1568
                     },
                     {
                       "$type": "IChildQuestBtNode",
@@ -1590,6 +1595,21 @@
                                       "NullMask": 2
                                     },
                                     {
+                                      "Name": "FadeInScreen",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IFadeInScreen",
+                                          "Ease": {
+                                            "Type": "InOutCubic"
+                                          },
+                                          "NullMask": 2
+                                        }
+                                      },
+                                      "ActionId": 3000052,
+                                      "ActionGuid": "b9e182d570c4465bac788a6148a7f102",
+                                      "NullMask": 2
+                                    },
+                                    {
                                       "Name": "ChangeEntityState",
                                       "Params": {
                                         "Data0": {
@@ -1779,7 +1799,9 @@
                           "A": 164.32000732421875,
                           "NullMask": 15
                         }
-                      }
+                      },
+                      "DisableAutoFadeInScreen": true,
+                      "NullMask": 1
                     }
                   },
                   "ActionId": 3000026,
@@ -1806,18 +1828,29 @@
                   "NullMask": 2
                 },
                 {
-                  "Name": "FadeOutScreen",
+                  "Name": "AwakeEntity",
                   "Params": {
                     "Data0": {
-                      "$type": "IFadeOutScreen",
-                      "Ease": {
-                        "Type": "InOutCubic",
-                        "Duration": 1.0
-                      }
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        191750177
+                      ]
                     }
                   },
-                  "ActionId": 3000027,
-                  "ActionGuid": "8a55b9dcaed74249adada41c70840ee7",
+                  "ActionId": 3000072,
+                  "ActionGuid": "522d71f5ac3e4e92bf4681da0537b072",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 1.0
+                    }
+                  },
+                  "ActionId": 3000000,
+                  "ActionGuid": "f60ee412624f4772b07188bc1ff0eef9",
                   "NullMask": 2
                 }
               ],
@@ -1834,6 +1867,7 @@
                   "$type": "IDungeonIdCondition",
                   "Type": "DungeonId",
                   "Count": 1,
+                  "IsExitDungeon": true,
                   "DungeonId": 1645,
                   "NullMask": 1
                 }
@@ -1866,6 +1900,20 @@
                   "NullMask": 2
                 },
                 {
+                  "Name": "DestroyEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IDestroyEntity",
+                      "EntityIds": [
+                        191750177
+                      ]
+                    }
+                  },
+                  "ActionId": 3000073,
+                  "ActionGuid": "633e8206bd4f4fa3805792eb1648c073",
+                  "NullMask": 2
+                },
+                {
                   "Name": "ShowHidedGroup",
                   "Params": {
                     "Data0": {
@@ -1876,6 +1924,21 @@
                   },
                   "ActionId": 3000059,
                   "ActionGuid": "d84b1963cb1a4f1eba7be6c2f7548e26",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "FadeOutScreen",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFadeOutScreen",
+                      "Ease": {
+                        "Type": "InOutCubic",
+                        "Duration": 1.0
+                      }
+                    }
+                  },
+                  "ActionId": 3000027,
+                  "ActionGuid": "8a55b9dcaed74249adada41c70840ee7",
                   "NullMask": 2
                 }
               ]
@@ -1931,6 +1994,6 @@
         }
       }
     },
-    "NullMask": 131303
+    "NullMask": 131559
   }
 }

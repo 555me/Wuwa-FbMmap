@@ -16,7 +16,8 @@
       "q_120000001",
       "q_298750002",
       "q_298750008",
-      "f_298750000_3"
+      "f_298750000_3",
+      "f_298750000_4"
     ],
     "WeakReference": [
       "q_120000001",
@@ -69,6 +70,12 @@
         },
         {
           "Name": "本轮胜利",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        },
+        {
+          "Name": "本次选择交谈",
           "Value": {
             "$type": "BooleanValue"
           }
@@ -693,6 +700,28 @@
                                       "NullMask": 2
                                     },
                                     {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "本次选择交谈"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 8000409,
+                                      "ActionGuid": "1638e954597c4fa4a57cbeba508d2c4d",
+                                      "NullMask": 2
+                                    },
+                                    {
                                       "Name": "ChangeTeamPosition",
                                       "Params": {
                                         "Data0": {
@@ -717,9 +746,9 @@
                                     "Type": "PlayFlow",
                                     "Flow": {
                                       "FlowListName": "剧情_4_0_骰子玩法引导任务",
-                                      "FlowId": 3,
-                                      "StateId": 6,
-                                      "FlowGuid": "6764cc1f0df9454287e18a16af9f376a"
+                                      "FlowId": 4,
+                                      "StateId": 1,
+                                      "FlowGuid": "95c3451df853434f9ab9a10ccfd6da58"
                                     }
                                   },
                                   "HideUiExceptTaskList": true,
@@ -784,6 +813,106 @@
                                               "$type": "IGlobalVarRef",
                                               "Source": "Global",
                                               "Keyword": "骰子_曼弗雷德_选择挑战"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue"
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "ISelfVarRef",
+                                              "Source": "Self",
+                                              "Name": "本次选择交谈"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue",
+                                                "Value": true
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IChildQuestBtNode",
+                                        "Type": "ChildQuest",
+                                        "Id": 605,
+                                        "Desc": "复刷选择交谈，播放规则问答",
+                                        "HideTip": true,
+                                        "TidTip": "LevelPlay_298750122_ChildQuestTip_298_605",
+                                        "EnterActions": [],
+                                        "FinishActions": [
+                                          {
+                                            "Name": "SetVar",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "ISetVar",
+                                                "VarLeft": {
+                                                  "$type": "ISelfVarRef",
+                                                  "Source": "Self",
+                                                  "Name": "本次选择交谈"
+                                                },
+                                                "VarRight": {
+                                                  "$type": "IConstVarRef",
+                                                  "Value": {
+                                                    "$type": "BooleanValue"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 8000410,
+                                            "ActionGuid": "0012a1ff7c4f4501bc6caf5cb0e687d4",
+                                            "NullMask": 2
+                                          }
+                                        ],
+                                        "TrackTarget": {
+                                          "TrackType": {
+                                            "$type": "ITrackLocations",
+                                            "Locations": []
+                                          }
+                                        },
+                                        "Condition": {
+                                          "$type": "IPlayFlowQuestCondition",
+                                          "Type": "PlayFlow",
+                                          "Flow": {
+                                            "FlowListName": "剧情_4_0_骰子玩法引导任务",
+                                            "FlowId": 3,
+                                            "StateId": 2,
+                                            "FlowGuid": "ef7e7c6b5d33409a91ade92a9b8bb341"
+                                          }
+                                        },
+                                        "HideUiExceptTaskList": true,
+                                        "NullMask": 5648
+                                      }
+                                    },
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "IGlobalVarRef",
+                                              "Source": "Global",
+                                              "Keyword": "骰子_曼弗雷德_选择挑战"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue"
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "ISelfVarRef",
+                                              "Source": "Self",
+                                              "Name": "本次选择交谈"
                                             },
                                             "Var2": {
                                               "$type": "IConstVarRef",
@@ -944,32 +1073,93 @@
                               ]
                             },
                             "Node": {
-                              "$type": "IChildQuestBtNode",
-                              "Type": "ChildQuest",
-                              "Id": 24,
-                              "Desc": "失败对白",
-                              "HideTip": true,
-                              "TidTip": "LevelPlay_298750122_ChildQuestTip_298_10024",
-                              "EnterActions": [],
-                              "FinishActions": [],
-                              "TrackTarget": {
-                                "TrackType": {
-                                  "$type": "ITrackLocations",
-                                  "Locations": []
+                              "$type": "IConditionSelectorBtNode",
+                              "Type": "ConditionSelector",
+                              "Id": 29,
+                              "Desc": "返回许可有效才播放失败对白",
+                              "PendingClientResults": true,
+                              "Slots": [
+                                {
+                                  "Condition": {
+                                    "Conditions": [
+                                      {
+                                        "$type": "ICompareVarCondition",
+                                        "Var1": {
+                                          "$type": "IGlobalVarRef",
+                                          "Type": "Int",
+                                          "Source": "Global",
+                                          "Keyword": "骰子_曼弗雷德_允许播放序号"
+                                        },
+                                        "Var2": {
+                                          "$type": "ISelfVarRef",
+                                          "Type": "Int",
+                                          "Source": "Self",
+                                          "Name": "本次返回序号"
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "Node": {
+                                    "$type": "IChildQuestBtNode",
+                                    "Type": "ChildQuest",
+                                    "Id": 24,
+                                    "Desc": "失败对白",
+                                    "HideTip": true,
+                                    "TidTip": "LevelPlay_298750122_ChildQuestTip_298_10024",
+                                    "EnterActions": [],
+                                    "FinishActions": [],
+                                    "TrackTarget": {
+                                      "TrackType": {
+                                        "$type": "ITrackLocations",
+                                        "Locations": []
+                                      }
+                                    },
+                                    "Condition": {
+                                      "$type": "IPlayFlowQuestCondition",
+                                      "Type": "PlayFlow",
+                                      "Flow": {
+                                        "FlowListName": "剧情_4_0_骰子玩法引导任务",
+                                        "FlowId": 3,
+                                        "StateId": 4,
+                                        "FlowGuid": "a694e77973be4ea68de981016ba72cb6"
+                                      }
+                                    },
+                                    "HideUiExceptTaskList": true,
+                                    "NullMask": 5648
+                                  }
+                                },
+                                {
+                                  "Condition": {
+                                    "Conditions": [
+                                      {
+                                        "$type": "ICompareVarCondition",
+                                        "Var1": {
+                                          "$type": "IConstVarRef",
+                                          "Type": "Int",
+                                          "Value": {
+                                            "$type": "IntValue"
+                                          }
+                                        },
+                                        "Var2": {
+                                          "$type": "IConstVarRef",
+                                          "Type": "Int",
+                                          "Value": {
+                                            "$type": "IntValue"
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "Node": {
+                                    "$type": "IActionBtNode",
+                                    "Type": "Action",
+                                    "Id": 30,
+                                    "Desc": "无返回许可，跳过失败对白",
+                                    "Actions": []
+                                  }
                                 }
-                              },
-                              "Condition": {
-                                "$type": "IPlayFlowQuestCondition",
-                                "Type": "PlayFlow",
-                                "Flow": {
-                                  "FlowListName": "剧情_4_0_骰子玩法引导任务",
-                                  "FlowId": 3,
-                                  "StateId": 4,
-                                  "FlowGuid": "a694e77973be4ea68de981016ba72cb6"
-                                }
-                              },
-                              "HideUiExceptTaskList": true,
-                              "NullMask": 5648
+                              ],
+                              "NullMask": 8192
                             }
                           },
                           {
@@ -1004,6 +1194,21 @@
                                           "Value": {
                                             "$type": "BooleanValue"
                                           }
+                                        }
+                                      },
+                                      {
+                                        "$type": "ICompareVarCondition",
+                                        "Var1": {
+                                          "$type": "IGlobalVarRef",
+                                          "Type": "Int",
+                                          "Source": "Global",
+                                          "Keyword": "骰子_曼弗雷德_允许播放序号"
+                                        },
+                                        "Var2": {
+                                          "$type": "ISelfVarRef",
+                                          "Type": "Int",
+                                          "Source": "Self",
+                                          "Name": "本次返回序号"
                                         }
                                       }
                                     ]
@@ -1090,15 +1295,17 @@
                                       {
                                         "$type": "ICompareVarCondition",
                                         "Var1": {
-                                          "$type": "IGlobalVarRef",
-                                          "Source": "Global",
-                                          "Keyword": "骰子_曼弗雷德_胜利对白已播"
+                                          "$type": "IConstVarRef",
+                                          "Type": "Int",
+                                          "Value": {
+                                            "$type": "IntValue"
+                                          }
                                         },
                                         "Var2": {
                                           "$type": "IConstVarRef",
+                                          "Type": "Int",
                                           "Value": {
-                                            "$type": "BooleanValue",
-                                            "Value": true
+                                            "$type": "IntValue"
                                           }
                                         }
                                       }
@@ -1108,7 +1315,7 @@
                                     "$type": "IActionBtNode",
                                     "Type": "Action",
                                     "Id": 28,
-                                    "Desc": "已播，跳过对白",
+                                    "Desc": "已播或无返回许可，跳过对白并结算胜利",
                                     "Actions": [
                                       {
                                         "Name": "SetVar",

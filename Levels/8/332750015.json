@@ -43,8 +43,8 @@
               "MiddleCircleEffect": "",
               "MiddleCircleOverlyingEffect": "",
               "MiddleCircleSpace": 3000.0,
-              "MiddleCircleRadius": 2500.0,
-              "MovableRadius": 3000.0,
+              "MiddleCircleRadius": 1500.0,
+              "MovableRadius": 2250.0,
               "SpeedLimit": 2000.0,
               "SprintSpeedLimit": 2000.0,
               "Points": [
@@ -814,41 +814,13 @@
             "StateChangeBehaviors": [
               {
                 "State": "关卡.Common.状态.常态",
-                "Action": [
-                  {
-                    "Name": "RemoveBuffFromPlayer",
-                    "Params": {
-                      "Data0": {
-                        "$type": "IRemoveBuffFromPlayer",
-                        "BuffIds": [
-                          640012021,
-                          640050039,
-                          640050045
-                        ]
-                      }
-                    }
-                  }
-                ],
+                "Action": [],
                 "PendingConditionAvailable": true,
                 "NullMask": 3
               },
               {
                 "State": "关卡.Common.状态.激活",
-                "Action": [
-                  {
-                    "Name": "AddBuffToPlayer",
-                    "Params": {
-                      "Data0": {
-                        "$type": "IAddBuffToPlayer",
-                        "BuffIds": [
-                          640012021,
-                          640050039,
-                          640050045
-                        ]
-                      }
-                    }
-                  }
-                ],
+                "Action": [],
                 "PendingConditionAvailable": true,
                 "NullMask": 3
               }
@@ -867,7 +839,7 @@
               "$type": "IActorCollisionTriggerShape",
               "Type": "ActorCollision",
               "ActorRef": {
-                "PathName": "/Game/Aki/Map/Level/WP/4_0_XLB/WP_4_0_XLB.WP_4_0_XLB:PersistentLevel.KuroSplineCylinderTriggerActor_UAID_30C5997A550A231503_2080880338"
+                "PathName": "/Game/Aki/Map/Level/WP/4_0_XLB/WP_4_0_XLB.WP_4_0_XLB:PersistentLevel.KuroSplineCylinderTriggerActor_UAID_30C5997A550A1E1C03_1493218704"
               }
             }
           }
@@ -911,17 +883,14 @@
                       "Config": {
                         "$type": "IOpenSplineMove",
                         "Target": {
-                          "$type": "IPlayerEntity",
-                          "Type": "Player",
-                          "PlayerTargetType": "CurrentTeam",
-                          "NullMask": 1
+                          "$type": "ITriggeredEntity",
+                          "Type": "Triggered"
                         },
                         "SplineEntityId": 332750015,
                         "Pattern": {
                           "$type": "IMechaAirPassageMove",
                           "Type": "MechaAirPassage",
                           "MaxOffsetDistance": 3000.0,
-                          "IsOneWay": true,
                           "ForwardAngleLimit": 60.0,
                           "ForwardAngleLimitCurve": "/Game/Aki/Data/Fight/Curves/CV_MechacycleInputCorrectionCurve_Soar.CV_MechacycleInputCorrectionCurve_Soar",
                           "InputCorrectionCurve": "/Game/Aki/Data/Fight/Curves/CV_MechacycleInputCorrectionCurve_Soar.CV_MechacycleInputCorrectionCurve_Soar",
@@ -959,10 +928,8 @@
                         "$type": "ICloseSplineMove",
                         "Type": "Close",
                         "Target": {
-                          "$type": "IPlayerEntity",
-                          "Type": "Player",
-                          "PlayerTargetType": "CurrentTeam",
-                          "NullMask": 1
+                          "$type": "ITriggeredEntity",
+                          "Type": "Triggered"
                         },
                         "SplineEntityId": 332750015
                       }
@@ -1014,6 +981,19 @@
                     "EntityState": "关卡.Common.状态.激活"
                   }
                 }
+              },
+              {
+                "Name": "AddBuffToPlayer",
+                "Params": {
+                  "Data0": {
+                    "$type": "IAddBuffToPlayer",
+                    "BuffIds": [
+                      640012021,
+                      640050039,
+                      640050045
+                    ]
+                  }
+                }
               }
             ],
             "ExitConfig": {
@@ -1025,6 +1005,19 @@
                     "Data0": {
                       "$type": "IChangeSelfEntityState",
                       "EntityState": "关卡.Common.状态.常态"
+                    }
+                  }
+                },
+                {
+                  "Name": "RemoveBuffFromPlayer",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IRemoveBuffFromPlayer",
+                      "BuffIds": [
+                        640012021,
+                        640050039,
+                        640050045
+                      ]
                     }
                   }
                 }

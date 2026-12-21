@@ -27,6 +27,7 @@
       "e_8_301750395",
       "e_8_301750466",
       "e_8_301750373",
+      "e_8_301752517",
       "e_8_301750372",
       "e_8_301750376",
       "e_8_301752510",
@@ -163,7 +164,6 @@
                     "Type": "Sequence",
                     "Id": 1,
                     "Desc": "梦境内存档与回退：到达 Mark A 时结束",
-                    "DisableOnline": true,
                     "SaveConfig": {
                       "PosRollbackCfg": {
                         "RangeEntityId": 301750457,
@@ -270,12 +270,24 @@
                         "TidTip": "LevelPlay_301750013_ChildQuestTip_301_215",
                         "EnterActions": [
                           {
-                            "Name": "EnableTemporaryTeleport",
+                            "Name": "SetPlayerOperationRestriction",
                             "Params": {
                               "UnionIndex": 1,
                               "Data1": {
-                                "$type": "IEnableTemporaryTeleport",
-                                "RangeEntity": 301750457
+                                "$type": "IDisableModulePlayerOperation",
+                                "Type": "DisableModule",
+                                "SkillOption": {
+                                  "$type": "IDisableSectionalSkillOperation",
+                                  "Type": "DisableSection",
+                                  "DisplayMode": "Disable",
+                                  "DisableExploreSkill": {
+                                    "ExploreSkillList": [
+                                      "PlaceTemporaryTeleport"
+                                    ],
+                                    "NullMask": 4
+                                  },
+                                  "NullMask": 1
+                                }
                               }
                             },
                             "ActionId": 4000041,
@@ -312,6 +324,7 @@
                         "Type": "ParallelSelect",
                         "Id": 21,
                         "Desc": "梦境后段：主流程与结算前出界监听并行",
+                        "DisableOnline": true,
                         "Children": [
                           {
                             "$type": "ISequenceBtNode",
@@ -595,6 +608,19 @@
                                                   "NullMask": 2
                                                 },
                                                 {
+                                                  "Name": "ChangeEntityState",
+                                                  "Params": {
+                                                    "Data0": {
+                                                      "$type": "IChangeEntityStateDirectly",
+                                                      "EntityId": 301752517,
+                                                      "State": "关卡.Common.状态.激活"
+                                                    }
+                                                  },
+                                                  "ActionId": 4000139,
+                                                  "ActionGuid": "283a1c63a28a45fca67d2af6b876eacd",
+                                                  "NullMask": 2
+                                                },
+                                                {
                                                   "Name": "SetPlayerPos",
                                                   "Params": {
                                                     "Data0": {
@@ -756,7 +782,21 @@
                                     "NullMask": 2
                                   }
                                 ],
-                                "FinishActions": [],
+                                "FinishActions": [
+                                  {
+                                    "Name": "ChangeEntityState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IChangeEntityStateDirectly",
+                                        "EntityId": 301752517,
+                                        "State": "关卡.Common.状态.常态"
+                                      }
+                                    },
+                                    "ActionId": 4000218,
+                                    "ActionGuid": "ccdbd52509a64374b1f6ffcfbe46cdec",
+                                    "NullMask": 2
+                                  }
+                                ],
                                 "TrackTarget": {
                                   "TrackType": {
                                     "$type": "ITrackLocations",
@@ -892,10 +932,10 @@
                             }
                           }
                         ],
-                        "Count": "Any"
+                        "Count": "Any",
+                        "NullMask": 8
                       }
-                    ],
-                    "NullMask": 8
+                    ]
                   }
                 }
               ],

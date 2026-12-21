@@ -99,21 +99,6 @@
                           "NullMask": 2
                         },
                         {
-                          "Name": "FadeOutScreen",
-                          "Params": {
-                            "Data0": {
-                              "$type": "IFadeOutScreen",
-                              "Ease": {
-                                "Type": "InOutCubic",
-                                "Duration": 1.0
-                              }
-                            }
-                          },
-                          "ActionId": 4003052,
-                          "ActionGuid": "e0c718d6961c52ce8036880f37391857",
-                          "NullMask": 2
-                        },
-                        {
                           "Name": "RestorePlayerCameraAdjustment",
                           "Params": {
                             "Data0": {
@@ -167,6 +152,22 @@
                           },
                           "ActionId": 4003056,
                           "ActionGuid": "b44882f339b75c2f8ba59421a6299cc4",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "SetAudioState",
+                          "Params": {
+                            "UnionIndex": 1,
+                            "Data1": {
+                              "$type": "ISetAudioState",
+                              "AudioConfig": {
+                                "Group": "action_common_filter",
+                                "State": "none"
+                              }
+                            }
+                          },
+                          "ActionId": 4000253,
+                          "ActionGuid": "10347521c1174830a97f133f342ec939",
                           "NullMask": 2
                         }
                       ]
@@ -267,421 +268,539 @@
                     "NullMask": 3600
                   },
                   {
-                    "$type": "IChildQuestBtNode",
-                    "Type": "ChildQuest",
-                    "Id": 32,
-                    "Desc": "后台初次交互",
-                    "HideTip": true,
-                    "TidTip": "LevelPlay_284750013_ChildQuestTip_284_3",
-                    "FinishActions": [
+                    "$type": "IParallelSelectBtNode",
+                    "Type": "ParallelSelect",
+                    "Id": 38,
+                    "Desc": "",
+                    "Children": [
                       {
-                        "Name": "FadeInScreen",
-                        "Params": {
-                          "Data0": {
-                            "$type": "IFadeInScreen",
-                            "Ease": {
-                              "Type": "InOutCubic",
-                              "Duration": 0.5
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 39,
+                        "Desc": "超时销毁，但玩家若在舞池内不销毁",
+                        "HideTip": true,
+                        "TidTip": "LevelPlay_284750013_ChildQuestTip_284_10",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "DestroyEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IDestroyEntity",
+                                "EntityIds": [
+                                  284750817
+                                ]
+                              }
                             },
-                            "ScreenType": "Black",
+                            "ActionId": 4000018,
+                            "ActionGuid": "901f1351d55b4444b74bf698d24f99d2",
                             "NullMask": 2
                           }
-                        },
-                        "ActionId": 4000202,
-                        "ActionGuid": "fab82294dc524360a949a4560043e561",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "AwakeEntity",
-                        "Params": {
-                          "Data0": {
-                            "$type": "IAwakeEntity",
-                            "EntityIds": [
-                              284750817
-                            ]
-                          }
-                        },
-                        "ActionId": 4000203,
-                        "ActionGuid": "a83e6829e118488092e5c764b4dc18d4",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "DestroyEntity",
-                        "Params": {
-                          "Data0": {
-                            "$type": "IDestroyEntity",
-                            "EntityIds": [
-                              284750860
-                            ]
-                          }
-                        },
-                        "ActionId": 4000204,
-                        "ActionGuid": "1f3bfd1beee343259a6705940d2c4fe6",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "SetPlayerOperationRestriction",
-                        "Params": {
-                          "UnionIndex": 1,
-                          "Data1": {
-                            "$type": "IDisableModulePlayerOperation",
-                            "Type": "DisableModule",
-                            "MoveOption": {
-                              "$type": "IDisableMoveOperation",
-                              "Type": "Disable"
-                            },
-                            "SkillOption": {
-                              "$type": "IDisableSkillOperation",
-                              "Type": "Disable",
-                              "NullMask": 1
-                            },
-                            "UiOption": {
-                              "$type": "IDisableUiOperation",
-                              "Type": "Disable"
-                            },
-                            "SceneInteractionOption": {
-                              "$type": "IDisableSceneInteractionOperation",
-                              "Type": "Disable"
-                            }
-                          }
-                        },
-                        "ActionId": 4000205,
-                        "ActionGuid": "6162015d06584ba4a9e8a7a301e0505d",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "AddTrialCharacter",
-                        "Params": {
-                          "Data0": {
-                            "$type": "IAddTrialCharacter",
-                            "UseUpdateTrialCharacterLogic": true,
-                            "CharacterId": 5001001,
-                            "CharacterGroup": [],
-                            "CharacterGroupNew": [
+                        ],
+                        "Condition": {
+                          "$type": "ICheckConditionGroupQuestCondition",
+                          "Type": "CheckConditionGroup",
+                          "Condition": {
+                            "Conditions": [
                               {
-                                "CharacterId": 100662
+                                "$type": "ICompareTimePeriod",
+                                "Type": "CompareTimePeriod"
+                              },
+                              {
+                                "$type": "ICheckInRangeProperlyCondition",
+                                "Type": "CheckInRangeProperly",
+                                "RangeEntities": [
+                                  284750827
+                                ],
+                                "OnlinePlayerConditionTargetOption": {
+                                  "$type": "IOnlinePlayerConditionTargetHost"
+                                }
                               }
-                            ],
-                            "AutoChange": true,
-                            "CreateTempTeam": true,
-                            "EnableMapAndTeleport": true,
-                            "IsRemoveTips": true,
-                            "EnableSeamlessTeamSwitch": true,
-                            "NullMask": 847
+                            ]
                           }
                         },
-                        "ActionId": 4000206,
-                        "ActionGuid": "c6389f4f41334543a275cda84e6536d6",
-                        "NullMask": 2
+                        "HideUi": true,
+                        "NullMask": 3600
                       },
                       {
-                        "Name": "SetPlayerPos",
-                        "Params": {
-                          "Data0": {
-                            "$type": "ISetPlayerPos",
-                            "TelePortConfig": {
-                              "$type": "IFixedPos",
-                              "TargetPos": {
-                                "X": 1203534.625,
-                                "Y": -304050.90625,
-                                "Z": -57102.16015625,
-                                "A": 1.600000023841858,
-                                "NullMask": 15
-                              }
-                            },
-                            "DisableAutoFadeInScreen": true,
-                            "NullMask": 1
-                          }
-                        },
-                        "ActionId": 4000207,
-                        "ActionGuid": "e20d622fe2b94fa8af6e15b942355ac8",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "FadeOutScreen",
-                        "Params": {
-                          "Data0": {
-                            "$type": "IFadeOutScreen",
-                            "Ease": {
-                              "Type": "InOutCubic",
-                              "Duration": 1.0
-                            }
-                          }
-                        },
-                        "ActionId": 4000208,
-                        "ActionGuid": "ab49b3b59043403ca359cac34157f40a",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "SetNpcGroupPerform",
-                        "Params": {
-                          "UnionIndex": 1,
-                          "Data1": {
-                            "$type": "ISetNpcGroupPerform",
-                            "Key": "",
-                            "PerformType": {
-                              "$type": "ISetNpcTwoPersonPerform",
-                              "Type": "TwoPersonPerformance",
-                              "Initiator": {},
-                              "Target": 284750817,
-                              "GroupPerformMark": "主角-米拉波-男",
-                              "NpcType": "LevelBCommonFemale"
-                            }
-                          }
-                        },
-                        "ActionId": 4000210,
-                        "ActionGuid": "2a370347ab0a4d0199a771f5f438d477",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "PostAkEvent",
-                        "Params": {
-                          "Data0": {
-                            "$type": "IPostAkEvent",
-                            "EventConfig": {
-                              "$type": "IPostAkEventGlobal",
-                              "AkEvent": "/Game/Aki/WwiseAudio/Events/play_bgm_scene_jiuyidian_disco.play_bgm_scene_jiuyidian_disco"
-                            }
-                          }
-                        },
-                        "ActionId": 4000138,
-                        "ActionGuid": "d4d835db20f44181a8c9df06a99639ab",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "PostAkEvent",
-                        "Params": {
-                          "Data0": {
-                            "$type": "IPostAkEvent",
-                            "EventConfig": {
-                              "$type": "IPostAkEventGlobal",
-                              "AkEvent": "/Game/Aki/WwiseAudio/Events/set_state_music_jiuyidian_disco_intro.set_state_music_jiuyidian_disco_intro"
-                            }
-                          }
-                        },
-                        "ActionId": 4000199,
-                        "ActionGuid": "be7e4949eca34a40b53030899b513aa0",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "PlayRegisteredMontage",
-                        "Async": true,
-                        "Params": {
-                          "UnionIndex": 1,
-                          "Data1": {
-                            "$type": "IPlayRegisteredMontage",
-                            "EntityId": 279750360,
-                            "MontageId": 752107,
-                            "IsAbpMontage": true,
-                            "LoopDuration": 43.0,
-                            "NullMask": 10
-                          }
-                        },
-                        "ActionId": 4000219,
-                        "ActionGuid": "a005927cb3194635937593840eae79eb",
-                        "NullMask": 3
-                      },
-                      {
-                        "Name": "PlayRegisteredMontage",
-                        "Async": true,
-                        "Params": {
-                          "UnionIndex": 1,
-                          "Data1": {
-                            "$type": "IPlayRegisteredMontage",
-                            "EntityId": 279750361,
-                            "MontageId": 752107,
-                            "IsAbpMontage": true,
-                            "LoopDuration": 43.0,
-                            "NullMask": 10
-                          }
-                        },
-                        "ActionId": 4000220,
-                        "ActionGuid": "622257709074472cb7c4db6294461aee",
-                        "NullMask": 3
-                      },
-                      {
-                        "Name": "PlayRegisteredMontage",
-                        "Async": true,
-                        "Params": {
-                          "UnionIndex": 1,
-                          "Data1": {
-                            "$type": "IPlayRegisteredMontage",
-                            "EntityId": 284750861,
-                            "MontageId": 752106,
-                            "IsAbpMontage": true,
-                            "LoopDuration": 43.0,
-                            "NullMask": 10
-                          }
-                        },
-                        "ActionId": 4000176,
-                        "ActionGuid": "f598883e3a224fa5897cf7aadce75a40",
-                        "NullMask": 3
-                      },
-                      {
-                        "Name": "Wait",
-                        "Params": {
-                          "Data0": {
-                            "$type": "IWait",
-                            "Time": 2.0
-                          }
-                        },
-                        "ActionId": 4000212,
-                        "ActionGuid": "3d07544eae1b42ffb2830b89df789ba3",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "PostAkEvent",
-                        "Params": {
-                          "Data0": {
-                            "$type": "IPostAkEvent",
-                            "EventConfig": {
-                              "$type": "IPostAkEventGlobal",
-                              "AkEvent": "/Game/Aki/WwiseAudio/Events/set_state_music_jiuyidian_disco_full.set_state_music_jiuyidian_disco_full"
-                            }
-                          }
-                        },
-                        "ActionId": 4000157,
-                        "ActionGuid": "5064ab2696af4f40b238cb5d3ce92072",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "AdjustPlayerCamera",
-                        "Params": {
-                          "Data0": {
-                            "$type": "IAdjustPlayerCamera",
-                            "Option": {
-                              "$type": "IAdjustBasicCamera",
-                              "Priority": 100,
-                              "FadeInTime": 1.0,
-                              "FadeOutTime": 1.0,
-                              "ArmLength": 400.0,
-                              "MinumArmLength": 350.0,
-                              "MaxiumArmLength": 600.0,
-                              "Offset": {},
-                              "ArmOffset": {
-                                "X": -2.690000057220459,
-                                "Y": -100.0,
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 42,
+                        "Desc": "",
+                        "Children": [
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 32,
+                            "Desc": "后台初次交互",
+                            "HideTip": true,
+                            "TidTip": "LevelPlay_284750013_ChildQuestTip_284_3",
+                            "FinishActions": [
+                              {
+                                "Name": "FadeInScreen",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IFadeInScreen",
+                                    "Ease": {
+                                      "Type": "InOutCubic",
+                                      "Duration": 0.5
+                                    },
+                                    "ScreenType": "Black",
+                                    "NullMask": 2
+                                  }
+                                },
+                                "ActionId": 4000019,
+                                "ActionGuid": "96660213d7204809834091f39419c0ac",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "AwakeEntity",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IAwakeEntity",
+                                    "EntityIds": [
+                                      284750817
+                                    ]
+                                  }
+                                },
+                                "ActionId": 4000093,
+                                "ActionGuid": "504f5a29d7b14d4bbc1650f7b472f5b9",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "DestroyEntity",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IDestroyEntity",
+                                    "EntityIds": [
+                                      284750860
+                                    ]
+                                  }
+                                },
+                                "ActionId": 4000096,
+                                "ActionGuid": "8aca46cdcbce48089aef5f7546266eae",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetPlayerOperationRestriction",
+                                "Params": {
+                                  "UnionIndex": 1,
+                                  "Data1": {
+                                    "$type": "IDisableModulePlayerOperation",
+                                    "Type": "DisableModule",
+                                    "MoveOption": {
+                                      "$type": "IDisableMoveOperation",
+                                      "Type": "Disable"
+                                    },
+                                    "SkillOption": {
+                                      "$type": "IDisableSkillOperation",
+                                      "Type": "Disable",
+                                      "DisplayMode": "Hide",
+                                      "NullMask": 1
+                                    },
+                                    "UiOption": {
+                                      "$type": "IDisableUiOperation",
+                                      "Type": "Disable"
+                                    },
+                                    "SceneInteractionOption": {
+                                      "$type": "IDisableSceneInteractionOperation",
+                                      "Type": "Disable"
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000116,
+                                "ActionGuid": "eb943a6537674aaca4c75e4699470a43",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "AddTrialCharacter",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IAddTrialCharacter",
+                                    "UseUpdateTrialCharacterLogic": true,
+                                    "CharacterId": 5001001,
+                                    "CharacterGroup": [],
+                                    "CharacterGroupNew": [
+                                      {
+                                        "CharacterId": 100662
+                                      }
+                                    ],
+                                    "AutoChange": true,
+                                    "CreateTempTeam": true,
+                                    "EnableMapAndTeleport": true,
+                                    "IsRemoveTips": true,
+                                    "EnableSeamlessTeamSwitch": true,
+                                    "NullMask": 847
+                                  }
+                                },
+                                "ActionId": 4000117,
+                                "ActionGuid": "91a3d9de6b8a449daef5dce845779d1a",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetPlayerPos",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetPlayerPos",
+                                    "TelePortConfig": {
+                                      "$type": "IFixedPos",
+                                      "TargetPos": {
+                                        "X": 1203534.625,
+                                        "Y": -304050.90625,
+                                        "Z": -57102.16015625,
+                                        "A": 1.600000023841858,
+                                        "NullMask": 15
+                                      }
+                                    },
+                                    "DisableAutoFadeInScreen": true,
+                                    "NullMask": 1
+                                  }
+                                },
+                                "ActionId": 4000138,
+                                "ActionGuid": "3c545bd0bb944164af7e9d08e062cfe7",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "FadeOutScreen",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IFadeOutScreen",
+                                    "Ease": {
+                                      "Type": "InOutCubic",
+                                      "Duration": 1.0
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000139,
+                                "ActionGuid": "14a5f0cf0e204cc3ad9e14b2aaa24051",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetNpcGroupPerform",
+                                "Params": {
+                                  "UnionIndex": 1,
+                                  "Data1": {
+                                    "$type": "ISetNpcGroupPerform",
+                                    "Key": "",
+                                    "PerformType": {
+                                      "$type": "ISetNpcTwoPersonPerform",
+                                      "Type": "TwoPersonPerformance",
+                                      "Initiator": {},
+                                      "Target": 284750817,
+                                      "GroupPerformMark": "主角-米拉波-男",
+                                      "NpcType": "LevelBCommonFemale"
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000140,
+                                "ActionGuid": "f1a9c824464a46ffadb2c7d946aa10ff",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetAudioState",
+                                "Params": {
+                                  "UnionIndex": 1,
+                                  "Data1": {
+                                    "$type": "ISetAudioState",
+                                    "AudioConfig": {
+                                      "Group": "action_common_filter",
+                                      "State": "mute_bubble_and_amb"
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000254,
+                                "ActionGuid": "db00568af5d54ac48221109bbda158a3",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "PostAkEvent",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IPostAkEvent",
+                                    "EventConfig": {
+                                      "$type": "IPostAkEventGlobal",
+                                      "AkEvent": "/Game/Aki/WwiseAudio/Events/play_bgm_scene_jiuyidian_disco.play_bgm_scene_jiuyidian_disco"
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000141,
+                                "ActionGuid": "a747d35007524162b715e5b88464cd2e",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "PostAkEvent",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IPostAkEvent",
+                                    "EventConfig": {
+                                      "$type": "IPostAkEventGlobal",
+                                      "AkEvent": "/Game/Aki/WwiseAudio/Events/set_state_music_jiuyidian_disco_intro.set_state_music_jiuyidian_disco_intro"
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000142,
+                                "ActionGuid": "bc5a7f2c27df4926b6ff7cd3c40ed4d5",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "PlayRegisteredMontage",
+                                "Async": true,
+                                "Params": {
+                                  "UnionIndex": 1,
+                                  "Data1": {
+                                    "$type": "IPlayRegisteredMontage",
+                                    "EntityId": 279750360,
+                                    "MontageId": 752107,
+                                    "IsAbpMontage": true,
+                                    "LoopDuration": 43.0,
+                                    "NullMask": 10
+                                  }
+                                },
+                                "ActionId": 4000147,
+                                "ActionGuid": "69326cf3ad484356b3fcf960c19c38a6",
                                 "NullMask": 3
                               },
-                              "Fov": 75.0,
-                              "IsSynchronous": true,
-                              "NullMask": 128
-                            }
-                          }
-                        },
-                        "ActionId": 4000116,
-                        "ActionGuid": "eab69849073a45b68a5028b666c33cd1",
-                        "Timeout": 1.0,
-                        "NullMask": 10
-                      },
-                      {
-                        "Name": "Wait",
-                        "Params": {
-                          "Data0": {
-                            "$type": "IWait",
-                            "Time": 46.0
-                          }
-                        },
-                        "ActionId": 4000214,
-                        "ActionGuid": "23b642a5df5e4a898488b0e370185263",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "RestorePlayerCameraAdjustment",
-                        "Params": {
-                          "Data0": {
-                            "$type": "IRestorePlayerCameraAdjustment"
-                          }
-                        },
-                        "ActionId": 4000215,
-                        "ActionGuid": "c0a8de23f0a040428539dd0b6a78d9c0",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "RemoveTrialCharacter",
-                        "Params": {
-                          "Data0": {
-                            "$type": "IRemoveTrialCharacter",
-                            "CharacterId": 5001001,
-                            "CharacterGroup": [
-                              100662
+                              {
+                                "Name": "PlayRegisteredMontage",
+                                "Async": true,
+                                "Params": {
+                                  "UnionIndex": 1,
+                                  "Data1": {
+                                    "$type": "IPlayRegisteredMontage",
+                                    "EntityId": 279750361,
+                                    "MontageId": 752107,
+                                    "IsAbpMontage": true,
+                                    "LoopDuration": 43.0,
+                                    "NullMask": 10
+                                  }
+                                },
+                                "ActionId": 4000150,
+                                "ActionGuid": "f7d36757f7e2434c8752cd24b155b23f",
+                                "NullMask": 3
+                              },
+                              {
+                                "Name": "PlayRegisteredMontage",
+                                "Async": true,
+                                "Params": {
+                                  "UnionIndex": 1,
+                                  "Data1": {
+                                    "$type": "IPlayRegisteredMontage",
+                                    "EntityId": 284750861,
+                                    "MontageId": 752106,
+                                    "IsAbpMontage": true,
+                                    "LoopDuration": 43.0,
+                                    "NullMask": 10
+                                  }
+                                },
+                                "ActionId": 4000153,
+                                "ActionGuid": "72fb351aca7145f680a88fafd92828bf",
+                                "NullMask": 3
+                              },
+                              {
+                                "Name": "Wait",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IWait",
+                                    "Time": 2.0
+                                  }
+                                },
+                                "ActionId": 4000158,
+                                "ActionGuid": "e3727e19fe50434187db9cd2323b9cf3",
+                                "NullMask": 2
+                              }
                             ],
-                            "IsRemoveTips": true,
-                            "EnableSeamlessTeamSwitch": true,
-                            "NullMask": 3
+                            "Condition": {
+                              "$type": "IDoInteractQuestCondition",
+                              "AddOptions": [
+                                {
+                                  "Option": {
+                                    "Guid": "44d1b5672b6840c3838f7e2d86bdf803",
+                                    "Type": {
+                                      "$type": "IInteractActions",
+                                      "Type": "Actions",
+                                      "Actions": []
+                                    },
+                                    "Icon": "HandInHand",
+                                    "TidContent": "LevelPlay_284750013_InteractContent_284_7",
+                                    "Range": 200.0,
+                                    "NullMask": 13
+                                  },
+                                  "EntityId": 284750860
+                                }
+                              ]
+                            },
+                            "HideUi": true,
+                            "NullMask": 3088
+                          },
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 36,
+                            "Desc": "初次交互后续",
+                            "HideTip": true,
+                            "TidTip": "LevelPlay_284750013_ChildQuestTip_284_7",
+                            "FinishActions": [
+                              {
+                                "Name": "AdjustPlayerCamera",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IAdjustPlayerCamera",
+                                    "Option": {
+                                      "$type": "IAdjustBasicCamera",
+                                      "Priority": 100,
+                                      "FadeInTime": 1.0,
+                                      "FadeOutTime": 1.0,
+                                      "ArmLength": 400.0,
+                                      "MinumArmLength": 350.0,
+                                      "MaxiumArmLength": 600.0,
+                                      "Offset": {},
+                                      "ArmOffset": {
+                                        "X": -2.690000057220459,
+                                        "Y": -100.0,
+                                        "NullMask": 3
+                                      },
+                                      "Fov": 75.0,
+                                      "IsSynchronous": true,
+                                      "NullMask": 128
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000180,
+                                "ActionGuid": "e127289575c848c5bdbfb3c7567c3ad0",
+                                "Timeout": 1.0,
+                                "NullMask": 10
+                              },
+                              {
+                                "Name": "Wait",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IWait",
+                                    "Time": 46.0
+                                  }
+                                },
+                                "ActionId": 4000181,
+                                "ActionGuid": "37721c7af8b24c5fb64aa584eadeec26",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "RestorePlayerCameraAdjustment",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IRestorePlayerCameraAdjustment"
+                                  }
+                                },
+                                "ActionId": 4000184,
+                                "ActionGuid": "c431e70d1f214365ae2ff012db03adc1",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "RemoveTrialCharacter",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IRemoveTrialCharacter",
+                                    "CharacterId": 5001001,
+                                    "CharacterGroup": [
+                                      100662
+                                    ],
+                                    "IsRemoveTips": true,
+                                    "EnableSeamlessTeamSwitch": true,
+                                    "NullMask": 3
+                                  }
+                                },
+                                "ActionId": 4000185,
+                                "ActionGuid": "9d0fa02c89f546e1b2e5b8ae82cdaad4",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetPlayerOperationRestriction",
+                                "Params": {
+                                  "UnionIndex": 1,
+                                  "Data1": {
+                                    "$type": "IEnableAllPlayerOperation"
+                                  }
+                                },
+                                "ActionId": 4000186,
+                                "ActionGuid": "8a6cc21dae8d4946aea6c4e75b8f7d0f",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "PostAkEvent",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IPostAkEvent",
+                                    "EventConfig": {
+                                      "$type": "IPostAkEventGlobal",
+                                      "AkEvent": "/Game/Aki/WwiseAudio/Events/stop_bgm_scene_jiuyidian_disco.stop_bgm_scene_jiuyidian_disco"
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000187,
+                                "ActionGuid": "b83caa5254de4f929f4aff437345dcb4",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetAudioState",
+                                "Params": {
+                                  "UnionIndex": 1,
+                                  "Data1": {
+                                    "$type": "ISetAudioState",
+                                    "AudioConfig": {
+                                      "Group": "action_common_filter",
+                                      "State": "none"
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000255,
+                                "ActionGuid": "4af61bcd8da4413c9c303eac6c67c706",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "PlayRegisteredMontage",
+                                "Async": true,
+                                "Params": {
+                                  "UnionIndex": 1,
+                                  "Data1": {
+                                    "$type": "IPlayRegisteredMontage",
+                                    "EntityId": 284750817,
+                                    "MontageId": 751773,
+                                    "IsAbpMontage": true,
+                                    "NullMask": 2
+                                  }
+                                },
+                                "ActionId": 4000188,
+                                "ActionGuid": "63b3c268312741d5b9bbc3fc1b9e5460",
+                                "NullMask": 3
+                              }
+                            ],
+                            "Condition": {
+                              "$type": "ICompareVarConditionInChildQuest",
+                              "Type": "CompareVar",
+                              "Conditions": [
+                                {
+                                  "Var1": {
+                                    "$type": "IConstVarRef",
+                                    "Type": "Int",
+                                    "Value": {
+                                      "$type": "IntValue"
+                                    }
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Type": "Int",
+                                    "Value": {
+                                      "$type": "IntValue"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "HideUi": true,
+                            "NullMask": 3088
                           }
-                        },
-                        "ActionId": 4000216,
-                        "ActionGuid": "44dfa054aaa34ac49aeecac92ccbbfcd",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "SetPlayerOperationRestriction",
-                        "Params": {
-                          "UnionIndex": 1,
-                          "Data1": {
-                            "$type": "IEnableAllPlayerOperation"
-                          }
-                        },
-                        "ActionId": 4000217,
-                        "ActionGuid": "686253e66ca046cbbb62b6621d87b981",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "PostAkEvent",
-                        "Params": {
-                          "Data0": {
-                            "$type": "IPostAkEvent",
-                            "EventConfig": {
-                              "$type": "IPostAkEventGlobal",
-                              "AkEvent": "/Game/Aki/WwiseAudio/Events/stop_bgm_scene_jiuyidian_disco.stop_bgm_scene_jiuyidian_disco"
-                            }
-                          }
-                        },
-                        "ActionId": 4000218,
-                        "ActionGuid": "ca1b8a6718014eb29856fd69f31b1b7c",
-                        "NullMask": 2
-                      },
-                      {
-                        "Name": "PlayRegisteredMontage",
-                        "Async": true,
-                        "Params": {
-                          "UnionIndex": 1,
-                          "Data1": {
-                            "$type": "IPlayRegisteredMontage",
-                            "EntityId": 284750817,
-                            "MontageId": 751773,
-                            "IsAbpMontage": true,
-                            "NullMask": 2
-                          }
-                        },
-                        "ActionId": 4000247,
-                        "ActionGuid": "48e46b216059433c9c265a58b05efe58",
-                        "NullMask": 3
+                        ]
                       }
                     ],
-                    "Condition": {
-                      "$type": "IDoInteractQuestCondition",
-                      "AddOptions": [
-                        {
-                          "Option": {
-                            "Guid": "da39257c2f0e45cca18677c501eaef58",
-                            "Type": {
-                              "$type": "IInteractActions",
-                              "Type": "Actions",
-                              "Actions": []
-                            },
-                            "Icon": "HandInHand",
-                            "TidContent": "LevelPlay_284750013_InteractContent_284_7",
-                            "Range": 200.0,
-                            "NullMask": 13
-                          },
-                          "EntityId": 284750860
-                        }
-                      ]
-                    },
-                    "HideUi": true,
-                    "NullMask": 3088
+                    "Count": "Any"
                   },
                   {
                     "$type": "IParallelSelectBtNode",
@@ -758,7 +877,7 @@
                                 "$type": "IChildQuestBtNode",
                                 "Type": "ChildQuest",
                                 "Id": 26,
-                                "Desc": "",
+                                "Desc": "后续交互判断",
                                 "HideTip": true,
                                 "TidTip": "LevelPlay_284750013_ChildQuestTip_284_5",
                                 "FinishActions": [
@@ -776,6 +895,7 @@
                                         "SkillOption": {
                                           "$type": "IDisableSkillOperation",
                                           "Type": "Disable",
+                                          "DisplayMode": "Hide",
                                           "NullMask": 1
                                         },
                                         "UiOption": {
@@ -818,6 +938,29 @@
                                     "NullMask": 2
                                   },
                                   {
+                                    "Name": "SetPlayerPos",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "ISetPlayerPos",
+                                        "TelePortConfig": {
+                                          "$type": "IFixedPos",
+                                          "TargetPos": {
+                                            "X": 1203534.625,
+                                            "Y": -304050.90625,
+                                            "Z": -57102.16015625,
+                                            "A": 1.600000023841858,
+                                            "NullMask": 15
+                                          }
+                                        },
+                                        "DisableAutoFadeInScreen": true,
+                                        "NullMask": 1
+                                      }
+                                    },
+                                    "ActionId": 4000157,
+                                    "ActionGuid": "a762519d941f42a0843211b96432ab9f",
+                                    "NullMask": 2
+                                  },
+                                  {
                                     "Name": "SetNpcGroupPerform",
                                     "Params": {
                                       "UnionIndex": 1,
@@ -836,6 +979,22 @@
                                     },
                                     "ActionId": 4000136,
                                     "ActionGuid": "64e495ba542f4f858d7c0c1b95718497",
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "SetAudioState",
+                                    "Params": {
+                                      "UnionIndex": 1,
+                                      "Data1": {
+                                        "$type": "ISetAudioState",
+                                        "AudioConfig": {
+                                          "Group": "action_common_filter",
+                                          "State": "mute_bubble_and_amb"
+                                        }
+                                      }
+                                    },
+                                    "ActionId": 4000256,
+                                    "ActionGuid": "3acb8de90ba44e57b3e473a535fb8805",
                                     "NullMask": 2
                                   },
                                   {
@@ -933,22 +1092,39 @@
                                     "ActionId": 4000137,
                                     "ActionGuid": "058f4de4a7774f46ac096797e5754c92",
                                     "NullMask": 2
-                                  },
-                                  {
-                                    "Name": "PostAkEvent",
-                                    "Params": {
-                                      "Data0": {
-                                        "$type": "IPostAkEvent",
-                                        "EventConfig": {
-                                          "$type": "IPostAkEventGlobal",
-                                          "AkEvent": "/Game/Aki/WwiseAudio/Events/set_state_music_jiuyidian_disco_full.set_state_music_jiuyidian_disco_full"
-                                        }
-                                      }
-                                    },
-                                    "ActionId": 4000213,
-                                    "ActionGuid": "b8410074a6fd4d21aa1a765cf2240583",
-                                    "NullMask": 2
-                                  },
+                                  }
+                                ],
+                                "Condition": {
+                                  "$type": "IDoInteractQuestCondition",
+                                  "AddOptions": [
+                                    {
+                                      "Option": {
+                                        "Guid": "80982295b4c141718efe39f2b5ac8061",
+                                        "Type": {
+                                          "$type": "IInteractActions",
+                                          "Type": "Actions",
+                                          "Actions": []
+                                        },
+                                        "Icon": "HandInHand",
+                                        "TidContent": "LevelPlay_284750013_InteractContent_284_5",
+                                        "Range": 200.0,
+                                        "NullMask": 13
+                                      },
+                                      "EntityId": 284750817
+                                    }
+                                  ]
+                                },
+                                "HideUi": true,
+                                "NullMask": 3088
+                              },
+                              {
+                                "$type": "IChildQuestBtNode",
+                                "Type": "ChildQuest",
+                                "Id": 37,
+                                "Desc": "后续交互后续",
+                                "HideTip": true,
+                                "TidTip": "LevelPlay_284750013_ChildQuestTip_284_8",
+                                "FinishActions": [
                                   {
                                     "Name": "AdjustPlayerCamera",
                                     "Params": {
@@ -974,8 +1150,8 @@
                                         }
                                       }
                                     },
-                                    "ActionId": 4000096,
-                                    "ActionGuid": "ff4dec01722047a0bf6397719e4ee8f7",
+                                    "ActionId": 4000213,
+                                    "ActionGuid": "6ea9ff5ca32f4693a760bbc70ec12c83",
                                     "Timeout": 1.0,
                                     "NullMask": 10
                                   },
@@ -987,8 +1163,8 @@
                                         "Time": 43.0
                                       }
                                     },
-                                    "ActionId": 4000139,
-                                    "ActionGuid": "db1bf93a15d049098a777c7970fddd36",
+                                    "ActionId": 4000214,
+                                    "ActionGuid": "821cc6c9af9d4dcf9d4c95aa32d4af3b",
                                     "NullMask": 2
                                   },
                                   {
@@ -998,8 +1174,8 @@
                                         "$type": "IRestorePlayerCameraAdjustment"
                                       }
                                     },
-                                    "ActionId": 4000140,
-                                    "ActionGuid": "b128ea49510043b19248a53ca35bf054",
+                                    "ActionId": 4000215,
+                                    "ActionGuid": "a4e6951de3794dfe96c0f546bff90595",
                                     "NullMask": 2
                                   },
                                   {
@@ -1016,8 +1192,8 @@
                                         "NullMask": 3
                                       }
                                     },
-                                    "ActionId": 4000141,
-                                    "ActionGuid": "7b87b92297e2446ba300b0fa5e285056",
+                                    "ActionId": 4000216,
+                                    "ActionGuid": "9a45d422da5d474bb33df2064d53efcb",
                                     "NullMask": 2
                                   },
                                   {
@@ -1028,8 +1204,8 @@
                                         "$type": "IEnableAllPlayerOperation"
                                       }
                                     },
-                                    "ActionId": 4000142,
-                                    "ActionGuid": "2cae2fd892054e3fbdb50d2a85aca908",
+                                    "ActionId": 4000217,
+                                    "ActionGuid": "9ea1a49d7832470c8d25b621fd3a8a61",
                                     "NullMask": 2
                                   },
                                   {
@@ -1043,8 +1219,24 @@
                                         }
                                       }
                                     },
-                                    "ActionId": 4000164,
-                                    "ActionGuid": "da31a13f12f24ec1aa89f8d1cc982d4e",
+                                    "ActionId": 4000218,
+                                    "ActionGuid": "5e86f49aa00d4a03974365c12b47de0f",
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "SetAudioState",
+                                    "Params": {
+                                      "UnionIndex": 1,
+                                      "Data1": {
+                                        "$type": "ISetAudioState",
+                                        "AudioConfig": {
+                                          "Group": "action_common_filter",
+                                          "State": "none"
+                                        }
+                                      }
+                                    },
+                                    "ActionId": 4000257,
+                                    "ActionGuid": "7d01f8af8ac1442eb48f27cc1e72310b",
                                     "NullMask": 2
                                   },
                                   {
@@ -1060,28 +1252,30 @@
                                         "NullMask": 2
                                       }
                                     },
-                                    "ActionId": 4000248,
-                                    "ActionGuid": "04c12ab3aff74264bcec7fb83537f01c",
+                                    "ActionId": 4000247,
+                                    "ActionGuid": "1a066bd60ea447438ebb37a8c755a006",
                                     "NullMask": 3
                                   }
                                 ],
                                 "Condition": {
-                                  "$type": "IDoInteractQuestCondition",
-                                  "AddOptions": [
+                                  "$type": "ICompareVarConditionInChildQuest",
+                                  "Type": "CompareVar",
+                                  "Conditions": [
                                     {
-                                      "Option": {
-                                        "Guid": "80982295b4c141718efe39f2b5ac8061",
-                                        "Type": {
-                                          "$type": "IInteractActions",
-                                          "Type": "Actions",
-                                          "Actions": []
-                                        },
-                                        "Icon": "HandInHand",
-                                        "TidContent": "LevelPlay_284750013_InteractContent_284_5",
-                                        "Range": 200.0,
-                                        "NullMask": 13
+                                      "Var1": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue"
+                                        }
                                       },
-                                      "EntityId": 284750817
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue"
+                                        }
+                                      }
                                     }
                                   ]
                                 },
