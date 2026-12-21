@@ -37,20 +37,11 @@
             "Condition": {
               "Conditions": [
                 {
-                  "$type": "ICompareVarCondition",
-                  "Var1": {
-                    "$type": "IConstVarRef",
-                    "Type": "Int",
-                    "Value": {
-                      "$type": "IntValue"
-                    }
-                  },
-                  "Var2": {
-                    "$type": "IConstVarRef",
-                    "Type": "Int",
-                    "Value": {
-                      "$type": "IntValue"
-                    }
+                  "$type": "ICheckMechState",
+                  "Type": "CheckMechState",
+                  "Condition": {
+                    "$type": "ICheckPlayerInMech",
+                    "IsInMech": true
                   }
                 }
               ]
@@ -71,6 +62,30 @@
                 },
                 "ActionId": 1,
                 "NullMask": 2
+              },
+              {
+                "Name": "SetPlayerOperationRestriction",
+                "Params": {
+                  "UnionIndex": 1,
+                  "Data1": {
+                    "$type": "IDisableModulePlayerOperation",
+                    "Type": "DisableModule",
+                    "SkillOption": {
+                      "$type": "IDisableSectionalSkillOperation",
+                      "Type": "DisableSection",
+                      "DisplayMode": "Disable",
+                      "DisableBattleSkill": {
+                        "IsDisableCharacterSectionalSkill": {
+                          "DisableDodge": true,
+                          "NullMask": 8
+                        }
+                      },
+                      "NullMask": 1
+                    }
+                  }
+                },
+                "ActionId": 3,
+                "NullMask": 2
               }
             ],
             "ExitConfig": {
@@ -87,6 +102,17 @@
                     }
                   },
                   "ActionId": 2,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IEnableAllPlayerOperation"
+                    }
+                  },
+                  "ActionId": 4,
                   "NullMask": 2
                 }
               ],

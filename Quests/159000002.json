@@ -833,31 +833,6 @@
                             "NullMask": 2
                           },
                           {
-                            "Name": "SetPlayerPos",
-                            "Params": {
-                              "Data0": {
-                                "$type": "ISetPlayerPos",
-                                "TelePortConfig": {
-                                  "$type": "IFixedPos",
-                                  "TargetPos": {
-                                    "X": 1180707.25,
-                                    "Y": -352757.3125,
-                                    "Z": 4272.0,
-                                    "A": 10.0,
-                                    "NullMask": 15
-                                  }
-                                },
-                                "TransitionOption": {
-                                  "$type": "ITeleportTransitionWithFadeInScreen",
-                                  "Type": "FadeInScreen"
-                                }
-                              }
-                            },
-                            "ActionId": 3000055,
-                            "ActionGuid": "f4ebffb4aa294fe0a774563bc00409e4",
-                            "NullMask": 2
-                          },
-                          {
                             "Name": "SetEntityPos",
                             "Params": {
                               "Data0": {
@@ -1543,7 +1518,20 @@
                                   "Desc": "与露希尔交互，重新接管玩家 AI 跟随（同 135 的 3000056）",
                                   "HideTip": true,
                                   "TidTip": "Quest_159000002_ChildQuestTip_164_82",
-                                  "EnterActions": [],
+                                  "EnterActions": [
+                                    {
+                                      "Name": "SetPlayerOperationRestriction",
+                                      "Params": {
+                                        "UnionIndex": 1,
+                                        "Data1": {
+                                          "$type": "IEnableAllPlayerOperation"
+                                        }
+                                      },
+                                      "ActionId": 3000055,
+                                      "ActionGuid": "f877708b2efb4e19899b1e47edd4ce0e",
+                                      "NullMask": 2
+                                    }
+                                  ],
                                   "FinishActions": [],
                                   "TrackTarget": {
                                     "TrackType": {
@@ -1681,6 +1669,16 @@
                             "CanGiveUp": true,
                             "IsTransferFailure": true,
                             "IsTeamDeathFailure": true,
+                            "FailedTeleport": {
+                              "Position": {
+                                "X": 1180707.25,
+                                "Y": -352757.3125,
+                                "Z": 4272.0,
+                                "A": 10.0,
+                                "NullMask": 15
+                              },
+                              "ConfirmId": 76
+                            },
                             "NullMask": 7
                           },
                           "FinishActions": [],
@@ -4698,33 +4696,6 @@
                             "NullMask": 2
                           },
                           {
-                            "Name": "SetPlayerPos",
-                            "Params": {
-                              "Data0": {
-                                "$type": "ISetPlayerPos",
-                                "TelePortConfig": {
-                                  "$type": "IFixedPos",
-                                  "TargetPos": {
-                                    "X": 1118730.0,
-                                    "Y": -462205.15625,
-                                    "Z": 19480.169921875,
-                                    "A": -162.0,
-                                    "NullMask": 15
-                                  }
-                                },
-                                "TransitionOption": {
-                                  "$type": "ITeleportTransitionWithFadeInScreen",
-                                  "Type": "FadeInScreen"
-                                },
-                                "DisableAutoFadeInScreen": true,
-                                "NullMask": 1
-                              }
-                            },
-                            "ActionId": 3000274,
-                            "ActionGuid": "00218cb7519943f489126bf24898cd5c",
-                            "NullMask": 2
-                          },
-                          {
                             "Name": "DestroyEntity",
                             "Params": {
                               "Data0": {
@@ -4799,6 +4770,23 @@
                             },
                             "ActionId": 3000280,
                             "ActionGuid": "04ba69123175425e8d5798e5ae0b3f29",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateBatchDirectly",
+                                "Type": "BatchDirectly",
+                                "EntityIds": [
+                                  164750532,
+                                  164750600
+                                ],
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 3000274,
+                            "ActionGuid": "eba75974762e4bae8ba946076b9cc427",
                             "NullMask": 2
                           },
                           {

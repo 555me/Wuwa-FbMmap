@@ -24,10 +24,10 @@
       "e_8_191000001",
       "e_8_191000002",
       "e_8_191000003",
-      "e_8_191750086",
       "e_8_191750153",
       "e_8_191750073",
       "e_8_191750161",
+      "e_8_191750086",
       "e_8_191750072",
       "e_8_191750092",
       "e_8_191750063",
@@ -357,77 +357,6 @@
                   "NullMask": 2
                 },
                 {
-                  "Name": "MoveWithSpline",
-                  "Async": true,
-                  "Params": {
-                    "Data0": {
-                      "$type": "IMoveWithSpline",
-                      "MoveTarget": {
-                        "$type": "IEntitySplineMoveTarget",
-                        "EntityId": 191000004
-                      },
-                      "SplineEntityId": 191750086,
-                      "NpcFollow": {
-                        "PerformerWhenEnter": {
-                          "Range": 600,
-                          "Actions": []
-                        },
-                        "PerformerWhenExit": {
-                          "Range": 800,
-                          "Actions": [
-                            {
-                              "Name": "EntityTurnTo",
-                              "Params": {
-                                "Data0": {
-                                  "$type": "IEntityTurnTo",
-                                  "EntityId": 191000004,
-                                  "Target": {
-                                    "$type": "IActorTurnToPlayerData",
-                                    "Type": "Player"
-                                  }
-                                }
-                              },
-                              "ActionId": 3000036,
-                              "ActionGuid": "82935d43e87a477fb840b5fe07c45a5b",
-                              "Timeout": 5.0,
-                              "NullMask": 11
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  },
-                  "ActionId": 3000006,
-                  "ActionGuid": "a6979e24617d4d79ab0cb21776749b78",
-                  "NullMask": 3
-                },
-                {
-                  "Name": "SetPlayerOperationRestriction",
-                  "Params": {
-                    "UnionIndex": 1,
-                    "Data1": {
-                      "$type": "IDisableModulePlayerOperation",
-                      "Type": "DisableModule",
-                      "MoveOption": {
-                        "$type": "IDisableMoveOperation",
-                        "Type": "Disable",
-                        "Forward": true,
-                        "Back": true,
-                        "Left": true,
-                        "Right": true,
-                        "ForceJog": true,
-                        "NullMask": 2
-                      },
-                      "SceneInteractionOption": {
-                        "$type": "IEnableSceneInteractionOperation"
-                      }
-                    }
-                  },
-                  "ActionId": 3000007,
-                  "ActionGuid": "9c4a261669eb4aa4b96be0fc0506285c",
-                  "NullMask": 2
-                },
-                {
                   "Name": "AwakeEntity",
                   "Params": {
                     "Data0": {
@@ -473,7 +402,96 @@
               "$type": "IParallelSelectBtNode",
               "Type": "ParallelSelect",
               "Id": 66,
-              "Desc": "跟随莉莉-离开范围解除限制",
+              "Desc": "跟随莉莉-离开范围失败回退",
+              "SaveConfig": {
+                "DisableRollbackWhileReconnect": true,
+                "InitConditionActions": [
+                  {
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ISaveConfigEnterMethod",
+                          "Type": "SaveConfigEnterMethod",
+                          "Compare": "Ne"
+                        }
+                      ]
+                    },
+                    "Action": [
+                      {
+                        "Name": "FadeInScreen",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IFadeInScreen",
+                            "ScreenType": "Black",
+                            "NullMask": 2
+                          }
+                        },
+                        "ActionId": 3000048,
+                        "ActionGuid": "0dbbc43b3b58469595e7f9170106e8d1",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetEntityPos",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetEntityPos",
+                            "EntityId": 191000004,
+                            "Pos": {
+                              "X": 1238907.875,
+                              "Y": -554676.0,
+                              "Z": 25385.08984375,
+                              "NullMask": 7
+                            }
+                          }
+                        },
+                        "ActionId": 3000068,
+                        "ActionGuid": "f49f86bae68a4e9a86706cdfcdeace3a",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetPlayerPos",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetPlayerPos",
+                            "TelePortConfig": {
+                              "$type": "IFixedPos",
+                              "TargetPos": {
+                                "X": 1239149.0,
+                                "Y": -554301.625,
+                                "Z": 25376.80078125,
+                                "NullMask": 15
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 3000053,
+                        "ActionGuid": "6597f16943d5441fa8c3765ed27108a3",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "FadeOutScreen",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IFadeOutScreen"
+                          }
+                        },
+                        "ActionId": 3000054,
+                        "ActionGuid": "dbee52b2f61f4354a070e4aff0a45e8a",
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                ],
+                "NullMask": 20
+              },
+              "OccupationConfig": {
+                "Occupations": [
+                  "ClosedSegment"
+                ],
+                "TidDesc": "Quest_191000001_OccupyDesc_191_3"
+              },
+              "DisableSwitchOccupation": true,
+              "DisableFocusMode": true,
               "Children": [
                 {
                   "$type": "ISequenceBtNode",
@@ -489,6 +507,32 @@
                       "TidTip": "Quest_191000001_ChildQuestTip_191_36",
                       "ShowTipBeforeEnterActions": true,
                       "EnterActions": [
+                        {
+                          "Name": "SetPlayerOperationRestriction",
+                          "Params": {
+                            "UnionIndex": 1,
+                            "Data1": {
+                              "$type": "IDisableModulePlayerOperation",
+                              "Type": "DisableModule",
+                              "MoveOption": {
+                                "$type": "IDisableMoveOperation",
+                                "Type": "Disable",
+                                "Forward": true,
+                                "Back": true,
+                                "Left": true,
+                                "Right": true,
+                                "ForceJog": true,
+                                "NullMask": 2
+                              },
+                              "SceneInteractionOption": {
+                                "$type": "IEnableSceneInteractionOperation"
+                              }
+                            }
+                          },
+                          "ActionId": 3000007,
+                          "ActionGuid": "b8228390585746158db971adfc8f6453",
+                          "NullMask": 2
+                        },
                         {
                           "Name": "AwakeEntity",
                           "Params": {
@@ -524,6 +568,7 @@
                         },
                         {
                           "Name": "PlayFlow",
+                          "Async": true,
                           "Params": {
                             "Data0": {
                               "$type": "IPlayFlow",
@@ -534,6 +579,50 @@
                           },
                           "ActionId": 3000008,
                           "ActionGuid": "3583a5e31e3a4fd09b0111e831dd877e",
+                          "NullMask": 3
+                        },
+                        {
+                          "Name": "MoveWithSpline",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IMoveWithSpline",
+                              "MoveTarget": {
+                                "$type": "IEntitySplineMoveTarget",
+                                "EntityId": 191000004
+                              },
+                              "SplineEntityId": 191750086,
+                              "NpcFollow": {
+                                "PerformerWhenEnter": {
+                                  "Range": 600,
+                                  "Actions": []
+                                },
+                                "PerformerWhenExit": {
+                                  "Range": 800,
+                                  "Actions": [
+                                    {
+                                      "Name": "EntityTurnTo",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IEntityTurnTo",
+                                          "EntityId": 191000004,
+                                          "Target": {
+                                            "$type": "IActorTurnToPlayerData",
+                                            "Type": "Player"
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 3000036,
+                                      "ActionGuid": "82935d43e87a477fb840b5fe07c45a5b",
+                                      "Timeout": 5.0,
+                                      "NullMask": 11
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "ActionId": 3000006,
+                          "ActionGuid": "a6979e24617d4d79ab0cb21776749b78",
                           "NullMask": 3
                         }
                       ],
@@ -646,75 +735,223 @@
                         ]
                       },
                       "NullMask": 1536
-                    },
-                    {
-                      "$type": "IChildQuestBtNode",
-                      "Type": "ChildQuest",
-                      "Id": 5,
-                      "Desc": "",
-                      "TidTip": "Quest_191000001_ChildQuestTip_191_5",
-                      "EnterActions": [],
-                      "FinishActions": [
-                        {
-                          "Name": "GetItem",
-                          "Params": {
-                            "Data0": {
-                              "$type": "IGetItem",
-                              "Items": [
-                                {
-                                  "ItemId": 70090006,
-                                  "Count": 1
-                                }
-                              ]
-                            }
-                          },
-                          "ActionId": 3000031,
-                          "ActionGuid": "a9c20fecc4474667a4fbe21adb6983c4",
-                          "NullMask": 2
-                        },
-                        {
-                          "Name": "PlayFlow",
-                          "Params": {
-                            "Data0": {
-                              "$type": "IPlayFlow",
-                              "FlowListName": "剧情_4_0_旧联邦属地",
-                              "FlowId": 9,
-                              "StateId": 1
-                            }
-                          },
-                          "ActionId": 3000014,
-                          "ActionGuid": "499d3ff9fa904dd387b4ed364304ad97",
-                          "NullMask": 2
-                        }
+                    }
+                  ]
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 88,
+                  "Desc": "离开范围失败回退",
+                  "FailedCondition": {
+                    "RangeLimiting": {
+                      "Point": {
+                        "X": 1242106.0,
+                        "Y": -560080.0,
+                        "Z": 26000.0,
+                        "NullMask": 7
+                      },
+                      "Range": 12000,
+                      "RangeEntities": [
+                        191750153
                       ],
-                      "TrackTarget": {
-                        "TrackType": {
-                          "$type": "ITrackEntities",
-                          "Type": "Entities",
-                          "EntityIds": [
-                            191750073
-                          ]
-                        }
-                      },
-                      "Condition": {
-                        "$type": "ICheckConditionGroupQuestCondition",
-                        "Type": "CheckConditionGroup",
-                        "Condition": {
-                          "Conditions": [
-                            {
-                              "$type": "ICheckTreasureBeenClaimedCondition",
-                              "Type": "CheckTreasureBeenClaimed",
-                              "EntityId": 191750073
-                            }
-                          ]
-                        }
-                      },
-                      "NullMask": 1536
+                      "NullMask": 16
                     },
+                    "FailedTeleport": {
+                      "Position": {
+                        "X": 1239149.0,
+                        "Y": -554301.5625,
+                        "Z": 25376.8203125,
+                        "NullMask": 15
+                      },
+                      "ConfirmId": 76
+                    }
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                }
+              ],
+              "Count": "Any",
+              "NullMask": 544
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 87,
+              "Desc": "",
+              "TidTip": "Quest_191000001_ChildQuestTip_191_5",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "PlayFlow",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IPlayFlow",
+                      "FlowListName": "剧情_4_0_旧联邦属地",
+                      "FlowId": 9,
+                      "StateId": 1
+                    }
+                  },
+                  "ActionId": 3000014,
+                  "ActionGuid": "499d3ff9fa904dd387b4ed364304ad97",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackEntities",
+                  "Type": "Entities",
+                  "EntityIds": [
+                    191750073
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckTreasureBeenClaimedCondition",
+                      "Type": "CheckTreasureBeenClaimed",
+                      "EntityId": 191750073
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 86,
+              "Desc": "拾取遗物-发放任务道具(回退点外)",
+              "Actions": [
+                {
+                  "Name": "GetItem",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IGetItem",
+                      "Items": [
+                        {
+                          "ItemId": 70090006,
+                          "Count": 1
+                        }
+                      ]
+                    }
+                  },
+                  "ActionId": 3000031,
+                  "ActionGuid": "62dfe597c63341e58ff2beaeb637da67",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 80,
+              "Desc": "找个安静的地方-离开范围失败回退",
+              "SaveConfig": {
+                "DisableRollbackWhileReconnect": true,
+                "InitConditionActions": [
+                  {
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ISaveConfigEnterMethod",
+                          "Type": "SaveConfigEnterMethod",
+                          "Compare": "Ne"
+                        }
+                      ]
+                    },
+                    "Action": [
+                      {
+                        "Name": "FadeInScreen",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IFadeInScreen",
+                            "ScreenType": "Black",
+                            "NullMask": 2
+                          }
+                        },
+                        "ActionId": 3000074,
+                        "ActionGuid": "6810ba48eb434801bc82de21225a9d6a",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetEntityPos",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetEntityPos",
+                            "EntityId": 191000004,
+                            "Pos": {
+                              "X": 1245671.625,
+                              "Y": -559721.75,
+                              "Z": 26255.650390625,
+                              "NullMask": 7
+                            }
+                          }
+                        },
+                        "ActionId": 3000076,
+                        "ActionGuid": "e259a22e010740d0ae06cdb6f41ca931",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetPlayerPos",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetPlayerPos",
+                            "TelePortConfig": {
+                              "$type": "IFixedPos",
+                              "TargetPos": {
+                                "X": 1245628.0,
+                                "Y": -559502.0,
+                                "Z": 26198.599609375,
+                                "A": -96.0,
+                                "NullMask": 15
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 3000075,
+                        "ActionGuid": "b004113577054511bd6131ba08dc919d",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "FadeOutScreen",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IFadeOutScreen"
+                          }
+                        },
+                        "ActionId": 3000077,
+                        "ActionGuid": "4627473df216472eb89b0797edf1d347",
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                ],
+                "NullMask": 20
+              },
+              "OccupationConfig": {
+                "Occupations": [
+                  "ClosedSegment"
+                ],
+                "TidDesc": "Quest_191000001_OccupyDesc_191_4"
+              },
+              "DisableSwitchOccupation": true,
+              "DisableFocusMode": true,
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 81,
+                  "Desc": "",
+                  "Children": [
                     {
                       "$type": "IChildQuestBtNode",
                       "Type": "ChildQuest",
-                      "Id": 6,
+                      "Id": 82,
                       "Desc": "",
                       "TidTip": "Quest_191000001_ChildQuestTip_191_6",
                       "ShowTipBeforeEnterActions": true,
@@ -847,7 +1084,7 @@
                     {
                       "$type": "IChildQuestBtNode",
                       "Type": "ChildQuest",
-                      "Id": 56,
+                      "Id": 83,
                       "Desc": "",
                       "TidTip": "Quest_191000001_ChildQuestTip_191_53",
                       "EnterActions": [],
@@ -1114,58 +1351,41 @@
                   ]
                 },
                 {
-                  "$type": "IAlwaysFalseBtNode",
-                  "Type": "AlwaysFalse",
-                  "Id": 68,
-                  "Desc": "",
-                  "Child": {
-                    "$type": "IChildQuestBtNode",
-                    "Type": "ChildQuest",
-                    "Id": 69,
-                    "Desc": "离开范围解除限制",
-                    "HideTip": true,
-                    "TidTip": "Quest_191000001_ChildQuestTip_191_61",
-                    "EnterActions": [],
-                    "FinishActions": [
-                      {
-                        "Name": "SetPlayerOperationRestriction",
-                        "Params": {
-                          "UnionIndex": 1,
-                          "Data1": {
-                            "$type": "IEnableAllPlayerOperation"
-                          }
-                        },
-                        "ActionId": 3000048,
-                        "ActionGuid": "d42b8e6f9c3a41b5a7d0e2f4c6b81359",
-                        "NullMask": 2
-                      }
-                    ],
-                    "TrackTarget": {
-                      "TrackType": {
-                        "$type": "ITrackLocations",
-                        "Locations": []
-                      }
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 89,
+                  "Desc": "离开范围失败回退",
+                  "FailedCondition": {
+                    "RangeLimiting": {
+                      "Point": {
+                        "X": 1242106.0,
+                        "Y": -560080.0,
+                        "Z": 26000.0,
+                        "NullMask": 7
+                      },
+                      "Range": 12000,
+                      "RangeEntities": [
+                        191750153
+                      ],
+                      "NullMask": 16
                     },
-                    "Condition": {
-                      "$type": "ICheckConditionGroupQuestCondition",
-                      "Type": "CheckConditionGroup",
-                      "Condition": {
-                        "Conditions": [
-                          {
-                            "$type": "ICheckInRangeProperlyCondition",
-                            "Type": "CheckInRangeProperly",
-                            "RangeEntities": [
-                              191750153
-                            ]
-                          }
-                        ]
-                      }
-                    },
-                    "NullMask": 1552
-                  }
+                    "FailedTeleport": {
+                      "Position": {
+                        "X": 1245628.0,
+                        "Y": -559502.0,
+                        "Z": 26198.599609375,
+                        "A": -96.0,
+                        "NullMask": 15
+                      },
+                      "ConfirmId": 76
+                    }
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
                 }
               ],
-              "Count": "Any"
+              "Count": "Any",
+              "NullMask": 544
             },
             {
               "$type": "IChildQuestBtNode",
