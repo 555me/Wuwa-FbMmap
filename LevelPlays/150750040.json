@@ -1,0 +1,578 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "150750040.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_8_150750930"
+    ],
+    "Reference": [
+      "e_8_150750940",
+      "e_8_150750930",
+      "e_8_150750932",
+      "e_8_150750931",
+      "e_8_150750938",
+      "e_8_150750939"
+    ],
+    "Id": 150750040,
+    "Key": "空泡02",
+    "Type": "LogicControl",
+    "TidName": "LevelPlay_150750040_LevelPlayName_150_3",
+    "LevelId": 8,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 150750940,
+    "EnterRadius": 26000,
+    "LeaveRadius": 27000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {},
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "唤醒电梯组",
+              "TidTip": "LevelPlay_150750040_ChildQuestTip_150_14",
+              "EnterActions": [],
+              "FinishActions": [],
+              "Condition": {
+                "$type": "IAwakeAndLoadEntityCondition",
+                "Type": "AwakeAndLoadEntity",
+                "EntityIds": [
+                  150750930
+                ],
+                "IsWaitForShow": true,
+                "NullMask": 1
+              },
+              "HideUi": true,
+              "NullMask": 3584
+            },
+            {
+              "$type": "IRepeaterBtNode",
+              "Type": "Repeater",
+              "Id": 4,
+              "Desc": "",
+              "Child": {
+                "$type": "ISequenceBtNode",
+                "Type": "Sequence",
+                "Id": 5,
+                "Desc": "",
+                "Children": [
+                  {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 44,
+                    "Desc": "等待电梯交互并设置电梯组位置状态",
+                    "TidTip": "LevelPlay_150750040_ChildQuestTip_21_1",
+                    "EnterActions": [],
+                    "FinishActions": [
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateLoop",
+                            "Type": "Loop",
+                            "EntityId": 150750931,
+                            "Circulation": "Next"
+                          }
+                        },
+                        "ActionId": 4000018,
+                        "ActionGuid": "d17aaad46d184fdbb05c4908880d63c5",
+                        "NullMask": 2
+                      }
+                    ],
+                    "Condition": {
+                      "$type": "ICheckEntityStateQuestCondition",
+                      "Type": "CheckEntityState",
+                      "Conditions": [
+                        {
+                          "EntityId": 150750932,
+                          "State": "关卡.Common.状态.激活"
+                        }
+                      ]
+                    },
+                    "HideUi": true,
+                    "NullMask": 3584
+                  },
+                  {
+                    "$type": "IActionBtNode",
+                    "Type": "Action",
+                    "Id": 40,
+                    "Desc": "等待空泡特效播放完成后，电梯再开始运动",
+                    "Actions": [
+                      {
+                        "Name": "Wait",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IWait",
+                            "Time": 1.0
+                          }
+                        },
+                        "ActionId": 4000019,
+                        "ActionGuid": "eb586316115c4f4f8e74ee6fd3530d64",
+                        "NullMask": 2
+                      }
+                    ]
+                  },
+                  {
+                    "$type": "IConditionSelectorBtNode",
+                    "Type": "ConditionSelector",
+                    "Id": 8,
+                    "Desc": "根据电梯组状态决定如何运动",
+                    "PendingClientResults": true,
+                    "Slots": [
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 150750931,
+                              "State": "关卡.Common.状态.激活"
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 9,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IActionBtNode",
+                              "Type": "Action",
+                              "Id": 45,
+                              "Desc": "",
+                              "Actions": [
+                                {
+                                  "Name": "ChangeEntityState",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IChangeEntityStateDirectly",
+                                      "EntityId": 150750932,
+                                      "State": "关卡.Common.状态.完成"
+                                    }
+                                  },
+                                  "ActionId": 4000054,
+                                  "ActionGuid": "3770e73369604d7a9bcbc1457a2b44c6",
+                                  "NullMask": 2
+                                }
+                              ]
+                            },
+                            {
+                              "$type": "IParallelSelectBtNode",
+                              "Type": "ParallelSelect",
+                              "Id": 10,
+                              "Desc": "",
+                              "Children": [
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 15,
+                                  "Desc": "电梯1运行",
+                                  "TidTip": "LevelPlay_150750040_ChildQuestTip_150_16",
+                                  "EnterActions": [
+                                    {
+                                      "Name": "ChangeLiftTarget",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeLiftTarget",
+                                          "EntityId": 150750938,
+                                          "Location": 2,
+                                          "NullMask": 1
+                                        }
+                                      },
+                                      "ActionId": 4000020,
+                                      "ActionGuid": "61337943e6a24226be1b88254c2f3268",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "FinishActions": [],
+                                  "Condition": {
+                                    "$type": "ICheckConditionGroupQuestCondition",
+                                    "Type": "CheckConditionGroup",
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareLiftCondition",
+                                          "Type": "CompareLift",
+                                          "EntityId": 150750938,
+                                          "Location": 2,
+                                          "NullMask": 1
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "HideUi": true,
+                                  "NullMask": 3584
+                                },
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 26,
+                                  "Desc": "电梯2运行",
+                                  "TidTip": "LevelPlay_150750040_ChildQuestTip_150_17",
+                                  "EnterActions": [
+                                    {
+                                      "Name": "ChangeLiftTarget",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeLiftTarget",
+                                          "MoveType": {
+                                            "$type": "ILiftMoveTypeCircular",
+                                            "Type": "Circular"
+                                          },
+                                          "EntityId": 150750939,
+                                          "Location": 1,
+                                          "NullMask": 1
+                                        }
+                                      },
+                                      "ActionId": 4000021,
+                                      "ActionGuid": "dd7faee8e66944efa90b3d40deb0cac6",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "FinishActions": [],
+                                  "Condition": {
+                                    "$type": "ICheckConditionGroupQuestCondition",
+                                    "Type": "CheckConditionGroup",
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareLiftCondition",
+                                          "Type": "CompareLift",
+                                          "EntityId": 150750939,
+                                          "Location": 1,
+                                          "NullMask": 1
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "HideUi": true,
+                                  "NullMask": 3584
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 150750931,
+                              "State": "关卡.Common.状态.常态"
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 13,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IActionBtNode",
+                              "Type": "Action",
+                              "Id": 46,
+                              "Desc": "",
+                              "Actions": [
+                                {
+                                  "Name": "ChangeEntityState",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IChangeEntityStateDirectly",
+                                      "EntityId": 150750932,
+                                      "State": "关卡.Common.状态.完成"
+                                    }
+                                  },
+                                  "ActionId": 4000055,
+                                  "ActionGuid": "f2bc1034815846f382ae44b57c98793e",
+                                  "NullMask": 2
+                                }
+                              ]
+                            },
+                            {
+                              "$type": "IParallelSelectBtNode",
+                              "Type": "ParallelSelect",
+                              "Id": 32,
+                              "Desc": "",
+                              "Children": [
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 33,
+                                  "Desc": "电梯1运行",
+                                  "TidTip": "LevelPlay_150750040_ChildQuestTip_150_18",
+                                  "EnterActions": [
+                                    {
+                                      "Name": "ChangeLiftTarget",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeLiftTarget",
+                                          "MoveType": {
+                                            "$type": "ILiftMoveTypeCircular",
+                                            "Type": "Circular"
+                                          },
+                                          "EntityId": 150750938,
+                                          "Location": 1,
+                                          "NullMask": 1
+                                        }
+                                      },
+                                      "ActionId": 4000022,
+                                      "ActionGuid": "87401e9587934141b8dc238844cf59fe",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "FinishActions": [],
+                                  "Condition": {
+                                    "$type": "ICheckConditionGroupQuestCondition",
+                                    "Type": "CheckConditionGroup",
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareLiftCondition",
+                                          "Type": "CompareLift",
+                                          "EntityId": 150750938,
+                                          "Location": 1,
+                                          "NullMask": 1
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "HideUi": true,
+                                  "NullMask": 3584
+                                },
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 34,
+                                  "Desc": "电梯2运行",
+                                  "TidTip": "LevelPlay_150750040_ChildQuestTip_150_19",
+                                  "EnterActions": [
+                                    {
+                                      "Name": "ChangeLiftTarget",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeLiftTarget",
+                                          "EntityId": 150750939,
+                                          "Location": 2,
+                                          "NullMask": 1
+                                        }
+                                      },
+                                      "ActionId": 4000023,
+                                      "ActionGuid": "ef59785327fc405c850e3eed9ad9f110",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "FinishActions": [],
+                                  "Condition": {
+                                    "$type": "ICheckConditionGroupQuestCondition",
+                                    "Type": "CheckConditionGroup",
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareLiftCondition",
+                                          "Type": "CompareLift",
+                                          "EntityId": 150750939,
+                                          "Location": 2,
+                                          "NullMask": 1
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "HideUi": true,
+                                  "NullMask": 3584
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "NullMask": 8192
+                  },
+                  {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 43,
+                    "Desc": "等待所有电梯都到达后，等待空泡特效播放完成、等待NPC离开",
+                    "TidTip": "LevelPlay_150750040_ChildQuestTip_150_20",
+                    "EnterActions": [],
+                    "FinishActions": [
+                      {
+                        "Name": "Wait",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IWait",
+                            "Time": 3.0
+                          }
+                        },
+                        "ActionId": 4000024,
+                        "ActionGuid": "b51fe273bb4d43e28476c5bfa9f7c0ae",
+                        "NullMask": 2
+                      }
+                    ],
+                    "Condition": {
+                      "$type": "ICheckConditionGroupQuestCondition",
+                      "Type": "CheckConditionGroup",
+                      "Condition": {
+                        "Conditions": [
+                          {
+                            "$type": "ICompareEntityStateCondition",
+                            "Type": "CompareEntityState",
+                            "EntityId": 150750938,
+                            "State": "关卡.电梯.停靠"
+                          },
+                          {
+                            "$type": "ICompareEntityStateCondition",
+                            "Type": "CompareEntityState",
+                            "EntityId": 150750939,
+                            "State": "关卡.电梯.停靠"
+                          }
+                        ]
+                      }
+                    },
+                    "HideUi": true,
+                    "NullMask": 3584
+                  },
+                  {
+                    "$type": "IActionBtNode",
+                    "Type": "Action",
+                    "Id": 36,
+                    "Desc": "重置交互状态与变量，设置电梯组停靠状态",
+                    "Actions": [
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IOtherVarRef",
+                              "Type": "Int",
+                              "Source": "Other",
+                              "RefId": 150750931,
+                              "Name": "交互的空泡"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue"
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 4000025,
+                        "ActionGuid": "a59ae88b97b740e4b0e508700dc5a85b",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IOtherVarRef",
+                              "Source": "Other",
+                              "RefId": 150750938,
+                              "Name": "是否存在行人"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue"
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 4000026,
+                        "ActionGuid": "6c1a42d5ec4641deafd7c8e858eef84b",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IOtherVarRef",
+                              "Source": "Other",
+                              "RefId": 150750939,
+                              "Name": "是否存在行人"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue"
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 4000027,
+                        "ActionGuid": "54e58e6da7b74fd9b5541f5a80f2c65d",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 150750932,
+                            "State": "关卡.Common.状态.常态"
+                          }
+                        },
+                        "ActionId": 4000028,
+                        "ActionGuid": "403c9332d1c24b0c91b0f90c798bbe3d",
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1027
+  }
+}

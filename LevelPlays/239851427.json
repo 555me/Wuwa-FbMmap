@@ -1,0 +1,555 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "239851427.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "e_912_270850499",
+      "e_912_270850502",
+      "e_912_270850501",
+      "q_886000002",
+      "f_13850000_2",
+      "f_13850000_54"
+    ],
+    "WeakReference": [
+      "q_886000002"
+    ],
+    "Id": 239851427,
+    "Key": "巨人钟散点交互-多态2",
+    "Type": "LogicControl",
+    "TidName": "LevelPlay_239851427_LevelPlayName_239_1",
+    "LevelId": 912,
+    "InternalDest": "",
+    "LevelPlayEntityId": 270850499,
+    "EnterRadius": 6000,
+    "LeaveRadius": 7000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayCloseActions": [
+      {
+        "Name": "RestorePlayerCameraAdjustment",
+        "Params": {
+          "Data0": {
+            "$type": "IRestorePlayerCameraAdjustment"
+          }
+        },
+        "ActionId": 4000395,
+        "ActionGuid": "1d698984e2cf4439969e978c68989658",
+        "NullMask": 2
+      }
+    ],
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {},
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "初始化",
+              "TidTip": "LevelPlay_239851427_ChildQuestTip_239_3",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 270850502,
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  },
+                  "ActionId": 4000074,
+                  "ActionGuid": "b4aaca30c2044793bc25bd275bee6774",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 270850501,
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  },
+                  "ActionId": 4000075,
+                  "ActionGuid": "f6df60339602487fb5b3f2b15b1830d6",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Type": "Any",
+                  "Conditions": [
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 886000002,
+                      "State": "Finish"
+                    },
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 270850502,
+                      "Compare": "Ne",
+                      "State": "关卡.Common.状态.封锁"
+                    }
+                  ]
+                }
+              },
+              "HideUi": true,
+              "NullMask": 3584
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 6,
+              "Desc": "根据主线前后播放反应",
+              "PendingClientResults": true,
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "IQuestStateEqualCondition",
+                        "Type": "CompareQuestState",
+                        "QuestId": 886000002,
+                        "State": "Finish",
+                        "Compare": "Ne"
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 7,
+                    "Desc": "主线前",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 10,
+                        "Desc": "",
+                        "TidTip": "LevelPlay_239851427_ChildQuestTip_239_4",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "PlayEffect2",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IPlayScreenEffect",
+                                "Type": "ScreenEffect",
+                                "Path": "/Game/Aki/Effect/DataAsset/ScreenDA/SD_Fight/Bigworld/DA_Fx_Screen_SpeedUp.DA_Fx_Screen_SpeedUp",
+                                "DestroyTime": 0.5,
+                                "NullMask": 1
+                              }
+                            },
+                            "ActionId": 4000334,
+                            "ActionGuid": "22be20903abf470e9205f546e47a8643",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "AdjustPlayerCamera",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IAdjustPlayerCamera",
+                                "Option": {
+                                  "$type": "IAdjustFixedCamera",
+                                  "Type": "Fixed",
+                                  "Priority": 100,
+                                  "FadeInTime": 1.5,
+                                  "FadeOutTime": 0.5,
+                                  "Offset": {
+                                    "NullMask": 7
+                                  },
+                                  "Fov": 90.0,
+                                  "CenterPos": {
+                                    "X": -33783.12890625,
+                                    "Y": -7152.06982421875,
+                                    "Z": 8853.4697265625,
+                                    "NullMask": 7
+                                  },
+                                  "CenterRot": {
+                                    "Y": 9.369999885559082,
+                                    "Z": 34.869998931884766,
+                                    "NullMask": 6
+                                  },
+                                  "BlendIn": {
+                                    "Type": "EaseIn",
+                                    "BlendExp": 1.0
+                                  },
+                                  "BlendOut": {
+                                    "Type": "EaseOut",
+                                    "BlendExp": 1.0
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 4000369,
+                            "ActionGuid": "b312136d9dcf4dffb0375682cf76a7de",
+                            "Timeout": 1.5,
+                            "NullMask": 10
+                          },
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 1.0
+                              }
+                            },
+                            "ActionId": 4000377,
+                            "ActionGuid": "5edcbedc723f4e37b5c57ee077145464",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "GiantTriggerResponse",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IGiantTriggerResponse",
+                                "ResponseFunctions": [
+                                  {
+                                    "$type": "IGiantResponsePlayFlow",
+                                    "Type": "PlayFlow",
+                                    "FlowConfig": {
+                                      "FlowListName": "剧情_3.7_巨人响应",
+                                      "FlowId": 2,
+                                      "StateId": 1
+                                    }
+                                  },
+                                  {
+                                    "$type": "IGiantResponsePlayAnimation",
+                                    "GiantAnimationId": 850008
+                                  }
+                                ]
+                              }
+                            },
+                            "ActionId": 4000378,
+                            "ActionGuid": "7c0a7a2c96654c2098e1cc5313905b32",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 3.5
+                              }
+                            },
+                            "ActionId": 4000379,
+                            "ActionGuid": "50dda33b339a4f509e1c4020741662b5",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 270850502,
+                                "State": "关卡.Common.状态.封锁"
+                              }
+                            },
+                            "ActionId": 4000302,
+                            "ActionGuid": "5304cbe22f114f649a0af11cb282bc67",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "RestorePlayerCameraAdjustment",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IRestorePlayerCameraAdjustment"
+                              }
+                            },
+                            "ActionId": 4000380,
+                            "ActionGuid": "a8bcf7cecb9d4c4f900b826ed5913ab5",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackEntities",
+                            "Type": "Entities",
+                            "EntityIds": [
+                              270850502
+                            ]
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICheckEntityStateQuestCondition",
+                          "Type": "CheckEntityState",
+                          "Conditions": [
+                            {
+                              "EntityId": 270850502,
+                              "State": "关卡.Common.状态.解锁"
+                            }
+                          ]
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IQuestFailedBtNode",
+                        "Type": "QuestFailed",
+                        "Id": 11,
+                        "Desc": "",
+                        "AutoFailed": true,
+                        "NullMask": 8
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "IQuestStateEqualCondition",
+                        "Type": "CompareQuestState",
+                        "QuestId": 886000002,
+                        "State": "Finish"
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 9,
+                    "Desc": "主线后",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 2,
+                        "Desc": "",
+                        "TidTip": "LevelPlay_239851427_ChildQuestTip_239_1",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 1.0
+                              }
+                            },
+                            "ActionId": 4000055,
+                            "ActionGuid": "3cdbb491fdb5434ab6777639da637d71",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "GiantTriggerResponse",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IGiantTriggerResponse",
+                                "ResponseFunctions": [
+                                  {
+                                    "$type": "IGiantResponsePlayFlow",
+                                    "Type": "PlayFlow",
+                                    "FlowConfig": {
+                                      "FlowListName": "剧情_3.7_巨人响应",
+                                      "FlowId": 54,
+                                      "StateId": 1
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "ActionId": 4000071,
+                            "ActionGuid": "d8fd6152b2fd4f189806fa2b114ca6c7",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "AdjustPlayerCamera",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IAdjustPlayerCamera",
+                                "Option": {
+                                  "$type": "IAdjustFixedCamera",
+                                  "Type": "Fixed",
+                                  "Priority": 100,
+                                  "FadeInTime": 1.5,
+                                  "FadeOutTime": 0.5,
+                                  "Offset": {
+                                    "NullMask": 7
+                                  },
+                                  "Fov": 90.0,
+                                  "CenterPos": {
+                                    "X": -38699.2109375,
+                                    "Y": -10763.6103515625,
+                                    "Z": 9133.759765625,
+                                    "NullMask": 7
+                                  },
+                                  "CenterRot": {
+                                    "Y": -16.459999084472656,
+                                    "Z": 39.599998474121094,
+                                    "NullMask": 6
+                                  },
+                                  "BlendIn": {
+                                    "Type": "EaseIn",
+                                    "BlendExp": 1.0
+                                  },
+                                  "BlendOut": {
+                                    "Type": "EaseOut",
+                                    "BlendExp": 1.0
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 4000056,
+                            "ActionGuid": "5da6ecbd8e1447ccb321f1b2712512fb",
+                            "Timeout": 1.5,
+                            "NullMask": 10
+                          },
+                          {
+                            "Name": "SetPlayerOperationRestriction",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IDisableModulePlayerOperation",
+                                "Type": "DisableModule",
+                                "MoveOption": {
+                                  "$type": "IDisableMoveOperation",
+                                  "Type": "Disable"
+                                }
+                              }
+                            },
+                            "ActionId": 4000265,
+                            "ActionGuid": "b818f4b1558b41368aba3be36f8ec6fd",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 270850501,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 4000072,
+                            "ActionGuid": "4e8158735aa54331a0bc47f749a72c02",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 4.0
+                              }
+                            },
+                            "ActionId": 4000057,
+                            "ActionGuid": "f6859db45eb24bf7972a7019b005fb14",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "RestorePlayerCameraAdjustment",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IRestorePlayerCameraAdjustment"
+                              }
+                            },
+                            "ActionId": 4000070,
+                            "ActionGuid": "3c56b58682224998a82e48e5368ee2f9",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SetPlayerOperationRestriction",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IEnableAllPlayerOperation"
+                              }
+                            },
+                            "ActionId": 4000295,
+                            "ActionGuid": "6ef3db2a8d0c43909c07cc8e813aa2de",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "GiantTriggerResponse",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IGiantTriggerResponse",
+                                "ResponseFunctions": [
+                                  {
+                                    "$type": "IGiantResponsePlayAnimation",
+                                    "GiantAnimationId": 850012
+                                  }
+                                ]
+                              }
+                            },
+                            "ActionId": 4000305,
+                            "ActionGuid": "9826e0b2651948d69a99bd361d929b15",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackEntities",
+                            "Type": "Entities",
+                            "EntityIds": [
+                              270850502
+                            ]
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICheckEntityStateQuestCondition",
+                          "Type": "CheckEntityState",
+                          "Conditions": [
+                            {
+                              "EntityId": 270850502,
+                              "State": "关卡.Common.状态.解锁"
+                            }
+                          ]
+                        },
+                        "NullMask": 1536
+                      }
+                    ]
+                  }
+                }
+              ],
+              "NullMask": 8192
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 5126
+  }
+}

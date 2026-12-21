@@ -1,0 +1,153 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "158800013.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_8_158800004"
+    ],
+    "Reference": [
+      "e_8_886800025",
+      "e_8_158800004",
+      "q_886000000"
+    ],
+    "WeakReference": [
+      "q_886000000"
+    ],
+    "Type": "Hidden",
+    "Id": 158800013,
+    "DungeonId": 8,
+    "TidName": "Quest_158800013_QuestName_158_2",
+    "Key": "（隐藏UI）椿生态-检测角色任务留场椿消失再刷常驻生态椿",
+    "TidDesc": "Quest_158800013_QuestDesc_158_2",
+    "RegionId": "Region11",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 886000000
+        }
+      ],
+      "NullMask": 2
+    },
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "ShowChun",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "检测角色任务留场椿是否存在",
+              "TidTip": "Quest_158800013_ChildQuestTip_158_2",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckEntitiesExist",
+                      "Type": "CheckEntitesExist",
+                      "EntityIds": [
+                        886800025
+                      ]
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 5,
+              "Desc": "不可能完成地卡住，刷出椿",
+              "TidTip": "Quest_158800013_ChildQuestTip_158_3",
+              "EnterActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        158800004
+                      ]
+                    }
+                  },
+                  "ActionId": 3000004,
+                  "ActionGuid": "4112d62db98f405883638d377d66e06b",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICompareVarConditionInChildQuest",
+                "Type": "CompareVar",
+                "Conditions": [
+                  {
+                    "Var1": {
+                      "$type": "ISelfVarRef",
+                      "Type": "Int",
+                      "Source": "Self",
+                      "Name": "ShowChun"
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue",
+                        "Value": 1566
+                      }
+                    }
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 7
+  }
+}

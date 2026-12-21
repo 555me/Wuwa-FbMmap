@@ -1,0 +1,412 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "30900008.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_100_30900150",
+      "e_100_30900153",
+      "e_100_30900155",
+      "e_100_30900154",
+      "e_100_30900156",
+      "f_31000167_4"
+    ],
+    "Type": "Test",
+    "Id": 30900008,
+    "DungeonId": 100,
+    "TidName": "Quest_30900008_QuestName_30_1",
+    "Key": "拍照任务可选目标",
+    "TidDesc": "Quest_30900008_QuestDesc_30_1",
+    "RegionId": "RegionTest",
+    "ProvideType": {},
+    "AddInteractOption": {
+      "Option": {
+        "Guid": "fe8fcb3914e34f8e8f6b0c03a12435aa",
+        "Type": {
+          "$type": "IInteractFlow",
+          "Flow": {
+            "FlowListName": "剧情_测试_GBL",
+            "FlowId": 4,
+            "StateId": 1
+          }
+        },
+        "TidContent": "Quest_30900008_InteractContent_30_1",
+        "NullMask": 4
+      },
+      "EntityId": 30900150
+    },
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "拍照总控",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "左侧可选",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "右侧可选",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "",
+              "TidTip": "Quest_30900008_ChildQuestTip_30_1",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "CalculateVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ICalculateVar",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "左侧可选"
+                      },
+                      "Op": "Add",
+                      "Var2": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "右侧可选"
+                      },
+                      "Result": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "拍照总控"
+                      }
+                    }
+                  },
+                  "ActionId": 3000007,
+                  "ActionGuid": "f3c05ccbf79a48898c4c45418fa5b303",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": [
+                    {
+                      "X": -100000.0,
+                      "Y": 89000.0,
+                      "NullMask": 7
+                    }
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "ITakePhotoCondition",
+                "Type": "TakePhoto",
+                "PosCondition": {
+                  "RangeEntity": 30900153,
+                  "TidDescription": "Quest_30900008_TakePhotoPosDescription_30_1"
+                },
+                "PhotoTargets": [
+                  {
+                    "EntityId": 30900155,
+                    "TidDescription": "Quest_30900008_TakePhotoTargetsDescription_30_1"
+                  },
+                  {
+                    "EntityId": 30900154,
+                    "TidDescription": "Quest_30900008_TakePhotoTargetsDescription_30_2",
+                    "IsOptionalTarget": true,
+                    "SetVar": {
+                      "VarLeft": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "左侧可选"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 1
+                        }
+                      }
+                    },
+                    "NullMask": 1
+                  },
+                  {
+                    "EntityId": 30900156,
+                    "TidDescription": "Quest_30900008_TakePhotoTargetsDescription_30_3",
+                    "IsOptionalTarget": true,
+                    "SetVar": {
+                      "VarLeft": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "右侧可选"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 2
+                        }
+                      }
+                    },
+                    "NullMask": 1
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 4,
+              "Desc": "",
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "拍照总控"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 5,
+                    "Desc": "可选目标都没完成",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 6,
+                        "Desc": "",
+                        "Actions": [
+                          {
+                            "Name": "Log",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ILog",
+                                "Level": "Info",
+                                "Content": "【拍照可选目标】可选目标都没完成"
+                              }
+                            },
+                            "ActionId": 3000008,
+                            "ActionGuid": "8b3a0a8d97894029a3949587405da42f",
+                            "NullMask": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "拍照总控"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 1
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 7,
+                    "Desc": "左侧可选目标完成",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 8,
+                        "Desc": "",
+                        "Actions": [
+                          {
+                            "Name": "Log",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ILog",
+                                "Level": "Info",
+                                "Content": "【拍照可选目标】左侧可选目标完成"
+                              }
+                            },
+                            "ActionId": 3000009,
+                            "ActionGuid": "f490ed7a59514fbf94d7d1d16ee7b030",
+                            "NullMask": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "拍照总控"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 2
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 9,
+                    "Desc": "右侧可选目标完成",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 10,
+                        "Desc": "",
+                        "Actions": [
+                          {
+                            "Name": "Log",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ILog",
+                                "Level": "Info",
+                                "Content": "【拍照可选目标】右侧可选目标完成"
+                              }
+                            },
+                            "ActionId": 3000010,
+                            "ActionGuid": "4c166b8fd2e94d0889d1590271ab1963",
+                            "NullMask": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "拍照总控"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 3
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 11,
+                    "Desc": "可选目标全部完成",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 12,
+                        "Desc": "",
+                        "Actions": [
+                          {
+                            "Name": "Log",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ILog",
+                                "Level": "Info",
+                                "Content": "【拍照可选目标】可选目标全部完成"
+                              }
+                            },
+                            "ActionId": 3000011,
+                            "ActionGuid": "8cd790d5d2044c5c99595ad4756dbe45",
+                            "NullMask": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 2082
+  }
+}

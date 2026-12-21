@@ -1,0 +1,210 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "200700001.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "e_8_200700001",
+      "e_8_200700002"
+    ],
+    "Id": 200700001,
+    "Key": "计时子玩法",
+    "Type": "Challenge",
+    "TidName": "LevelPlay_200700001_LevelPlayName_200_1",
+    "LevelId": 8,
+    "PackId": 8522,
+    "InternalDest": "",
+    "LevelPlayEntityId": 200700001,
+    "EnterRadius": 120000,
+    "LeaveRadius": 150000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "TimeAll",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          },
+          "Access": "Public"
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Statistics": {
+            "StatisticsConfig": [
+              {
+                "$type": "IQuestStaticTimer",
+                "Type": "Timer",
+                "Var": {
+                  "$type": "ISelfVarRef",
+                  "Type": "Int",
+                  "Source": "Self",
+                  "Name": "TimeAll"
+                }
+              }
+            ]
+          },
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 4,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 2,
+                  "Desc": "",
+                  "TidTip": "LevelPlay_200700001_ChildQuestTip_200_1",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ITimerQuestCondition",
+                    "Type": "Timer",
+                    "Time": 900,
+                    "NullMask": 1
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IRepeaterBtNode",
+                  "Type": "Repeater",
+                  "Id": 5,
+                  "Desc": "循环设变量",
+                  "Child": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 6,
+                    "Desc": "",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 7,
+                        "Desc": "",
+                        "TidTip": "LevelPlay_200700001_ChildQuestTip_200_6",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "SetVar",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetVar",
+                                "VarLeft": {
+                                  "$type": "IOtherVarRef",
+                                  "Type": "Int",
+                                  "Source": "Other",
+                                  "RefId": 200700002,
+                                  "Name": "timemiddle"
+                                },
+                                "VarRight": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "TimeAll"
+                                }
+                              }
+                            },
+                            "ActionId": 4000018,
+                            "ActionGuid": "32880d383ef0489c9d38f016367f07b5",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 1.0
+                              }
+                            },
+                            "ActionId": 4000019,
+                            "ActionGuid": "4a9c476482474fbb9dbed91701804b23",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICheckConditionGroupQuestCondition",
+                          "Type": "CheckConditionGroup",
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue"
+                                  }
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "NullMask": 1536
+                      }
+                    ]
+                  },
+                  "MaxRepeatTimes": 9999,
+                  "NullMask": 4
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 2
+  }
+}

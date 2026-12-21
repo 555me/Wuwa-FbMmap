@@ -1,0 +1,402 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "145750000.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_1512_138750002",
+      "e_1512_140750005",
+      "e_1512_140750004",
+      "e_1512_140750002"
+    ],
+    "Reference": [
+      "e_8_135750018",
+      "e_1512_140750007",
+      "e_1512_138750002",
+      "e_1512_140750005",
+      "e_1512_140750004",
+      "e_1512_140750002",
+      "e_1512_145750000",
+      "e_1512_145750001",
+      "e_1512_135750000",
+      "e_1512_135750001",
+      "e_900_145750005",
+      "f_145000001_13"
+    ],
+    "Id": 145750000,
+    "Key": "约会副本-主线副本",
+    "Type": "Dungeon",
+    "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LevelId": 1512,
+    "InternalDest": "",
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "EscActionsAfterDungeonCompletion": [
+      {
+        "Name": "TeleportDungeon",
+        "Params": {
+          "Data0": {
+            "$type": "ITeleportDungeon",
+            "DungeonId": 8,
+            "LocationEntityId": 135750018,
+            "IsNeedSecondaryConfirmation": true,
+            "NullMask": 3
+          }
+        },
+        "ActionId": 4000010,
+        "ActionGuid": "f304eda8be664375b7fc7902be678197",
+        "NullMask": 2
+      }
+    ],
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "副本主流程是否完成",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "IConditionSelectorBtNode",
+          "Type": "ConditionSelector",
+          "Id": 1,
+          "Desc": "",
+          "Slots": [
+            {
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICompareVarCondition",
+                    "Var1": {
+                      "$type": "IGlobalVarRef",
+                      "Source": "Global",
+                      "Keyword": "是否完成了黑海岸主线约会剧情"
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Value": {
+                        "$type": "BooleanValue",
+                        "Value": true
+                      }
+                    }
+                  }
+                ]
+              },
+              "Node": {
+                "$type": "ISequenceBtNode",
+                "Type": "Sequence",
+                "Id": 5,
+                "Desc": "重复进入",
+                "Children": [
+                  {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 6,
+                    "Desc": "",
+                    "TidTip": "LevelPlay_145750000_ChildQuestTip_140_1",
+                    "EnterActions": [
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IOtherVarRef",
+                              "Source": "Other",
+                              "RefId": 140750007,
+                              "Name": "sit"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue",
+                                "Value": true
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 4000019,
+                        "ActionGuid": "bc498471aa2e40eb92d37789cf1530f0",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "AwakeEntity",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IAwakeEntity",
+                            "EntityIds": [
+                              138750002,
+                              140750005,
+                              140750004,
+                              140750002
+                            ]
+                          }
+                        },
+                        "ActionId": 4000004,
+                        "ActionGuid": "550740f761b441e990647dfa1a69ed5b",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetPlayerOperationRestriction",
+                        "Params": {
+                          "UnionIndex": 1,
+                          "Data1": {
+                            "$type": "IDisableModulePlayerOperation",
+                            "Type": "DisableModule",
+                            "MoveOption": {
+                              "$type": "IEnableMoveOperation"
+                            },
+                            "SkillOption": {
+                              "$type": "IEnableSkillOperation"
+                            },
+                            "CameraOption": {
+                              "$type": "IEnableCameraOperation"
+                            },
+                            "UiOption": {
+                              "$type": "IEnableSectionalUi",
+                              "Type": "EnableSectionalUi",
+                              "ShowQuestTrack": true,
+                              "ShowEsc": true,
+                              "ShowSystem": true,
+                              "ShowScreenEffect": true,
+                              "ShowOther": true,
+                              "NullMask": 4127
+                            },
+                            "SceneInteractionOption": {
+                              "$type": "IEnableSceneInteractionOperation"
+                            }
+                          }
+                        },
+                        "ActionId": 4000007,
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "FinishDungeon",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IFinishDungeon",
+                            "IsSuccess": true
+                          }
+                        },
+                        "ActionId": 4000009,
+                        "ActionGuid": "c096e3b88ea0495d9371a0ef55dbddfa",
+                        "NullMask": 2
+                      }
+                    ],
+                    "FinishActions": [],
+                    "TrackTarget": {
+                      "TrackType": {
+                        "$type": "ITrackLocations",
+                        "Locations": []
+                      }
+                    },
+                    "Condition": {
+                      "$type": "ILeaveDungeonCondition",
+                      "Type": "LeaveDungeon"
+                    },
+                    "HideUi": true,
+                    "NullMask": 3584
+                  },
+                  {
+                    "$type": "IQuestSucceedBtNode",
+                    "Type": "QuestSucceed",
+                    "Id": 7,
+                    "Desc": "",
+                    "FinishActions": [],
+                    "NullMask": 4
+                  }
+                ]
+              }
+            },
+            {
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICompareVarCondition",
+                    "Var1": {
+                      "$type": "IGlobalVarRef",
+                      "Source": "Global",
+                      "Keyword": "是否完成了黑海岸主线约会剧情"
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Value": {
+                        "$type": "BooleanValue"
+                      }
+                    }
+                  }
+                ]
+              },
+              "Node": {
+                "$type": "ISequenceBtNode",
+                "Type": "Sequence",
+                "Id": 4,
+                "Desc": "副本主流程",
+                "Children": [
+                  {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 2,
+                    "Desc": "",
+                    "TidTip": "LevelPlay_145750000_ChildQuestTip_140_2",
+                    "EnterActions": [
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 145750000,
+                            "State": "关卡.Common.状态.激活"
+                          }
+                        },
+                        "ActionId": 4000005,
+                        "ActionGuid": "390b46d5b3fb4a95b6fa19d8d5cadadb",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 145750001,
+                            "State": "关卡.Common.状态.激活"
+                          }
+                        },
+                        "ActionId": 4000014,
+                        "ActionGuid": "a20d0b62337046a79d2ca6a60d99024a",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 135750000,
+                            "State": "关卡.Common.状态.激活"
+                          }
+                        },
+                        "ActionId": 4000006,
+                        "ActionGuid": "e9ec66df5dfc4c1e9970a1426de0a5ed",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 135750001,
+                            "State": "关卡.Common.状态.激活"
+                          }
+                        },
+                        "ActionId": 4000008,
+                        "ActionGuid": "ae58f9c872ee43979937269b37e6bc7d",
+                        "NullMask": 2
+                      }
+                    ],
+                    "FinishActions": [
+                      {
+                        "Name": "FinishDungeon",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IFinishDungeon",
+                            "IsSuccess": true
+                          }
+                        },
+                        "ActionId": 4000001,
+                        "ActionGuid": "c4c894e1ce5a4cbbac8700dbf3cba197",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IGlobalVarRef",
+                              "Source": "Global",
+                              "Keyword": "是否完成了黑海岸主线约会剧情"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue",
+                                "Value": true
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 4000003,
+                        "ActionGuid": "799cbd32d68d43f796cdde1c16738713",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "TeleportDungeon",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ITeleportDungeon",
+                            "DungeonId": 900,
+                            "LocationEntityId": 145750005,
+                            "NullMask": 1
+                          }
+                        },
+                        "ActionId": 4000002,
+                        "ActionGuid": "ee55e45ec91547b19b840670a6ba43f5",
+                        "NullMask": 2
+                      }
+                    ],
+                    "Condition": {
+                      "$type": "IPlayFlowQuestCondition",
+                      "Type": "PlayFlow",
+                      "Flow": {
+                        "FlowListName": "剧情_1_3_黑海岸主线",
+                        "FlowId": 13,
+                        "StateId": 2
+                      }
+                    },
+                    "HideUi": true,
+                    "NullMask": 3584
+                  },
+                  {
+                    "$type": "IQuestSucceedBtNode",
+                    "Type": "QuestSucceed",
+                    "Id": 3,
+                    "Desc": "",
+                    "FinishActions": [],
+                    "NullMask": 4
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 16387
+  }
+}

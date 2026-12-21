@@ -1,0 +1,289 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "177800004.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Name": "TsEntity_特殊_关卡QTE触发器_平台轻功一段开始",
+    "BlueprintType": "branch2.0_Gameplay129_1_3",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {},
+              "Size": {
+                "X": 250.0,
+                "Y": 662.5,
+                "Z": 412.5,
+                "NullMask": 7
+              }
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchPlayer",
+                "MatchRoleOption": [
+                  {
+                    "$type": "IMatchPlayerRole"
+                  }
+                ]
+              }
+            },
+            "OnTriggerEnter": {
+              "Actions": [
+                {
+                  "Name": "Log",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ILog",
+                      "Level": "Info",
+                      "Content": "客户端触发器：进入"
+                    }
+                  },
+                  "ActionId": 1000001,
+                  "ActionGuid": "3bd3c5820b2b4b2c94687846d98688a0",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "OpenQte",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IOpenQteAction",
+                      "Config": {
+                        "$type": "IOpenLevelQte",
+                        "Type": "LevelQte",
+                        "LevelQteEntity": {
+                          "$type": "ISelfEntity",
+                          "Type": "Self"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 1000007,
+                  "ActionGuid": "3115fe172c114605b2945cebf01d43fa",
+                  "NullMask": 2
+                }
+              ]
+            },
+            "OnTriggerExit": {
+              "Actions": [
+                {
+                  "Name": "Log",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ILog",
+                      "Level": "Info",
+                      "Content": "客户端触发器：离开"
+                    }
+                  },
+                  "ActionId": 1000002,
+                  "ActionGuid": "f930f5342d3c4424a020e5c09e6c39a8",
+                  "NullMask": 2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "Key": "LevelQteComponent",
+          "Value": {
+            "$type": "ILevelQteComponent",
+            "QteConfig": {
+              "QteId": 9027008,
+              "SuccessCallback": {
+                "Actions": [
+                  {
+                    "Name": "LeisureInteract",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ILeisureInteract",
+                        "Option": {
+                          "$type": "IQiuyuanQinggongExploration1",
+                          "Type": "QiuyuanQinggongExploration1"
+                        }
+                      }
+                    },
+                    "ActionId": 1,
+                    "NullMask": 2
+                  }
+                ],
+                "SendSelfEvent": "LevelQteSuccess"
+              },
+              "FailureCallback": {
+                "Actions": [
+                  {
+                    "Name": "Log",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ILog",
+                        "Level": "Info",
+                        "Content": "QTE失败"
+                      }
+                    },
+                    "ActionId": 1000004,
+                    "ActionGuid": "5b33e58d885c433eaa3e7b553ff8fa5a",
+                    "NullMask": 2
+                  }
+                ],
+                "SendSelfEvent": "LevelQteFailure"
+              }
+            }
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "LevelQteSuccess"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.完成"
+                      }
+                    },
+                    "ActionId": 1000005,
+                    "NullMask": 2
+                  }
+                ]
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "LevelQteFailure",
+                      "ResetAfterConditionMet": true,
+                      "NullMask": 1
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.失败"
+                      }
+                    },
+                    "ActionId": 1000006,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "SetVar",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ISetVar",
+                        "VarLeft": {
+                          "$type": "IGlobalVarRef",
+                          "Source": "Global",
+                          "Keyword": "仇远副本QTE失败"
+                        },
+                        "VarRight": {
+                          "$type": "IConstVarRef",
+                          "Value": {
+                            "$type": "BooleanValue"
+                          }
+                        }
+                      }
+                    },
+                    "ActionId": 2,
+                    "NullMask": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "失败态",
+            "State": "关卡.Common.状态.常态",
+            "LockConfig": {
+              "NullMask": 1
+            }
+          }
+        }
+      ]
+    },
+    "Id": 177800004,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -353792.59375,
+        "Y": 215145.046875,
+        "Z": 197521.890625,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "IsScaleEnabled": true,
+    "NullMask": 1032
+  }
+}

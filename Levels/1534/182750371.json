@@ -1,0 +1,326 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "182750371.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_1534_182750370",
+      "e_1534_182750369"
+    ],
+    "Name": "冰滑梯入口",
+    "BlueprintType": "branch3.1_670_Gameplay16",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_93100b05c2f7173887d9de1f89eb522dbe517fbe1c2f51ed972ccf479a7b8ce0",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "X": 1000.0,
+                "NullMask": 7
+              },
+              "Size": {
+                "X": 1000.0,
+                "Y": 800.0,
+                "Z": 500.0,
+                "NullMask": 7
+              }
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/3_1/TPrefab_3_1_FrozenSlide1.TPrefab_3_1_FrozenSlide1",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1152559349
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchPlayer",
+                "MatchRoleOption": [
+                  {
+                    "$type": "IMatchPlayerRole"
+                  }
+                ]
+              }
+            },
+            "OnTriggerEnter": {
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICheckVehicleCondition",
+                    "Type": "CheckVehicleCondition",
+                    "Condition": {
+                      "$type": "ICheckIsPlayerUsingVehicle",
+                      "Type": "PlayerInVehicle",
+                      "CheckType": true,
+                      "OnlinePlayerConditionTargetOption": {
+                        "$type": "IOnlinePlayerConditionTargetHost"
+                      }
+                    }
+                  }
+                ]
+              },
+              "Actions": [
+                {
+                  "Name": "VehicleMoveWithPathLine",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleMoveWithPathLine",
+                      "TargetVehicle": {
+                        "$type": "ICurrentVehicle"
+                      },
+                      "SplineEntityId": 182750369,
+                      "ControlType": {
+                        "$type": "IVehicleEnterPathMove",
+                        "ControlParams": {
+                          "ForwardSpeed": 2000.0,
+                          "ForwardAcceleration": 2000.0
+                        },
+                        "Pattern": {
+                          "$type": "IMotorcycleTrack",
+                          "Type": "MotorcycleTrack",
+                          "IsOneWay": true,
+                          "DynamicGravity": true,
+                          "ForwardAngleLimit": 60.0,
+                          "InputCorrectionCurve": "/Game/Aki/Data/Fight/Curves/CV_MotorcycleInputCorrectionCurve.CV_MotorcycleInputCorrectionCurve",
+                          "AccelerationCorrectionCurve": "",
+                          "AutomaticDrive": {
+                            "StandbyTime": 1.0
+                          },
+                          "NullMask": 11
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 1,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ExecClientBattleAction",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "IExecClientBattleAction",
+                      "ClientBattleOption": {
+                        "$type": "ITriggerMotorSkill",
+                        "Type": "TriggerMotorSkill",
+                        "MotorSkillId": 100010103
+                      }
+                    }
+                  },
+                  "ActionId": 2,
+                  "NullMask": 3
+                },
+                {
+                  "Name": "DriveMotorInSpecConfig",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDriveMotorInSpecConfig",
+                      "MotorParamsChangeConfig": {
+                        "$type": "IMotorSpeedUpConfig",
+                        "SpeedUpTagId": "SpeedUp40mPerSecInHalf"
+                      },
+                      "IsEnableNitrogen": true,
+                      "Duration": 5.0,
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 4,
+                  "NullMask": 2
+                }
+              ]
+            },
+            "OnTriggerExit": {
+              "Actions": [
+                {
+                  "Name": "Log",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ILog",
+                      "Level": "Info",
+                      "Content": "客户端触发器：离开"
+                    }
+                  },
+                  "ActionId": 3,
+                  "NullMask": 2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "激活态",
+            "State": "关卡.Common.状态.常态",
+            "LockConfig": {
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Match": {
+              "OnlyPlayer": true,
+              "NullMask": 2
+            },
+            "Condition": {
+              "Conditions": [
+                {
+                  "$type": "ICheckVehicleCondition",
+                  "Type": "CheckVehicleCondition",
+                  "Condition": {
+                    "$type": "ICheckIsPlayerUsingVehicle",
+                    "Type": "PlayerInVehicle",
+                    "CheckType": true,
+                    "OnlinePlayerConditionTargetOption": {
+                      "$type": "IOnlinePlayerConditionTargetHost"
+                    }
+                  }
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Name": "SetPlayerOperationRestriction",
+                "Params": {
+                  "UnionIndex": 1,
+                  "Data1": {
+                    "$type": "IDisableModulePlayerOperation",
+                    "Type": "DisableModule",
+                    "MoveOption": {
+                      "$type": "IDisableMoveOperation",
+                      "Type": "Disable",
+                      "Forward": true
+                    },
+                    "SkillOption": {
+                      "$type": "IDisableSkillOperation",
+                      "Type": "Disable",
+                      "DisableSkillWheel": true,
+                      "NullMask": 3
+                    },
+                    "CameraOption": {
+                      "$type": "IDisableCameraOperation",
+                      "Type": "Disable"
+                    },
+                    "UiOption": {
+                      "$type": "IEnableSectionalUi",
+                      "Type": "EnableSectionalUi",
+                      "ShowMiniMap": true,
+                      "ShowQuestTrack": true,
+                      "ShowEsc": true,
+                      "ShowScreenEffect": true,
+                      "NullMask": 23
+                    },
+                    "SceneInteractionOption": {
+                      "$type": "IDisableSceneInteractionOperation",
+                      "Type": "Disable"
+                    }
+                  }
+                },
+                "ActionId": 5,
+                "NullMask": 2
+              },
+              {
+                "Name": "ChangeEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeEntityStateDirectly",
+                    "EntityId": 182750370,
+                    "State": "关卡.Common.状态.激活"
+                  }
+                },
+                "ActionId": 7,
+                "NullMask": 2
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": []
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Listeners": []
+          }
+        },
+        {
+          "Key": "SceneActorRefComponent",
+          "Value": {
+            "$type": "ISceneActorRefComponent",
+            "Disabled": true,
+            "ActorRefGroups": [],
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 182750371,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -194842.6875,
+        "Y": -991130.75,
+        "Z": 52389.1484375,
+        "NullMask": 7
+      },
+      "Rot": {
+        "X": -3.7300000190734863,
+        "Y": -28.440000534057617,
+        "Z": 43.630001068115234,
+        "NullMask": 7
+      },
+      "Scale": {}
+    },
+    "IsScaleEnabled": true,
+    "NullMask": 1034
+  }
+}

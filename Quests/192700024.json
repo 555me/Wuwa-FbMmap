@@ -1,0 +1,367 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "192700024.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_906_192700028",
+      "e_906_192700029",
+      "e_906_192700048"
+    ],
+    "Reference": [
+      "e_906_192700028",
+      "e_906_192700029",
+      "e_906_192700048",
+      "f_192700002_2",
+      "f_192700002_3"
+    ],
+    "Type": "Daily",
+    "Id": 192700024,
+    "DungeonId": 906,
+    "TidName": "Quest_192700024_QuestName_192_1",
+    "Key": "科学也疯狂1",
+    "TidDesc": "Quest_192700024_QuestDesc_192_1",
+    "RewardId": 50001,
+    "RegionId": "Region26",
+    "DistributeType": "Daily",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "FinishActions": [
+      {
+        "Name": "Prompt",
+        "Params": {
+          "Data0": {
+            "$type": "IPrompt",
+            "GeneralTextId": 310011
+          }
+        },
+        "ActionId": 3000006,
+        "ActionGuid": "118be28055b94a16962ec903d4477df5",
+        "Timeout": 10.0,
+        "NullMask": 10
+      }
+    ],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "",
+              "FixProcessor": {
+                "FixActions": [
+                  {
+                    "Timing": "OnStartAction",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICompareVarCondition",
+                          "Var1": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "3_0_每日任务1是否收到短信"
+                          },
+                          "Var2": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "ThenActions": [
+                      {
+                        "Name": "PhoneSystemInteract",
+                        "Params": {
+                          "UnionIndex": 1,
+                          "Data1": {
+                            "$type": "IPhoneSystemInteract",
+                            "InteractType": {
+                              "$type": "ISendPhoneMessage",
+                              "PhoneRecordActionConfig": {
+                                "PhoneMessageId": 30024,
+                                "NullMask": 1
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 3000026,
+                        "ActionGuid": "800cfb2e37c648a4bdc4596c763b2ea6",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "IGlobalVarRef",
+                              "Source": "Global",
+                              "Keyword": "3_0_每日任务1是否收到短信"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue",
+                                "Value": true
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 3000035,
+                        "ActionGuid": "7cb85d98719949649545a8195831691e",
+                        "NullMask": 2
+                      }
+                    ]
+                  },
+                  {
+                    "Timing": "OnProgress",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICompareVarCondition",
+                          "Var1": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "3_0_每日任务1是否读完短信"
+                          },
+                          "Var2": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "ThenActions": [
+                      {
+                        "Name": "FinishCondition",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IFinishCondition"
+                          }
+                        },
+                        "ActionId": 3000044,
+                        "ActionGuid": "fea114506f9a47cf9696eb7d82c3d849",
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              "TidTip": "Quest_192700024_ChildQuestTip_192_3",
+              "EnterActions": [
+                {
+                  "Name": "PhoneSystemInteract",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPhoneSystemInteract",
+                      "InteractType": {
+                        "$type": "ISendPhoneMessage",
+                        "PhoneRecordActionConfig": {
+                          "PhoneMessageId": 30024,
+                          "NullMask": 1
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 3000001,
+                  "Disabled": true,
+                  "ActionGuid": "70be016f224c4be4a9d41497a5e1e36d",
+                  "NullMask": 6
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "PlayFlow",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "IPlayFlow",
+                      "FlowListName": "剧情_每日_科学也疯狂",
+                      "FlowId": 2,
+                      "StateId": 1
+                    }
+                  },
+                  "ActionId": 3000004,
+                  "ActionGuid": "833f0027a57f4f09887397473a130a50",
+                  "NullMask": 3
+                },
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        192700028,
+                        192700029,
+                        192700048
+                      ]
+                    }
+                  },
+                  "ActionId": 3000005,
+                  "ActionGuid": "06d09e8780244faf9018074e88a7c6e5",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "IGlobalVarRef",
+                        "Source": "Global",
+                        "Keyword": "3_0_每日任务1是否读完短信"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Value": {
+                          "$type": "BooleanValue",
+                          "Value": true
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 3000041,
+                  "ActionGuid": "c8669299783f481eb7ed0ee67c4153ed",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "IReadPhoneMessageQuestCondition",
+                "Type": "ReadPhoneMessage",
+                "PhoneMessageId": 30024,
+                "ProgressType": {},
+                "NullMask": 1
+              },
+              "TrackCustomBoard": {
+                "TrackPhoneMessageBoard": {
+                  "PhoneMessageId": 30024,
+                  "NullMask": 1
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "",
+              "RewardId": 50001,
+              "TidTip": "Quest_192700024_ChildQuestTip_192_1",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "FadeInScreen",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFadeInScreen",
+                      "Ease": {
+                        "Type": "InOutCubic",
+                        "Duration": 1.0
+                      },
+                      "ScreenType": "Black",
+                      "NullMask": 2
+                    }
+                  },
+                  "ActionId": 3000031,
+                  "ActionGuid": "971bcc8ee8814943adbc05d603a1a190",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "DestroyEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IDestroyEntity",
+                      "EntityIds": [
+                        192700028,
+                        192700029,
+                        192700048
+                      ]
+                    }
+                  },
+                  "ActionId": 3000042,
+                  "ActionGuid": "87ff8f8865284e859a9d374ad3972870",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "FadeOutScreen",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFadeOutScreen",
+                      "Ease": {
+                        "Type": "InOutCubic",
+                        "Duration": 1.0
+                      }
+                    }
+                  },
+                  "ActionId": 3000032,
+                  "ActionGuid": "be5d435f197644249491b41953c57de9",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackEntities",
+                  "Type": "Entities",
+                  "EntityIds": [
+                    192700029
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "IDoInteractQuestCondition",
+                "AddOptions": [
+                  {
+                    "Option": {
+                      "Guid": "13be810435de4061b6251ad38410317b",
+                      "Type": {
+                        "$type": "IInteractFlow",
+                        "Flow": {
+                          "FlowListName": "剧情_每日_科学也疯狂",
+                          "FlowId": 3,
+                          "StateId": 1
+                        }
+                      },
+                      "OptionLockTypeList": [
+                        "OnMotor"
+                      ],
+                      "NullMask": 20
+                    },
+                    "EntityId": 192700029
+                  }
+                ]
+              },
+              "NullMask": 1540
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 131299
+  }
+}

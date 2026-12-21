@@ -1,0 +1,272 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "688751307.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_8_688751372",
+      "e_8_688751309"
+    ],
+    "Name": "TsEntity_机关宅邸_拖动玩法控制6",
+    "BlueprintType": "branch3.5_41_Gameplay_3_5/JiGuanZhaiDi2",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_fbde516a099d4edcdc182a0fead1dcf23ae646b79b853233929817bb28354ebe",
+            "Category": {
+              "MainType": "MatchGear",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer6",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "激活态",
+            "State": "关卡.Common.状态.常态",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.激活",
+                "DelayChangeState": {
+                  "Time": 0.10000000149011612,
+                  "NewState": "关卡.Common.状态.常态"
+                },
+                "PendingConditionAvailable": true,
+                "NullMask": 2
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Disabled": true,
+            "Range": 200.0,
+            "Options": [],
+            "NotInterruptPlotModeLevelD": true,
+            "NullMask": 4097
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "DragActorPlayComponent",
+          "Value": {
+            "$type": "IDragActorPlayComponent",
+            "Configs": [
+              {
+                "DraggableActor": {
+                  "PathName": "/Game/Aki/Map/Level/WP/3_5_JGZD/WP_3_5_JGZD.WP_3_5_JGZD:PersistentLevel.BP_DragActorWithBox_C_UAID_BCFCE7CC53CBE2DD02_1682639728"
+                },
+                "DragAkEvent": "/Game/Aki/WwiseAudio/Events/play_sfx_gp_ls_drag_shift5_drag_stone_loop.play_sfx_gp_ls_drag_shift5_drag_stone_loop",
+                "EffectSplineEntityId": 688751372,
+                "SplineEntityId": 688751309,
+                "Sequence": "/Game/Aki/Sequence/Level/3_5/JGZD_WDK/UP_05_DragRoom/LS_Drag_Shift5.LS_Drag_Shift5",
+                "MaxPlaySpeed": 15.0,
+                "KeyPoints": [
+                  {
+                    "Position": {
+                      "X": -644919.1875,
+                      "Y": -10439.5,
+                      "Z": -372416.5625,
+                      "NullMask": 7
+                    },
+                    "Radius": 5.0,
+                    "IsSnapping": true,
+                    "ReleaseSendSelfEvent": "EventKeyA",
+                    "ReleaseClientActions": [
+                      {
+                        "Name": "ChangeSelfEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeSelfEntityState",
+                            "EntityState": "关卡.Common.状态.激活"
+                          }
+                        },
+                        "ActionId": 1,
+                        "NullMask": 2
+                      }
+                    ],
+                    "NullMask": 5
+                  }
+                ],
+                "IgnoreRotation": true,
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "到位actor数量"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      }
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  ]
+                },
+                "DragHintType": "Vertical",
+                "NullMask": 57
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "EventKeyA",
+                      "ResetAfterConditionMet": true,
+                      "NullMask": 1
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "CalculateVar",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ICalculateVar",
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "到位actor数量"
+                        },
+                        "Op": "Add",
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 1
+                          }
+                        },
+                        "Result": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "到位actor数量"
+                        }
+                      }
+                    },
+                    "ActionId": 3,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.激活"
+                      }
+                    },
+                    "ActionId": 4,
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              }
+            ]
+          }
+        },
+        {
+          "Key": "SceneActorRefComponent",
+          "Value": {
+            "$type": "ISceneActorRefComponent",
+            "ActorRefGroups": [
+              {
+                "EntityState": "关卡.Common.状态.常态",
+                "Actions": []
+              }
+            ]
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Vars": [
+              {
+                "Name": "到位actor数量",
+                "Type": "Int",
+                "Value": {
+                  "$type": "IntValue"
+                },
+                "Access": "Public"
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Listeners": []
+          }
+        }
+      ]
+    },
+    "Id": 688751307,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -645033.25,
+        "Y": -10228.5703125,
+        "Z": -372468.34375,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "IsScaleEnabled": true,
+    "AreaId": 44052,
+    "NullMask": 3082
+  }
+}

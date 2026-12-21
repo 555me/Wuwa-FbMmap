@@ -1,0 +1,323 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "267700000.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "e_2526_267700008"
+    ],
+    "Id": 267700000,
+    "Key": "梦境列车后日谈",
+    "Type": "Quest",
+    "TidName": "LevelPlay_267700000_LevelPlayName_267_2",
+    "LevelId": 2526,
+    "InternalDest": "",
+    "LevelPlayEntityId": 267700008,
+    "EnterRadius": 14000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "ICompletedRefresh",
+      "Type": "Completed"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "进入时初始化氛围，离开后完成刷新",
+          "DisableOnline": true,
+          "SaveConfig": {
+            "DisableRollbackWhileReconnect": true,
+            "NullMask": 4
+          },
+          "Children": [
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 11,
+              "Desc": "读取本次进入时的昼夜状态",
+              "PendingClientResults": true,
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareTimePeriod",
+                        "Type": "CompareTimePeriod"
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 12,
+                    "Desc": "白天进入，初始化日景一次",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 13,
+                        "Desc": "切换列车白天场景",
+                        "HideTip": true,
+                        "TidTip": "LevelPlay_267700000_ChildQuestTip_267_5",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "FadeInScreen",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFadeInScreen",
+                                "Ease": {
+                                  "Type": "InOutCubic",
+                                  "Duration": 1.0
+                                },
+                                "ScreenType": "Black",
+                                "NullMask": 2
+                              }
+                            },
+                            "ActionId": 4000001,
+                            "ActionGuid": "3b5764165fca4fd39d995c1b9eb216b1",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SwitchSubLevels",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISwitchSubLevelsDirectly",
+                                "LoadLevels": [
+                                  "/Game/Aki/Map/Level/Main/3_8_MengJingLieChe/Art/Instance_Level_1_1_LieChe_Light_Day",
+                                  "/Game/Aki/Map/Level/WorldInstance/3_8_MengJingLieChe/Audio/Instance_WorldInstance_MengJingLieChe_Day_Audio"
+                                ],
+                                "UnloadLevels": [
+                                  "/Game/Aki/Map/Level/Main/3_8_MengJingLieChe/Art/Instance_Level_1_1_LieChe_Light_Night",
+                                  "/Game/Aki/Map/Level/WorldInstance/3_8_MengJingLieChe/Audio/Instance_WorldInstance_MengJingLieChe_Night_Audio"
+                                ]
+                              }
+                            },
+                            "ActionId": 4000002,
+                            "ActionGuid": "f37b11c87ee646719df327fc6c79f580",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "FadeOutScreen",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFadeOutScreen",
+                                "Ease": {
+                                  "Type": "InOutCubic",
+                                  "Duration": 1.0
+                                }
+                              }
+                            },
+                            "ActionId": 4000003,
+                            "ActionGuid": "e5eb6d368d594f5896df4359f480a527",
+                            "NullMask": 2
+                          }
+                        ],
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "HideUi": true,
+                        "NullMask": 3600
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareTimePeriod",
+                        "Type": "CompareTimePeriod",
+                        "TimePeriod": "Night"
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 14,
+                    "Desc": "黑夜进入，初始化夜景一次",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 15,
+                        "Desc": "切换列车晚上场景",
+                        "HideTip": true,
+                        "TidTip": "LevelPlay_267700000_ChildQuestTip_267_6",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "FadeInScreen",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFadeInScreen",
+                                "Ease": {
+                                  "Type": "InOutCubic",
+                                  "Duration": 1.0
+                                },
+                                "ScreenType": "Black",
+                                "NullMask": 2
+                              }
+                            },
+                            "ActionId": 4000004,
+                            "ActionGuid": "9ad879c4172a440b92f2090eaa745d31",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SwitchSubLevels",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISwitchSubLevelsDirectly",
+                                "LoadLevels": [
+                                  "/Game/Aki/Map/Level/Main/3_8_MengJingLieChe/Art/Instance_Level_1_1_LieChe_Light_Night",
+                                  "/Game/Aki/Map/Level/WorldInstance/3_8_MengJingLieChe/Audio/Instance_WorldInstance_MengJingLieChe_Night_Audio"
+                                ],
+                                "UnloadLevels": [
+                                  "/Game/Aki/Map/Level/Main/3_8_MengJingLieChe/Art/Instance_Level_1_1_LieChe_Light_Day",
+                                  "/Game/Aki/Map/Level/WorldInstance/3_8_MengJingLieChe/Audio/Instance_WorldInstance_MengJingLieChe_Day_Audio"
+                                ]
+                              }
+                            },
+                            "ActionId": 4000005,
+                            "ActionGuid": "2c55d7c8c99d43a5be7f82f3c21c9bcb",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "FadeOutScreen",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFadeOutScreen",
+                                "Ease": {
+                                  "Type": "InOutCubic",
+                                  "Duration": 1.0
+                                }
+                              }
+                            },
+                            "ActionId": 4000006,
+                            "ActionGuid": "f015a775ff0f4ecfb317af3d0205b3d2",
+                            "NullMask": 2
+                          }
+                        ],
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "HideUi": true,
+                        "NullMask": 3600
+                      }
+                    ]
+                  }
+                }
+              ],
+              "NullMask": 8192
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 26,
+              "Desc": "保持本次氛围，离开当前副本后清理",
+              "HideTip": true,
+              "TidTip": "LevelPlay_267700000_ChildQuestTip_267_29",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "SwitchSubLevels",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISwitchSubLevelsDirectly",
+                      "LoadLevels": [],
+                      "UnloadLevels": [
+                        "/Game/Aki/Map/Level/Main/3_8_MengJingLieChe/Art/Instance_Level_1_1_LieChe_Light_Day",
+                        "/Game/Aki/Map/Level/Main/3_8_MengJingLieChe/Art/Instance_Level_1_1_LieChe_Light_Night",
+                        "/Game/Aki/Map/Level/WorldInstance/3_8_MengJingLieChe/Audio/Instance_WorldInstance_MengJingLieChe_Day_Audio",
+                        "/Game/Aki/Map/Level/WorldInstance/3_8_MengJingLieChe/Audio/Instance_WorldInstance_MengJingLieChe_Night_Audio"
+                      ]
+                    }
+                  },
+                  "ActionId": 4000019,
+                  "ActionGuid": "72d2ccbdcd264cdb9cc0f924c08c79bc",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ILeaveDungeonCondition",
+                "Type": "LeaveDungeon"
+              },
+              "HideUi": true,
+              "NullMask": 3600
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "离开副本后完成，触发玩法刷新供下次进入",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ],
+          "NullMask": 8
+        }
+      }
+    },
+    "NullMask": 1026
+  }
+}

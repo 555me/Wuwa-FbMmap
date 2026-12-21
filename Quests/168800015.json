@@ -1,0 +1,147 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "168800015.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "q_168800010",
+      "q_165800024"
+    ],
+    "WeakReference": [
+      "q_168800010",
+      "q_165800024"
+    ],
+    "Type": "Hidden",
+    "Id": 168800015,
+    "DungeonId": 906,
+    "TidName": "Quest_168800015_QuestName_168_1",
+    "Key": "发放角色试用",
+    "TidDesc": "Quest_168800015_QuestDesc_168_1",
+    "RegionId": "Region26",
+    "TagId": 10,
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 168800010
+        }
+      ],
+      "NullMask": 2
+    },
+    "FocusModeSetting": {
+      "IsFocusModeWhiteList": true,
+      "NullMask": 8
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 2,
+              "Desc": "发放光漂试用角色",
+              "Actions": [
+                {
+                  "Name": "AddTrialCharacter",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAddTrialCharacter",
+                      "CharacterId": 5001001,
+                      "CharacterGroup": [],
+                      "CharacterGroupNew": [
+                        {
+                          "CharacterId": 1715011005
+                        }
+                      ],
+                      "AutoChange": true,
+                      "CreateTempTeam": true,
+                      "ActiveRange": {
+                        "CheckPoint": {
+                          "X": -50010.0,
+                          "Y": -557950.0,
+                          "Z": 43230.0,
+                          "NullMask": 7
+                        },
+                        "CheckEnterRange": 1500,
+                        "CheckLeaveRange": 1700
+                      },
+                      "NullMask": 14
+                    }
+                  },
+                  "ActionId": 3000008,
+                  "ActionGuid": "cecd80d5b9ae45b7a15b1e284c4a7ec8",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "检测演出完成后移除试用角色",
+              "HideTip": true,
+              "TidTip": "Quest_168800015_ChildQuestTip_168_2",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "RemoveTrialCharacter",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IRemoveTrialCharacter",
+                      "CharacterId": 5001001,
+                      "CharacterGroup": [
+                        1715011005
+                      ],
+                      "IsRemoveTips": true,
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 3000009,
+                  "ActionGuid": "91471c891e7c40ada10ca0001fe4c976",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckChildQuestFinished",
+                      "Type": "CheckChildQuestFinished",
+                      "QuestId": 165800024,
+                      "ChildQuestId": 6,
+                      "NullMask": 1
+                    }
+                  ]
+                }
+              },
+              "HideUi": true,
+              "NullMask": 3600
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 518
+  }
+}

@@ -1,0 +1,456 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "30000002.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_100_30000055"
+    ],
+    "Reference": [
+      "e_100_30000053",
+      "e_100_30000055",
+      "f_31000163_6"
+    ],
+    "Type": "Test",
+    "Id": 30000002,
+    "DungeonId": 100,
+    "TidName": "Quest_30000002_QuestName_0_2",
+    "Key": "任务跨副本测试用例2",
+    "TidDesc": "Quest_30000002_QuestDesc_0_2",
+    "RegionId": "RegionTest",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "AddInteractOption": {
+      "Option": {
+        "Guid": "ac3a1fa18f304ac8a27a1538c3147d49",
+        "Type": {
+          "$type": "IInteractFlow",
+          "Flow": {
+            "FlowListName": "剧情_任务跨副本测试",
+            "FlowId": 6,
+            "StateId": 2
+          }
+        },
+        "TidContent": "Quest_30000002_InteractContent_0_7",
+        "DoIntactType": "Option",
+        "NullMask": 4
+      },
+      "EntityId": 30000053
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 24,
+              "Desc": "",
+              "SaveConfig": {},
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 21,
+                  "Desc": "进入副本",
+                  "TidTip": "Quest_30000002_ChildQuestTip_0_7",
+                  "EnterActions": [
+                    {
+                      "Name": "AddFlowInteractOption",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAddFlowInteractOption",
+                          "Option": {
+                            "Guid": "5c604a77fb4d4b26890c930f31b4f07b",
+                            "Type": {
+                              "$type": "IInteractActions",
+                              "Type": "Actions",
+                              "Actions": [
+                                {
+                                  "Name": "TeleportDungeon",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ITeleportDungeon",
+                                      "DungeonId": 80
+                                    }
+                                  },
+                                  "ActionId": 3000024,
+                                  "ActionGuid": "f47ca0b4a04f445983058c20ef7e145c",
+                                  "NullMask": 2
+                                }
+                              ]
+                            },
+                            "TidContent": "Quest_30000002_InteractContent_0_8",
+                            "DoIntactType": "Option",
+                            "NullMask": 4
+                          },
+                          "EntityId": 30000053
+                        }
+                      },
+                      "ActionId": 3000023,
+                      "ActionGuid": "28571416dcc145838af5f81d047c70d9",
+                      "NullMask": 2
+                    }
+                  ],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": [
+                        {
+                          "X": -92590.0,
+                          "Y": -15530.0,
+                          "Z": 20.0,
+                          "NullMask": 7
+                        }
+                      ]
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IReachAreaQuestCondition",
+                    "Type": "ReachArea",
+                    "Pos": {
+                      "X": -92590.0,
+                      "Y": -15530.0,
+                      "Z": 20.0,
+                      "NullMask": 7
+                    },
+                    "Range": 800
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 22,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 20,
+                      "Desc": "完成副本80",
+                      "TidTip": "Quest_30000002_ChildQuestTip_0_8",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "AwakeEntity",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IAwakeEntity",
+                              "EntityIds": [
+                                30000055
+                              ]
+                            }
+                          },
+                          "ActionId": 3000025,
+                          "ActionGuid": "1fc37b63d2354f15b79619e565a9f460",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "Log",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ILog",
+                              "Level": "Info",
+                              "Content": "在副本内唤醒大世界实体"
+                            }
+                          },
+                          "ActionId": 3000026,
+                          "ActionGuid": "a7ac786609564c2b9f1609a7ab19f234",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IFinishDungeonQuestCondition",
+                        "Type": "FinishDungeon",
+                        "Condition": {
+                          "$type": "IDungeonIdCondition",
+                          "Type": "DungeonId",
+                          "Count": 1,
+                          "IsExitDungeon": true,
+                          "DungeonId": 80,
+                          "NullMask": 1
+                        }
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IQuestFailedBtNode",
+                      "Type": "QuestFailed",
+                      "Id": 23,
+                      "Desc": "副本80失败且退出时失败",
+                      "FailedCondition": {
+                        "IsTransferFailure": true,
+                        "CheckDungeonFailure": [
+                          80
+                        ],
+                        "NullMask": 71
+                      }
+                    }
+                  ],
+                  "Count": "Any"
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 9,
+                  "Desc": "初始地图交付任务",
+                  "TidTip": "Quest_30000002_ChildQuestTip_0_9",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackEntities",
+                      "Type": "Entities",
+                      "EntityIds": [
+                        30000053
+                      ]
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IDoInteractQuestCondition",
+                    "AddOptions": [
+                      {
+                        "Option": {
+                          "Guid": "f3a75012c61b4a9181008fdde2be1076",
+                          "Type": {
+                            "$type": "IInteractFlow",
+                            "Flow": {
+                              "FlowListName": "剧情_任务跨副本测试",
+                              "FlowId": 6,
+                              "StateId": 3
+                            }
+                          },
+                          "TidContent": "Quest_30000002_InteractContent_0_9",
+                          "DoIntactType": "Option",
+                          "NullMask": 4
+                        },
+                        "EntityId": 30000053
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 13,
+                  "Desc": "开启测试完成副本",
+                  "TidTip": "Quest_30000002_ChildQuestTip_0_10",
+                  "EnterActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "AddFlowInteractOption",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAddFlowInteractOption",
+                          "Option": {
+                            "Guid": "4e05d665d9b14d7184f2ca3e9d328cea",
+                            "Type": {
+                              "$type": "IInteractActions",
+                              "Type": "Actions",
+                              "Actions": [
+                                {
+                                  "Name": "TeleportDungeon",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ITeleportDungeon",
+                                      "DungeonId": 79
+                                    }
+                                  },
+                                  "ActionId": 3000030,
+                                  "ActionGuid": "6dc0881222bf42c79c77913aa5561b11",
+                                  "NullMask": 2
+                                }
+                              ]
+                            },
+                            "TidContent": "Quest_30000002_InteractContent_0_11",
+                            "DoIntactType": "Option",
+                            "NullMask": 4
+                          },
+                          "EntityId": 30000053
+                        }
+                      },
+                      "ActionId": 3000029,
+                      "ActionGuid": "fa8be7800c8646288b123731586b94e4",
+                      "NullMask": 2
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackEntities",
+                      "Type": "Entities",
+                      "EntityIds": [
+                        30000053
+                      ]
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IDoInteractQuestCondition",
+                    "AddOptions": [
+                      {
+                        "Option": {
+                          "Guid": "dc4a34c560d7456e95c01f9f2b1ac62a",
+                          "Type": {
+                            "$type": "IInteractFlow",
+                            "Flow": {
+                              "FlowListName": "剧情_任务跨副本测试",
+                              "FlowId": 6,
+                              "StateId": 5
+                            }
+                          },
+                          "TidContent": "Quest_30000002_InteractContent_0_10",
+                          "NullMask": 4
+                        },
+                        "EntityId": 30000053
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 19,
+                  "Desc": "完成副本79",
+                  "TidTip": "Quest_30000002_ChildQuestTip_0_11",
+                  "EnterActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "DestroyEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IDestroyEntity",
+                          "EntityIds": [
+                            30000055
+                          ]
+                        }
+                      },
+                      "ActionId": 3000031,
+                      "ActionGuid": "1b6bbf795e564eba8ceba7e2f8805d66",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "Log",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ILog",
+                          "Level": "Info",
+                          "Content": "在副本内删除大世界实体"
+                        }
+                      },
+                      "ActionId": 3000032,
+                      "ActionGuid": "2dfe1d6094444e90aff917a45ddef261",
+                      "NullMask": 2
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IFinishDungeonQuestCondition",
+                    "Type": "FinishDungeon",
+                    "Condition": {
+                      "$type": "IDungeonIdCondition",
+                      "Type": "DungeonId",
+                      "Count": 1,
+                      "DungeonId": 79
+                    }
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 17,
+                  "Desc": "初始地图交付任务",
+                  "TidTip": "Quest_30000002_ChildQuestTip_0_12",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackEntities",
+                      "Type": "Entities",
+                      "EntityIds": [
+                        30000053
+                      ]
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IDoInteractQuestCondition",
+                    "AddOptions": [
+                      {
+                        "Option": {
+                          "Guid": "603b429fefae4e62a285d99fbc1cbfff",
+                          "Type": {
+                            "$type": "IInteractFlow",
+                            "Flow": {
+                              "FlowListName": "剧情_任务跨副本测试",
+                              "FlowId": 6,
+                              "StateId": 6
+                            }
+                          },
+                          "TidContent": "Quest_30000002_InteractContent_0_12",
+                          "DoIntactType": "Option",
+                          "NullMask": 4
+                        },
+                        "EntityId": 30000053
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IQuestSucceedBtNode",
+                  "Type": "QuestSucceed",
+                  "Id": 3,
+                  "Desc": "",
+                  "FinishActions": [
+                    {
+                      "Name": "CommonTip",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ICommonTip",
+                          "TipOption": {
+                            "$type": "ICommonTipChallengeCondition",
+                            "TidMainText": "Quest_30000002_ChallengeConditionMainText_0_2",
+                            "TidSubText": "Quest_30000002_ChallengeConditionSubText_0_2"
+                          }
+                        }
+                      },
+                      "ActionId": 3000033,
+                      "ActionGuid": "3be390c44f0840048e31bdd3708b382f",
+                      "NullMask": 2
+                    }
+                  ],
+                  "NullMask": 4
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 163
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "38750017.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Type": "Test",
+    "Id": 38750017,
+    "DungeonId": 100,
+    "TidName": "Quest_38750017_QuestName_38_1",
+    "Key": "播放玩家蒙太奇_10_异步生命周期",
+    "TidDesc": "Quest_38750017_QuestDesc_38_1",
+    "IsAutoTrack": true,
+    "RegionId": "RegionTest",
+    "DistributeType": "Passive",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "播放玩家蒙太奇测试",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "准备完成后开始，观察后继续",
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 3,
+              "Desc": "G-2/G-3/G-4/G-5 异步三段无限播放",
+              "Actions": [
+                {
+                  "Name": "PlayPlayerRoleMontage",
+                  "Async": true,
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPlayPlayerRoleMontage",
+                      "Config": {
+                        "$type": "IPlayerRoleMontagePlay",
+                        "MontageId": 96,
+                        "LoopDuration": -1.0,
+                        "NullMask": 40
+                      }
+                    }
+                  },
+                  "ActionId": 3000044,
+                  "NullMask": 3
+                },
+                {
+                  "Name": "SetPlayerPos",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetPlayerPos",
+                      "TelePortConfig": {
+                        "$type": "IFixedPos",
+                        "TargetPos": {
+                          "X": -14168.01953125,
+                          "Y": -14016.349609375,
+                          "Z": 130.08999633789062,
+                          "NullMask": 7
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 3000090,
+                  "ActionGuid": "c783622c122f414f8781c64064e11968",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 5,
+              "Desc": "停止并等待混出，检查操作恢复",
+              "Actions": [
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 5.0
+                    }
+                  },
+                  "ActionId": 3000091,
+                  "ActionGuid": "adb60b72a2314b179d101ba9570f8522",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "PlayPlayerRoleMontage",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPlayPlayerRoleMontage",
+                      "Config": {
+                        "$type": "IPlayerRoleMontageStop",
+                        "Type": "Stop"
+                      }
+                    }
+                  },
+                  "ActionId": 3000045,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 2.0,
+                      "NullMask": 2
+                    }
+                  },
+                  "ActionId": 3000046,
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 6,
+              "Desc": "测试结束",
+              "FinishActions": [
+                {
+                  "Name": "PlayPlayerRoleMontage",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPlayPlayerRoleMontage",
+                      "Config": {
+                        "$type": "IPlayerRoleMontageStop",
+                        "Type": "Stop"
+                      }
+                    }
+                  },
+                  "ActionId": 3000047,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 2.0,
+                      "NullMask": 2
+                    }
+                  },
+                  "ActionId": 3000048,
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32
+  }
+}

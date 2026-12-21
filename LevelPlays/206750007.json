@@ -1,0 +1,555 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "206750007.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Id": 206750007,
+    "Key": "3.1箭箭剑-正式关卡-困难2",
+    "Type": "Dungeon",
+    "BindSystems": [
+      "MotorFight"
+    ],
+    "TidName": "LevelPlay_206750007_LevelPlayName_206_1",
+    "LevelId": 400001,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "摩托战斗关卡进度",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "场景子关卡",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "打开藏品三选一界面计数",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "刷出精英怪计数",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "刷出boss计数",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "启用玩法系统",
+          "EnableSystem": {
+            "$type": "IMotorFightSystemConfig",
+            "Type": "MotorFight",
+            "Vars": [
+              {},
+              {
+                "VarType": "SubLevel"
+              },
+              {
+                "VarType": "OpenCollectionSelectViewCount"
+              },
+              {
+                "VarType": "SpawnEliteCount"
+              },
+              {
+                "VarType": "SpawnBossCount"
+              }
+            ]
+          },
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "loading后进黑幕初始化",
+              "TidTip": "LevelPlay_206750007_ChildQuestTip_206_2",
+              "EnterActions": [
+                {
+                  "Name": "FadeInScreen",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFadeInScreen",
+                      "Ease": {
+                        "Type": "InOutCubic"
+                      },
+                      "ScreenType": "Black",
+                      "NullMask": 2
+                    }
+                  },
+                  "ActionId": 4000211,
+                  "ActionGuid": "21a0c17e66d44d5caac105eb5dc263b7",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDisableModulePlayerOperation",
+                      "Type": "DisableModule",
+                      "MoveOption": {
+                        "$type": "IDisableMoveOperation",
+                        "Type": "Disable"
+                      },
+                      "SkillOption": {
+                        "$type": "IDisableSectionalSkillOperation",
+                        "Type": "DisableSection",
+                        "DisplayMode": "Disable",
+                        "DisableBattleSkill": {
+                          "IsDisableCharacterSectionalSkill": {
+                            "DisableShowClimb": true,
+                            "DisableAttack": true,
+                            "DisableDodge": true,
+                            "DisableSkill1": true,
+                            "DisableUltimateSkill": true,
+                            "DisableSwitchRole1": true,
+                            "DisableSwitchRole2": true,
+                            "DisableSwitchRole3": true,
+                            "DisableLock": true,
+                            "DisableAim": true,
+                            "NullMask": 4030
+                          }
+                        },
+                        "NullMask": 1
+                      },
+                      "CameraOption": {
+                        "$type": "IEnableCameraOperation"
+                      },
+                      "UiOption": {
+                        "$type": "IEnableSectionalUi",
+                        "Type": "EnableSectionalUi",
+                        "ShowQuestTrack": true,
+                        "ShowScreenEffect": true,
+                        "ShowOther": true,
+                        "NullMask": 20511
+                      },
+                      "SceneInteractionOption": {
+                        "$type": "IDisableSceneInteractionOperation",
+                        "Type": "Disable"
+                      }
+                    }
+                  },
+                  "ActionId": 4000355,
+                  "ActionGuid": "fd620331cad64165aa60f6ac84037d8c",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckFinishLoading",
+                      "Type": "CheckFinishLoading",
+                      "CheckTarget": {}
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 10,
+              "Desc": "初始化完毕，倒计时开始，设进度=1",
+              "TidTip": "LevelPlay_206750007_ChildQuestTip_42_1",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "VehicleEnter",
+                  "Async": true,
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleEnter",
+                      "EnteringTarget": {
+                        "$type": "IVehicleEnteringPlayerTarget"
+                      },
+                      "VehicleTarget": {
+                        "$type": "IAppointedVehicle",
+                        "Type": "Appointed"
+                      }
+                    }
+                  },
+                  "ActionId": 4000263,
+                  "ActionGuid": "5fd0ccb16540433995a0138ade7d3a6b",
+                  "NullMask": 3
+                },
+                {
+                  "Name": "AdjustPlayerCamera",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAdjustPlayerCamera",
+                      "Option": {
+                        "$type": "IAdjustAxisLockCamera",
+                        "Type": "AxisLock",
+                        "Priority": 100,
+                        "FadeInTime": 0.5,
+                        "FadeOutTime": 0.5,
+                        "ArmLength": 750.0,
+                        "MinumArmLength": 750.0,
+                        "MaxiumArmLength": 750.0,
+                        "Offset": {
+                          "NullMask": 7
+                        },
+                        "Fov": 85.0,
+                        "IsDisableResetFocus": true,
+                        "AxisRotate": {
+                          "Y": -25.0,
+                          "NullMask": 2
+                        },
+                        "NullMask": 16
+                      }
+                    }
+                  },
+                  "ActionId": 4000264,
+                  "ActionGuid": "9b2baa2993cb464b8eb8f6ef9a2accdf",
+                  "Timeout": 0.5,
+                  "NullMask": 10
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 1.0
+                    }
+                  },
+                  "ActionId": 4000265,
+                  "ActionGuid": "b75a8123502c4cb7971bb59c3d3a5d33",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "FadeOutScreen",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFadeOutScreen",
+                      "Ease": {
+                        "Type": "InOutCubic",
+                        "Duration": 0.5
+                      }
+                    }
+                  },
+                  "ActionId": 4000266,
+                  "ActionGuid": "64c9e49bd9384aaaa590a8a0d938044c",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "CommonTip2",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ICommonTip2",
+                      "TipOption": {
+                        "CountDownNum": 3,
+                        "TidCountDownTxt": "LevelPlay_206750007__42_1",
+                        "UiStyle": "MotorFight",
+                        "IsBlockPlayer": true,
+                        "NullMask": 3
+                      }
+                    }
+                  },
+                  "ActionId": 4000268,
+                  "ActionGuid": "13a344d7121049c8ae3845a61580437b",
+                  "Timeout": 3.0,
+                  "NullMask": 10
+                },
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDisableModulePlayerOperation",
+                      "Type": "DisableModule",
+                      "MoveOption": {
+                        "$type": "IEnableMoveOperation"
+                      },
+                      "SkillOption": {
+                        "$type": "IDisableSectionalSkillOperation",
+                        "Type": "DisableSection",
+                        "DisplayMode": "Disable",
+                        "DisableBattleSkill": {
+                          "IsDisableCharacterSectionalSkill": {
+                            "DisableShowClimb": true,
+                            "DisableAttack": true,
+                            "DisableDodge": true,
+                            "DisableSkill1": true,
+                            "DisableUltimateSkill": true,
+                            "DisableSwitchRole1": true,
+                            "DisableSwitchRole2": true,
+                            "DisableSwitchRole3": true,
+                            "DisableLock": true,
+                            "DisableAim": true,
+                            "NullMask": 4030
+                          }
+                        },
+                        "NullMask": 1
+                      },
+                      "CameraOption": {
+                        "$type": "IEnableCameraOperation"
+                      },
+                      "UiOption": {
+                        "$type": "IEnableSectionalUi",
+                        "Type": "EnableSectionalUi",
+                        "ShowQuestTrack": true,
+                        "ShowEsc": true,
+                        "ShowScreenEffect": true,
+                        "ShowOther": true,
+                        "NullMask": 20511
+                      },
+                      "SceneInteractionOption": {
+                        "$type": "IDisableSceneInteractionOperation",
+                        "Type": "Disable"
+                      }
+                    }
+                  },
+                  "ActionId": 4000269,
+                  "ActionGuid": "7218b0c2aa894d37bd28b7196d1021be",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "摩托战斗关卡进度"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 1
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 4000270,
+                  "ActionGuid": "336570053b0f48b1a6f672e74696776b",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 30,
+              "Desc": "进度==2则通关结算",
+              "TidTip": "LevelPlay_206750007_ChildQuestTip_206_3",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "摩托战斗关卡进度"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 2
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 29,
+              "Desc": "",
+              "FinishActions": [
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDisableAllPlayerOperation",
+                      "Type": "DisableAll",
+                      "DisplayMode": "HideUi",
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 4000256,
+                  "ActionGuid": "a8c7f82266b54de394f2dc1317fdaabb",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "FinishDungeon",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFinishDungeon",
+                      "IsSuccess": true
+                    }
+                  },
+                  "ActionId": 4000224,
+                  "ActionGuid": "a164069b817047e690c036b601798912",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 2.0
+                    }
+                  },
+                  "ActionId": 4000278,
+                  "ActionGuid": "aa60ba41e7bb4db58309fd2b42aab0f5",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "AdjustPlayerCamera",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAdjustPlayerCamera",
+                      "Option": {
+                        "$type": "IAdjustAxisLockCamera",
+                        "Type": "AxisLock",
+                        "Priority": 100,
+                        "FadeInTime": 1.0,
+                        "FadeOutTime": 1.0,
+                        "ArmLength": 320.0,
+                        "MinumArmLength": 320.0,
+                        "MaxiumArmLength": 320.0,
+                        "Offset": {
+                          "Y": -5.0,
+                          "Z": -100.0,
+                          "NullMask": 6
+                        },
+                        "Fov": 60.0,
+                        "IsDisableResetFocus": true,
+                        "AxisRotate": {
+                          "Y": -20.0,
+                          "Z": 130.0,
+                          "NullMask": 6
+                        },
+                        "NullMask": 16
+                      }
+                    }
+                  },
+                  "ActionId": 4000225,
+                  "ActionGuid": "177e64e27ff248809a7e89b1d350450f",
+                  "Timeout": 1.0,
+                  "NullMask": 10
+                },
+                {
+                  "Name": "SettlementDungeon",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISettlementDungeon"
+                    }
+                  },
+                  "ActionId": 4000227,
+                  "ActionGuid": "4ab47ae1132a4167979936f61e6f0573",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1040
+  }
+}

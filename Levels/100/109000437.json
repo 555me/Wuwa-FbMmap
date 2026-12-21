@@ -1,0 +1,312 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "109000437.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Name": "TsEntity_3_3_摩托弹射蘑菇",
+    "BlueprintType": "branch3.3_109_Gameplay_3_3/Motor3",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {
+              "MainType": "Mechanism",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "NotAllowHidedByTargetRange": true,
+            "IsForceDestroy": true,
+            "NullMask": 131232
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "激活态",
+            "State": "关卡.Common.状态.常态",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.激活",
+                "DelayChangeState": {
+                  "Time": 1.0,
+                  "NewState": "关卡.Common.状态.常态"
+                },
+                "PendingConditionAvailable": true,
+                "NullMask": 2
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/3_3_RLG/TPrefab_3_3_JumpMushroom.TPrefab_3_3_JumpMushroom",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1152559349
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State2"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Disabled": true,
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Actions": []
+              }
+            ],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "ICylinderTriggerShape",
+              "Type": "Cylinder",
+              "Center": {
+                "NullMask": 7
+              },
+              "Radius": 200,
+              "Height": 400
+            }
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchDynamic",
+                "Type": "DynamicEntityMatch",
+                "MatchEntity": [
+                  {
+                    "Category": {
+                      "VehicleType": "Motorcycle",
+                      "NullMask": 32768
+                    }
+                  }
+                ]
+              }
+            },
+            "OnTriggerEnter": {
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICheckVehicleCondition",
+                    "Type": "CheckVehicleCondition",
+                    "Condition": {
+                      "$type": "ICheckIsPlayerUsingVehicle",
+                      "Type": "PlayerInVehicle",
+                      "VehicleType": "Motorcycle",
+                      "CheckType": true,
+                      "OnlinePlayerConditionTargetOption": {
+                        "$type": "IOnlinePlayerConditionTargetParticipator",
+                        "Type": "Participator",
+                        "AnyPlayer": true
+                      },
+                      "NullMask": 1
+                    }
+                  }
+                ]
+              },
+              "Actions": [
+                {
+                  "Name": "ChangeSelfEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeSelfEntityState",
+                      "EntityState": "关卡.Common.状态.激活"
+                    }
+                  },
+                  "ActionId": 1,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "VehicleSetSpeedImmediately",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleSetSpeedImmediately",
+                      "SetSpeedConfig": {
+                        "$type": "ISetHorizontalVerticalSpeedImmediately",
+                        "Type": "HorizontalVerticalSpeed",
+                        "HorizontalSpeed": {
+                          "$type": "IProcessedValueConstraint",
+                          "Type": "Constraint",
+                          "Value": {
+                            "$type": "IConstraintValueMax"
+                          }
+                        },
+                        "VerticalSpeed": {
+                          "$type": "IProcessedValueConstant"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 1000001,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "LeisureInteract",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ILeisureInteract",
+                      "Option": {
+                        "$type": "IMotorBounce",
+                        "Type": "MotorBounce",
+                        "Height": 1500,
+                        "Time": 0.5,
+                        "MotionCurve": "/Game/Aki/Data/Fight/Curves/CV_Bounce_Motion.CV_Bounce_Motion",
+                        "NullMask": 1
+                      }
+                    }
+                  },
+                  "ActionId": 1000002,
+                  "NullMask": 2
+                }
+              ]
+            },
+            "OnTriggerExit": {
+              "Actions": [
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 0.5
+                    }
+                  },
+                  "ActionId": 1000003,
+                  "ActionGuid": "575f71c8b93945ccba7ad86336d7c7f0",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ChangeSelfEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeSelfEntityState",
+                      "EntityState": "关卡.Common.状态.常态"
+                    }
+                  },
+                  "ActionId": 1000005,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Log",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ILog",
+                      "Level": "Info",
+                      "Content": "客户端触发器：离开"
+                    }
+                  },
+                  "ActionId": 1000006,
+                  "NullMask": 2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Disabled": true,
+            "Listeners": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "SceneItemAttributeComponent",
+          "Value": {
+            "$type": "ISceneItemAttributeComponent",
+            "Disabled": true,
+            "AttributeType": "音乐机关表现",
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ExtraRangeComponent",
+          "Value": {
+            "$type": "IExtraRangeComponent",
+            "Disabled": true,
+            "ExtraRangeConfigs": [],
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 109000437,
+    "Transform": {
+      "Pos": {
+        "X": 46030.0,
+        "Y": -87850.0,
+        "Z": 15.0,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "IsScaleEnabled": true,
+    "NullMask": 1024
+  }
+}

@@ -1,0 +1,1327 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "222750009.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "f_31000156_1",
+      "bf_34700002",
+      "bf_222750000"
+    ],
+    "Id": 222750009,
+    "Key": "塔防主线4-2",
+    "Type": "Dungeon",
+    "BindSystems": [
+      "TrapDefense"
+    ],
+    "TidName": "LevelPlay_222750009_LevelPlayName_222_2",
+    "LevelId": 8714,
+    "InternalDest": "",
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "营地血量",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "局内货币",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "最大波次",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "当前波次",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "当前的陷阱数量",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "最大陷阱数量",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "波次结束",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        },
+        {
+          "Name": "剩余怪物数量",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "是否显示剩余怪物数量",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        },
+        {
+          "Name": "地形改变次数",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "触发战斗阶段引导",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        },
+        {
+          "Name": "刷怪节点完成次数计数",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 37,
+              "Desc": "等待loading完成",
+              "TidTip": "LevelPlay_222750009_ChildQuestTip_34_30",
+              "EnterActions": [
+                {
+                  "Name": "AddBuffToPlayer",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAddBuffToPlayer",
+                      "BuffIds": [
+                        600100004,
+                        640012052,
+                        600100003
+                      ]
+                    }
+                  },
+                  "ActionId": 4000432,
+                  "ActionGuid": "e80e52a57a354a4e96fe886a814832f6",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckFinishLoading",
+                      "Type": "CheckFinishLoading",
+                      "CheckTarget": {}
+                    }
+                  ]
+                }
+              },
+              "NullMask": 512
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 10,
+              "Desc": "启用塔防系统",
+              "EnableSystem": {
+                "$type": "ITrapDefenseSystemConfig",
+                "Type": "TrapDefense",
+                "TrapDefenseId": 750013,
+                "Vars": [
+                  {},
+                  {
+                    "VarType": "Gold"
+                  },
+                  {
+                    "VarType": "MaxBatch"
+                  },
+                  {
+                    "VarType": "Batch"
+                  },
+                  {
+                    "VarType": "TrapCount"
+                  },
+                  {
+                    "VarType": "MaxTrapCount"
+                  },
+                  {
+                    "VarType": "EnemyRemain"
+                  },
+                  {
+                    "VarType": "MapChangeCount"
+                  },
+                  {
+                    "VarType": "SpawnMonsterStepCompleteCount"
+                  }
+                ]
+              },
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 90,
+                  "Desc": "读档还原地图阶段",
+                  "TidTip": "LevelPlay_222750009_ChildQuestTip_34_35",
+                  "Condition": {
+                    "$type": "IFinishTrapDefenseCondition",
+                    "Type": "FinishTrapDefense",
+                    "Step": {
+                      "$type": "ITrapDefenseConditionStepLoadAndRestoreMap",
+                      "Type": "LoadAndRestoreMap"
+                    },
+                    "Batch": {
+                      "$type": "ISelfVarRef",
+                      "Type": "Int",
+                      "Source": "Self",
+                      "Name": "当前波次"
+                    }
+                  }
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 38,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "ISequenceBtNode",
+                      "Type": "Sequence",
+                      "Id": 103001,
+                      "Desc": "",
+                      "UIConfig": {
+                        "UiType": "LevelPlay",
+                        "MainTitle": {
+                          "TidTitle": "LevelPlay_222750009_QuestScheduleMainTitle_222_1",
+                          "QuestScheduleType": {
+                            "$type": "IQuestScheduleNone"
+                          },
+                          "CustomIcon": 1008,
+                          "NullMask": 1
+                        },
+                        "SubTitles": [
+                          {
+                            "TidTitle": "LevelPlay_222750009_QuestScheduleSubTitle_222_1",
+                            "QuestScheduleType": {
+                              "$type": "IQuestScheduleMultiBtTreeVar",
+                              "Type": "MultiVar",
+                              "Vars": [
+                                {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "当前波次"
+                                },
+                                {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "最大波次"
+                                }
+                              ]
+                            },
+                            "BlankTitleStillShow": true,
+                            "NullMask": 4
+                          },
+                          {
+                            "TidTitle": "LevelPlay_222750009_QuestScheduleSubTitle_222_2",
+                            "QuestScheduleType": {
+                              "$type": "IQuestScheduleNone"
+                            },
+                            "ConditionText": [
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareVarCondition",
+                                      "Var1": {
+                                        "$type": "ISelfVarRef",
+                                        "Source": "Self",
+                                        "Name": "是否显示剩余怪物数量"
+                                      },
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Value": {
+                                          "$type": "BooleanValue",
+                                          "Value": true
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "TidTitle": "LevelPlay_222750009_QuestScheduleSubTitle_222_3",
+                                "QuestScheduleType": {
+                                  "$type": "IQuestScheduleBtTreeVar",
+                                  "Type": "Var",
+                                  "Var": {
+                                    "$type": "ISelfVarRef",
+                                    "Type": "Int",
+                                    "Source": "Self",
+                                    "Name": "剩余怪物数量"
+                                  },
+                                  "ShowAsWordArt": {
+                                    "EffectiveTarget": {
+                                      "ShowUiMotion": true,
+                                      "NullMask": 1
+                                    },
+                                    "Resource": {}
+                                  }
+                                }
+                              }
+                            ],
+                            "BlankTitleStillShow": true,
+                            "NullMask": 6
+                          }
+                        ]
+                      },
+                      "Children": [
+                        {
+                          "$type": "IRepeaterBtNode",
+                          "Type": "Repeater",
+                          "Id": 103013,
+                          "Desc": "主流程，循环直到当前波次等于最大波次",
+                          "Child": {
+                            "$type": "ISequenceBtNode",
+                            "Type": "Sequence",
+                            "Id": 103002,
+                            "Desc": "单个波次",
+                            "Children": [
+                              {
+                                "$type": "IConditionSelectorBtNode",
+                                "Type": "ConditionSelector",
+                                "Id": 103022,
+                                "Desc": "地形改变阶段",
+                                "Slots": [
+                                  {
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "当前波次"
+                                          },
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Type": "Int",
+                                            "Value": {
+                                              "$type": "IntValue",
+                                              "Value": 999
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "Node": {
+                                      "$type": "ISequenceBtNode",
+                                      "Type": "Sequence",
+                                      "Id": 103023,
+                                      "Desc": "第一次地形改变",
+                                      "Children": [
+                                        {
+                                          "$type": "IConditionSelectorBtNode",
+                                          "Type": "ConditionSelector",
+                                          "Id": 103024,
+                                          "Desc": "",
+                                          "Slots": [
+                                            {
+                                              "Condition": {
+                                                "Conditions": [
+                                                  {
+                                                    "$type": "ICompareVarCondition",
+                                                    "Var1": {
+                                                      "$type": "ISelfVarRef",
+                                                      "Type": "Int",
+                                                      "Source": "Self",
+                                                      "Name": "地形改变次数"
+                                                    },
+                                                    "Var2": {
+                                                      "$type": "IConstVarRef",
+                                                      "Type": "Int",
+                                                      "Value": {
+                                                        "$type": "IntValue"
+                                                      }
+                                                    }
+                                                  }
+                                                ]
+                                              },
+                                              "Node": {
+                                                "$type": "IChildQuestBtNode",
+                                                "Type": "ChildQuest",
+                                                "Id": 103026,
+                                                "Desc": "未触发地形改变",
+                                                "TidTip": "LevelPlay_222750009_ChildQuestTip_222_4",
+                                                "EnterActions": [
+                                                  {
+                                                    "Name": "OpenSystemBoard",
+                                                    "Params": {
+                                                      "Data0": {
+                                                        "$type": "IOpenSystemBoard",
+                                                        "SystemType": "TrapDefenseMapChange"
+                                                      }
+                                                    },
+                                                    "ActionId": 4000127,
+                                                    "ActionGuid": "b9463ed25297406fb97408ea54fe3b30",
+                                                    "NullMask": 2
+                                                  },
+                                                  {
+                                                    "Name": "PlayFlow",
+                                                    "Params": {
+                                                      "Data0": {
+                                                        "$type": "IPlayFlow",
+                                                        "FlowListName": "剧情_Default",
+                                                        "FlowId": 1,
+                                                        "StateId": 1,
+                                                        "FlowGuid": "6c37a1e28d3b49f39f4f23b37899e33e"
+                                                      }
+                                                    },
+                                                    "ActionId": 4000174,
+                                                    "ActionGuid": "5fee32137cb54d7da205c6b356c95d9a",
+                                                    "NullMask": 2
+                                                  },
+                                                  {
+                                                    "Name": "SetVar",
+                                                    "Params": {
+                                                      "Data0": {
+                                                        "$type": "ISetVar",
+                                                        "VarLeft": {
+                                                          "$type": "ISelfVarRef",
+                                                          "Type": "Int",
+                                                          "Source": "Self",
+                                                          "Name": "地形改变次数"
+                                                        },
+                                                        "VarRight": {
+                                                          "$type": "IConstVarRef",
+                                                          "Type": "Int",
+                                                          "Value": {
+                                                            "$type": "IntValue",
+                                                            "Value": 1
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "ActionId": 4000177,
+                                                    "ActionGuid": "1a89a422036241158cac4ec55680ddb5",
+                                                    "NullMask": 2
+                                                  }
+                                                ],
+                                                "Condition": {
+                                                  "$type": "IFinishTrapDefenseCondition",
+                                                  "Type": "FinishTrapDefense",
+                                                  "Step": {
+                                                    "$type": "ITrapDefenseConditionStepMapChange",
+                                                    "Type": "MapChange"
+                                                  },
+                                                  "Batch": {
+                                                    "$type": "ISelfVarRef",
+                                                    "Type": "Int",
+                                                    "Source": "Self",
+                                                    "Name": "当前波次"
+                                                  }
+                                                },
+                                                "NullMask": 512
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "$type": "ISequenceBtNode",
+                                "Type": "Sequence",
+                                "Id": 103012,
+                                "Desc": "",
+                                "SaveConfig": {
+                                  "DisableRollbackWhileReconnect": true,
+                                  "NullMask": 4
+                                },
+                                "Children": [
+                                  {
+                                    "$type": "IChildQuestBtNode",
+                                    "Type": "ChildQuest",
+                                    "Id": 103032,
+                                    "Desc": "等待loading完成",
+                                    "TidTip": "LevelPlay_222750009_ChildQuestTip_34_32",
+                                    "Condition": {
+                                      "$type": "ICheckConditionGroupQuestCondition",
+                                      "Type": "CheckConditionGroup",
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICheckFinishLoading",
+                                            "Type": "CheckFinishLoading",
+                                            "CheckTarget": {}
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "$type": "IParallelSelectBtNode",
+                                    "Type": "ParallelSelect",
+                                    "Id": 103027,
+                                    "Desc": "",
+                                    "Children": [
+                                      {
+                                        "$type": "IChildQuestBtNode",
+                                        "Type": "ChildQuest",
+                                        "Id": 103004,
+                                        "Desc": "预览阶段",
+                                        "TidTip": "LevelPlay_222750009_ChildQuestTip_222_6",
+                                        "Condition": {
+                                          "$type": "IFinishTrapDefenseCondition",
+                                          "Type": "FinishTrapDefense",
+                                          "Step": {
+                                            "$type": "ITrapDefenseConditionStepPreview",
+                                            "Type": "Preview"
+                                          },
+                                          "Batch": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "当前波次"
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "$type": "IAlwaysFalseBtNode",
+                                        "Type": "AlwaysFalse",
+                                        "Id": 103029,
+                                        "Desc": "",
+                                        "Child": {
+                                          "$type": "IActionBtNode",
+                                          "Type": "Action",
+                                          "Id": 103028,
+                                          "Desc": "",
+                                          "Actions": [
+                                            {
+                                              "Name": "GuideTrigger",
+                                              "Async": true,
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "ICompleteGuide",
+                                                  "Conditions": [],
+                                                  "GuideId": 20278,
+                                                  "NullMask": 1
+                                                }
+                                              },
+                                              "ActionId": 4000106,
+                                              "ActionGuid": "2db3515b43724fa1a8d89d82fc63a39f",
+                                              "NullMask": 3
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ],
+                                    "Count": "Any"
+                                  },
+                                  {
+                                    "$type": "IParallelSelectBtNode",
+                                    "Type": "ParallelSelect",
+                                    "Id": 103005,
+                                    "Desc": "刷怪阶段",
+                                    "Children": [
+                                      {
+                                        "$type": "IChildQuestBtNode",
+                                        "Type": "ChildQuest",
+                                        "Id": 103006,
+                                        "Desc": "刷怪并检测怪物全部被击杀",
+                                        "TidTip": "LevelPlay_222750009_ChildQuestTip_34_33",
+                                        "EnterActions": [
+                                          {
+                                            "Name": "SetVar",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "ISetVar",
+                                                "VarLeft": {
+                                                  "$type": "ISelfVarRef",
+                                                  "Source": "Self",
+                                                  "Name": "是否显示剩余怪物数量"
+                                                },
+                                                "VarRight": {
+                                                  "$type": "IConstVarRef",
+                                                  "Value": {
+                                                    "$type": "BooleanValue",
+                                                    "Value": true
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 4000112,
+                                            "ActionGuid": "891a56827c9d4aa9ba6b76973737b400",
+                                            "NullMask": 2
+                                          }
+                                        ],
+                                        "FinishActions": [
+                                          {
+                                            "Name": "SetVar",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "ISetVar",
+                                                "VarLeft": {
+                                                  "$type": "ISelfVarRef",
+                                                  "Source": "Self",
+                                                  "Name": "是否显示剩余怪物数量"
+                                                },
+                                                "VarRight": {
+                                                  "$type": "IConstVarRef",
+                                                  "Value": {
+                                                    "$type": "BooleanValue"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 4000114,
+                                            "ActionGuid": "43bea6235b864c559878beef887c2b30",
+                                            "NullMask": 2
+                                          },
+                                          {
+                                            "Name": "CalculateVar",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "ICalculateVar",
+                                                "Var1": {
+                                                  "$type": "ISelfVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Self",
+                                                  "Name": "刷怪节点完成次数计数"
+                                                },
+                                                "Op": "Add",
+                                                "Var2": {
+                                                  "$type": "IConstVarRef",
+                                                  "Type": "Int",
+                                                  "Value": {
+                                                    "$type": "IntValue",
+                                                    "Value": 1
+                                                  }
+                                                },
+                                                "Result": {
+                                                  "$type": "ISelfVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Self",
+                                                  "Name": "刷怪节点完成次数计数"
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 4000115,
+                                            "ActionGuid": "17276bdb05914e75b2010824f46d7ebd",
+                                            "NullMask": 2
+                                          }
+                                        ],
+                                        "Condition": {
+                                          "$type": "IFinishTrapDefenseCondition",
+                                          "Type": "FinishTrapDefense",
+                                          "Step": {
+                                            "$type": "ITrapDefenseConditionStepSpawnMonster",
+                                            "Type": "SpawnMonster"
+                                          },
+                                          "Batch": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "当前波次"
+                                          }
+                                        },
+                                        "NullMask": 1536
+                                      },
+                                      {
+                                        "$type": "IAlwaysFalseBtNode",
+                                        "Type": "AlwaysFalse",
+                                        "Id": 103031,
+                                        "Desc": "",
+                                        "Child": {
+                                          "$type": "IChildQuestBtNode",
+                                          "Type": "ChildQuest",
+                                          "Id": 103030,
+                                          "Desc": "",
+                                          "TidTip": "LevelPlay_222750009_ChildQuestTip_34_34",
+                                          "FinishActions": [
+                                            {
+                                              "Name": "SetVar",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "ISetVar",
+                                                  "VarLeft": {
+                                                    "$type": "ISelfVarRef",
+                                                    "Source": "Self",
+                                                    "Name": "触发战斗阶段引导"
+                                                  },
+                                                  "VarRight": {
+                                                    "$type": "IConstVarRef",
+                                                    "Value": {
+                                                      "$type": "BooleanValue",
+                                                      "Value": true
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "ActionId": 4000116,
+                                              "ActionGuid": "027b80b0987e40e5a6fb42babd2a845d",
+                                              "NullMask": 2
+                                            }
+                                          ],
+                                          "Condition": {
+                                            "$type": "ICheckConditionGroupQuestCondition",
+                                            "Type": "CheckConditionGroup",
+                                            "Condition": {
+                                              "Conditions": [
+                                                {
+                                                  "$type": "ICompareVarCondition",
+                                                  "Var1": {
+                                                    "$type": "ISelfVarRef",
+                                                    "Type": "Int",
+                                                    "Source": "Self",
+                                                    "Name": "当前波次"
+                                                  },
+                                                  "Var2": {
+                                                    "$type": "IConstVarRef",
+                                                    "Type": "Int",
+                                                    "Value": {
+                                                      "$type": "IntValue",
+                                                      "Value": 999
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "NullMask": 1024
+                                        }
+                                      },
+                                      {
+                                        "$type": "IQuestFailedBtNode",
+                                        "Type": "QuestFailed",
+                                        "Id": 103007,
+                                        "Desc": "",
+                                        "FailedCondition": {
+                                          "CompareVar": {
+                                            "Conditions": [
+                                              {
+                                                "Var1": {
+                                                  "$type": "ISelfVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Self",
+                                                  "Name": "营地血量"
+                                                },
+                                                "Compare": "Le",
+                                                "Var2": {
+                                                  "$type": "IConstVarRef",
+                                                  "Type": "Int",
+                                                  "Value": {
+                                                    "$type": "IntValue"
+                                                  }
+                                                }
+                                              }
+                                            ]
+                                          },
+                                          "NullMask": 1
+                                        },
+                                        "FinishActions": [
+                                          {
+                                            "Name": "CommonTip",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "ICommonTip",
+                                                "TipOption": {
+                                                  "$type": "ICommonTipReachChallenge",
+                                                  "Type": "ReachChallenge",
+                                                  "TidMainText": "LevelPlay_222750009_ReachChallengeMainText_34_8"
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 4000117,
+                                            "ActionGuid": "4a67e5700bc244f7a22b25a6fa08f97e",
+                                            "Timeout": 10.0,
+                                            "NullMask": 10
+                                          },
+                                          {
+                                            "Name": "Wait",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IWait",
+                                                "Time": 1.0
+                                              }
+                                            },
+                                            "ActionId": 4000118,
+                                            "ActionGuid": "b52c31b4efbc451d978ce091a6a7ee80",
+                                            "NullMask": 2
+                                          },
+                                          {
+                                            "Name": "FinishDungeon",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IFinishDungeon"
+                                              }
+                                            },
+                                            "ActionId": 4000119,
+                                            "ActionGuid": "6f08bf9b977f4409b843c205c517b9ef",
+                                            "NullMask": 2
+                                          },
+                                          {
+                                            "Name": "SettlementDungeon",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "ISettlementDungeon"
+                                              }
+                                            },
+                                            "ActionId": 4000120,
+                                            "ActionGuid": "792d8609ab124159b16fe6a4cd40147a",
+                                            "NullMask": 2
+                                          }
+                                        ],
+                                        "NullMask": 16
+                                      }
+                                    ],
+                                    "Count": "Any"
+                                  }
+                                ]
+                              },
+                              {
+                                "$type": "IConditionSelectorBtNode",
+                                "Type": "ConditionSelector",
+                                "Id": 103020,
+                                "Desc": "如果营地血量到0，直接失败",
+                                "SaveConfig": {},
+                                "Slots": [
+                                  {
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "营地血量"
+                                          },
+                                          "Compare": "Le",
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Type": "Int",
+                                            "Value": {
+                                              "$type": "IntValue"
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "Node": {
+                                      "$type": "IQuestFailedBtNode",
+                                      "Type": "QuestFailed",
+                                      "Id": 103021,
+                                      "Desc": "",
+                                      "AutoFailed": true,
+                                      "FinishActions": [
+                                        {
+                                          "Name": "CommonTip",
+                                          "Params": {
+                                            "Data0": {
+                                              "$type": "ICommonTip",
+                                              "TipOption": {
+                                                "$type": "ICommonTipReachChallenge",
+                                                "Type": "ReachChallenge",
+                                                "TidMainText": "LevelPlay_222750009_ReachChallengeMainText_222_3"
+                                              }
+                                            }
+                                          },
+                                          "ActionId": 4000213,
+                                          "ActionGuid": "f942e8179fcd4f18a49aa59c46056211",
+                                          "Timeout": 10.0,
+                                          "NullMask": 10
+                                        },
+                                        {
+                                          "Name": "Wait",
+                                          "Params": {
+                                            "Data0": {
+                                              "$type": "IWait",
+                                              "Time": 1.0
+                                            }
+                                          },
+                                          "ActionId": 4000214,
+                                          "ActionGuid": "e41eda0ba4fa4d2a9d075ccbaf169959",
+                                          "NullMask": 2
+                                        },
+                                        {
+                                          "Name": "FinishDungeon",
+                                          "Params": {
+                                            "Data0": {
+                                              "$type": "IFinishDungeon"
+                                            }
+                                          },
+                                          "ActionId": 4000217,
+                                          "ActionGuid": "9dde15f225a94f1aaef9325cf0ac5234",
+                                          "NullMask": 2
+                                        },
+                                        {
+                                          "Name": "SettlementDungeon",
+                                          "Params": {
+                                            "Data0": {
+                                              "$type": "ISettlementDungeon"
+                                            }
+                                          },
+                                          "ActionId": 4000218,
+                                          "ActionGuid": "58a531de6650450b83ff1a9f89cbc2fc",
+                                          "NullMask": 2
+                                        }
+                                      ],
+                                      "NullMask": 24
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "$type": "IConditionSelectorBtNode",
+                                "Type": "ConditionSelector",
+                                "Id": 103018,
+                                "Desc": "战胜飘字",
+                                "Slots": [
+                                  {
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "当前波次"
+                                          },
+                                          "Compare": "Lt",
+                                          "Var2": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "最大波次"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "Node": {
+                                      "$type": "IActionBtNode",
+                                      "Type": "Action",
+                                      "Id": 103019,
+                                      "Desc": "战胜飘字",
+                                      "Actions": [
+                                        {
+                                          "Name": "CommonTip",
+                                          "Params": {
+                                            "Data0": {
+                                              "$type": "ICommonTip",
+                                              "TipOption": {
+                                                "$type": "ICommonTipGeneralFloatingTip",
+                                                "Type": "GeneralFloatingTip",
+                                                "TidMainText": "LevelPlay_222750009_GeneralFloatingTipMainText_222_1"
+                                              }
+                                            }
+                                          },
+                                          "ActionId": 4000221,
+                                          "ActionGuid": "965c50b0116e4194a7312814b981a36d",
+                                          "Timeout": 10.0,
+                                          "NullMask": 10
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "$type": "IChildQuestBtNode",
+                                "Type": "ChildQuest",
+                                "Id": 103003,
+                                "Desc": "奖励阶段",
+                                "TidTip": "LevelPlay_222750009_ChildQuestTip_222_7",
+                                "FinishActions": [
+                                  {
+                                    "Name": "Wait",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IWait",
+                                        "Time": 1.0
+                                      }
+                                    },
+                                    "ActionId": 4000539,
+                                    "ActionGuid": "e88bc78970f94615ac6a64a0a5a3849f",
+                                    "NullMask": 2
+                                  }
+                                ],
+                                "Condition": {
+                                  "$type": "IFinishTrapDefenseCondition",
+                                  "Type": "FinishTrapDefense",
+                                  "Step": {
+                                    "$type": "ITrapDefenseConditionStepReward"
+                                  },
+                                  "Batch": {
+                                    "$type": "ISelfVarRef",
+                                    "Type": "Int",
+                                    "Source": "Self",
+                                    "Name": "当前波次"
+                                  }
+                                },
+                                "NullMask": 1024
+                              },
+                              {
+                                "$type": "IConditionSelectorBtNode",
+                                "Type": "ConditionSelector",
+                                "Id": 103016,
+                                "Desc": "",
+                                "Slots": [
+                                  {
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "当前波次"
+                                          },
+                                          "Compare": "Lt",
+                                          "Var2": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "最大波次"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "Node": {
+                                      "$type": "IActionBtNode",
+                                      "Type": "Action",
+                                      "Id": 103015,
+                                      "Desc": "当前波次+1",
+                                      "Actions": [
+                                        {
+                                          "Name": "CalculateVar",
+                                          "Params": {
+                                            "Data0": {
+                                              "$type": "ICalculateVar",
+                                              "Var1": {
+                                                "$type": "ISelfVarRef",
+                                                "Type": "Int",
+                                                "Source": "Self",
+                                                "Name": "当前波次"
+                                              },
+                                              "Op": "Add",
+                                              "Var2": {
+                                                "$type": "IConstVarRef",
+                                                "Type": "Int",
+                                                "Value": {
+                                                  "$type": "IntValue",
+                                                  "Value": 1
+                                                }
+                                              },
+                                              "Result": {
+                                                "$type": "ISelfVarRef",
+                                                "Type": "Int",
+                                                "Source": "Self",
+                                                "Name": "当前波次"
+                                              }
+                                            }
+                                          },
+                                          "ActionId": 4000222,
+                                          "ActionGuid": "949740f83f3548e3a57f6102ea83e1e2",
+                                          "NullMask": 2
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "当前波次"
+                                          },
+                                          "Compare": "Ge",
+                                          "Var2": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "最大波次"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "Node": {
+                                      "$type": "IActionBtNode",
+                                      "Type": "Action",
+                                      "Id": 103017,
+                                      "Desc": "波次结束",
+                                      "Actions": [
+                                        {
+                                          "Name": "SetVar",
+                                          "Params": {
+                                            "Data0": {
+                                              "$type": "ISetVar",
+                                              "VarLeft": {
+                                                "$type": "ISelfVarRef",
+                                                "Source": "Self",
+                                                "Name": "波次结束"
+                                              },
+                                              "VarRight": {
+                                                "$type": "IConstVarRef",
+                                                "Value": {
+                                                  "$type": "BooleanValue",
+                                                  "Value": true
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "ActionId": 4000225,
+                                          "ActionGuid": "d34345bf78504313bc8e2f100379e92f",
+                                          "NullMask": 2
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "ExitCondition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Source": "Self",
+                                  "Name": "波次结束"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue",
+                                    "Value": true
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "IAlwaysFalseBtNode",
+                      "Type": "AlwaysFalse",
+                      "Id": 16,
+                      "Desc": "",
+                      "Child": {
+                        "$type": "IParallelSelectBtNode",
+                        "Type": "ParallelSelect",
+                        "Id": 11,
+                        "Desc": "刷怪改变提示",
+                        "Children": [
+                          {
+                            "$type": "ISequenceBtNode",
+                            "Type": "Sequence",
+                            "Id": 12,
+                            "Desc": "",
+                            "Children": [
+                              {
+                                "$type": "IChildQuestBtNode",
+                                "Type": "ChildQuest",
+                                "Id": 13,
+                                "Desc": "",
+                                "TidTip": "LevelPlay_222750009_ChildQuestTip_222_3",
+                                "FinishActions": [
+                                  {
+                                    "Name": "Wait",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IWait",
+                                        "Time": 2.5
+                                      }
+                                    },
+                                    "ActionId": 4000237,
+                                    "ActionGuid": "b3eb49d56a7442868a3f7589e8b78b88",
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "CommonTip",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "ICommonTip",
+                                        "TipOption": {
+                                          "$type": "ICommonTipChallengeCondition",
+                                          "TidMainText": "LevelPlay_222750009_ChallengeConditionMainText_222_2",
+                                          "TidSubText": "LevelPlay_222750009_ChallengeConditionSubText_222_2"
+                                        }
+                                      }
+                                    },
+                                    "ActionId": 4000238,
+                                    "ActionGuid": "c0658acd012e47588e240548e5ee258a",
+                                    "Timeout": 10.0,
+                                    "NullMask": 10
+                                  }
+                                ],
+                                "Condition": {
+                                  "$type": "ICheckConditionGroupQuestCondition",
+                                  "Type": "CheckConditionGroup",
+                                  "Condition": {
+                                    "Conditions": [
+                                      {
+                                        "$type": "ICheckFinishLoading",
+                                        "Type": "CheckFinishLoading",
+                                        "CheckTarget": {}
+                                      },
+                                      {
+                                        "$type": "ICompareVarCondition",
+                                        "Var1": {
+                                          "$type": "ISelfVarRef",
+                                          "Type": "Int",
+                                          "Source": "Self",
+                                          "Name": "当前波次"
+                                        },
+                                        "Var2": {
+                                          "$type": "IConstVarRef",
+                                          "Type": "Int",
+                                          "Value": {
+                                            "$type": "IntValue",
+                                            "Value": 3
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                "NullMask": 1024
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "Count": "Any"
+                },
+                {
+                  "$type": "IQuestSucceedBtNode",
+                  "Type": "QuestSucceed",
+                  "Id": 102001,
+                  "Desc": "",
+                  "FinishActions": [
+                    {
+                      "Name": "CommonTip",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ICommonTip",
+                          "TipOption": {
+                            "$type": "ICommonTipReachChallenge",
+                            "Type": "ReachChallenge",
+                            "TidMainText": "LevelPlay_222750009_ReachChallengeMainText_34_6"
+                          }
+                        }
+                      },
+                      "ActionId": 4000167,
+                      "ActionGuid": "7965a57d6e83436dae7d0b4713e4ee7c",
+                      "Timeout": 10.0,
+                      "NullMask": 10
+                    },
+                    {
+                      "Name": "Wait",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IWait",
+                          "Time": 1.0
+                        }
+                      },
+                      "ActionId": 4000168,
+                      "ActionGuid": "8bb4a7b3fe47461bb62b366c96f800bb",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "FinishDungeon",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IFinishDungeon",
+                          "IsSuccess": true
+                        }
+                      },
+                      "ActionId": 4000171,
+                      "ActionGuid": "e344b1ef1c1844f6b424bd6073b8b2a1",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SettlementDungeon",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISettlementDungeon"
+                        }
+                      },
+                      "ActionId": 4000172,
+                      "ActionGuid": "a95c338acde242e0a15b98e2b6c26138",
+                      "NullMask": 2
+                    }
+                  ],
+                  "NullMask": 4
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 18
+  }
+}

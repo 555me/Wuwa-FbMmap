@@ -1,0 +1,265 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Templates",
+  "rootType": "Entity.IEntityTemplate",
+  "source": "14750010.bytes",
+  "data": {
+    "ObjType": "EntityTemplate",
+    "Name": "TsEntity_传送_贡多拉召唤点",
+    "BlueprintType": "branch2.2_14_Teleport4",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_ee42c09cb913c92c3b3dfa5c06702ab6082b4c2b9ba37205eb965e8744a2f618",
+            "Category": {
+              "MainType": "SceneObj",
+              "NullMask": 1
+            },
+            "ScanFunction": {
+              "ScanId": 102
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne",
+            "NotAllowHidedByTargetRange": true,
+            "IsOnlineStandalone": true,
+            "NullMask": 2176
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 200.0,
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "ChangeSelfEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeSelfEntityState",
+                          "EntityState": "关卡.Common.状态.完成"
+                        }
+                      },
+                      "ActionId": 1000003,
+                      "ActionGuid": "95c219b5021449d6a9e3fbceef90d53d",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SummonEntity",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISummonEntity",
+                          "SummonEntityConfig": {
+                            "TemplateId": "branch2.2_14_Gameplay628"
+                          }
+                        }
+                      },
+                      "ActionId": 1000001,
+                      "ActionGuid": "9e3b4363bc464f8295496fb8f9da68ea",
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "TidContent": "Entity_edf7a880accafaae7af76b68074a24424b89a20d1151360c02d6736bebfb9666",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  ]
+                }
+              },
+              {
+                "Guid": "f9e9057f08f246549b5ac0d08614e262",
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "ChangeSelfEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeSelfEntityState",
+                          "EntityState": "关卡.Common.状态.失败"
+                        }
+                      },
+                      "ActionId": 1000007,
+                      "ActionGuid": "28cb526b61d94791932e32b29824af30",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SummonEntity",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISummonEntity",
+                          "SummonEntityConfig": {
+                            "TemplateId": "branch2.2_14_Gameplay628"
+                          }
+                        }
+                      },
+                      "ActionId": 1000004,
+                      "ActionGuid": "67fb2f17cdb34a789ef5d65254c75896",
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "TidContent": "Entity_227c2495ded8ff9d1ab16406f18b1cbee65708722e03405bab4cf4db9892c641",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "失败态",
+            "State": "关卡.Common.状态.常态",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.完成",
+                "Action": [
+                  {
+                    "Name": "CommonTip",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ICommonTip",
+                        "TipOption": {
+                          "$type": "ICommonTipChallengeCondition",
+                          "TidMainText": "Entity_8c27944f59b8dbf6a1cd4273c02bda68f1d7cc87ba57bfa55d7fbd3255f8ddad",
+                          "TidSubText": "Entity_584582d419345c1eb040d08283ef0a64b4dbf03f838a7c13b1624579994075b7"
+                        }
+                      }
+                    },
+                    "ActionId": 1000005,
+                    "ActionGuid": "d5e8e6a2a9844272aa54f1fabc65d55e",
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "ToggleMapMarkState",
+                    "Async": true,
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IShowMapMark",
+                        "MarkId": 390100,
+                        "NullMask": 1
+                      }
+                    },
+                    "ActionId": 1000006,
+                    "ActionGuid": "d1c40310991b4aed9202d172e9160dbe",
+                    "NullMask": 3
+                  },
+                  {
+                    "Name": "UnlockTeleportTrigger",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IUnlockTeleportTrigger",
+                        "TeleportId": 390000
+                      }
+                    },
+                    "ActionId": 1000002,
+                    "ActionGuid": "9a031ef06e594bb6b13f0e55298abefe",
+                    "NullMask": 2
+                  }
+                ],
+                "DelayChangeState": {
+                  "Time": 5.0,
+                  "NewState": "关卡.Common.状态.激活"
+                },
+                "NullMask": 1
+              },
+              {
+                "State": "关卡.Common.状态.失败",
+                "DelayChangeState": {
+                  "Time": 5.0,
+                  "NewState": "关卡.Common.状态.激活"
+                }
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "TeleportComponent",
+          "Value": {
+            "$type": "ITeleportComponent",
+            "TeleporterId": 380007,
+            "TeleportPos": {
+              "NullMask": 15
+            }
+          }
+        },
+        {
+          "Key": "NearbyTrackingComponent",
+          "Value": {
+            "$type": "INearbyTrackingComponent",
+            "IsEnable": true,
+            "TrackingType": {
+              "$type": "IIconNearbyTracking",
+              "ShowRange": 1000,
+              "HideRange": 2000,
+              "TexturePath": "Gongduola",
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/2_2/TPrefab_2_2_SummonPoint.TPrefab_2_2_SummonPoint",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1152559349
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State2"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 14750010,
+    "BpPath": "/Game/Aki/UniverseEditor/Entity/Gameplay/LNXT/aweiniulin/TsEntity_2_2_贡多拉召唤点.TsEntity_2_2_贡多拉召唤点",
+    "EntityType": "Teleporter",
+    "WorldEditorTemplateConfig": {
+      "Icon": "/Game/Aki/UniverseEditor/WorldEditor/Texture/Icon/T_IconMap_Mark_06_UI.T_IconMap_Mark_06_UI",
+      "MainType": "传送",
+      "SubType": "贡多拉召唤点",
+      "Tags": ""
+    },
+    "NullMask": 8
+  }
+}

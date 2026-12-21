@@ -1,0 +1,269 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "683850034.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_100_683850035"
+    ],
+    "Name": "TsEntity_玩法_穗波活动_区域传送门_中等",
+    "BlueprintType": "branch2.8_683_Gameplay_SilenceAreaDoor_Outside2",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {},
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer2",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsOnlineStandalone": true,
+            "IsForceDestroy": true,
+            "NullMask": 133152
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/2_8_Prefab/Tprefab_SM_TKAreaDoor_Normal.Tprefab_SM_TKAreaDoor_Normal",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1152559349
+                }
+              ],
+              "EffectStateList": []
+            }
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "激活态",
+            "State": "关卡.Common.状态.常态",
+            "LockConfig": {
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Disabled": true,
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "NullMask": 7
+              },
+              "Size": {
+                "X": 3000.0,
+                "Y": 3000.0,
+                "Z": 3000.0,
+                "NullMask": 7
+              }
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Disabled": true,
+            "Match": {
+              "OnlyPlayer": true,
+              "Categories": [],
+              "States": [],
+              "NullMask": 22
+            },
+            "MatchTypeCount": 1,
+            "Actions": [
+              {
+                "Name": "ChangeSelfEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeSelfEntityState",
+                    "EntityState": "关卡.Common.状态.激活"
+                  }
+                },
+                "ActionId": 1,
+                "NullMask": 2
+              },
+              {
+                "Name": "Wait",
+                "Params": {
+                  "Data0": {
+                    "$type": "IWait",
+                    "Time": 3.0
+                  }
+                },
+                "ActionId": 2,
+                "NullMask": 2
+              }
+            ],
+            "ExitConfig": {
+              "ExtraRange": 500,
+              "Actions": [
+                {
+                  "Name": "ChangeSelfEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeSelfEntityState",
+                      "EntityState": "关卡.Common.状态.常态"
+                    }
+                  },
+                  "ActionId": 3,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 6.5
+                    }
+                  },
+                  "ActionId": 4,
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 5
+            },
+            "NullMask": 133
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 200.0,
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "ResetPlayerCameraFocus",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IResetPlayerCameraFocus",
+                          "ResetType": {
+                            "$type": "IResetPlayerFocusToDefaultDirection"
+                          },
+                          "FadeInTime": 1.0
+                        }
+                      },
+                      "ActionId": 1000005,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetPlayerOperationRestriction",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IDisableAllPlayerOperation",
+                          "Type": "DisableAll",
+                          "NullMask": 1
+                        }
+                      },
+                      "ActionId": 1000006,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetPlayerPos",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetPlayerPos",
+                          "TelePortConfig": {
+                            "$type": "INearestEntity",
+                            "Type": "NearestEntity",
+                            "EntityIds": [
+                              683850035
+                            ]
+                          },
+                          "TransitionOption": {
+                            "$type": "ITeleportTransitionInSeamlessType",
+                            "Type": "Seamless",
+                            "EffectDaPath": "",
+                            "LeastTime": 0.30000001192092896,
+                            "EffectExpandTime": 1.5,
+                            "EffectCollapseTime": 1.5,
+                            "SceneEffectDaPath": "/Game/Aki/Effect/EffectGroup/Common/Screen/DA_Fx_Group_Screen_SB_Men_Purple.DA_Fx_Group_Screen_SB_Men_Purple"
+                          }
+                        }
+                      },
+                      "ActionId": 1000007,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetPlayerOperationRestriction",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IEnableAllPlayerOperation"
+                        }
+                      },
+                      "ActionId": 1000010,
+                      "NullMask": 2
+                    }
+                  ]
+                }
+              }
+            ],
+            "TidContent": "Entity_b381a4aa83ba9aef31bd4eed7bb67f567ed8824bc6bd77908f6df0d4ac676cca"
+          }
+        },
+        {
+          "Key": "LiftComponent",
+          "Value": {
+            "$type": "ILiftComponent",
+            "Disabled": true,
+            "InitialFloor": 1,
+            "StayPositions": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ExtraRangeComponent",
+          "Value": {
+            "$type": "IExtraRangeComponent",
+            "Disabled": true,
+            "ExtraRangeConfigs": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "SceneItemAttributeComponent",
+          "Value": {
+            "$type": "ISceneItemAttributeComponent",
+            "Disabled": true,
+            "AttributeType": "槲生半岛充能石碑",
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 683850034,
+    "Transform": {
+      "Pos": {
+        "X": -194590.0,
+        "Y": -97993.0,
+        "Z": 20.0,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "NullMask": 2
+  }
+}

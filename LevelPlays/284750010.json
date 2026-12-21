@@ -1,0 +1,985 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "284750010.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_8_284750801"
+    ],
+    "Reference": [
+      "e_8_284750802",
+      "e_8_284750803",
+      "e_8_284750801"
+    ],
+    "Id": 284750010,
+    "Key": "艾莉盖特跳舞 ",
+    "Type": "Quest",
+    "TidName": "LevelPlay_284750010_LevelPlayName_284_1",
+    "LevelId": 8,
+    "InternalDest": "",
+    "LevelPlayEntityId": 284750802,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "跳舞重登回退",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IRepeaterBtNode",
+              "Type": "Repeater",
+              "Id": 19,
+              "Desc": "",
+              "Child": {
+                "$type": "ISequenceBtNode",
+                "Type": "Sequence",
+                "Id": 20,
+                "Desc": "",
+                "Children": [
+                  {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 5,
+                    "Desc": "",
+                    "HideTip": true,
+                    "TidTip": "LevelPlay_284750010_ChildQuestTip_284_1",
+                    "EnterActions": [],
+                    "FinishActions": [
+                      {
+                        "Name": "AwakeEntity",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IAwakeEntity",
+                            "EntityIds": [
+                              284750801
+                            ]
+                          }
+                        },
+                        "ActionId": 4000083,
+                        "ActionGuid": "5e458f9b5e114e8f989092bf7764c361",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "PlayRegisteredMontage",
+                        "Async": true,
+                        "Params": {
+                          "UnionIndex": 1,
+                          "Data1": {
+                            "$type": "IPlayRegisteredMontage",
+                            "EntityId": 284750801,
+                            "MontageId": 751708,
+                            "IsAbpMontage": true,
+                            "NullMask": 2
+                          }
+                        },
+                        "ActionId": 4000084,
+                        "ActionGuid": "4b5839a2126a481a91a186e370a9730e",
+                        "NullMask": 3
+                      }
+                    ],
+                    "Condition": {
+                      "$type": "ICheckConditionGroupQuestCondition",
+                      "Type": "CheckConditionGroup",
+                      "Condition": {
+                        "Conditions": [
+                          {
+                            "$type": "ICheckInRangeProperlyCondition",
+                            "Type": "CheckInRangeProperly",
+                            "RangeEntities": [
+                              284750803
+                            ],
+                            "InRange": true,
+                            "OnlinePlayerConditionTargetOption": {
+                              "$type": "IOnlinePlayerConditionTargetHost"
+                            }
+                          },
+                          {
+                            "$type": "ICompareVarCondition",
+                            "Var1": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "生态_精细化跳舞准备"
+                            },
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 2
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "HideUi": true,
+                    "NullMask": 3600
+                  },
+                  {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 26,
+                    "Desc": "舞台唤醒后存档",
+                    "SaveConfig": {
+                      "DisableRollbackWhileReconnect": true,
+                      "InitConditionActions": [
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ISaveConfigEnterMethod",
+                                "Type": "SaveConfigEnterMethod",
+                                "Compare": "Ne"
+                              }
+                            ]
+                          },
+                          "Action": [
+                            {
+                              "Name": "SetVar",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ISetVar",
+                                  "VarLeft": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "跳舞重登回退"
+                                  },
+                                  "VarRight": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              },
+                              "ActionId": 4003042,
+                              "ActionGuid": "8beb49a507ce5331876a20bad75b5cc3",
+                              "NullMask": 2
+                            }
+                          ]
+                        }
+                      ],
+                      "NullMask": 20
+                    },
+                    "Children": [
+                      {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 25,
+                        "Desc": "判断是否从存档点回退",
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "跳舞重登回退"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "IActionBtNode",
+                              "Type": "Action",
+                              "Id": 24,
+                              "Desc": "重登清场并恢复邀舞入口",
+                              "Actions": [
+                                {
+                                  "Name": "DestroyEntity",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IDestroyEntity",
+                                      "EntityIds": [
+                                        284750801
+                                      ],
+                                      "NullMask": 1
+                                    }
+                                  },
+                                  "ActionId": 4003035,
+                                  "ActionGuid": "9d5ddc35a99055e9bcd4f9a693af03de",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "RestorePlayerCameraAdjustment",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IRestorePlayerCameraAdjustment"
+                                    }
+                                  },
+                                  "ActionId": 4003036,
+                                  "ActionGuid": "cbe766c03a8457fbb5299cefec8c1094",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "RemoveTrialCharacter",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IRemoveTrialCharacter",
+                                      "CharacterId": 5001001,
+                                      "CharacterGroup": [
+                                        100662
+                                      ],
+                                      "IsRemoveTips": true,
+                                      "EnableSeamlessTeamSwitch": true,
+                                      "NullMask": 3
+                                    }
+                                  },
+                                  "ActionId": 4003037,
+                                  "ActionGuid": "b2f27885806e5aa6a8d8def0d460cc22",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SetPlayerOperationRestriction",
+                                  "Params": {
+                                    "UnionIndex": 1,
+                                    "Data1": {
+                                      "$type": "IEnableAllPlayerOperation"
+                                    }
+                                  },
+                                  "ActionId": 4003038,
+                                  "ActionGuid": "9bd7ff6a0ec6590ba0e3959f01fcec84",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "PostAkEvent",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IPostAkEvent",
+                                      "EventConfig": {
+                                        "$type": "IPostAkEventGlobal",
+                                        "AkEvent": "/Game/Aki/WwiseAudio/Events/stop_bgm_scene_shuiniujiuba_dance.stop_bgm_scene_shuiniujiuba_dance"
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 4003039,
+                                  "ActionGuid": "055f27b97cc857b3b65445db78606365",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SetVar",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISetVar",
+                                      "VarLeft": {
+                                        "$type": "IGlobalVarRef",
+                                        "Type": "Int",
+                                        "Source": "Global",
+                                        "Keyword": "生态_精细化跳舞准备"
+                                      },
+                                      "VarRight": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 4003040,
+                                  "ActionGuid": "3cc1ed5ebcc9541a9047480e8d813910",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SetVar",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISetVar",
+                                      "VarLeft": {
+                                        "$type": "ISelfVarRef",
+                                        "Source": "Self",
+                                        "Name": "跳舞重登回退"
+                                      },
+                                      "VarRight": {
+                                        "$type": "IConstVarRef",
+                                        "Value": {
+                                          "$type": "BooleanValue"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 4003041,
+                                  "ActionGuid": "f5e575fc74095841a265f6462fe028aa",
+                                  "NullMask": 2
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "跳舞重登回退"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "IParallelSelectBtNode",
+                              "Type": "ParallelSelect",
+                              "Id": 14,
+                              "Desc": "",
+                              "Children": [
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 15,
+                                  "Desc": "超范围清场",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_284750010_ChildQuestTip_284_2",
+                                  "EnterActions": [],
+                                  "FinishActions": [
+                                    {
+                                      "Name": "DestroyEntity",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IDestroyEntity",
+                                          "EntityIds": [
+                                            284750801
+                                          ]
+                                        }
+                                      },
+                                      "ActionId": 4000085,
+                                      "ActionGuid": "ed6eccd8e5e04fa8bc904bd1ffbf6b98",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "IGlobalVarRef",
+                                            "Type": "Int",
+                                            "Source": "Global",
+                                            "Keyword": "生态_精细化跳舞准备"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Type": "Int",
+                                            "Value": {
+                                              "$type": "IntValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 4000086,
+                                      "ActionGuid": "97981dd101ca4bb7be984cdbc970b8fa",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "Condition": {
+                                    "$type": "ICheckConditionGroupQuestCondition",
+                                    "Type": "CheckConditionGroup",
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICheckInRangeProperlyCondition",
+                                          "Type": "CheckInRangeProperly",
+                                          "RangeEntities": [
+                                            284750803
+                                          ],
+                                          "OnlinePlayerConditionTargetOption": {
+                                            "$type": "IOnlinePlayerConditionTargetHost"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "HideUi": true,
+                                  "NullMask": 3600
+                                },
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 18,
+                                  "Desc": "超时清场",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_284750010_ChildQuestTip_284_3",
+                                  "EnterActions": [],
+                                  "FinishActions": [
+                                    {
+                                      "Name": "DestroyEntity",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IDestroyEntity",
+                                          "EntityIds": [
+                                            284750801
+                                          ]
+                                        }
+                                      },
+                                      "ActionId": 4000087,
+                                      "ActionGuid": "47d64ec634f6484695d371307a25cef9",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "IGlobalVarRef",
+                                            "Type": "Int",
+                                            "Source": "Global",
+                                            "Keyword": "生态_精细化跳舞准备"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Type": "Int",
+                                            "Value": {
+                                              "$type": "IntValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 4000088,
+                                      "ActionGuid": "a146b1ef411144588df525743ab75077",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "Condition": {
+                                    "$type": "ICheckConditionGroupQuestCondition",
+                                    "Type": "CheckConditionGroup",
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "IHourToHourCondition",
+                                          "Type": "HourToHour",
+                                          "Start": {
+                                            "Hour": 18
+                                          },
+                                          "End": {
+                                            "Hour": 6
+                                          },
+                                          "Compare": "Ne"
+                                        },
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "IGlobalVarRef",
+                                            "Type": "Int",
+                                            "Source": "Global",
+                                            "Keyword": "生态_精细化跳舞准备"
+                                          },
+                                          "Compare": "Ne",
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Type": "Int",
+                                            "Value": {
+                                              "$type": "IntValue",
+                                              "Value": 4
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "HideUi": true,
+                                  "NullMask": 3600
+                                },
+                                {
+                                  "$type": "IAlwaysFalseBtNode",
+                                  "Type": "AlwaysFalse",
+                                  "Id": 13,
+                                  "Desc": "",
+                                  "Child": {
+                                    "$type": "IRepeaterBtNode",
+                                    "Type": "Repeater",
+                                    "Id": 12,
+                                    "Desc": "",
+                                    "Child": {
+                                      "$type": "ISequenceBtNode",
+                                      "Type": "Sequence",
+                                      "Id": 11,
+                                      "Desc": "",
+                                      "Children": [
+                                        {
+                                          "$type": "IChildQuestBtNode",
+                                          "Type": "ChildQuest",
+                                          "Id": 23,
+                                          "Desc": "",
+                                          "HideTip": true,
+                                          "TidTip": "LevelPlay_284750010_ChildQuestTip_284_4",
+                                          "FinishActions": [
+                                            {
+                                              "Name": "SetVar",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "ISetVar",
+                                                  "VarLeft": {
+                                                    "$type": "IGlobalVarRef",
+                                                    "Type": "Int",
+                                                    "Source": "Global",
+                                                    "Keyword": "生态_精细化跳舞准备"
+                                                  },
+                                                  "VarRight": {
+                                                    "$type": "IConstVarRef",
+                                                    "Type": "Int",
+                                                    "Value": {
+                                                      "$type": "IntValue",
+                                                      "Value": 4
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "ActionId": 4000089,
+                                              "ActionGuid": "b57abb7de27743e88248f2631dd96f4f",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "SetPlayerOperationRestriction",
+                                              "Params": {
+                                                "UnionIndex": 1,
+                                                "Data1": {
+                                                  "$type": "IDisableModulePlayerOperation",
+                                                  "Type": "DisableModule",
+                                                  "MoveOption": {
+                                                    "$type": "IDisableMoveOperation",
+                                                    "Type": "Disable"
+                                                  },
+                                                  "SkillOption": {
+                                                    "$type": "IDisableSkillOperation",
+                                                    "Type": "Disable",
+                                                    "DisplayMode": "Hide",
+                                                    "NullMask": 1
+                                                  },
+                                                  "UiOption": {
+                                                    "$type": "IDisableUiOperation",
+                                                    "Type": "Disable"
+                                                  },
+                                                  "SceneInteractionOption": {
+                                                    "$type": "IDisableSceneInteractionOperation",
+                                                    "Type": "Disable"
+                                                  }
+                                                }
+                                              },
+                                              "ActionId": 4000090,
+                                              "ActionGuid": "57e7245d323d430a9e4b4a3b7fb2c7b7",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "AddTrialCharacter",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "IAddTrialCharacter",
+                                                  "UseUpdateTrialCharacterLogic": true,
+                                                  "CharacterId": 5001001,
+                                                  "CharacterGroup": [],
+                                                  "CharacterGroupNew": [
+                                                    {
+                                                      "CharacterId": 100662
+                                                    }
+                                                  ],
+                                                  "AutoChange": true,
+                                                  "CreateTempTeam": true,
+                                                  "EnterRangeEntities": [
+                                                    284750803
+                                                  ],
+                                                  "EnableMapAndTeleport": true,
+                                                  "IsRemoveTips": true,
+                                                  "EnableSeamlessTeamSwitch": true,
+                                                  "NullMask": 879
+                                                }
+                                              },
+                                              "ActionId": 4000091,
+                                              "ActionGuid": "02ef686be560471390fe9ea9dacbceac",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "SetNpcGroupPerform",
+                                              "Params": {
+                                                "UnionIndex": 1,
+                                                "Data1": {
+                                                  "$type": "ISetNpcGroupPerform",
+                                                  "Key": "",
+                                                  "PerformType": {
+                                                    "$type": "ISetNpcTwoPersonPerform",
+                                                    "Type": "TwoPersonPerformance",
+                                                    "Initiator": {},
+                                                    "Target": 284750801,
+                                                    "GroupPerformMark": "主角-艾莉盖特-男",
+                                                    "NpcType": "LevelBCommonFemale"
+                                                  }
+                                                }
+                                              },
+                                              "ActionId": 4000095,
+                                              "ActionGuid": "a96aa32055084b968bfc715abdd3549b",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "Wait",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "IWait",
+                                                  "Time": 2.0
+                                                }
+                                              },
+                                              "ActionId": 4000097,
+                                              "ActionGuid": "23b331da1111417e89404acdce690d12",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "PostAkEvent",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "IPostAkEvent",
+                                                  "EventConfig": {
+                                                    "$type": "IPostAkEventGlobal",
+                                                    "AkEvent": "/Game/Aki/WwiseAudio/Events/play_bgm_scene_shuiniujiuba_dance.play_bgm_scene_shuiniujiuba_dance"
+                                                  }
+                                                }
+                                              },
+                                              "ActionId": 4000098,
+                                              "ActionGuid": "ee79d0e224a14409bd7bbf0b622e1cb8",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "AdjustPlayerCamera",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "IAdjustPlayerCamera",
+                                                  "Option": {
+                                                    "$type": "IAdjustBasicCamera",
+                                                    "Priority": 100,
+                                                    "FadeInTime": 2.0,
+                                                    "FadeOutTime": 1.0,
+                                                    "ArmLength": 350.0,
+                                                    "MinumArmLength": 350.0,
+                                                    "MaxiumArmLength": 350.0,
+                                                    "Offset": {},
+                                                    "ArmOffset": {
+                                                      "X": -20.649999618530273,
+                                                      "Y": 100.0,
+                                                      "NullMask": 3
+                                                    },
+                                                    "Fov": 75.0,
+                                                    "IsSynchronous": true,
+                                                    "NullMask": 128
+                                                  }
+                                                }
+                                              },
+                                              "ActionId": 4000094,
+                                              "ActionGuid": "8c23aff73d3043d79bfb4629dc61df3e",
+                                              "Timeout": 2.0,
+                                              "NullMask": 10
+                                            },
+                                            {
+                                              "Name": "Wait",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "IWait",
+                                                  "Time": 47.0
+                                                }
+                                              },
+                                              "ActionId": 4000101,
+                                              "ActionGuid": "9fde41fe77b74daa9e690cf9b749de34",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "RestorePlayerCameraAdjustment",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "IRestorePlayerCameraAdjustment"
+                                                }
+                                              },
+                                              "ActionId": 4000120,
+                                              "ActionGuid": "081825d661f24aa3bbdc560d7aa4ca76",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "RemoveTrialCharacter",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "IRemoveTrialCharacter",
+                                                  "CharacterId": 5001001,
+                                                  "CharacterGroup": [
+                                                    100662
+                                                  ],
+                                                  "IsRemoveTips": true,
+                                                  "EnableSeamlessTeamSwitch": true,
+                                                  "NullMask": 3
+                                                }
+                                              },
+                                              "ActionId": 4000121,
+                                              "ActionGuid": "6d08ba7299414f92816046a7271f30fa",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "SetPlayerOperationRestriction",
+                                              "Params": {
+                                                "UnionIndex": 1,
+                                                "Data1": {
+                                                  "$type": "IEnableAllPlayerOperation"
+                                                }
+                                              },
+                                              "ActionId": 4000122,
+                                              "ActionGuid": "f045fdd9476346d58576fe349787f4e0",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "PostAkEvent",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "IPostAkEvent",
+                                                  "EventConfig": {
+                                                    "$type": "IPostAkEventGlobal",
+                                                    "AkEvent": "/Game/Aki/WwiseAudio/Events/stop_bgm_scene_shuiniujiuba_dance.stop_bgm_scene_shuiniujiuba_dance"
+                                                  }
+                                                }
+                                              },
+                                              "ActionId": 4000123,
+                                              "ActionGuid": "2db7f492bbfd479984ef1a768e380801",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "SetVar",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "ISetVar",
+                                                  "VarLeft": {
+                                                    "$type": "IGlobalVarRef",
+                                                    "Type": "Int",
+                                                    "Source": "Global",
+                                                    "Keyword": "生态_艾莉盖特跳舞初见"
+                                                  },
+                                                  "VarRight": {
+                                                    "$type": "IConstVarRef",
+                                                    "Type": "Int",
+                                                    "Value": {
+                                                      "$type": "IntValue",
+                                                      "Value": 1
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "ActionId": 4000130,
+                                              "ActionGuid": "5d750f8eac9948988d375eb69d3ab8a5",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "SetVar",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "ISetVar",
+                                                  "VarLeft": {
+                                                    "$type": "IGlobalVarRef",
+                                                    "Type": "Int",
+                                                    "Source": "Global",
+                                                    "Keyword": "生态_精细化跳舞准备"
+                                                  },
+                                                  "VarRight": {
+                                                    "$type": "IConstVarRef",
+                                                    "Type": "Int",
+                                                    "Value": {
+                                                      "$type": "IntValue",
+                                                      "Value": 5
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "ActionId": 4000131,
+                                              "ActionGuid": "4d8b0bf0469046188b2acf80bcbac57c",
+                                              "NullMask": 2
+                                            }
+                                          ],
+                                          "Condition": {
+                                            "$type": "ICompareVarConditionInChildQuest",
+                                            "Type": "CompareVar",
+                                            "Conditions": [
+                                              {
+                                                "Var1": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Global",
+                                                  "Keyword": "生态_精细化跳舞准备"
+                                                },
+                                                "Var2": {
+                                                  "$type": "IConstVarRef",
+                                                  "Type": "Int",
+                                                  "Value": {
+                                                    "$type": "IntValue",
+                                                    "Value": 2
+                                                  }
+                                                }
+                                              }
+                                            ]
+                                          },
+                                          "HideUi": true,
+                                          "NullMask": 3088
+                                        },
+                                        {
+                                          "$type": "IChildQuestBtNode",
+                                          "Type": "ChildQuest",
+                                          "Id": 16,
+                                          "Desc": "",
+                                          "HideTip": true,
+                                          "TidTip": "LevelPlay_284750010_ChildQuestTip_284_5",
+                                          "EnterActions": [
+                                            {
+                                              "Name": "PlayRegisteredMontage",
+                                              "Async": true,
+                                              "Params": {
+                                                "UnionIndex": 1,
+                                                "Data1": {
+                                                  "$type": "IPlayRegisteredMontage",
+                                                  "EntityId": 284750801,
+                                                  "MontageId": 751708,
+                                                  "IsAbpMontage": true,
+                                                  "NullMask": 2
+                                                }
+                                              },
+                                              "ActionId": 4003011,
+                                              "ActionGuid": "08c3618aea065cd5884146d08c8c469e",
+                                              "NullMask": 3
+                                            }
+                                          ],
+                                          "Condition": {
+                                            "$type": "ITimerQuestCondition",
+                                            "Type": "Timer",
+                                            "Time": 3,
+                                            "TimerType": "WaitTime",
+                                            "NullMask": 1
+                                          },
+                                          "HideUi": true,
+                                          "NullMask": 2576
+                                        },
+                                        {
+                                          "$type": "IChildQuestBtNode",
+                                          "Type": "ChildQuest",
+                                          "Id": 6,
+                                          "Desc": "",
+                                          "HideTip": true,
+                                          "TidTip": "LevelPlay_284750010_ChildQuestTip_284_6",
+                                          "FinishActions": [
+                                            {
+                                              "Name": "SetVar",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "ISetVar",
+                                                  "VarLeft": {
+                                                    "$type": "IGlobalVarRef",
+                                                    "Type": "Int",
+                                                    "Source": "Global",
+                                                    "Keyword": "生态_精细化跳舞准备"
+                                                  },
+                                                  "VarRight": {
+                                                    "$type": "IConstVarRef",
+                                                    "Type": "Int",
+                                                    "Value": {
+                                                      "$type": "IntValue",
+                                                      "Value": 2
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "ActionId": 4000109,
+                                              "ActionGuid": "779d5e72d93d4fea84d1f629521046fb",
+                                              "NullMask": 2
+                                            }
+                                          ],
+                                          "Condition": {
+                                            "$type": "IDoInteractQuestCondition",
+                                            "AddOptions": [
+                                              {
+                                                "Option": {
+                                                  "Guid": "1b9e50cd67b84ee4a5bbca961af376c1",
+                                                  "Type": {
+                                                    "$type": "IInteractActions",
+                                                    "Type": "Actions",
+                                                    "Actions": []
+                                                  },
+                                                  "Icon": "HandInHand",
+                                                  "TidContent": "LevelPlay_284750010_InteractContent_284_2",
+                                                  "Range": 135.0,
+                                                  "NullMask": 13
+                                                },
+                                                "EntityId": 284750801
+                                              }
+                                            ]
+                                          },
+                                          "HideUi": true,
+                                          "NullMask": 3088
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              ],
+                              "Count": "Any"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1027
+  }
+}

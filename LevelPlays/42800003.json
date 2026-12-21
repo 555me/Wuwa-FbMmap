@@ -1,0 +1,915 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "42800003.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "e_100_42800003",
+      "bf_42800001"
+    ],
+    "Id": 42800003,
+    "Key": "2.7类幸存者_不使用片段(Obsoleted)",
+    "Type": "Riddle",
+    "BindSystems": [
+      "SurvivorsRouge"
+    ],
+    "TidName": "LevelPlay_42800003_LevelPlayName_42_3",
+    "LevelId": 100,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "使用【扫描】推进玩法阶段",
+    "LevelPlayEntityId": 42800003,
+    "EnterRadius": 6000,
+    "LeaveRadius": 7000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [
+        {
+          "$type": "IExploreLevelCondtion",
+          "ExploreLevel": 81
+        }
+      ],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "当前波次",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue",
+            "Value": 1
+          }
+        },
+        {
+          "Name": "最大波次",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue",
+            "Value": 3
+          }
+        },
+        {
+          "Name": "金币数",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue",
+            "Value": 5
+          }
+        },
+        {
+          "Name": "连续击杀",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue",
+            "Value": 1
+          }
+        },
+        {
+          "Name": "本波获得宝箱数",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue",
+            "Value": 1
+          }
+        },
+        {
+          "Name": "金币获取效率",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 3,
+              "Desc": "等待loading（转视角已禁用）",
+              "TidTip": "LevelPlay_42800003_ChildQuestTip_42_6",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 1.0
+                    }
+                  },
+                  "ActionId": 4000118,
+                  "ActionGuid": "c6516da2cd1b453db12371c3be0684ea",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "AdjustPlayerCamera",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAdjustPlayerCamera",
+                      "Option": {
+                        "$type": "IAdjustAxisLockCamera",
+                        "Type": "AxisLock",
+                        "Priority": 100,
+                        "FadeInTime": 0.5,
+                        "FadeOutTime": 0.5,
+                        "ArmLength": 1500.0,
+                        "MinumArmLength": 1000.0,
+                        "MaxiumArmLength": 1500.0,
+                        "Offset": {
+                          "NullMask": 7
+                        },
+                        "Fov": 75.0,
+                        "IsDisableResetFocus": true,
+                        "AxisRotate": {
+                          "Y": -40.0,
+                          "Z": 90.0,
+                          "NullMask": 6
+                        },
+                        "NullMask": 16
+                      }
+                    }
+                  },
+                  "ActionId": 4000119,
+                  "Disabled": true,
+                  "ActionGuid": "b2620e7b6b3747c3876d795529505904",
+                  "Timeout": 0.5,
+                  "NullMask": 14
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "X": -108997.8984375,
+                  "Y": 102009.296875,
+                  "Z": 15.0,
+                  "NullMask": 7
+                },
+                "Range": 800
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 16,
+              "Desc": "并行引导",
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 2,
+                  "Desc": "启用幸存者玩法系统",
+                  "UIConfig": {
+                    "UiType": "LevelPlay",
+                    "MainTitle": {
+                      "TidTitle": "LevelPlay_42800003_QuestScheduleMainTitle_42_4",
+                      "QuestScheduleType": {
+                        "$type": "IQuestScheduleMultiBtTreeVar",
+                        "Type": "MultiVar",
+                        "Vars": [
+                          {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "当前波次"
+                          },
+                          {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "最大波次"
+                          }
+                        ]
+                      }
+                    },
+                    "SubTitles": [
+                      {
+                        "TidTitle": "LevelPlay_42800003_QuestScheduleSubTitle_42_5",
+                        "QuestScheduleType": {
+                          "$type": "IQuestScheduleChildQuestCompleted",
+                          "Type": "ChildQuestCompleted",
+                          "ChildQuestId": 21,
+                          "ShowComplete": true,
+                          "OnlyShowWhileRunning": true,
+                          "NullMask": 6
+                        },
+                        "BlankTitleStillShow": true,
+                        "NullMask": 4
+                      },
+                      {
+                        "TidTitle": "LevelPlay_42800003_QuestScheduleSubTitle_42_7",
+                        "QuestScheduleType": {
+                          "$type": "IQuestScheduleChildQuestCompleted",
+                          "Type": "ChildQuestCompleted",
+                          "ChildQuestId": 9,
+                          "ShowComplete": true,
+                          "OnlyShowWhileRunning": true,
+                          "NullMask": 6
+                        },
+                        "BlankTitleStillShow": true,
+                        "NullMask": 4
+                      },
+                      {
+                        "TidTitle": "LevelPlay_42800003_QuestScheduleSubTitle_42_6",
+                        "QuestScheduleType": {
+                          "$type": "IQuestScheduleChildQuestCompleted",
+                          "Type": "ChildQuestCompleted",
+                          "ChildQuestId": 11,
+                          "ShowComplete": true,
+                          "OnlyShowWhileRunning": true,
+                          "Vars": [
+                            {
+                              "$type": "ISelfVarRef",
+                              "Type": "Int",
+                              "Source": "Self",
+                              "Name": "金币数"
+                            }
+                          ],
+                          "NullMask": 14
+                        },
+                        "BlankTitleStillShow": true,
+                        "NullMask": 4
+                      }
+                    ]
+                  },
+                  "EnableSystem": {
+                    "$type": "ISurvivorsRougeSystemConfig",
+                    "Type": "SurvivorsRouge",
+                    "Vars": [
+                      {
+                        "VarType": "Batch"
+                      },
+                      {
+                        "VarType": "MaxBatch"
+                      },
+                      {},
+                      {
+                        "VarType": "TreasureBoxCount"
+                      },
+                      {
+                        "VarType": "ConsecutiveKillCount"
+                      },
+                      {
+                        "VarType": "GoldGainEfficiency"
+                      }
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "$type": "IRepeaterBtNode",
+                      "Type": "Repeater",
+                      "Id": 6,
+                      "Desc": "当前波次>最大波次则退出",
+                      "Child": {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 7,
+                        "Desc": "循环",
+                        "Children": [
+                          {
+                            "$type": "IParallelSelectBtNode",
+                            "Type": "ParallelSelect",
+                            "Id": 19,
+                            "Desc": "战斗阶段",
+                            "SaveConfig": {
+                              "EnterActions": [
+                                {
+                                  "Name": "AdjustPlayerCamera",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IAdjustPlayerCamera",
+                                      "Option": {
+                                        "$type": "IAdjustAxisLockCamera",
+                                        "Type": "AxisLock",
+                                        "Priority": 100,
+                                        "FadeInTime": 0.5,
+                                        "FadeOutTime": 0.5,
+                                        "ArmLength": 1500.0,
+                                        "MinumArmLength": 1000.0,
+                                        "MaxiumArmLength": 1500.0,
+                                        "Offset": {
+                                          "NullMask": 7
+                                        },
+                                        "Fov": 75.0,
+                                        "IsDisableResetFocus": true,
+                                        "AxisRotate": {
+                                          "Y": -40.0,
+                                          "Z": 90.0,
+                                          "NullMask": 6
+                                        },
+                                        "NullMask": 16
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 4000165,
+                                  "ActionGuid": "1bb0070590c9405dbfd2dd170f8696b5",
+                                  "Timeout": 0.5,
+                                  "NullMask": 10
+                                }
+                              ],
+                              "NullMask": 8
+                            },
+                            "Children": [
+                              {
+                                "$type": "ISequenceBtNode",
+                                "Type": "Sequence",
+                                "Id": 22,
+                                "Desc": "",
+                                "Children": [
+                                  {
+                                    "$type": "IChildQuestBtNode",
+                                    "Type": "ChildQuest",
+                                    "Id": 21,
+                                    "Desc": "准备阶段（可用扫描跳过）",
+                                    "TidTip": "LevelPlay_42800003_ChildQuestTip_42_13",
+                                    "EnterActions": [],
+                                    "FinishActions": [],
+                                    "Condition": {
+                                      "$type": "IUseSkillQuestCondition",
+                                      "Type": "UseSkill",
+                                      "Check": {
+                                        "$type": "IUseSkillCheckBySkillId",
+                                        "Type": "CheckSkillId",
+                                        "SkillId": 210004
+                                      }
+                                    },
+                                    "NullMask": 1536
+                                  },
+                                  {
+                                    "$type": "IChildQuestBtNode",
+                                    "Type": "ChildQuest",
+                                    "Id": 8,
+                                    "Desc": "战斗阶段（可用扫描跳过）",
+                                    "TidTip": "LevelPlay_42800003_ChildQuestTip_42_7",
+                                    "EnterActions": [],
+                                    "FinishActions": [],
+                                    "Condition": {
+                                      "$type": "IUseSkillQuestCondition",
+                                      "Type": "UseSkill",
+                                      "Check": {
+                                        "$type": "IUseSkillCheckBySkillId",
+                                        "Type": "CheckSkillId",
+                                        "SkillId": 210004
+                                      }
+                                    },
+                                    "NullMask": 1536
+                                  }
+                                ]
+                              },
+                              {
+                                "$type": "IQuestFailedBtNode",
+                                "Type": "QuestFailed",
+                                "Id": 15,
+                                "Desc": "死亡失败结算",
+                                "FailedCondition": {
+                                  "IsTeamDeathFailure": true,
+                                  "NullMask": 4
+                                },
+                                "FinishActions": [
+                                  {
+                                    "Name": "Wait",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IWait",
+                                        "Time": 0.5
+                                      }
+                                    },
+                                    "ActionId": 4000051,
+                                    "ActionGuid": "9c11ce8807ee4613b7cf4399842f0117",
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "FadeInScreen",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IFadeInScreen",
+                                        "Ease": {
+                                          "Type": "InOutCubic",
+                                          "Duration": 0.5
+                                        },
+                                        "ScreenType": "Black",
+                                        "NullMask": 2
+                                      }
+                                    },
+                                    "ActionId": 4000052,
+                                    "ActionGuid": "5c405dfecd7b4a4cbc1f333b9d24446e",
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "RestorePlayerCameraAdjustment",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IRestorePlayerCameraAdjustment"
+                                      }
+                                    },
+                                    "ActionId": 4000053,
+                                    "ActionGuid": "a0d7ce1630494585a8c09e741b730671",
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "FinishDungeon",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IFinishDungeon"
+                                      }
+                                    },
+                                    "ActionId": 4000054,
+                                    "ActionGuid": "4bba9c305b7c4be79494e6b0fffa25ad",
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "SettlementDungeon",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "ISettlementDungeon"
+                                      }
+                                    },
+                                    "ActionId": 4000055,
+                                    "ActionGuid": "7587152fc62c4be7b93d65437820aa51",
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "Wait",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IWait",
+                                        "Time": 0.5
+                                      }
+                                    },
+                                    "ActionId": 4000056,
+                                    "ActionGuid": "c81b76b3f72845ce86b4ed1d46b5a0e4",
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "FadeOutScreen",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IFadeOutScreen",
+                                        "Ease": {
+                                          "Type": "InOutCubic",
+                                          "Duration": 0.5
+                                        }
+                                      }
+                                    },
+                                    "ActionId": 4000057,
+                                    "ActionGuid": "fb80ea0c17ea47018f4a1eede02ddd8b",
+                                    "NullMask": 2
+                                  }
+                                ],
+                                "NullMask": 24
+                              }
+                            ],
+                            "Count": "Any"
+                          },
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 23,
+                            "Desc": "结束阶段（可用扫描跳过）",
+                            "TidTip": "LevelPlay_42800003_ChildQuestTip_42_14",
+                            "EnterActions": [],
+                            "FinishActions": [],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IUseSkillQuestCondition",
+                              "Type": "UseSkill",
+                              "Check": {
+                                "$type": "IUseSkillCheckBySkillId",
+                                "Type": "CheckSkillId",
+                                "SkillId": 210004
+                              }
+                            },
+                            "NullMask": 1536
+                          },
+                          {
+                            "$type": "ISequenceBtNode",
+                            "Type": "Sequence",
+                            "Id": 20,
+                            "Desc": "购物阶段",
+                            "Children": [
+                              {
+                                "$type": "IConditionSelectorBtNode",
+                                "Type": "ConditionSelector",
+                                "Id": 9,
+                                "Desc": "当前波次？最大波次",
+                                "Slots": [
+                                  {
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "当前波次"
+                                          },
+                                          "Compare": "Lt",
+                                          "Var2": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "最大波次"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "Node": {
+                                      "$type": "ISequenceBtNode",
+                                      "Type": "Sequence",
+                                      "Id": 10,
+                                      "Desc": "当前波次<最大波次 则购物",
+                                      "Children": [
+                                        {
+                                          "$type": "IChildQuestBtNode",
+                                          "Type": "ChildQuest",
+                                          "Id": 11,
+                                          "Desc": "购物阶段（可用扫描跳过）",
+                                          "TidTip": "LevelPlay_42800003_ChildQuestTip_42_8",
+                                          "EnterActions": [],
+                                          "FinishActions": [],
+                                          "Condition": {
+                                            "$type": "IUseSkillQuestCondition",
+                                            "Type": "UseSkill",
+                                            "Check": {
+                                              "$type": "IUseSkillCheckBySkillId",
+                                              "Type": "CheckSkillId",
+                                              "SkillId": 210004
+                                            }
+                                          },
+                                          "NullMask": 1536
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "当前波次"
+                                          },
+                                          "Compare": "Ge",
+                                          "Var2": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "最大波次"
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "Node": {
+                                      "$type": "ISequenceBtNode",
+                                      "Type": "Sequence",
+                                      "Id": 12,
+                                      "Desc": "当前波次>=最大波次 则结算",
+                                      "Children": [
+                                        {
+                                          "$type": "IQuestSucceedBtNode",
+                                          "Type": "QuestSucceed",
+                                          "Id": 13,
+                                          "Desc": "正常胜利结算",
+                                          "FinishActions": [
+                                            {
+                                              "Name": "Wait",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "IWait",
+                                                  "Time": 0.5
+                                                }
+                                              },
+                                              "ActionId": 4000058,
+                                              "ActionGuid": "5ad8cb79c0c1405d84ed84f9448dfc51",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "FadeInScreen",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "IFadeInScreen",
+                                                  "Ease": {
+                                                    "Type": "InOutCubic",
+                                                    "Duration": 0.5
+                                                  },
+                                                  "ScreenType": "Black",
+                                                  "NullMask": 2
+                                                }
+                                              },
+                                              "ActionId": 4000059,
+                                              "ActionGuid": "333f615de75745e7a7ba58b90f9bd5b6",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "RestorePlayerCameraAdjustment",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "IRestorePlayerCameraAdjustment"
+                                                }
+                                              },
+                                              "ActionId": 4000060,
+                                              "ActionGuid": "3ba9cbb8ac01498fa1a739af76ba5c57",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "FinishDungeon",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "IFinishDungeon",
+                                                  "IsSuccess": true
+                                                }
+                                              },
+                                              "ActionId": 4000061,
+                                              "ActionGuid": "08dca315cd41467fa7e44ca9d513cf0e",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "SettlementDungeon",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "ISettlementDungeon"
+                                                }
+                                              },
+                                              "ActionId": 4000062,
+                                              "ActionGuid": "288895198b0f485083e2774e6f103690",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "Wait",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "IWait",
+                                                  "Time": 0.5
+                                                }
+                                              },
+                                              "ActionId": 4000141,
+                                              "ActionGuid": "7ad9ca82d44d4d3f955c9c5cd8f290e7",
+                                              "NullMask": 2
+                                            },
+                                            {
+                                              "Name": "FadeOutScreen",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "IFadeOutScreen",
+                                                  "Ease": {
+                                                    "Type": "InOutCubic",
+                                                    "Duration": 0.5
+                                                  }
+                                                }
+                                              },
+                                              "ActionId": 4000143,
+                                              "ActionGuid": "bbdf737647bb44e79d0aa320865d5d69",
+                                              "NullMask": 2
+                                            }
+                                          ],
+                                          "NullMask": 4
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 14,
+                            "Desc": "波次+1，等一秒保证检测到",
+                            "TidTip": "LevelPlay_42800003_ChildQuestTip_42_9",
+                            "EnterActions": [
+                              {
+                                "Name": "CalculateVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ICalculateVar",
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "当前波次"
+                                    },
+                                    "Op": "Add",
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Type": "Int",
+                                      "Value": {
+                                        "$type": "IntValue",
+                                        "Value": 1
+                                      }
+                                    },
+                                    "Result": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "当前波次"
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000144,
+                                "ActionGuid": "caa56237bd3146e1b07f7eb5f2fefe67",
+                                "NullMask": 2
+                              }
+                            ],
+                            "FinishActions": [],
+                            "Condition": {
+                              "$type": "ITimerQuestCondition",
+                              "Type": "Timer",
+                              "Time": 1,
+                              "TimerType": "WaitTime",
+                              "NullMask": 1
+                            },
+                            "NullMask": 1536
+                          }
+                        ]
+                      },
+                      "MaxRepeatTimes": 10,
+                      "ExitCondition": {
+                        "Conditions": [
+                          {
+                            "$type": "ICompareVarCondition",
+                            "Var1": {
+                              "$type": "ISelfVarRef",
+                              "Type": "Int",
+                              "Source": "Self",
+                              "Name": "当前波次"
+                            },
+                            "Compare": "Gt",
+                            "Var2": {
+                              "$type": "ISelfVarRef",
+                              "Type": "Int",
+                              "Source": "Self",
+                              "Name": "最大波次"
+                            }
+                          }
+                        ]
+                      },
+                      "NullMask": 4
+                    }
+                  ]
+                },
+                {
+                  "$type": "IAlwaysFalseBtNode",
+                  "Type": "AlwaysFalse",
+                  "Id": 17,
+                  "Desc": "",
+                  "Child": {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 18,
+                    "Desc": "引导目标（若有）",
+                    "TidTip": "LevelPlay_42800003_ChildQuestTip_42_12",
+                    "EnterActions": [],
+                    "FinishActions": [],
+                    "TrackTarget": {
+                      "TrackType": {
+                        "$type": "ITrackLocations",
+                        "Locations": []
+                      }
+                    },
+                    "Condition": {
+                      "$type": "IReachAreaQuestCondition",
+                      "Type": "ReachArea",
+                      "Pos": {
+                        "NullMask": 7
+                      },
+                      "Range": 500
+                    },
+                    "NullMask": 1536
+                  }
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 102001,
+              "Desc": "胜利结算",
+              "FinishActions": [
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 0.5
+                    }
+                  },
+                  "ActionId": 4000063,
+                  "ActionGuid": "2ddc84d800704ea6a40e9e3dc60c5576",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "FadeInScreen",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFadeInScreen",
+                      "Ease": {
+                        "Type": "InOutCubic",
+                        "Duration": 0.5
+                      },
+                      "ScreenType": "Black",
+                      "NullMask": 2
+                    }
+                  },
+                  "ActionId": 4000064,
+                  "ActionGuid": "fab4c1f50611459bab0fcb6ac03bc705",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "FinishDungeon",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFinishDungeon",
+                      "IsSuccess": true
+                    }
+                  },
+                  "ActionId": 4000065,
+                  "ActionGuid": "049951d5ff364b9e83055d4c7a561503",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SettlementDungeon",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISettlementDungeon"
+                    }
+                  },
+                  "ActionId": 4000066,
+                  "ActionGuid": "1f48d5ab84e744cb8cb68d8fc91bee2f",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 0.5
+                    }
+                  },
+                  "ActionId": 4000067,
+                  "ActionGuid": "5b8c590ab813409f95518aaf4865ffdf",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "FadeOutScreen",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFadeOutScreen",
+                      "Ease": {
+                        "Type": "InOutCubic",
+                        "Duration": 0.5
+                      }
+                    }
+                  },
+                  "ActionId": 4000068,
+                  "ActionGuid": "75fd9d9b98cd4a91879220d829808dc4",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 18
+  }
+}

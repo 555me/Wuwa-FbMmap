@@ -1,0 +1,271 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "692850002.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "e_909_692850179",
+      "e_909_692850252",
+      "e_909_692850824"
+    ],
+    "Id": 692850002,
+    "Key": "投影仪3：温泉企鹅",
+    "Type": "Riddle",
+    "TidName": "LevelPlay_692850002_LevelPlayName_692_2",
+    "LevelId": 909,
+    "InternalDest": "",
+    "LevelPlayEntityId": 692850179,
+    "EnterRadius": 24000,
+    "LeaveRadius": 25000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 6000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "IAutomaticRewardParam",
+      "Type": "Automatic",
+      "RewardId": 9026
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "ExploratoryConfig": {
+      "AddType": 81
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "IParallelSelectBtNode",
+          "Type": "ParallelSelect",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {
+            "DisableRollbackWhileReconnect": true,
+            "InitConditionActions": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 692850252,
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  ]
+                },
+                "Action": [
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 692850252,
+                        "State": "关卡.Common.状态.解锁"
+                      }
+                    },
+                    "ActionId": 4000003,
+                    "ActionGuid": "18e5b319366b4e4c8f5e9a8880e297fe",
+                    "NullMask": 2
+                  }
+                ]
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ISaveConfigEnterMethod",
+                      "Type": "SaveConfigEnterMethod",
+                      "Compare": "Ne"
+                    }
+                  ]
+                },
+                "Action": [
+                  {
+                    "Name": "SetVar",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ISetVar",
+                        "VarLeft": {
+                          "$type": "IGlobalVarRef",
+                          "Source": "Global",
+                          "Keyword": "3_3投影仪失败或退出"
+                        },
+                        "VarRight": {
+                          "$type": "IConstVarRef",
+                          "Value": {
+                            "$type": "BooleanValue"
+                          }
+                        }
+                      }
+                    },
+                    "ActionId": 4000015,
+                    "ActionGuid": "387b3d3f3f2d4cf69f5221b892b3531f",
+                    "NullMask": 2
+                  }
+                ]
+              }
+            ],
+            "NullMask": 20
+          },
+          "Children": [
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 4,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 5,
+                  "Desc": "",
+                  "TidTip": "LevelPlay_692850002_ChildQuestTip_692_2",
+                  "EnterActions": [
+                    {
+                      "Name": "ToggleMapMarkState",
+                      "Async": true,
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IShowMapMark",
+                          "MarkId": 3350103
+                        }
+                      },
+                      "ActionId": 4000033,
+                      "ActionGuid": "4cf9d0b838924069bfce4a6dda3eb648",
+                      "NullMask": 3
+                    }
+                  ],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackEntities",
+                      "Type": "Entities",
+                      "EntityIds": [
+                        692850252
+                      ]
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ICheckEntityStateQuestCondition",
+                    "Type": "CheckEntityState",
+                    "Conditions": [
+                      {
+                        "EntityId": 692850252,
+                        "State": "关卡.Common.状态.完成"
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IQuestSucceedBtNode",
+                  "Type": "QuestSucceed",
+                  "Id": 6,
+                  "Desc": "",
+                  "FinishActions": [],
+                  "NullMask": 4
+                }
+              ]
+            },
+            {
+              "$type": "IAlwaysFalseBtNode",
+              "Type": "AlwaysFalse",
+              "Id": 7,
+              "Desc": "激活投影仪清场",
+              "Child": {
+                "$type": "IChildQuestBtNode",
+                "Type": "ChildQuest",
+                "Id": 8,
+                "Desc": "",
+                "TidTip": "LevelPlay_692850002_ChildQuestTip_692_6",
+                "EnterActions": [],
+                "FinishActions": [
+                  {
+                    "Name": "HideGroup",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IHideGroup",
+                        "GroupKey": "l_692850002_投影仪3",
+                        "HideConfig": {
+                          "$type": "IHideWorldMonsterAndMonsterTreasureGroup",
+                          "HideRangeEntities": [
+                            692850824
+                          ]
+                        },
+                        "NullMask": 1
+                      }
+                    },
+                    "ActionId": 4000034,
+                    "ActionGuid": "7c7da3a1cdf04fdcaa6afa706c622bf5",
+                    "NullMask": 2
+                  }
+                ],
+                "TrackTarget": {
+                  "TrackType": {
+                    "$type": "ITrackLocations",
+                    "Locations": []
+                  }
+                },
+                "Condition": {
+                  "$type": "ICheckEntityStateQuestCondition",
+                  "Type": "CheckEntityState",
+                  "Conditions": [
+                    {
+                      "EntityId": 692850252,
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  ]
+                },
+                "HideUi": true,
+                "NullMask": 3584
+              }
+            },
+            {
+              "$type": "IQuestFailedBtNode",
+              "Type": "QuestFailed",
+              "Id": 10,
+              "Desc": "失败回退",
+              "FailedCondition": {
+                "CompareVar": {
+                  "Conditions": [
+                    {
+                      "Var1": {
+                        "$type": "IGlobalVarRef",
+                        "Source": "Global",
+                        "Keyword": "3_3投影仪失败或退出"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Value": {
+                          "$type": "BooleanValue",
+                          "Value": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "FinishActions": [],
+              "NullMask": 16
+            }
+          ],
+          "Count": "Any"
+        }
+      }
+    },
+    "NullMask": 1026
+  }
+}

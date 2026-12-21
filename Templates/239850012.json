@@ -1,0 +1,562 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Templates",
+  "rootType": "Entity.IEntityTemplate",
+  "source": "239850012.bytes",
+  "data": {
+    "ObjType": "EntityTemplate",
+    "Name": "玩法_巨人交付台_水",
+    "BlueprintType": "branch3.7_239_Switch3",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {
+              "MainType": "Mechanism",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer2",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne",
+            "TimeScaleModifyStrategy": "AllowClientModify",
+            "IsForceDestroy": true,
+            "NullMask": 163840
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 200.0,
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "OpenSystemBoardWithReturn",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IOpenSystemBoardWithReturn",
+                          "SystemType": {
+                            "$type": "IOpenGiantDeliveryWithReturn",
+                            "Type": "GiantDelivery",
+                            "EcoType": "Water",
+                            "ReturnVar": {
+                              "$type": "ISelfVarRef",
+                              "Type": "Int",
+                              "Source": "Self",
+                              "Name": "交付返回级别"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 1000001,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "TidContent": "Entity_710d72fd599de7180a3c9e210b237207cc2f2fd55fe6e4dc6548d51ceeb0dad1",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 239850000,
+                      "State": "Finish"
+                    }
+                  ]
+                }
+              }
+            ],
+            "NotInterruptPlotModeLevelD": true,
+            "NullMask": 4096
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "封锁态",
+            "State": "关卡.Common.状态.常态",
+            "LockConfig": {
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "Disabled": true,
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {},
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/3_7/GhostTitan/TPrefab_SM_Pro_JuRenJiaoFu_Water.TPrefab_SM_Pro_JuRenJiaoFu_Water",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1152559349
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State2"
+                },
+                {
+                  "LevelTag": 1298716444,
+                  "SceneInteractionState": "State3"
+                },
+                {
+                  "LevelTag": -1984184746,
+                  "SceneInteractionState": "State5"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "HalfHeight": 100,
+            "NullMask": 3
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Vars": [
+              {
+                "Name": "交付返回级别",
+                "Type": "Int",
+                "Value": {
+                  "$type": "IntValue",
+                  "Value": -1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交付返回级别"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "FadeInScreen",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IFadeInScreen",
+                        "Ease": {
+                          "Type": "InOutCubic",
+                          "Duration": 1.0
+                        },
+                        "ScreenType": "Black",
+                        "NullMask": 2
+                      }
+                    },
+                    "ActionId": 1000002,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "GiantTriggerResponse",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IGiantTriggerResponse",
+                        "ResponseFunctions": [
+                          {
+                            "$type": "IGiantResponsePlayAnimation",
+                            "GiantAnimationId": 850007
+                          }
+                        ]
+                      }
+                    },
+                    "ActionId": 1000003,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "FadeOutScreen",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IFadeOutScreen",
+                        "Ease": {
+                          "Type": "InOutCubic",
+                          "Duration": 1.0
+                        }
+                      }
+                    },
+                    "ActionId": 1000004,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "SetVar",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ISetVar",
+                        "VarLeft": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "交付返回级别"
+                        },
+                        "VarRight": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": -1
+                          }
+                        }
+                      }
+                    },
+                    "ActionId": 1000005,
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交付返回级别"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 1
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "FadeInScreen",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IFadeInScreen",
+                        "Ease": {
+                          "Type": "InOutCubic",
+                          "Duration": 1.0
+                        },
+                        "ScreenType": "Black",
+                        "NullMask": 2
+                      }
+                    },
+                    "ActionId": 1000006,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "FadeOutScreen",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IFadeOutScreen",
+                        "Ease": {
+                          "Type": "InOutCubic",
+                          "Duration": 1.0
+                        }
+                      }
+                    },
+                    "ActionId": 1000007,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "SetVar",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ISetVar",
+                        "VarLeft": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "交付返回级别"
+                        },
+                        "VarRight": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": -1
+                          }
+                        }
+                      }
+                    },
+                    "ActionId": 1000008,
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交付返回级别"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 2
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "SetVar",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ISetVar",
+                        "VarLeft": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "交付返回级别"
+                        },
+                        "VarRight": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": -1
+                          }
+                        }
+                      }
+                    },
+                    "ActionId": 1000010,
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 239850000,
+                      "State": "Finish",
+                      "Compare": "Ne"
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.封锁",
+                      "Compare": "Ne"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.封锁"
+                      }
+                    },
+                    "ActionId": 1000009,
+                    "ActionGuid": "0d2944d0edc043529216fe2342c52b13",
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 239850000,
+                      "State": "Finish"
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.常态",
+                      "Compare": "Ne"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.常态"
+                      }
+                    },
+                    "ActionId": 1000011,
+                    "ActionGuid": "0b3fc31885c64767b2bd3b19f60b09be",
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              }
+            ]
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "NullMask": 7
+              },
+              "Size": {
+                "X": 400.0,
+                "Y": 400.0,
+                "Z": 200.0,
+                "NullMask": 7
+              }
+            }
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Match": {
+              "OnlyPlayer": true,
+              "NullMask": 2
+            },
+            "Condition": {
+              "Conditions": [
+                {
+                  "$type": "IQuestStateEqualCondition",
+                  "Type": "CompareQuestState",
+                  "QuestId": 239850000,
+                  "State": "Finish"
+                },
+                {
+                  "$type": "ICompareEntitySelfStateCondition",
+                  "Type": "CompareEntitySelfState",
+                  "State": "关卡.Common.状态.常态"
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Name": "ChangeSelfEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeSelfEntityState",
+                    "EntityState": "关卡.Common.状态.完成"
+                  }
+                },
+                "ActionId": 1000012,
+                "ActionGuid": "5ff0e1e638ad4d77a6fe3947d8750f08",
+                "NullMask": 2
+              }
+            ],
+            "ExitConfig": {
+              "Actions": [
+                {
+                  "Name": "ChangeSelfEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeSelfEntityState",
+                      "EntityState": "关卡.Common.状态.常态"
+                    }
+                  },
+                  "ActionId": 1000014,
+                  "ActionGuid": "e6f1c721b90444c49ed9f3e64cba054c",
+                  "NullMask": 2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "Key": "HitComponent",
+          "Value": {
+            "$type": "IHitComponent",
+            "Disabled": true,
+            "HitBullet": {
+              "$type": "IHitBulletTypeFixedBulletId",
+              "Type": "FixedBulletId",
+              "BulletId": [
+                220291050
+              ]
+            },
+            "VictimHitTimeScaleRatio": {
+              "TimeRatio": 1.0,
+              "MaxExtraTime": 0.10000000149011612,
+              "ValueRatio": 1.0,
+              "NullMask": 1
+            },
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 239850012,
+    "BpPath": "/Game/Aki/UniverseEditor/Entity/Gameplay/3_7/GhostTitan/TsEntity_玩法_3_7_巨人交付台_水.TsEntity_玩法_3_7_巨人交付台_水",
+    "EntityType": "HitConditionListener",
+    "WorldEditorTemplateConfig": {
+      "Icon": "/Game/Aki/UniverseEditor/WorldEditor/Texture/Icon/T_IconMap_Play_06_UI.T_IconMap_Play_06_UI",
+      "MainType": "玩法",
+      "SubType": "交互机关",
+      "Tags": ""
+    },
+    "NullMask": 8
+  }
+}

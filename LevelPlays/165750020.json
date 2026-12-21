@@ -1,0 +1,772 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "165750020.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_8_165750516",
+      "e_8_165750515",
+      "e_8_298750681"
+    ],
+    "Reference": [
+      "e_8_165750523",
+      "e_8_165750515",
+      "e_8_165750516",
+      "e_8_298750681",
+      "e_8_165750517",
+      "e_8_165750518",
+      "e_8_165750519",
+      "e_8_165750520",
+      "e_8_165750521",
+      "e_8_165750522",
+      "q_165750016"
+    ],
+    "WeakReference": [
+      "q_165750016"
+    ],
+    "Id": 165750020,
+    "Key": "NPCVehicleReverse165750016",
+    "Type": "LogicControl",
+    "TidName": "LevelPlay_165750020_LevelPlayName_165_1",
+    "LevelId": 8,
+    "InternalDest": "",
+    "LevelPlayEntityId": 165750523,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "ReleaseParking",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "Access": "Public"
+        },
+        {
+          "Name": "DriverReady",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "Access": "Public"
+        }
+      ],
+      "Root": {
+        "Desc": "节点8黑幕中唤醒的独立倒车表演",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "表演结束保持停放，独立于剧情",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "第二场战斗完成后，在节点8黑幕内开始倒车",
+              "HideTip": true,
+              "TidTip": "LevelPlay_165750020_ChildQuestTip_165_1",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 0.4000000059604645
+                    }
+                  },
+                  "ActionId": 4000001,
+                  "ActionGuid": "904c3ff851d7410ab3ad7463d5b9986e",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckChildQuestFinished",
+                      "Type": "CheckChildQuestFinished",
+                      "QuestId": 165750016,
+                      "ChildQuestId": 4,
+                      "NullMask": 1
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1552
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 5,
+              "Desc": "等待倒车车辆与司机初始化完成",
+              "HideTip": true,
+              "TidTip": "LevelPlay_165750020_ChildQuestTip_298_1",
+              "EnterActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        165750516,
+                        165750515,
+                        298750681
+                      ]
+                    }
+                  },
+                  "ActionId": 100,
+                  "ActionGuid": "83a41c2f76964769b767ca2d28c36bf4",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckEntitiesExist",
+                      "Type": "CheckEntitesExist",
+                      "EntityIds": [
+                        165750515,
+                        165750516
+                      ],
+                      "IsExist": true,
+                      "IsFinishLoading": true,
+                      "NullMask": 1
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1552
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "倒车_前进_倒车_前进_入库_降落；ReleaseParking为真时释放玩法",
+              "FixProcessor": {
+                "FixActions": [
+                  {
+                    "Timing": "OnProgress",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICheckChildQuestStatus",
+                          "Type": "CheckChildQuestStatus",
+                          "NodeId": 2,
+                          "Status": "CqnsProgress"
+                        },
+                        {
+                          "$type": "ICompareVarCondition",
+                          "Var1": {
+                            "$type": "ISelfVarRef",
+                            "Source": "Self",
+                            "Name": "ReleaseParking"
+                          },
+                          "Var2": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "ThenActions": [
+                      {
+                        "Name": "SetEntityVisible",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetEntityVisible",
+                            "EntityIds": [
+                              165750516
+                            ]
+                          }
+                        },
+                        "ActionId": 4000004,
+                        "ActionGuid": "8557def496d743299a14b91ef41530bf",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "VehicleExitNpc",
+                        "Params": {
+                          "UnionIndex": 1,
+                          "Data1": {
+                            "$type": "IVehicleExitNpc",
+                            "TargetNpc": 165750516,
+                            "ExitType": {
+                              "$type": "IExitVehicleStandUp",
+                              "Type": "StandUp"
+                            }
+                          }
+                        },
+                        "ActionId": 4000005,
+                        "ActionGuid": "3c1a427bd1224afcb4899e9ad5498cd7",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "ISelfVarRef",
+                              "Source": "Self",
+                              "Name": "DriverReady"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue",
+                                "Value": true
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 127,
+                        "ActionGuid": "245f805b91c14aadb19b07d53d35511c",
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              "HideTip": true,
+              "TidTip": "LevelPlay_165750020_ChildQuestTip_165_2",
+              "EnterActions": [
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 0.5
+                    }
+                  },
+                  "ActionId": 101,
+                  "ActionGuid": "3230679ff90e407a8596a887c1878d00",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "VehicleEnter",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleEnter",
+                      "EnteringTarget": {
+                        "$type": "IVehicleEnteringNpcTarget",
+                        "Type": "Npc",
+                        "TargetNpc": 165750516
+                      },
+                      "VehicleTarget": {
+                        "$type": "IAppointedVehicle",
+                        "Type": "Appointed",
+                        "VehicleId": 165750515
+                      },
+                      "ForceExitLastVehicle": true,
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 102,
+                  "ActionGuid": "e0ed2697eae94624872f3f187ded2cbc",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "PlayRegisteredMontage",
+                  "Async": true,
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPlayRegisteredMontage",
+                      "EntityId": 165750516,
+                      "MontageId": 15,
+                      "IsAbpMontage": true,
+                      "LoopDuration": -1.0,
+                      "KeepMontageAfterFlow": true,
+                      "NullMask": 74
+                    }
+                  },
+                  "ActionId": 103,
+                  "ActionGuid": "414b6005a16b4c2995510c86b9258f09",
+                  "NullMask": 3
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 0.20000000298023224
+                    }
+                  },
+                  "ActionId": 104,
+                  "ActionGuid": "b90157eb9e854f8a8d10070ce8377378",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 165750515,
+                      "State": "关卡.打击机关.状态5"
+                    }
+                  },
+                  "ActionId": 105,
+                  "ActionGuid": "fc52bbaba88f49cba4330b1dcdbc53df",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "NewMoveWithSpline",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "INewMoveWithSpline",
+                      "MoveTarget": {
+                        "$type": "ISceneItemNewSplineMoveTarget",
+                        "Type": "SceneItem",
+                        "EntityId": 165750515,
+                        "NullMask": 1
+                      },
+                      "SplineEntityId": 165750517,
+                      "EndPointIndex": 8,
+                      "NullMask": 7
+                    }
+                  },
+                  "ActionId": 106,
+                  "ActionGuid": "19b87db0b28740ebae891374e9a01d85",
+                  "NullMask": 3
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 5.99399995803833
+                    }
+                  },
+                  "ActionId": 107,
+                  "ActionGuid": "da2cb8cb40044ddf8ea17fa0f9ce7406",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 0.3499999940395355
+                    }
+                  },
+                  "ActionId": 108,
+                  "ActionGuid": "953be41cd9e343a8a8b9156eae39b79c",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "NewMoveWithSpline",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "INewMoveWithSpline",
+                      "MoveTarget": {
+                        "$type": "ISceneItemNewSplineMoveTarget",
+                        "Type": "SceneItem",
+                        "EntityId": 165750515,
+                        "NullMask": 1
+                      },
+                      "SplineEntityId": 165750518,
+                      "EndPointIndex": 8,
+                      "NullMask": 7
+                    }
+                  },
+                  "ActionId": 109,
+                  "ActionGuid": "7e8960b6eb7543ffbdfcb7b25c5d4b2b",
+                  "NullMask": 3
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 3.5950000286102295
+                    }
+                  },
+                  "ActionId": 110,
+                  "ActionGuid": "e346214e852d45f0b52f7c1bfb286371",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 0.3499999940395355
+                    }
+                  },
+                  "ActionId": 111,
+                  "ActionGuid": "2c1c92c644c046418c292a5272726714",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "NewMoveWithSpline",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "INewMoveWithSpline",
+                      "MoveTarget": {
+                        "$type": "ISceneItemNewSplineMoveTarget",
+                        "Type": "SceneItem",
+                        "EntityId": 165750515,
+                        "NullMask": 1
+                      },
+                      "SplineEntityId": 165750519,
+                      "EndPointIndex": 8,
+                      "NullMask": 7
+                    }
+                  },
+                  "ActionId": 112,
+                  "ActionGuid": "c2fc8d40ef4d44b280f2801d26baa9d9",
+                  "NullMask": 3
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 5.968999862670898
+                    }
+                  },
+                  "ActionId": 113,
+                  "ActionGuid": "df02c59e68d74f21a958b074f5aa3c02",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 0.3499999940395355
+                    }
+                  },
+                  "ActionId": 114,
+                  "ActionGuid": "32e3f6cde9174b37874873cdd4a78ada",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "NewMoveWithSpline",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "INewMoveWithSpline",
+                      "MoveTarget": {
+                        "$type": "ISceneItemNewSplineMoveTarget",
+                        "Type": "SceneItem",
+                        "EntityId": 165750515,
+                        "NullMask": 1
+                      },
+                      "SplineEntityId": 165750520,
+                      "EndPointIndex": 8,
+                      "NullMask": 7
+                    }
+                  },
+                  "ActionId": 115,
+                  "ActionGuid": "203ee11b70254c4b90a269bb9d713c47",
+                  "NullMask": 3
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 2.572999954223633
+                    }
+                  },
+                  "ActionId": 116,
+                  "ActionGuid": "9013b03cbbb34b8689bec8f8511b48d7",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 0.3499999940395355
+                    }
+                  },
+                  "ActionId": 117,
+                  "ActionGuid": "6b9945b7e0364f46993ed78628778184",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "NewMoveWithSpline",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "INewMoveWithSpline",
+                      "MoveTarget": {
+                        "$type": "ISceneItemNewSplineMoveTarget",
+                        "Type": "SceneItem",
+                        "EntityId": 165750515,
+                        "NullMask": 1
+                      },
+                      "SplineEntityId": 165750521,
+                      "EndPointIndex": 8,
+                      "NullMask": 7
+                    }
+                  },
+                  "ActionId": 118,
+                  "ActionGuid": "ea7047e8fe144c96938fd0cc9fdff870",
+                  "NullMask": 3
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 11.062999725341797
+                    }
+                  },
+                  "ActionId": 119,
+                  "ActionGuid": "4da7833e36304eb79aaab2a380ac2736",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 165750515,
+                      "State": "关卡.打击机关.状态4"
+                    }
+                  },
+                  "ActionId": 120,
+                  "ActionGuid": "b151af37d4294c7ba949140fe039664f",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 0.25
+                    }
+                  },
+                  "ActionId": 121,
+                  "ActionGuid": "27b5b82a8a904ee8989259a9aa1aa0b8",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 165750515,
+                      "State": "关卡.打击机关.状态1"
+                    }
+                  },
+                  "ActionId": 122,
+                  "ActionGuid": "99a0c2dc3b734179a79cbe7843114391",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "NewMoveWithSpline",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "INewMoveWithSpline",
+                      "MoveTarget": {
+                        "$type": "ISceneItemNewSplineMoveTarget",
+                        "Type": "SceneItem",
+                        "EntityId": 165750515,
+                        "NullMask": 1
+                      },
+                      "SplineEntityId": 165750522,
+                      "EndPointIndex": 1,
+                      "NullMask": 7
+                    }
+                  },
+                  "ActionId": 123,
+                  "ActionGuid": "b6fb31ef24cd4fa19cba8c241de24a28",
+                  "NullMask": 3
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 2.9000000953674316
+                    }
+                  },
+                  "ActionId": 124,
+                  "ActionGuid": "f87e71aee33c483d85e4481dc57500b7",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 165750515,
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  },
+                  "ActionId": 125,
+                  "ActionGuid": "a67e6b8e0ab24b8cad040841ba42f5cb",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetEntityVisible",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetEntityVisible",
+                      "EntityIds": [
+                        165750516
+                      ]
+                    }
+                  },
+                  "ActionId": 4000002,
+                  "ActionGuid": "af951fb3ae2445adb7cb5cf2234fd9aa",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "VehicleExitNpc",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleExitNpc",
+                      "TargetNpc": 165750516,
+                      "ExitType": {
+                        "$type": "IExitVehicleStandUp",
+                        "Type": "StandUp"
+                      }
+                    }
+                  },
+                  "ActionId": 4000003,
+                  "ActionGuid": "1edd7d53c829463a84d0cc03428bf371",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "ISelfVarRef",
+                        "Source": "Self",
+                        "Name": "DriverReady"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Value": {
+                          "$type": "BooleanValue",
+                          "Value": true
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 126,
+                  "ActionGuid": "50af4cd523124fd6a873c9be473d3896",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "ISelfVarRef",
+                        "Source": "Self",
+                        "Name": "DriverReady"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Value": {
+                          "$type": "BooleanValue"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 128,
+                  "ActionGuid": "938bc2341ed64db69cb8dc74ce39de73",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "DestroyEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IDestroyEntity",
+                      "EntityIds": [
+                        298750681
+                      ],
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 4000006,
+                  "ActionGuid": "f984f4b923a742f2939eba2db1649237",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Source": "Self",
+                        "Name": "ReleaseParking"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Value": {
+                          "$type": "BooleanValue",
+                          "Value": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1552
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "手动释放停放展示",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1031
+  }
+}

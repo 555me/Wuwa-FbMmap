@@ -1,0 +1,287 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Templates",
+  "rootType": "Entity.IEntityTemplate",
+  "source": "21750003.bytes",
+  "data": {
+    "ObjType": "EntityTemplate",
+    "Name": "玩法_特殊_白雾触发区域",
+    "BlueprintType": "branch3.5_21_Gameplay543",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer2",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "EntityUpdateStrategy": "High",
+            "IsForceDestroy": true,
+            "NullMask": 139264
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "激活态",
+            "State": "关卡.Common.状态.常态",
+            "LockConfig": {
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "SetRangeActorCollisionResponseToChannels": [
+              {
+                "CollisionChannelType": "GameTraceChannel11",
+                "CollisionResponseType": "Overlap"
+              }
+            ],
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "NullMask": 7
+              },
+              "Size": {
+                "X": 400.0,
+                "Y": 400.0,
+                "Z": 200.0,
+                "NullMask": 7
+              }
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "TrampleComponent",
+          "Value": {
+            "$type": "ITrampleComponent",
+            "Match": {
+              "OnlyPlayer": true,
+              "NullMask": 2
+            },
+            "MatchRoleOption": [
+              {
+                "$type": "IMatchPlayerRole"
+              }
+            ],
+            "DownTime": 5.0,
+            "IsResetGear": true,
+            "TrampleTipOption": {
+              "$type": "ICountDownTextTip",
+              "TidCountDownTip": "Entity_188b67661a8138ece2f1791cd735fe0187306f18b89edf754b07ddaa504893d8"
+            },
+            "EnterActions": [
+              {
+                "Name": "ChangeSelfEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeSelfEntityState",
+                    "EntityState": "关卡.Common.状态.激活"
+                  }
+                },
+                "ActionId": 1000001,
+                "ActionGuid": "d14277fa376947fea9c7d37490f54ada",
+                "NullMask": 2
+              },
+              {
+                "Name": "SetPlayerOperationRestriction",
+                "Params": {
+                  "UnionIndex": 1,
+                  "Data1": {
+                    "$type": "IDisableAllPlayerOperation",
+                    "Type": "DisableAll",
+                    "NullMask": 1
+                  }
+                },
+                "ActionId": 1000003,
+                "ActionGuid": "75b7ae20658747fab1af059fb23d72ab",
+                "NullMask": 2
+              },
+              {
+                "Name": "SetPlayerPos",
+                "Params": {
+                  "Data0": {
+                    "$type": "ISetPlayerPos",
+                    "TelePortConfig": {
+                      "$type": "IFixedPos",
+                      "TargetPos": {
+                        "NullMask": 15
+                      }
+                    },
+                    "TransitionOption": {
+                      "$type": "ITeleportTransitionInSeamlessType",
+                      "Type": "Seamless",
+                      "EffectDaPath": "/Game/Aki/Effect/DataAsset/ScreenDA/SD_Fight/Bigworld/DA_Fx_Screen_MZ_Smoke_02.DA_Fx_Screen_MZ_Smoke_02",
+                      "LeastTime": 0.5,
+                      "EffectExpandTime": 0.5,
+                      "EffectCollapseTime": 0.30000001192092896
+                    },
+                    "DisableAutoFadeInScreen": true,
+                    "NullMask": 1
+                  }
+                },
+                "ActionId": 1000004,
+                "ActionGuid": "15386ba5b8a24e7f99b3aa42aa36e253",
+                "NullMask": 2
+              },
+              {
+                "Name": "RemoveBuffFromPlayer",
+                "Params": {
+                  "Data0": {
+                    "$type": "IRemoveBuffFromPlayer",
+                    "BuffIds": [
+                      640033030,
+                      640033031
+                    ]
+                  }
+                },
+                "ActionId": 1000002,
+                "ActionGuid": "08fec7b842494cb78f5e4af481a634b0",
+                "NullMask": 2
+              },
+              {
+                "Name": "ChangeSelfEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeSelfEntityState",
+                    "EntityState": "关卡.Common.状态.常态"
+                  }
+                },
+                "ActionId": 1000008,
+                "ActionGuid": "9a7c54d168e344f9b7e31e5230477760",
+                "NullMask": 2
+              },
+              {
+                "Name": "Wait",
+                "Params": {
+                  "Data0": {
+                    "$type": "IWait",
+                    "Time": 1.5
+                  }
+                },
+                "ActionId": 1000006,
+                "ActionGuid": "3564a26e8eab4aa583ee4574e9a5496e",
+                "NullMask": 2
+              },
+              {
+                "Name": "SetPlayerOperationRestriction",
+                "Params": {
+                  "UnionIndex": 1,
+                  "Data1": {
+                    "$type": "IEnableAllPlayerOperation"
+                  }
+                },
+                "ActionId": 1000005,
+                "ActionGuid": "529e86e8a2184c448035755abd9a3aef",
+                "NullMask": 2
+              }
+            ],
+            "ExitActions": [],
+            "NullMask": 54
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            }
+          }
+        },
+        {
+          "Key": "EffectAreaComponent",
+          "Value": {
+            "$type": "IEffectAreaComponent",
+            "Disabled": true,
+            "Config": {
+              "BuffConfigs": []
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Match": {
+              "OnlyPlayer": true,
+              "Categories": [],
+              "States": [],
+              "NullMask": 22
+            },
+            "Actions": [
+              {
+                "Name": "AddBuffToPlayer",
+                "Params": {
+                  "Data0": {
+                    "$type": "IAddBuffToPlayer",
+                    "BuffIds": [
+                      640033030,
+                      640033031
+                    ]
+                  }
+                },
+                "ActionId": 1000009,
+                "ActionGuid": "b02153ef10c04033a2683d9b71c8c8b6",
+                "NullMask": 2
+              }
+            ],
+            "ExitConfig": {
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICompareEntitySelfStateCondition",
+                    "Type": "CompareEntitySelfState",
+                    "State": "关卡.Common.状态.常态"
+                  }
+                ]
+              },
+              "Actions": [
+                {
+                  "Name": "RemoveBuffFromPlayer",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IRemoveBuffFromPlayer",
+                      "BuffIds": [
+                        640033030,
+                        640033031
+                      ]
+                    }
+                  },
+                  "ActionId": 1000011,
+                  "ActionGuid": "69d3a253094d4c26aeb904931f41bd07",
+                  "NullMask": 2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Id": 21750003,
+    "BpPath": "/Game/Aki/UniverseEditor/Entity/Gameplay/TsEntity_特殊_白雾触发区域.TsEntity_特殊_白雾触发区域",
+    "EntityType": "EffectTrampleArea",
+    "WorldEditorTemplateConfig": {
+      "Icon": "/Game/Aki/UniverseEditor/WorldEditor/Texture/Icon/T_IconMap_Play_07_UI.T_IconMap_Play_07_UI",
+      "MainType": "玩法",
+      "SubType": "逻辑实体",
+      "Tags": ""
+    },
+    "NullMask": 8
+  }
+}

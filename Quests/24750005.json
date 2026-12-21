@@ -1,0 +1,387 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "24750005.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_100_24750008",
+      "e_100_24750010",
+      "f_31000167_4",
+      "f_24750001_1"
+    ],
+    "Type": "Test",
+    "Id": 24750005,
+    "DungeonId": 100,
+    "TidName": "Quest_24750005_QuestName_24_1",
+    "Key": "机甲通讯界面演示",
+    "TidDesc": "Quest_24750005_QuestDesc_24_1",
+    "IsAutoTrack": true,
+    "IsAutoCoverCurTrack": true,
+    "RewardId": 1001,
+    "RegionId": "RegionTest",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "AddInteractOption": {
+      "Option": {
+        "Guid": "a02a3066af8a4b959b8304a6d1851d5d",
+        "Type": {
+          "$type": "IInteractFlow",
+          "Flow": {
+            "FlowListName": "剧情_测试_GBL",
+            "FlowId": 4,
+            "StateId": 1
+          }
+        },
+        "OptionLockTypeList": [
+          "OnMotor"
+        ],
+        "NullMask": 20
+      },
+      "EntityId": 24750008
+    },
+    "ActiveActions": [],
+    "FinishActions": [
+      {
+        "Name": "CommonTip",
+        "Params": {
+          "Data0": {
+            "$type": "ICommonTip",
+            "TipOption": {
+              "$type": "ICommonTipMissionCompleteNew",
+              "Type": "MissionCompleteNew",
+              "TipTextKey": "QuestFinishCommonTips"
+            }
+          }
+        },
+        "ActionId": 3000001,
+        "ActionGuid": "16f0143a720449f8b06afd288e1e731a",
+        "Timeout": 10.0,
+        "NullMask": 10
+      }
+    ],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 4,
+              "Desc": "接电话存档点",
+              "SaveConfig": {},
+              "DisableFocusMode": true,
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 2,
+                  "Desc": "",
+                  "TidTip": "Quest_24750005_ChildQuestTip_24_1",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": [
+                        {
+                          "X": 176000.0,
+                          "Y": 52000.0,
+                          "NullMask": 3
+                        }
+                      ]
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IReachAreaQuestCondition",
+                    "Type": "ReachArea",
+                    "Pos": {
+                      "X": 176000.0,
+                      "Y": 52000.0,
+                      "NullMask": 3
+                    },
+                    "Range": 300
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 5,
+                  "Desc": "接电话或者失败",
+                  "Children": [
+                    {
+                      "$type": "IQuestFailedBtNode",
+                      "Type": "QuestFailed",
+                      "Id": 7,
+                      "Desc": "跑出范围了",
+                      "FailedCondition": {
+                        "CanGiveUp": true,
+                        "IsTransferFailure": true,
+                        "IsTeamDeathFailure": true,
+                        "RangeLimiting": {
+                          "Point": {
+                            "X": 176000.0,
+                            "Y": 52000.0,
+                            "NullMask": 3
+                          },
+                          "Range": 1000,
+                          "RequiresSecondConfirmation": true,
+                          "OnlyFailOnceOutsideDungeon": true,
+                          "NullMask": 136
+                        },
+                        "FailedTeleport": {
+                          "Position": {
+                            "NullMask": 15
+                          },
+                          "PositionEntityId": 24750010,
+                          "IsConfirm": true,
+                          "ConfirmId": 76,
+                          "NullMask": 1
+                        },
+                        "NullMask": 7
+                      },
+                      "FinishActions": [],
+                      "NullMask": 16
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 6,
+                      "Desc": "接电话",
+                      "TidTip": "Quest_24750005_ChildQuestTip_24_4",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IReceiveTelecomChildQuestCondition",
+                        "Type": "ReceiveTelecom",
+                        "TelecomId": 50001
+                      },
+                      "NullMask": 1536
+                    }
+                  ],
+                  "Count": "Any"
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 9,
+                  "Desc": "播剧情",
+                  "HideTip": true,
+                  "TidTip": "Quest_24750005_ChildQuestTip_24_7",
+                  "EnterActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "Log",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ILog",
+                          "Level": "Info",
+                          "Content": "Hello World"
+                        }
+                      },
+                      "ActionId": 3000002,
+                      "ActionGuid": "b51ad6dce150479fac0d9e46946bdba9",
+                      "Timeout": 2.0,
+                      "NullMask": 10
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IPlayFlowQuestCondition",
+                    "Type": "PlayFlow",
+                    "Flow": {
+                      "FlowListName": "剧情_J测试_机甲通讯界面效果",
+                      "FlowId": 1,
+                      "StateId": 1
+                    }
+                  },
+                  "HideUiExceptTaskList": true,
+                  "NullMask": 5648
+                }
+              ],
+              "NullMask": 512
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 13,
+              "Desc": "自动接电话存档点",
+              "SaveConfig": {},
+              "DisableFocusMode": true,
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 10,
+                  "Desc": "",
+                  "TidTip": "Quest_24750005_ChildQuestTip_24_8",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackEntities",
+                      "Type": "Entities",
+                      "EntityIds": [
+                        24750008
+                      ]
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IDoInteractQuestCondition",
+                    "AddOptions": [
+                      {
+                        "Option": {
+                          "Guid": "d20b34525f9241058c25a695023d2913",
+                          "Type": {
+                            "$type": "IInteractFlow",
+                            "Flow": {
+                              "FlowListName": "剧情_测试_GBL",
+                              "FlowId": 4,
+                              "StateId": 1,
+                              "FlowGuid": "f88ca928bb8444f38ee66ea40953cd2f"
+                            }
+                          },
+                          "OptionLockTypeList": [
+                            "OnMotor"
+                          ],
+                          "NullMask": 20
+                        },
+                        "EntityId": 24750008
+                      }
+                    ]
+                  },
+                  "CustomIcon": 1002,
+                  "NullMask": 9728
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 14,
+                  "Desc": "自动接电话或者失败",
+                  "Children": [
+                    {
+                      "$type": "IQuestFailedBtNode",
+                      "Type": "QuestFailed",
+                      "Id": 15,
+                      "Desc": "跑出范围了",
+                      "FailedCondition": {
+                        "CanGiveUp": true,
+                        "IsTransferFailure": true,
+                        "IsTeamDeathFailure": true,
+                        "RangeLimiting": {
+                          "Point": {
+                            "X": 176000.0,
+                            "Y": 52000.0,
+                            "NullMask": 3
+                          },
+                          "Range": 1000,
+                          "RequiresSecondConfirmation": true,
+                          "OnlyFailOnceOutsideDungeon": true,
+                          "NullMask": 136
+                        },
+                        "FailedTeleport": {
+                          "Position": {
+                            "NullMask": 15
+                          },
+                          "PositionEntityId": 24750010,
+                          "IsConfirm": true,
+                          "ConfirmId": 76,
+                          "NullMask": 1
+                        },
+                        "NullMask": 7
+                      },
+                      "FinishActions": [],
+                      "NullMask": 16
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 11,
+                      "Desc": "",
+                      "TidTip": "Quest_24750005_ChildQuestTip_24_9",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IReceiveTelecomChildQuestCondition",
+                        "Type": "ReceiveTelecom",
+                        "TelecomId": 1,
+                        "IsAutoAnswer": true,
+                        "NullMask": 1
+                      },
+                      "NullMask": 1536
+                    }
+                  ],
+                  "Count": "Any"
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 12,
+                  "Desc": "",
+                  "HideTip": true,
+                  "TidTip": "Quest_24750005_ChildQuestTip_24_10",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IPlayFlowQuestCondition",
+                    "Type": "PlayFlow",
+                    "Flow": {
+                      "FlowListName": "剧情_J测试_机甲通讯界面效果",
+                      "FlowId": 1,
+                      "StateId": 2
+                    }
+                  },
+                  "HideUiExceptTaskList": true,
+                  "NullMask": 5648
+                }
+              ],
+              "NullMask": 512
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 166114
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "115750108.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_8_115750107",
+      "e_8_115750066"
+    ],
+    "Name": "TsEntity_特殊_客户端触发器",
+    "BlueprintType": "Gameplay129_1_2",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_93100b05c2f7173887d9de1f89eb522dbe517fbe1c2f51ed972ccf479a7b8ce0",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {},
+              "Size": {
+                "X": 87.5,
+                "Y": 800.0,
+                "Z": 312.5,
+                "NullMask": 7
+              }
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchPlayer",
+                "MatchRoleOption": [
+                  {
+                    "$type": "IMatchPlayerRole"
+                  }
+                ]
+              }
+            },
+            "OnTriggerEnter": {
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICheckVehicleCondition",
+                    "Type": "CheckVehicleCondition",
+                    "Condition": {
+                      "$type": "ICheckVehicleSpeedCondition",
+                      "Type": "CheckVehicleSpeed",
+                      "CompareType": "Gt",
+                      "Speed": 17.0
+                    }
+                  },
+                  {
+                    "$type": "ICheckPlayerEnterClientTriggerDir",
+                    "Type": "CheckPlayerEnterClientTriggerDir",
+                    "TargetType": "DrivingVehicle",
+                    "DirConfigs": [
+                      {
+                        "$type": "ICheckEnterTriggerDirTypeForwardAngle",
+                        "AngleRange": {
+                          "HorizontalAngle": 60.0,
+                          "VerticalAngle": 60.0
+                        }
+                      },
+                      {
+                        "$type": "ICheckEnterTriggerDirTypeVelocityDirAngle",
+                        "Type": "VelocityDirAngle",
+                        "AngleRange": {
+                          "HorizontalAngle": 60.0,
+                          "VerticalAngle": 60.0
+                        }
+                      }
+                    ],
+                    "NullMask": 1
+                  }
+                ]
+              },
+              "Actions": [
+                {
+                  "Name": "ExecClientBattleAction",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "IExecClientBattleAction",
+                      "ClientBattleOption": {
+                        "$type": "ITriggerMotorSkill",
+                        "Type": "TriggerMotorSkill",
+                        "MotorSkillId": 10001002
+                      }
+                    }
+                  },
+                  "ActionId": 1,
+                  "NullMask": 3
+                },
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 115750107,
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  },
+                  "ActionId": 2,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "PlayEffect2",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IPlayCommonEffect",
+                      "Path": "/Game/Aki/Effect/EffectGroup/BigWorld/LHL/DA_Fx_Group_Sl2_LHL_Tiaotai_Burst_01.DA_Fx_Group_Sl2_LHL_Tiaotai_Burst_01",
+                      "Pos2": {
+                        "$type": "IEffectPlayerPos2",
+                        "Offset": {
+                          "NullMask": 7
+                        },
+                        "AttachSocket": "Bip001"
+                      }
+                    }
+                  },
+                  "ActionId": 3,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "VehicleMoveWithPathLine",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleMoveWithPathLine",
+                      "TargetVehicle": {
+                        "$type": "ICurrentVehicle"
+                      },
+                      "SplineEntityId": 115750066,
+                      "ControlType": {
+                        "$type": "IVehicleEnterPathMove",
+                        "ControlParams": {
+                          "ForwardSpeed": 3500.0,
+                          "ForwardAcceleration": 3500.0
+                        },
+                        "Pattern": {
+                          "$type": "IMotorcycleTrack",
+                          "Type": "MotorcycleTrack",
+                          "MaxOffsetDistance": 50.0,
+                          "IsOneWay": true,
+                          "ForwardAngleLimit": 8.0,
+                          "InputCorrectionCurve": "/Game/Aki/Data/Fight/Curves/CV_MotorcycleInputCorrectionCurveJumpPad.CV_MotorcycleInputCorrectionCurveJumpPad",
+                          "AccelerationCorrectionCurve": "/Game/Aki/Data/Fight/Curves/CV_MotorcycleAccelerationCorrectionCurve.CV_MotorcycleAccelerationCorrectionCurve",
+                          "NullMask": 3
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 5,
+                  "NullMask": 2
+                }
+              ]
+            },
+            "OnTriggerExit": {
+              "Actions": [
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 115750107,
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  },
+                  "ActionId": 4,
+                  "NullMask": 2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Id": 115750108,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -166404.125,
+        "Y": -696959.75,
+        "Z": 41424.37109375,
+        "NullMask": 7
+      },
+      "Rot": {
+        "X": -26.459999084472656,
+        "Y": -18.239999771118164,
+        "Z": -92.36000061035156,
+        "NullMask": 7
+      },
+      "Scale": {}
+    },
+    "AreaId": 41013,
+    "NullMask": 2058
+  }
+}

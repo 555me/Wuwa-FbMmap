@@ -1,0 +1,306 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "169750493.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_903_169750479",
+      "e_903_109008555"
+    ],
+    "Name": "TsEntity_玩法_2_2_声骸画传送门_初始",
+    "BlueprintType": "branch2.2_Gameplay018",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_d98fe82ed16cf98a7ad47c1efcb6780a07b0d3fc8bc9b86b873fee91c7849999",
+            "Category": {},
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer2",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne",
+            "IsOnlineStandalone": true,
+            "NullMask": 2080
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/2_2/TPrefab_2_2_Portal_B.TPrefab_2_2_Portal_B",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1984184746
+                },
+                {
+                  "LevelTag": -1152559349,
+                  "SceneInteractionState": "State2"
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State3"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "TrackHeight": 190,
+            "NullMask": 6
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "封锁态",
+            "State": "关卡.Common.状态.封锁",
+            "LockConfig": {
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 200.0,
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "ChangeEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeEntityStateDirectly",
+                          "EntityId": 169750479,
+                          "State": "关卡.Common.状态.完成"
+                        }
+                      },
+                      "ActionId": 1,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetPlayerOperationRestriction",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IDisableAllPlayerOperation",
+                          "Type": "DisableAll",
+                          "DisplayMode": "HideUi",
+                          "NullMask": 1
+                        }
+                      },
+                      "ActionId": 2,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "PostAkEvent",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IPostAkEvent",
+                          "EventConfig": {
+                            "$type": "IPostAkEventGlobal",
+                            "AkEvent": "/Game/Aki/WwiseAudio/Events/play_interact_gateway_transfer.play_interact_gateway_transfer"
+                          }
+                        }
+                      },
+                      "ActionId": 3,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetPlayerPos",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetPlayerPos",
+                          "TelePortConfig": {
+                            "$type": "IGravityFlipFixedPos",
+                            "Type": "GravityFlipFixedPos",
+                            "GravityAndPosEntityId": 109008555
+                          },
+                          "TransitionOption": {
+                            "$type": "ITeleportTransitionInSeamlessType",
+                            "Type": "Seamless",
+                            "EffectDaPath": "/Game/Aki/Effect/DataAsset/ScreenDA/SD_Fight/Bigworld/DA_Fx_Screen_SHH_Potal_Yellow.DA_Fx_Screen_SHH_Potal_Yellow",
+                            "LeastTime": 1.0,
+                            "EffectExpandTime": 1.0,
+                            "EffectCollapseTime": 1.0,
+                            "IsTeleportInPlace": true,
+                            "NullMask": 1
+                          }
+                        }
+                      },
+                      "ActionId": 4,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "Wait",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IWait",
+                          "Time": 3.0
+                        }
+                      },
+                      "ActionId": 5,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetPlayerOperationRestriction",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IEnableAllPlayerOperation"
+                        }
+                      },
+                      "ActionId": 6,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  ]
+                },
+                "KeepInRecall": true,
+                "NullMask": 64
+              }
+            ]
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Match": {
+              "OnlyPlayer": true,
+              "NullMask": 2
+            },
+            "Condition": {
+              "Conditions": [
+                {
+                  "$type": "ICompareEntitySelfStateCondition",
+                  "Type": "CompareEntitySelfState",
+                  "State": "关卡.Common.状态.封锁",
+                  "Compare": "Ne"
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Name": "ChangeSelfEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeSelfEntityState",
+                    "EntityState": "关卡.Common.状态.激活"
+                  }
+                },
+                "ActionId": 1000002,
+                "ActionGuid": "e1bf29ce40bd4077bbc0f74a4fb3564e",
+                "NullMask": 2
+              }
+            ],
+            "ExitConfig": {
+              "ExtraRange": 800,
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICompareEntitySelfStateCondition",
+                    "Type": "CompareEntitySelfState",
+                    "State": "关卡.Common.状态.封锁",
+                    "Compare": "Ne"
+                  }
+                ]
+              },
+              "Actions": [
+                {
+                  "Name": "ChangeSelfEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeSelfEntityState",
+                      "EntityState": "关卡.Common.状态.常态"
+                    }
+                  },
+                  "ActionId": 1000003,
+                  "ActionGuid": "a681c37672c44874965066507d2eddd7",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "LiftComponent",
+          "Value": {
+            "$type": "ILiftComponent",
+            "Disabled": true,
+            "InitialFloor": 1,
+            "StayPositions": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "ISphereTriggerShape",
+              "Type": "Sphere",
+              "Center": {
+                "Z": 300.0,
+                "NullMask": 7
+              },
+              "Radius": 1200
+            }
+          }
+        },
+        {
+          "Key": "ExtraRangeComponent",
+          "Value": {
+            "$type": "IExtraRangeComponent",
+            "Disabled": true,
+            "ExtraRangeConfigs": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "SceneItemAttributeComponent",
+          "Value": {
+            "$type": "ISceneItemAttributeComponent",
+            "Disabled": true,
+            "AttributeType": "槲生半岛充能石碑",
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 169750493,
+    "Transform": {
+      "Pos": {
+        "X": 76288.0390625,
+        "Y": 35038.98046875,
+        "Z": 50910.0,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": 25.3700008392334,
+        "NullMask": 7
+      },
+      "Scale": {}
+    },
+    "AreaId": 25003,
+    "NullMask": 2050
+  }
+}

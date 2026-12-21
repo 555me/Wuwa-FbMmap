@@ -1,0 +1,115 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "211850013.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "q_211850006"
+    ],
+    "WeakReference": [
+      "q_211850006"
+    ],
+    "Type": "Hidden",
+    "Id": 211850013,
+    "DungeonId": 909,
+    "TidName": "Quest_211850013_QuestName_211_1",
+    "Key": "恒黯的视线_后日谈",
+    "TidDesc": "Quest_211850013_QuestDesc_211_1",
+    "RegionId": "Region26",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 211850006
+        }
+      ],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "判断天数",
+              "TidTip": "Quest_211850013_ChildQuestTip_211_1",
+              "EnterActions": [],
+              "FinishActions": [],
+              "Condition": {
+                "$type": "IWaitTimeCondition",
+                "Type": "WaitTime",
+                "Days": 2
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "发送短信",
+              "TidTip": "Quest_211850013_ChildQuestTip_211_2",
+              "EnterActions": [
+                {
+                  "Name": "PhoneSystemInteract",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPhoneSystemInteract",
+                      "InteractType": {
+                        "$type": "ISendPhoneMessage",
+                        "PhoneRecordActionConfig": {
+                          "PhoneMessageId": 33043,
+                          "NullMask": 1
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 3000017,
+                  "ActionGuid": "f664dbce10d54ba19249d5e4aec778ce",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "Condition": {
+                "$type": "IReadPhoneMessageQuestCondition",
+                "Type": "ReadPhoneMessage",
+                "PhoneMessageId": 33043,
+                "ProgressType": {},
+                "NullMask": 1
+              },
+              "TrackCustomBoard": {
+                "TrackPhoneMessageBoard": {
+                  "PhoneMessageId": 33043,
+                  "NullMask": 1
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32870
+  }
+}

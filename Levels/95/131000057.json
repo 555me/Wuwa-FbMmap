@@ -1,0 +1,254 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "131000057.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_95_131000053",
+      "e_95_131000055",
+      "e_95_131000005",
+      "e_95_131000061"
+    ],
+    "Name": "TsEntity_特殊_机关组",
+    "BlueprintType": "Gameplay100",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_02a8302d26908444452297f0f0eb229ff4799f31d847c5e2554589400d63767a",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne"
+          }
+        },
+        {
+          "Key": "EntityGroupComponent",
+          "Value": {
+            "$type": "IEntityGroupComponent",
+            "EntityIds": [
+              131000053,
+              131000055,
+              131000005,
+              131000061
+            ],
+            "StateTriggers": [
+              {
+                "GroupCondition": {
+                  "Count": 2,
+                  "Conditions": [
+                    {
+                      "EntityId": 131000053,
+                      "State": "关卡.Common.状态.激活",
+                      "NullMask": 2
+                    },
+                    {
+                      "EntityId": 131000055,
+                      "State": "关卡.Common.状态.激活",
+                      "NullMask": 2
+                    }
+                  ],
+                  "NullMask": 1
+                },
+                "SuccessActions": [
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 131000005,
+                        "State": "关卡.Common.状态.激活"
+                      }
+                    },
+                    "ActionId": 1,
+                    "NullMask": 2
+                  }
+                ],
+                "FailActions": [
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 131000005,
+                        "State": "关卡.Common.状态.常态"
+                      }
+                    },
+                    "ActionId": 2,
+                    "NullMask": 2
+                  }
+                ],
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131000061,
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  ]
+                },
+                "NullMask": 3
+              },
+              {
+                "GroupCondition": {
+                  "Conditions": [
+                    {
+                      "EntityId": 131000061,
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  ]
+                },
+                "SuccessActions": [
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 131000055,
+                        "State": "关卡.Common.状态.完成"
+                      }
+                    },
+                    "ActionId": 3,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 131000053,
+                        "State": "关卡.Common.状态.完成"
+                      }
+                    },
+                    "ActionId": 4,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 131000005,
+                        "State": "关卡.Common.状态.激活"
+                      }
+                    },
+                    "ActionId": 5,
+                    "NullMask": 2
+                  }
+                ],
+                "NullMask": 1
+              }
+            ],
+            "FinishState": {
+              "GroupCondition": {
+                "Conditions": []
+              }
+            }
+          }
+        },
+        {
+          "Key": "ResetEntitiesPosComponent",
+          "Value": {
+            "$type": "IResetEntitiesPosComponent",
+            "Disabled": true,
+            "Range": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "NullMask": 7
+              },
+              "Size": {
+                "X": 1000.0,
+                "Y": 1000.0,
+                "Z": 500.0,
+                "NullMask": 7
+              }
+            },
+            "EntityIds": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "完成态",
+            "State": "关卡.Common.状态.常态",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.完成",
+                "Action": [
+                  {
+                    "Name": "Log",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ILog",
+                        "Level": "Info",
+                        "Content": "机关组完成行为"
+                      }
+                    },
+                    "ActionId": 6,
+                    "NullMask": 2
+                  }
+                ],
+                "NullMask": 1
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {}
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 131000057,
+    "Transform": {
+      "Pos": {
+        "X": -10733.7099609375,
+        "Y": -7924.5498046875,
+        "Z": 1562.8399658203125,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "NullMask": 2
+  }
+}

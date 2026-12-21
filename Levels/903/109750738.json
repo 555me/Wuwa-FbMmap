@@ -1,0 +1,262 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "109750738.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_903_109750739"
+    ],
+    "Name": "TsEntity_2_2_贡多拉召唤点",
+    "BlueprintType": "branch2.2_14_Teleport4",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_ee42c09cb913c92c3b3dfa5c06702ab6082b4c2b9ba37205eb965e8744a2f618",
+            "Category": {
+              "MainType": "SceneObj",
+              "NullMask": 1
+            },
+            "ScanFunction": {
+              "ScanId": 102
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne",
+            "IsOnlineStandalone": true,
+            "GravityConfig": {
+              "GravityDirection": {
+                "$type": "IGravityDirectionWorldAxis",
+                "Type": "WorldAxis",
+                "WorldAxis": "NegativeZ"
+              },
+              "SpecifyGravityLoad": true,
+              "NullMask": 1
+            },
+            "NullMask": 2080
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 200.0,
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "ChangeSelfEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeSelfEntityState",
+                          "EntityState": "关卡.Common.状态.完成"
+                        }
+                      }
+                    },
+                    {
+                      "Name": "SummonEntity",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISummonEntity",
+                          "SummonEntityConfig": {
+                            "TemplateId": "branch2.2_14_Gameplay628",
+                            "PositionEntityId": 109750739
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "TidContent": "Entity_edf7a880accafaae7af76b68074a24424b89a20d1151360c02d6736bebfb9666",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  ]
+                }
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "ChangeSelfEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeSelfEntityState",
+                          "EntityState": "关卡.Common.状态.失败"
+                        }
+                      }
+                    },
+                    {
+                      "Name": "SummonEntity",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISummonEntity",
+                          "SummonEntityConfig": {
+                            "TemplateId": "branch2.2_14_Gameplay628",
+                            "PositionEntityId": 109750739
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "TidContent": "Entity_227c2495ded8ff9d1ab16406f18b1cbee65708722e03405bab4cf4db9892c641",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "失败态",
+            "State": "关卡.Common.状态.常态",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.完成",
+                "Action": [
+                  {
+                    "Name": "CommonTip",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ICommonTip",
+                        "TipOption": {
+                          "$type": "ICommonTipChallengeCondition",
+                          "TidMainText": "Entity_8c27944f59b8dbf6a1cd4273c02bda68f1d7cc87ba57bfa55d7fbd3255f8ddad",
+                          "TidSubText": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                        }
+                      }
+                    },
+                    "Timeout": 10.0,
+                    "NullMask": 8
+                  },
+                  {
+                    "Name": "ToggleMapMarkState",
+                    "Async": true,
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IShowMapMark",
+                        "MarkId": 370801,
+                        "NullMask": 1
+                      }
+                    },
+                    "NullMask": 1
+                  }
+                ],
+                "DelayChangeState": {
+                  "Time": 5.0,
+                  "NewState": "关卡.Common.状态.激活"
+                },
+                "NullMask": 1
+              },
+              {
+                "State": "关卡.Common.状态.失败",
+                "DelayChangeState": {
+                  "Time": 5.0,
+                  "NewState": "关卡.Common.状态.激活"
+                }
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "TeleportComponent",
+          "Value": {
+            "$type": "ITeleportComponent",
+            "Disabled": true,
+            "TeleporterId": 380007,
+            "TeleportPos": {
+              "X": 518.219970703125,
+              "Y": -3346.25,
+              "A": -65.0,
+              "NullMask": 11
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "NearbyTrackingComponent",
+          "Value": {
+            "$type": "INearbyTrackingComponent",
+            "IsEnable": true,
+            "TrackingType": {
+              "$type": "IIconNearbyTracking",
+              "ShowRange": 1000,
+              "HideRange": 2000,
+              "TexturePath": "Gongduola",
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/2_2/TPrefab_2_2_SummonPoint.TPrefab_2_2_SummonPoint",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1152559349
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State2"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 109750738,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -54288.7109375,
+        "Y": -35039.359375,
+        "Z": 51306.0,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": 25.0,
+        "NullMask": 4
+      },
+      "Scale": {}
+    },
+    "AreaId": 25008,
+    "NullMask": 2058
+  }
+}

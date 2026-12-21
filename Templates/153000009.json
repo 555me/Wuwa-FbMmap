@@ -1,0 +1,280 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Templates",
+  "rootType": "Entity.IEntityTemplate",
+  "source": "153000009.bytes",
+  "data": {
+    "ObjType": "EntityTemplate",
+    "Name": "TsEntity_玩法_水母电击水面",
+    "BlueprintType": "branch4.0_153_Gameplay004",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {
+              "MainType": "MatchGear",
+              "NullMask": 1
+            },
+            "ScanFunction": {
+              "ScanId": 104
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer2",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne",
+            "IsForceDestroy": true,
+            "NullMask": 131072
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Disabled": true,
+            "Range": 200.0,
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": []
+                },
+                "Condition": {
+                  "Type": "Any",
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.时间回放.状态1"
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.时间回放.状态3"
+                    }
+                  ]
+                }
+              }
+            ],
+            "TurnAroundType": "PlayerTurnToInteractor",
+            "TidContent": "Entity_a43ee2af9f5d5fe31267a153943c940ba72b958ade682362f574ee6e4ac36793",
+            "NullMask": 129
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "完成态",
+            "State": "关卡.Common.状态.常态",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.激活",
+                "Action": [
+                  {
+                    "Name": "FireBullet",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IFireBullet",
+                        "Type": {
+                          "$type": "IFireBulletForwardFront",
+                          "Type": "ForwardFront",
+                          "BulletId": 899000000019,
+                          "Launcher": {
+                            "$type": "ISelfEntity",
+                            "Type": "Self"
+                          }
+                        }
+                      }
+                    },
+                    "ActionId": 1000003,
+                    "ActionGuid": "65d3527cbc54447889ba6c13fb6fa6e1",
+                    "NullMask": 2
+                  }
+                ],
+                "DelayChangeState": {
+                  "Time": 10.0,
+                  "NewState": "关卡.Common.状态.完成"
+                },
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              },
+              {
+                "State": "关卡.Common.状态.完成",
+                "DelayChangeState": {
+                  "Time": 1.0,
+                  "NewState": "关卡.Common.状态.常态"
+                },
+                "PendingConditionAvailable": true,
+                "NullMask": 2
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/4_0Prefeb/DYHQ_CBJ_Prefab/TPrefab_SM_ShuimuWater.TPrefab_SM_ShuimuWater",
+              "PrefabStateList": [
+                {
+                  "LevelTag": 1298716444
+                },
+                {
+                  "LevelTag": -1152559349,
+                  "SceneInteractionState": "State2"
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State3"
+                }
+              ],
+              "EffectStateList": [],
+              "NullMask": 1
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "LiftComponent",
+          "Value": {
+            "$type": "ILiftComponent",
+            "Disabled": true,
+            "InitialFloor": 1,
+            "StayPositions": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Disabled": true,
+            "Match": {
+              "OnlyPlayer": true,
+              "NullMask": 2
+            },
+            "Condition": {
+              "Type": "Any",
+              "Conditions": [
+                {
+                  "$type": "ICompareEntitySelfStateCondition",
+                  "Type": "CompareEntitySelfState",
+                  "State": "关卡.时间回放.状态1"
+                },
+                {
+                  "$type": "ICompareEntitySelfStateCondition",
+                  "Type": "CompareEntitySelfState",
+                  "State": "关卡.时间回放.状态3"
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Name": "ChangeSelfEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeSelfEntityState",
+                    "EntityState": "关卡.时间回放.状态3"
+                  }
+                },
+                "ActionId": 1000001,
+                "ActionGuid": "f77b65675ae34c978dc184029007657e",
+                "NullMask": 2
+              }
+            ],
+            "ExitConfig": {
+              "Condition": {
+                "Type": "Any",
+                "Conditions": [
+                  {
+                    "$type": "ICompareEntitySelfStateCondition",
+                    "Type": "CompareEntitySelfState",
+                    "State": "关卡.时间回放.状态1"
+                  },
+                  {
+                    "$type": "ICompareEntitySelfStateCondition",
+                    "Type": "CompareEntitySelfState",
+                    "State": "关卡.时间回放.状态3"
+                  }
+                ]
+              },
+              "Actions": [
+                {
+                  "Name": "ChangeSelfEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeSelfEntityState",
+                      "EntityState": "关卡.时间回放.状态1"
+                    }
+                  },
+                  "ActionId": 1000002,
+                  "ActionGuid": "d12ef55ce4aa48c191e4a87b887196b3",
+                  "NullMask": 2
+                }
+              ]
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Disabled": true,
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "NullMask": 7
+              },
+              "Size": {
+                "X": 300.0,
+                "Y": 300.0,
+                "Z": 200.0,
+                "NullMask": 7
+              }
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ExtraRangeComponent",
+          "Value": {
+            "$type": "IExtraRangeComponent",
+            "Disabled": true,
+            "ExtraRangeConfigs": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "SceneItemAttributeComponent",
+          "Value": {
+            "$type": "ISceneItemAttributeComponent",
+            "Disabled": true,
+            "AttributeType": "槲生半岛充能石碑",
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 153000009,
+    "BpPath": "/Game/Aki/UniverseEditor/Entity/Gameplay/4_0/TsEntity_玩法_电击水.TsEntity_玩法_电击水",
+    "EntityType": "Lift",
+    "WorldEditorTemplateConfig": {
+      "Icon": "/Game/Aki/UniverseEditor/WorldEditor/Texture/Icon/T_IconMap_Play_06_UI.T_IconMap_Play_06_UI",
+      "MainType": "玩法",
+      "SubType": "开关",
+      "Tags": ""
+    },
+    "NullMask": 8
+  }
+}

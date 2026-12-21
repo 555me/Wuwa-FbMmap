@@ -1,0 +1,264 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "168850002.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_909_168850002"
+    ],
+    "Reference": [
+      "e_909_168850001",
+      "e_909_168850002",
+      "q_121000040"
+    ],
+    "WeakReference": [
+      "q_121000040"
+    ],
+    "Id": 168850002,
+    "Key": "角色生态_3.3_绯雪_锁漂泊者",
+    "Type": "Quest",
+    "TidName": "LevelPlay_168850002_LevelPlayName_168_2",
+    "LevelId": 909,
+    "InternalDest": "角色生态_3.0_琳奈_锁漂泊者",
+    "LevelPlayEntityId": 168850001,
+    "EnterRadius": 6050,
+    "LeaveRadius": 6500,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "ICompletedRefresh",
+      "Type": "Completed"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 121000040
+        }
+      ],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "玩家是否在绯试用漂范围内",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "Access": "Public"
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 4,
+              "Desc": "",
+              "SaveConfig": {},
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 5,
+                  "Desc": "确定时间是否14~16点，是的话唤醒触发器",
+                  "TidTip": "LevelPlay_168850002_ChildQuestTip_168_2",
+                  "EnterActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "AwakeEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAwakeEntity",
+                          "EntityIds": [
+                            168850002
+                          ]
+                        }
+                      },
+                      "ActionId": 4000001,
+                      "ActionGuid": "e0947acca0f345bba64268858b1d6940",
+                      "NullMask": 2
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ICheckConditionGroupQuestCondition",
+                    "Type": "CheckConditionGroup",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "IHourToHourCondition",
+                          "Type": "HourToHour",
+                          "Start": {
+                            "Hour": 14
+                          },
+                          "End": {
+                            "Hour": 16
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "HideUi": true,
+                  "NullMask": 3584
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 6,
+                  "Desc": "进入发放范围",
+                  "TidTip": "LevelPlay_168850002_ChildQuestTip_168_3",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "Condition": {
+                    "$type": "IReachAreaQuestCondition",
+                    "Type": "ReachArea",
+                    "Pos": {
+                      "X": -40431.0,
+                      "Y": 84538.0,
+                      "Z": 3731.0,
+                      "NullMask": 7
+                    },
+                    "Range": 650
+                  },
+                  "HideUi": true,
+                  "NullMask": 3584
+                },
+                {
+                  "$type": "IActionBtNode",
+                  "Type": "Action",
+                  "Id": 7,
+                  "Desc": "发试用",
+                  "Actions": [
+                    {
+                      "Name": "AddTrialCharacter",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAddTrialCharacter",
+                          "CharacterId": 5001001,
+                          "CharacterGroup": [
+                            100605
+                          ],
+                          "CharacterGroupNew": [
+                            {
+                              "CharacterId": 15020105
+                            }
+                          ],
+                          "AutoChange": true,
+                          "CreateTempTeam": true,
+                          "ActiveRange": {
+                            "CheckPoint": {
+                              "X": -40431.0,
+                              "Y": 84538.0,
+                              "Z": 3731.0,
+                              "NullMask": 7
+                            },
+                            "CheckEnterRange": 650,
+                            "CheckLeaveRange": 680
+                          },
+                          "NullMask": 14
+                        }
+                      },
+                      "ActionId": 4000002,
+                      "ActionGuid": "ae121d27540246519235ce48597f731a",
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 8,
+                  "Desc": "检测离开触发器改变量，通过后移除试用，失败回退",
+                  "TidTip": "LevelPlay_168850002_ChildQuestTip_168_4",
+                  "EnterActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "RemoveTrialCharacter",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IRemoveTrialCharacter",
+                          "CharacterId": 5001001,
+                          "CharacterGroup": [
+                            15020105,
+                            15010105
+                          ]
+                        }
+                      },
+                      "ActionId": 4000003,
+                      "ActionGuid": "3a7725ea0e63477e8716fa6aae0840dd",
+                      "NullMask": 2
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ICompareVarConditionInChildQuest",
+                    "Type": "CompareVar",
+                    "Conditions": [
+                      {
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Source": "Self",
+                          "Name": "玩家是否在绯试用漂范围内"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Value": {
+                            "$type": "BooleanValue"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 9,
+                  "Desc": "",
+                  "AutoFailed": true,
+                  "NullMask": 8
+                },
+                {
+                  "$type": "IQuestSucceedBtNode",
+                  "Type": "QuestSucceed",
+                  "Id": 10,
+                  "Desc": "",
+                  "FinishActions": [],
+                  "NullMask": 4
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 7
+  }
+}

@@ -1,0 +1,2199 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "239850019.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_912_239851533",
+      "e_912_239850993",
+      "e_912_239851494"
+    ],
+    "Reference": [
+      "e_912_239850994",
+      "e_912_239850062",
+      "e_912_239851533",
+      "e_912_239850993",
+      "e_912_239851494",
+      "f_13850000_20",
+      "f_13850000_21",
+      "f_13850000_22"
+    ],
+    "Id": 239850019,
+    "Key": "火区域升级",
+    "Type": "LogicControl",
+    "TidName": "LevelPlay_239850019_LevelPlayName_239_3",
+    "LevelId": 912,
+    "InternalDest": "",
+    "LevelPlayEntityId": 239850994,
+    "EnterRadius": 14000,
+    "LeaveRadius": 15000,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "ICompletedRefresh",
+      "Type": "Completed"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 172,
+              "Desc": "检测发奖",
+              "TidTip": "LevelPlay_239850019_ChildQuestTip_239_28",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDisableAllPlayerOperation",
+                      "Type": "DisableAll",
+                      "DisplayMode": "HideUi",
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 4000001,
+                  "ActionGuid": "785f87d4cf5f4ca9832aaed23b4f2ca8",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ICompareVarConditionInChildQuest",
+                "Type": "CompareVar",
+                "Conditions": [
+                  {
+                    "Var1": {
+                      "$type": "IOtherVarRef",
+                      "Source": "Other",
+                      "RefId": 239850062,
+                      "Name": "交付发奖完成"
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Value": {
+                        "$type": "BooleanValue",
+                        "Value": true
+                      }
+                    }
+                  }
+                ]
+              },
+              "HideUi": true,
+              "NullMask": 3584
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 5,
+              "Desc": "",
+              "FixProcessor": {
+                "FixActions": [
+                  {
+                    "Timing": "Default",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICheckPlayerPosition",
+                          "Type": "CheckPlayerPosition",
+                          "Range": {
+                            "$type": "ICylinder",
+                            "Type": "Cylinder",
+                            "Pos": {
+                              "X": 49147.6015625,
+                              "Y": 49145.8984375,
+                              "Z": 2610.60009765625,
+                              "NullMask": 7
+                            },
+                            "Radius": 10000,
+                            "Height": 10000
+                          }
+                        }
+                      ]
+                    },
+                    "ThenActions": [
+                      {
+                        "Name": "ServerSetPlayerPos",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IServerSetPlayerPos",
+                            "Pos": {
+                              "X": 49013.19921875,
+                              "Y": 49007.5,
+                              "Z": 2459.199951171875,
+                              "A": 45.0,
+                              "NullMask": 15
+                            }
+                          }
+                        },
+                        "ActionId": 4000399,
+                        "ActionGuid": "f1302426fadf4391a6488a386df45c19",
+                        "NullMask": 2
+                      }
+                    ],
+                    "CheckPeriod": 10.0,
+                    "NullMask": 2
+                  }
+                ]
+              },
+              "PendingClientResults": true,
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICheckGiantRegionCultivationTriggeredUpgradeLevel",
+                        "Type": "CheckGiantRegionCultivationTriggeredUpgradeLevel",
+                        "Levels": [
+                          2
+                        ]
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 20,
+                    "Desc": "播放清理",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 183,
+                        "Desc": "初始化唤醒",
+                        "Actions": [
+                          {
+                            "Name": "AwakeEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IAwakeEntity",
+                                "EntityIds": [
+                                  239851533
+                                ]
+                              }
+                            },
+                            "ActionId": 4000370,
+                            "ActionGuid": "aa9f48c038734a99a1988057fad53592",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 160,
+                        "Desc": "切换DataLayer最终状态",
+                        "Actions": [
+                          {
+                            "Name": "SwitchDataLayers",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISwitchDataLayers",
+                                "LoadDataLayers": [],
+                                "UnloadDataLayers": [
+                                  850099,
+                                  850100
+                                ]
+                              }
+                            },
+                            "ActionId": 4000579,
+                            "ActionGuid": "3fadae266bac89b95524a3b5fba64a6f",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 100,
+                        "Desc": "条件检测",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_4",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IOtherVarRef",
+                                "Source": "Other",
+                                "RefId": 239850062,
+                                "Name": "交付发奖完成"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue",
+                                  "Value": true
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 101,
+                        "Desc": "播放清理",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_5",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239851533,
+                                "State": "关卡.Common.状态.常态"
+                              }
+                            },
+                            "ActionId": 4000203,
+                            "ActionGuid": "8d0fc69dbfa55827bd8c07a96fe9375e",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239851533,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 4000204,
+                            "ActionGuid": "db611569b5e9570da7e26ffda45f63a6",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 177,
+                        "Desc": "淡出",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_32",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "DestroyEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IDestroyEntity",
+                                "EntityIds": [
+                                  239851533
+                                ]
+                              }
+                            },
+                            "ActionId": 4000371,
+                            "ActionGuid": "109264d5ab1d4a638169723c1bf6a643",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "FadeOutScreen",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFadeOutScreen",
+                                "Ease": {
+                                  "Type": "InOutCubic",
+                                  "Duration": 0.5
+                                }
+                              }
+                            },
+                            "ActionId": 4000136,
+                            "ActionGuid": "9d957e6c5c094845af93fb7b463abac8",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 2.0
+                              }
+                            },
+                            "ActionId": 4000340,
+                            "ActionGuid": "63d92338821046acba117538c176e89c",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "GiantTriggerResponse",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IGiantTriggerResponse",
+                                "ResponseFunctions": [
+                                  {
+                                    "$type": "IGiantResponsePlayFlow",
+                                    "Type": "PlayFlow",
+                                    "FlowConfig": {
+                                      "FlowListName": "剧情_3.7_巨人响应",
+                                      "FlowId": 20,
+                                      "StateId": 1
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "ActionId": 4000156,
+                            "ActionGuid": "20b5a5222d4940609af67b8bf8b476be",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IWaitUntilLevelSequenceReachMark",
+                          "Type": "WaitUntilLevelSequenceReachMark",
+                          "EntityId": 239851533,
+                          "Mark": "B"
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICheckGiantRegionCultivationTriggeredUpgradeLevel",
+                        "Type": "CheckGiantRegionCultivationTriggeredUpgradeLevel",
+                        "Levels": [
+                          3
+                        ]
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 21,
+                    "Desc": "播放建造",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 184,
+                        "Desc": "初始化唤醒",
+                        "Actions": [
+                          {
+                            "Name": "AwakeEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IAwakeEntity",
+                                "EntityIds": [
+                                  239850993
+                                ]
+                              }
+                            },
+                            "ActionId": 4000372,
+                            "ActionGuid": "e6e4e3bf6cda4aeb9f799d24e60cc0e2",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 110,
+                        "Desc": "条件检测",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_7",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IOtherVarRef",
+                                "Source": "Other",
+                                "RefId": 239850062,
+                                "Name": "交付发奖完成"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue",
+                                  "Value": true
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 111,
+                        "Desc": "播放建造",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_8",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239850993,
+                                "State": "关卡.Common.状态.常态"
+                              }
+                            },
+                            "ActionId": 4000233,
+                            "ActionGuid": "cd45d92e30e65d819bff0db1c38087ea",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239850993,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 4000234,
+                            "ActionGuid": "db273f23444254448bbd44056561c8f8",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 161,
+                        "Desc": "切换DataLayer最终状态",
+                        "Actions": [
+                          {
+                            "Name": "SwitchDataLayers",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISwitchDataLayers",
+                                "LoadDataLayers": [
+                                  850100
+                                ],
+                                "UnloadDataLayers": [
+                                  850099
+                                ]
+                              }
+                            },
+                            "ActionId": 4000580,
+                            "ActionGuid": "f70295cc48fb83b2cf15641f4a48144e",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 178,
+                        "Desc": "淡出",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_33",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "DestroyEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IDestroyEntity",
+                                "EntityIds": [
+                                  239850993
+                                ]
+                              }
+                            },
+                            "ActionId": 4000373,
+                            "ActionGuid": "80e4dc40770e4f86bdc654a0935f014b",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "FadeOutScreen",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFadeOutScreen",
+                                "Ease": {
+                                  "Type": "InOutCubic",
+                                  "Duration": 0.5
+                                }
+                              }
+                            },
+                            "ActionId": 4000157,
+                            "ActionGuid": "42f76178f87e4d2b9fcfc3bd81103198",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 2.0
+                              }
+                            },
+                            "ActionId": 4000341,
+                            "ActionGuid": "36c2482e9b63416a8fcdf418553e3db2",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "GiantTriggerResponse",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IGiantTriggerResponse",
+                                "ResponseFunctions": [
+                                  {
+                                    "$type": "IGiantResponsePlayFlow",
+                                    "Type": "PlayFlow",
+                                    "FlowConfig": {
+                                      "FlowListName": "剧情_3.7_巨人响应",
+                                      "FlowId": 21,
+                                      "StateId": 1
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "ActionId": 4000159,
+                            "ActionGuid": "7b823bce08404b3988ef3aad30fa842a",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IWaitUntilLevelSequenceReachMark",
+                          "Type": "WaitUntilLevelSequenceReachMark",
+                          "EntityId": 239850993,
+                          "Mark": "B"
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICheckGiantRegionCultivationTriggeredUpgradeLevel",
+                        "Type": "CheckGiantRegionCultivationTriggeredUpgradeLevel",
+                        "Levels": [
+                          4
+                        ]
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 22,
+                    "Desc": "播放变热闹",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 186,
+                        "Desc": "初始化唤醒",
+                        "Actions": [
+                          {
+                            "Name": "AwakeEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IAwakeEntity",
+                                "EntityIds": [
+                                  239851494
+                                ]
+                              }
+                            },
+                            "ActionId": 4000228,
+                            "ActionGuid": "f3e16f0b41cc49efb71cf49471e9625c",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 120,
+                        "Desc": "条件检测",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_10",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IOtherVarRef",
+                                "Source": "Other",
+                                "RefId": 239850062,
+                                "Name": "交付发奖完成"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue",
+                                  "Value": true
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 167,
+                        "Desc": "播放状态记录Seq前切出rebuild层",
+                        "Actions": [
+                          {
+                            "Name": "SwitchDataLayers",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISwitchDataLayers",
+                                "LoadDataLayers": [],
+                                "UnloadDataLayers": [
+                                  850100
+                                ]
+                              }
+                            },
+                            "ActionId": 4000731,
+                            "ActionGuid": "4160f216536545c1b515b07e354aa006",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 166,
+                        "Desc": "状态记录显示实体出现",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_26",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239851494,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 4000003,
+                            "ActionGuid": "b45a74eac0d248c9aac9b14ad412c71d",
+                            "NullMask": 2
+                          }
+                        ],
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 121,
+                        "Desc": "播放变热闹",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_11",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239851494,
+                                "State": "关卡.Common.状态.常态"
+                              }
+                            },
+                            "ActionId": 4000263,
+                            "ActionGuid": "75660e1b94225c0d8601cda2adc975e9",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239851494,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 4000264,
+                            "ActionGuid": "3dafa51a742757c6a056b8b460a2bf45",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 162,
+                        "Desc": "切换DataLayer最终状态",
+                        "Actions": [
+                          {
+                            "Name": "SwitchDataLayers",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISwitchDataLayers",
+                                "LoadDataLayers": [
+                                  850100
+                                ],
+                                "UnloadDataLayers": [
+                                  850099
+                                ]
+                              }
+                            },
+                            "ActionId": 4000581,
+                            "ActionGuid": "af65b2d30b6ab30c00cbaa8482fb5656",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 179,
+                        "Desc": "淡出",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_34",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "DestroyEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IDestroyEntity",
+                                "EntityIds": [
+                                  239851494
+                                ]
+                              }
+                            },
+                            "ActionId": 4000258,
+                            "ActionGuid": "d8c8adc794d942d486f057b8cf2f2398",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "FadeOutScreen",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFadeOutScreen",
+                                "Ease": {
+                                  "Type": "InOutCubic",
+                                  "Duration": 0.5
+                                }
+                              }
+                            },
+                            "ActionId": 4000154,
+                            "ActionGuid": "5d5668708e024afb9d60152f0aa0d9f4",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 2.0
+                              }
+                            },
+                            "ActionId": 4000342,
+                            "ActionGuid": "28b85a01682546b29aa1486ffed185e5",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "GiantTriggerResponse",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IGiantTriggerResponse",
+                                "ResponseFunctions": [
+                                  {
+                                    "$type": "IGiantResponsePlayFlow",
+                                    "Type": "PlayFlow",
+                                    "FlowConfig": {
+                                      "FlowListName": "剧情_3.7_巨人响应",
+                                      "FlowId": 22,
+                                      "StateId": 1
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "ActionId": 4000158,
+                            "ActionGuid": "c5ee7917dd414dad93b687906c537323",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IWaitUntilLevelSequenceReachMark",
+                          "Type": "WaitUntilLevelSequenceReachMark",
+                          "EntityId": 239851494,
+                          "Mark": "B"
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICheckGiantRegionCultivationTriggeredUpgradeLevel",
+                        "Type": "CheckGiantRegionCultivationTriggeredUpgradeLevel",
+                        "Levels": [
+                          2,
+                          3
+                        ]
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 23,
+                    "Desc": "播放清理+建造",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 187,
+                        "Desc": "初始化唤醒",
+                        "Actions": [
+                          {
+                            "Name": "AwakeEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IAwakeEntity",
+                                "EntityIds": [
+                                  239851533,
+                                  239850993
+                                ]
+                              }
+                            },
+                            "ActionId": 4000318,
+                            "ActionGuid": "8041f531ea4446879f378bb653dd07ae",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 130,
+                        "Desc": "条件检测",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_13",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IOtherVarRef",
+                                "Source": "Other",
+                                "RefId": 239850062,
+                                "Name": "交付发奖完成"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue",
+                                  "Value": true
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 174,
+                        "Desc": "切换DataLayer最终状态",
+                        "Actions": [
+                          {
+                            "Name": "SwitchDataLayers",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISwitchDataLayers",
+                                "LoadDataLayers": [],
+                                "UnloadDataLayers": [
+                                  850099,
+                                  850100
+                                ]
+                              }
+                            },
+                            "ActionId": 4000225,
+                            "ActionGuid": "917d9cfcc7004b0dab91ecb53de14e3a",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 131,
+                        "Desc": "播放清理",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_14",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239851533,
+                                "State": "关卡.Common.状态.常态"
+                              }
+                            },
+                            "ActionId": 4000293,
+                            "ActionGuid": "8d0fc69dbfa55827bd8c07a96fe9375e",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239851533,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 4000294,
+                            "ActionGuid": "db611569b5e9570da7e26ffda45f63a6",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 132,
+                        "Desc": "播放建造",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_15",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239850993,
+                                "State": "关卡.Common.状态.常态"
+                              }
+                            },
+                            "ActionId": 4000300,
+                            "ActionGuid": "cd45d92e30e65d819bff0db1c38087ea",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239850993,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 4000301,
+                            "ActionGuid": "db273f23444254448bbd44056561c8f8",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IWaitUntilLevelSequenceReachMark",
+                          "Type": "WaitUntilLevelSequenceReachMark",
+                          "EntityId": 239851533,
+                          "Mark": "B"
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 163,
+                        "Desc": "切换DataLayer最终状态",
+                        "Actions": [
+                          {
+                            "Name": "SwitchDataLayers",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISwitchDataLayers",
+                                "LoadDataLayers": [
+                                  850100
+                                ],
+                                "UnloadDataLayers": [
+                                  850099
+                                ]
+                              }
+                            },
+                            "ActionId": 4000582,
+                            "ActionGuid": "bee03266e7ba676d35401c06d29c4a86",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 180,
+                        "Desc": "淡出",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_35",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "DestroyEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IDestroyEntity",
+                                "EntityIds": [
+                                  239850993,
+                                  239851533
+                                ]
+                              }
+                            },
+                            "ActionId": 4000381,
+                            "ActionGuid": "b8b92a4a732d4a29ae9e929679cb9a83",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "FadeOutScreen",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFadeOutScreen",
+                                "Ease": {
+                                  "Type": "InOutCubic",
+                                  "Duration": 0.5
+                                }
+                              }
+                            },
+                            "ActionId": 4000160,
+                            "ActionGuid": "db1b10c58b4043efa1a4ba56bc805676",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 2.0
+                              }
+                            },
+                            "ActionId": 4000343,
+                            "ActionGuid": "be97fc5931ed44819a37dd553f5655f3",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "GiantTriggerResponse",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IGiantTriggerResponse",
+                                "ResponseFunctions": [
+                                  {
+                                    "$type": "IGiantResponsePlayFlow",
+                                    "Type": "PlayFlow",
+                                    "FlowConfig": {
+                                      "FlowListName": "剧情_3.7_巨人响应",
+                                      "FlowId": 21,
+                                      "StateId": 1
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "ActionId": 4000162,
+                            "ActionGuid": "4549f789762d4fb3ab2fadc6a979fc7a",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IWaitUntilLevelSequenceReachMark",
+                          "Type": "WaitUntilLevelSequenceReachMark",
+                          "EntityId": 239850993,
+                          "Mark": "B"
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICheckGiantRegionCultivationTriggeredUpgradeLevel",
+                        "Type": "CheckGiantRegionCultivationTriggeredUpgradeLevel",
+                        "Levels": [
+                          3,
+                          4
+                        ]
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 24,
+                    "Desc": "播放建造+变热闹",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 188,
+                        "Desc": "初始化唤醒",
+                        "Actions": [
+                          {
+                            "Name": "AwakeEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IAwakeEntity",
+                                "EntityIds": [
+                                  239850993,
+                                  239851494
+                                ]
+                              }
+                            },
+                            "ActionId": 4000328,
+                            "ActionGuid": "ac66ee2eba904313aaa3019ebc141575",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 140,
+                        "Desc": "条件检测",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_17",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IOtherVarRef",
+                                "Source": "Other",
+                                "RefId": 239850062,
+                                "Name": "交付发奖完成"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue",
+                                  "Value": true
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 141,
+                        "Desc": "播放建造",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_18",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239850993,
+                                "State": "关卡.Common.状态.常态"
+                              }
+                            },
+                            "ActionId": 4000323,
+                            "ActionGuid": "cd45d92e30e65d819bff0db1c38087ea",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239850993,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 4000324,
+                            "ActionGuid": "db273f23444254448bbd44056561c8f8",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 168,
+                        "Desc": "播放状态记录Seq前切出rebuild层",
+                        "Actions": [
+                          {
+                            "Name": "SwitchDataLayers",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISwitchDataLayers",
+                                "LoadDataLayers": [],
+                                "UnloadDataLayers": [
+                                  850100
+                                ]
+                              }
+                            },
+                            "ActionId": 4000732,
+                            "ActionGuid": "a6eb503b8bb54d2984f6bcf55199a791",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 142,
+                        "Desc": "播放变热闹",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_19",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239851494,
+                                "State": "关卡.Common.状态.常态"
+                              }
+                            },
+                            "ActionId": 4000330,
+                            "ActionGuid": "75660e1b94225c0d8601cda2adc975e9",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239851494,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 4000331,
+                            "ActionGuid": "3dafa51a742757c6a056b8b460a2bf45",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IWaitUntilLevelSequenceReachMark",
+                          "Type": "WaitUntilLevelSequenceReachMark",
+                          "EntityId": 239850993,
+                          "Mark": "B"
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 164,
+                        "Desc": "切换DataLayer最终状态",
+                        "Actions": [
+                          {
+                            "Name": "SwitchDataLayers",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISwitchDataLayers",
+                                "LoadDataLayers": [
+                                  850100
+                                ],
+                                "UnloadDataLayers": [
+                                  850099
+                                ]
+                              }
+                            },
+                            "ActionId": 4000583,
+                            "ActionGuid": "a09be2ab2fb17641b126ef93e5574096",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 181,
+                        "Desc": "淡出",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_36",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "DestroyEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IDestroyEntity",
+                                "EntityIds": [
+                                  239850993,
+                                  239851494
+                                ]
+                              }
+                            },
+                            "ActionId": 4000382,
+                            "ActionGuid": "d4efec6aca414972806cac2374853c4b",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "FadeOutScreen",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFadeOutScreen",
+                                "Ease": {
+                                  "Type": "InOutCubic",
+                                  "Duration": 0.5
+                                }
+                              }
+                            },
+                            "ActionId": 4000022,
+                            "ActionGuid": "273efdaae31146c096119e08d2b65231",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 2.0
+                              }
+                            },
+                            "ActionId": 4000344,
+                            "ActionGuid": "ec310167e91f4973b52448be44699ee1",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "GiantTriggerResponse",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IGiantTriggerResponse",
+                                "ResponseFunctions": [
+                                  {
+                                    "$type": "IGiantResponsePlayFlow",
+                                    "Type": "PlayFlow",
+                                    "FlowConfig": {
+                                      "FlowListName": "剧情_3.7_巨人响应",
+                                      "FlowId": 22,
+                                      "StateId": 1
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "ActionId": 4000164,
+                            "ActionGuid": "848cee3632d44435b26e5705e30952ba",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IWaitUntilLevelSequenceReachMark",
+                          "Type": "WaitUntilLevelSequenceReachMark",
+                          "EntityId": 239851494,
+                          "Mark": "B"
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICheckGiantRegionCultivationTriggeredUpgradeLevel",
+                        "Type": "CheckGiantRegionCultivationTriggeredUpgradeLevel",
+                        "Levels": [
+                          2,
+                          3,
+                          4
+                        ]
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 25,
+                    "Desc": "播放清理+建造+变热闹",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 189,
+                        "Desc": "初始化唤醒",
+                        "Actions": [
+                          {
+                            "Name": "AwakeEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IAwakeEntity",
+                                "EntityIds": [
+                                  239851533,
+                                  239850993,
+                                  239851494
+                                ]
+                              }
+                            },
+                            "ActionId": 4000348,
+                            "ActionGuid": "46884cac9111465ebe366150b4fdc2bc",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 150,
+                        "Desc": "条件检测",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_21",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IOtherVarRef",
+                                "Source": "Other",
+                                "RefId": 239850062,
+                                "Name": "交付发奖完成"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue",
+                                  "Value": true
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 175,
+                        "Desc": "切换DataLayer最终状态",
+                        "Actions": [
+                          {
+                            "Name": "SwitchDataLayers",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISwitchDataLayers",
+                                "LoadDataLayers": [],
+                                "UnloadDataLayers": [
+                                  850099,
+                                  850100
+                                ]
+                              }
+                            },
+                            "ActionId": 4000226,
+                            "ActionGuid": "65d712c662e94157ba08f65d215fe51f",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 151,
+                        "Desc": "播放清理",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_22",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239851533,
+                                "State": "关卡.Common.状态.常态"
+                              }
+                            },
+                            "ActionId": 4000353,
+                            "ActionGuid": "8d0fc69dbfa55827bd8c07a96fe9375e",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239851533,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 4000354,
+                            "ActionGuid": "db611569b5e9570da7e26ffda45f63a6",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 152,
+                        "Desc": "播放建造",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_23",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239850993,
+                                "State": "关卡.Common.状态.常态"
+                              }
+                            },
+                            "ActionId": 4000360,
+                            "ActionGuid": "cd45d92e30e65d819bff0db1c38087ea",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239850993,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 4000361,
+                            "ActionGuid": "db273f23444254448bbd44056561c8f8",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IWaitUntilLevelSequenceReachMark",
+                          "Type": "WaitUntilLevelSequenceReachMark",
+                          "EntityId": 239851533,
+                          "Mark": "B"
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 169,
+                        "Desc": "播放状态记录Seq前切出rebuild层",
+                        "Actions": [
+                          {
+                            "Name": "SwitchDataLayers",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISwitchDataLayers",
+                                "LoadDataLayers": [],
+                                "UnloadDataLayers": [
+                                  850100
+                                ]
+                              }
+                            },
+                            "ActionId": 4000733,
+                            "ActionGuid": "a4b17b988491412d8e314bb8a6dcadf8",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 153,
+                        "Desc": "播放变热闹",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_24",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239851494,
+                                "State": "关卡.Common.状态.常态"
+                              }
+                            },
+                            "ActionId": 4000367,
+                            "ActionGuid": "75660e1b94225c0d8601cda2adc975e9",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 239851494,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 4000368,
+                            "ActionGuid": "3dafa51a742757c6a056b8b460a2bf45",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IWaitUntilLevelSequenceReachMark",
+                          "Type": "WaitUntilLevelSequenceReachMark",
+                          "EntityId": 239850993,
+                          "Mark": "B"
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 165,
+                        "Desc": "切换DataLayer最终状态",
+                        "Actions": [
+                          {
+                            "Name": "SwitchDataLayers",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISwitchDataLayers",
+                                "LoadDataLayers": [
+                                  850100
+                                ],
+                                "UnloadDataLayers": [
+                                  850099
+                                ]
+                              }
+                            },
+                            "ActionId": 4000584,
+                            "ActionGuid": "296ff5846f31dee82f2a86d4c8d67d38",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 182,
+                        "Desc": "淡出",
+                        "TidTip": "LevelPlay_239850019_ChildQuestTip_239_37",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "DestroyEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IDestroyEntity",
+                                "EntityIds": [
+                                  239850993,
+                                  239851494,
+                                  239851533
+                                ]
+                              }
+                            },
+                            "ActionId": 4000383,
+                            "ActionGuid": "24f3615c10b24f56b42d00ad402a576d",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "FadeOutScreen",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFadeOutScreen",
+                                "Ease": {
+                                  "Type": "InOutCubic",
+                                  "Duration": 0.5
+                                }
+                              }
+                            },
+                            "ActionId": 4000163,
+                            "ActionGuid": "0ae49971a93e4d8cb1bf45d459c8d2f6",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 2.0
+                              }
+                            },
+                            "ActionId": 4000345,
+                            "ActionGuid": "b905d93d993e4e7ba4df533ab365f60e",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "GiantTriggerResponse",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IGiantTriggerResponse",
+                                "ResponseFunctions": [
+                                  {
+                                    "$type": "IGiantResponsePlayFlow",
+                                    "Type": "PlayFlow",
+                                    "FlowConfig": {
+                                      "FlowListName": "剧情_3.7_巨人响应",
+                                      "FlowId": 22,
+                                      "StateId": 1
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "ActionId": 4000086,
+                            "ActionGuid": "1a113390a6734f3eaab8afef7b5d52a7",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IWaitUntilLevelSequenceReachMark",
+                          "Type": "WaitUntilLevelSequenceReachMark",
+                          "EntityId": 239851494,
+                          "Mark": "B"
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      }
+                    ]
+                  }
+                }
+              ],
+              "NullMask": 8192
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 173,
+              "Desc": "发奖弹窗和变量重置",
+              "TidTip": "LevelPlay_239850019_ChildQuestTip_239_29",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "ResumeSystemRewardPopup",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IResumeSystemRewardPopup",
+                      "SystemType": {
+                        "Type": "GiantDelivery"
+                      }
+                    }
+                  },
+                  "ActionId": 4000223,
+                  "ActionGuid": "02bab61a04a445649dd989061baf2b06",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "IOtherVarRef",
+                        "Source": "Other",
+                        "RefId": 239850062,
+                        "Name": "交付发奖完成"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Value": {
+                          "$type": "BooleanValue"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 4000224,
+                  "ActionGuid": "1c663995eaf54bcd9637795a72b7e4d6",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IEnableAllPlayerOperation"
+                    }
+                  },
+                  "ActionId": 4000026,
+                  "ActionGuid": "4a5438c24650480dba101d043c1df53f",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ICompareVarConditionInChildQuest",
+                "Type": "CompareVar",
+                "Conditions": [
+                  {
+                    "Var1": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    }
+                  }
+                ]
+              },
+              "HideUi": true,
+              "NullMask": 3584
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1027
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "42850001.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_42850007",
+      "e_100_42850008",
+      "e_100_42850011",
+      "e_100_42850010"
+    ],
+    "Reference": [
+      "e_100_42850006",
+      "e_100_42850007",
+      "e_100_42850008",
+      "e_100_42850011",
+      "e_100_42850010"
+    ],
+    "Id": 42850001,
+    "Key": "2.8未决状态处理补充",
+    "Type": "Riddle",
+    "TidName": "LevelPlay_42850001_LevelPlayName_42_1",
+    "LevelId": 100,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 42850006,
+    "EnterRadius": 9000,
+    "LeaveRadius": 10000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "检测切状态触发行为",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "Access": "Public"
+        },
+        {
+          "Name": "检测监听组触发行为",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "Access": "Public"
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {},
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "到范围内",
+              "TidTip": "LevelPlay_42850001_ChildQuestTip_42_1",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 1.0
+                    }
+                  },
+                  "ActionId": 4000005,
+                  "ActionGuid": "91e84de411e9477e93a26b82438c6581",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "X": -143988.796875,
+                  "Y": -52996.30078125,
+                  "Z": 15.0,
+                  "NullMask": 7
+                },
+                "Range": 250
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 4,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 5,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 10,
+                      "Desc": "唤醒实体A",
+                      "TidTip": "LevelPlay_42850001_ChildQuestTip_42_7",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "Wait",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IWait",
+                              "Time": 2.0
+                            }
+                          },
+                          "ActionId": 4000004,
+                          "ActionGuid": "c0b0cbcb84454ce799ab5ba3a1c5c406",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IAwakeAndLoadEntityCondition",
+                        "Type": "AwakeAndLoadEntity",
+                        "EntityIds": [
+                          42850007
+                        ],
+                        "NullMask": 1
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 6,
+                      "Desc": "唤醒区域实体同时切实体A状态",
+                      "TidTip": "LevelPlay_42850001_ChildQuestTip_42_4",
+                      "EnterActions": [
+                        {
+                          "Name": "AwakeEntity",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IAwakeEntity",
+                              "EntityIds": [
+                                42850008
+                              ]
+                            }
+                          },
+                          "ActionId": 4000002,
+                          "ActionGuid": "1fdbe672128741058d54af229e0d3a21",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "ChangeEntityState",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IChangeEntityStateDirectly",
+                              "EntityId": 42850007,
+                              "State": "关卡.Common.状态.激活"
+                            }
+                          },
+                          "ActionId": 4000003,
+                          "ActionGuid": "1331c93c61b9483182e0a2982794507c",
+                          "NullMask": 2
+                        }
+                      ],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICompareVarConditionInChildQuest",
+                        "Type": "CompareVar",
+                        "Conditions": [
+                          {
+                            "Var1": {
+                              "$type": "ISelfVarRef",
+                              "Source": "Self",
+                              "Name": "检测切状态触发行为"
+                            },
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue",
+                                "Value": true
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 8,
+                      "Desc": "唤醒实体B",
+                      "TidTip": "LevelPlay_42850001_ChildQuestTip_42_8",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "Wait",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IWait",
+                              "Time": 2.0
+                            }
+                          },
+                          "ActionId": 4000008,
+                          "ActionGuid": "59cf1bba54c34b5089fbd6287ae7d7ce",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IAwakeAndLoadEntityCondition",
+                        "Type": "AwakeAndLoadEntity",
+                        "EntityIds": [
+                          42850011
+                        ],
+                        "NullMask": 1
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 9,
+                      "Desc": "唤醒区域实体同时切实体B状态",
+                      "TidTip": "LevelPlay_42850001_ChildQuestTip_42_6",
+                      "EnterActions": [
+                        {
+                          "Name": "AwakeEntity",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IAwakeEntity",
+                              "EntityIds": [
+                                42850010
+                              ]
+                            }
+                          },
+                          "ActionId": 4000006,
+                          "ActionGuid": "31526a58defc435aa9505fe1d5e818ed",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "SetVar",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ISetVar",
+                              "VarLeft": {
+                                "$type": "IOtherVarRef",
+                                "Source": "Other",
+                                "RefId": 42850011,
+                                "Name": "是否触发条件"
+                              },
+                              "VarRight": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue",
+                                  "Value": true
+                                }
+                              }
+                            }
+                          },
+                          "ActionId": 4000007,
+                          "ActionGuid": "32ffc99fec0d4c4298b2614569a83362",
+                          "NullMask": 2
+                        }
+                      ],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICompareVarConditionInChildQuest",
+                        "Type": "CompareVar",
+                        "Conditions": [
+                          {
+                            "Var1": {
+                              "$type": "ISelfVarRef",
+                              "Source": "Self",
+                              "Name": "检测监听组触发行为"
+                            },
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue",
+                                "Value": true
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "NullMask": 1536
+                    }
+                  ]
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 7,
+                  "Desc": "",
+                  "FailedCondition": {
+                    "CanGiveUp": true,
+                    "RangeLimiting": {
+                      "Point": {
+                        "X": -143988.78125,
+                        "Y": -52996.3203125,
+                        "Z": 15.0,
+                        "NullMask": 7
+                      },
+                      "Range": 400
+                    },
+                    "NullMask": 1
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 3
+  }
+}

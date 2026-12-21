@@ -1,0 +1,276 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "30000017.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_30000228"
+    ],
+    "Reference": [
+      "e_100_32000108",
+      "e_100_30000229",
+      "e_100_30000227",
+      "e_100_30000228"
+    ],
+    "Id": 30000017,
+    "Key": "循环节点-普通",
+    "Type": "Challenge",
+    "TidName": "LevelPlay_30000017_LevelPlayName_0_2",
+    "LevelId": 100,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 32000108,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "ReferenceAllEntity": [
+      30000228,
+      30000227
+    ],
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "Value1",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 7,
+              "Desc": "NPC添加交互选项",
+              "TidTip": "LevelPlay_30000017_ChildQuestTip_0_4",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "AddFlowInteractOption",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAddFlowInteractOption",
+                      "Option": {
+                        "Guid": "f1bfc6912df04757b120bc740f8e7270",
+                        "Type": {
+                          "$type": "IInteractActions",
+                          "Type": "Actions",
+                          "Actions": [
+                            {
+                              "Name": "SetVar",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ISetVar",
+                                  "VarLeft": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "Value1"
+                                  },
+                                  "VarRight": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              },
+                              "ActionId": 4000002,
+                              "ActionGuid": "5e685d3becd045d4ad9714afb0e45dd0",
+                              "NullMask": 2
+                            }
+                          ]
+                        },
+                        "NullMask": 4
+                      },
+                      "EntityId": 30000229
+                    }
+                  },
+                  "ActionId": 4000001,
+                  "ActionGuid": "529a942462394d3fae3b39c8c7aaff69",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICompareVarConditionInChildQuest",
+                "Type": "CompareVar",
+                "Conditions": [
+                  {
+                    "Var1": {
+                      "$type": "ISelfVarRef",
+                      "Source": "Self",
+                      "Name": "Value1"
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Value": {
+                        "$type": "BooleanValue"
+                      }
+                    }
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IRepeaterBtNode",
+              "Type": "Repeater",
+              "Id": 2,
+              "Desc": "超过5次或和NPC交互会打断循环",
+              "Child": {
+                "$type": "ISequenceBtNode",
+                "Type": "Sequence",
+                "Id": 4,
+                "Desc": "",
+                "Children": [
+                  {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 5,
+                    "Desc": "和机关交互",
+                    "TidTip": "LevelPlay_30000017_ChildQuestTip_0_5",
+                    "EnterActions": [],
+                    "FinishActions": [],
+                    "TrackTarget": {
+                      "TrackType": {
+                        "$type": "ITrackLocations",
+                        "Locations": []
+                      }
+                    },
+                    "Condition": {
+                      "$type": "ICheckEntityStateQuestCondition",
+                      "Type": "CheckEntityState",
+                      "Conditions": [
+                        {
+                          "EntityId": 30000227,
+                          "State": "关卡.Common.状态.激活"
+                        }
+                      ]
+                    },
+                    "NullMask": 1536
+                  },
+                  {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 6,
+                    "Desc": "击杀怪物",
+                    "TidTip": "LevelPlay_30000017_ChildQuestTip_0_6",
+                    "EnterActions": [],
+                    "FinishActions": [
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 30000227,
+                            "State": "关卡.Common.状态.常态"
+                          }
+                        },
+                        "ActionId": 4000003,
+                        "ActionGuid": "53ab970323e142ce911c817d014f4a78",
+                        "NullMask": 2
+                      }
+                    ],
+                    "TrackTarget": {
+                      "TrackType": {
+                        "$type": "ITrackLocations",
+                        "Locations": []
+                      }
+                    },
+                    "Condition": {
+                      "$type": "IKillChildQuestCondition",
+                      "Type": "Kill",
+                      "ExistTargets": [],
+                      "TargetsToAwake": [
+                        30000228
+                      ]
+                    },
+                    "NullMask": 1536
+                  }
+                ]
+              },
+              "MaxRepeatTimes": 5,
+              "ExitCondition": {
+                "Conditions": [
+                  {
+                    "$type": "ICompareVarCondition",
+                    "Var1": {
+                      "$type": "ISelfVarRef",
+                      "Source": "Self",
+                      "Name": "Value1"
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Value": {
+                        "$type": "BooleanValue",
+                        "Value": true
+                      }
+                    }
+                  }
+                ]
+              },
+              "NullMask": 4
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 30000227,
+                      "State": "关卡.Common.状态.完成"
+                    }
+                  },
+                  "ActionId": 4000004,
+                  "ActionGuid": "a0f6d7f64c8642d2b93f1d12aaeb8799",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 65539
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "134800018.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_8_134800040",
+      "e_8_134800021",
+      "e_8_134800022",
+      "e_8_134800023",
+      "e_8_134800024",
+      "e_8_134800025",
+      "e_8_134800026",
+      "e_8_134800027",
+      "e_8_134800028",
+      "e_8_134800029",
+      "e_8_134800030",
+      "e_8_134800031",
+      "e_8_134800032",
+      "e_8_134800033",
+      "e_8_134800034",
+      "e_8_134800035",
+      "e_8_134800036",
+      "e_8_134800037",
+      "e_8_134800038",
+      "e_8_134800039",
+      "e_8_134800019",
+      "e_8_134800020",
+      "e_8_130000168"
+    ],
+    "Name": "TsEntity_特殊_条件监听_电梯压人",
+    "BlueprintType": "Gameplay097",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_28751fbf1756e4c7980b006fa89e8f1730dfd704e40db5749b883456bee8a239",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "AoiZRadius": "Layer1",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne"
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "激活态",
+            "State": "关卡.Common.状态.常态",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.常态",
+                "Action": [
+                  {
+                    "Name": "Log",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ILog",
+                        "Level": "Info",
+                        "Content": "变为常态时执行的行为"
+                      }
+                    }
+                  }
+                ],
+                "NullMask": 1
+              },
+              {
+                "State": "关卡.Common.状态.激活",
+                "Action": [
+                  {
+                    "Name": "Log",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ILog",
+                        "Level": "Info",
+                        "Content": "变为激活时执行的行为"
+                      }
+                    }
+                  },
+                  {
+                    "Name": "LockEntity",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ILockEntity",
+                        "EntityIds": [
+                          -10000
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "Name": "SetPlayerPos",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ISetPlayerPos",
+                        "TelePortConfig": {
+                          "$type": "INearestEntity",
+                          "Type": "NearestEntity",
+                          "EntityIds": [
+                            134800040,
+                            134800021,
+                            134800022,
+                            134800023,
+                            134800024,
+                            134800025,
+                            134800026,
+                            134800027,
+                            134800028,
+                            134800029,
+                            134800030,
+                            134800031,
+                            134800032,
+                            134800033,
+                            134800034,
+                            134800035,
+                            134800036,
+                            134800037,
+                            134800038,
+                            134800039
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Name": "UnlockEntity",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IUnlockEntity",
+                        "EntityIds": [
+                          -10000
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "NullMask": 1
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 200.0,
+            "Options": []
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 134800019,
+                      "State": "关卡.Common.状态.激活"
+                    },
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 134800020,
+                      "State": "关卡.Common.状态.激活"
+                    },
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 130000168,
+                      "Compare": "Ne",
+                      "State": "关卡.电梯.停靠"
+                    },
+                    {
+                      "$type": "ICheckEntityLockedCondition",
+                      "Type": "CheckEntityLocked",
+                      "Entities": [
+                        -10000
+                      ]
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.激活"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "Condition": {
+                  "Type": "Any",
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 134800019,
+                      "Compare": "Ne",
+                      "State": "关卡.Common.状态.激活"
+                    },
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 134800020,
+                      "Compare": "Ne",
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.常态"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Listeners": []
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {}
+          }
+        }
+      ]
+    },
+    "Id": 134800018,
+    "Transform": {
+      "Pos": {
+        "X": -36522.0390625,
+        "Y": 180190.28125,
+        "Z": -9713.8798828125,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "AreaId": 1203,
+    "NullMask": 2050
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "42700000.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_100_42700089",
+      "f_31000156_1"
+    ],
+    "Type": "Test",
+    "Id": 42700000,
+    "DungeonId": 100,
+    "TidName": "Quest_42700000_QuestName_42_1",
+    "Key": "251023",
+    "TidDesc": "Quest_42700000_QuestDesc_42_1",
+    "RewardId": 1001,
+    "RegionId": "RegionTest",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "AddInteractOption": {
+      "Option": {
+        "Guid": "85833c4b777f4cba8bfb5212f9fe4557",
+        "Type": {
+          "$type": "IInteractFlow",
+          "Flow": {
+            "FlowListName": "剧情_Default",
+            "FlowId": 1,
+            "StateId": 1,
+            "FlowGuid": "d50ad23efa634fb1828b977384f946fe"
+          }
+        },
+        "TidContent": "Quest_42700000_InteractContent_42_2",
+        "NullMask": 4
+      },
+      "EntityId": 42700089
+    },
+    "ActiveActions": [],
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "首次进入",
+          "Value": {
+            "$type": "BooleanValue",
+            "Value": true
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {
+            "InitConditionActions": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ISaveConfigEnterMethod",
+                      "Type": "SaveConfigEnterMethod",
+                      "Compare": "Ne"
+                    }
+                  ]
+                },
+                "Action": [
+                  {
+                    "Name": "FadeInScreen",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IFadeInScreen",
+                        "Ease": {
+                          "Type": "InOutCubic",
+                          "Duration": 1.0
+                        },
+                        "ScreenType": "Black",
+                        "NullMask": 2
+                      }
+                    },
+                    "ActionId": 3000006,
+                    "ActionGuid": "169655b1181946ed8b3bfb733e74a761",
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "SetPlayerPos",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ISetPlayerPos",
+                        "TelePortConfig": {
+                          "$type": "IFixedPos",
+                          "TargetPos": {
+                            "X": -149000.0,
+                            "Y": -106360.0,
+                            "NullMask": 15
+                          }
+                        }
+                      }
+                    },
+                    "ActionId": 3000007,
+                    "ActionGuid": "45c5bcac37034735b9ecac779bd89698",
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "FadeOutScreen",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IFadeOutScreen",
+                        "Ease": {
+                          "Type": "InOutCubic",
+                          "Duration": 1.0
+                        }
+                      }
+                    },
+                    "ActionId": 3000008,
+                    "ActionGuid": "8fb50efd6c4b4053b2c31200fcc58341",
+                    "NullMask": 2
+                  }
+                ]
+              }
+            ],
+            "NullMask": 16
+          },
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "",
+              "TidTip": "Quest_42700000_ChildQuestTip_42_1",
+              "EnterActions": [],
+              "FinishActions": [],
+              "Condition": {
+                "$type": "ITimerQuestCondition",
+                "Type": "Timer",
+                "Time": 1,
+                "TimerType": "WaitTime",
+                "NullMask": 1
+              },
+              "HideUi": true,
+              "NullMask": 3584
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 4,
+              "Desc": "",
+              "PendingClientResults": true,
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Source": "Self",
+                          "Name": "首次进入"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Value": {
+                            "$type": "BooleanValue",
+                            "Value": true
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 5,
+                    "Desc": "",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 6,
+                        "Desc": "",
+                        "TidTip": "Quest_42700000_ChildQuestTip_42_3",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackEntities",
+                            "Type": "Entities",
+                            "EntityIds": [
+                              42700089
+                            ]
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ILeaveDungeonCondition",
+                          "Type": "LeaveDungeon"
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IQuestFailedBtNode",
+                        "Type": "QuestFailed",
+                        "Id": 9,
+                        "Desc": "",
+                        "AutoFailed": true,
+                        "FinishActions": [
+                          {
+                            "Name": "SetVar",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetVar",
+                                "VarLeft": {
+                                  "$type": "ISelfVarRef",
+                                  "Source": "Self",
+                                  "Name": "首次进入"
+                                },
+                                "VarRight": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue"
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 3000014,
+                            "ActionGuid": "18ace2122dbf45098ffb0e1f9bd00e9c",
+                            "NullMask": 2
+                          }
+                        ],
+                        "NullMask": 24
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Source": "Self",
+                          "Name": "首次进入"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Value": {
+                            "$type": "BooleanValue"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 7,
+                    "Desc": "",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 8,
+                        "Desc": "",
+                        "TidTip": "Quest_42700000_ChildQuestTip_42_4",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IReachAreaQuestCondition",
+                          "Type": "ReachArea",
+                          "Pos": {
+                            "NullMask": 7
+                          },
+                          "Range": 500
+                        },
+                        "NullMask": 1536
+                      }
+                    ]
+                  }
+                }
+              ],
+              "NullMask": 8192
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 35042
+  }
+}

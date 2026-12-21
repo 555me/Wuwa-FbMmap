@@ -1,0 +1,192 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "14000000.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_32_14000001"
+    ],
+    "Reference": [
+      "e_32_14000000",
+      "e_32_14000001",
+      "f_31000173_1"
+    ],
+    "Type": "Test",
+    "Id": 14000000,
+    "DungeonId": 32,
+    "TidName": "Quest_14000000_QuestName_0_2",
+    "Key": "限时杀怪",
+    "TidDesc": "Quest_14000000_QuestDesc_0_2",
+    "RegionId": "RegionTest",
+    "ProvideType": {},
+    "AddInteractOption": {
+      "Option": {
+        "Guid": "ce87eee8a5754004a01caeb414235073",
+        "Type": {
+          "$type": "IInteractFlow",
+          "Flow": {
+            "FlowListName": "剧情_通用",
+            "FlowId": 1,
+            "StateId": 1
+          }
+        },
+        "TidContent": "Quest_14000000_InteractContent_0_2",
+        "NullMask": 1
+      },
+      "EntityId": 14000000
+    },
+    "ActiveActions": [
+      {
+        "Name": "Log",
+        "Params": {
+          "Data0": {
+            "$type": "ILog",
+            "Level": "Info",
+            "Content": "测试杀怪解锁啦"
+          }
+        },
+        "ActionId": 3000022,
+        "ActionGuid": "4aa5760311bf4efc9551c2a184866141",
+        "NullMask": 2
+      }
+    ],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 4,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 5,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 10,
+                      "Desc": "10秒倒计时",
+                      "TidTip": "Quest_14000000_ChildQuestTip_0_3",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ITimerQuestCondition",
+                        "Type": "Timer",
+                        "Time": 10,
+                        "NullMask": 1
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IQuestFailedBtNode",
+                      "Type": "QuestFailed",
+                      "Id": 13,
+                      "Desc": ""
+                    }
+                  ]
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 6,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 2,
+                      "Desc": "测试杀怪",
+                      "TidTip": "Quest_14000000_ChildQuestTip_0_4",
+                      "ShowNavigation": true,
+                      "EnterActions": [
+                        {
+                          "Name": "Log",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ILog",
+                              "Level": "Info",
+                              "Content": "测试限时杀怪进入动作"
+                            }
+                          },
+                          "ActionId": 3000023,
+                          "ActionGuid": "44ca42efe1e44828b0c13b3ff5428b8b",
+                          "NullMask": 2
+                        }
+                      ],
+                      "FinishActions": [
+                        {
+                          "Name": "Log",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ILog",
+                              "Level": "Info",
+                              "Content": "测试限时杀怪退出动作"
+                            }
+                          },
+                          "ActionId": 3000024,
+                          "ActionGuid": "c60ef206d517452c91f159f797ffc98c",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": [
+                            {
+                              "X": -4656.64013671875,
+                              "Y": -8909.400390625,
+                              "Z": 60.0,
+                              "NullMask": 7
+                            }
+                          ]
+                        },
+                        "Range": 2000.0,
+                        "NullMask": 2
+                      },
+                      "Condition": {
+                        "$type": "IKillChildQuestCondition",
+                        "Type": "Kill",
+                        "ExistTargets": [],
+                        "TargetsToAwake": [
+                          14000001
+                        ]
+                      },
+                      "NullMask": 1600
+                    }
+                  ]
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": ""
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32771
+  }
+}

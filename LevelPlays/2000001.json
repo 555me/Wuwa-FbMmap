@@ -1,0 +1,183 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "2000001.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_31_2000082",
+      "e_31_2000081"
+    ],
+    "Reference": [
+      "e_31_32000000",
+      "e_31_2000080",
+      "e_31_2000081",
+      "e_31_2000082"
+    ],
+    "Id": 2000001,
+    "Key": "杀怪补充计时器",
+    "Type": "MonsterTreasure",
+    "TidName": "LevelPlay_2000001_LevelPlayName_0_3",
+    "LevelId": 31,
+    "InstanceId": 8,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 32000000,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "ICompletedRefresh",
+      "Type": "Completed"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 19,
+              "Desc": "",
+              "SaveConfig": {},
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 12,
+                  "Desc": "交互开启挑战",
+                  "TidTip": "LevelPlay_2000001_ChildQuestTip_0_5",
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IDoInteractQuestCondition",
+                    "AddOptions": [
+                      {
+                        "Option": {
+                          "Guid": "2f5220ac23bb4e26ad3ba7fa49afc6ce",
+                          "Type": {
+                            "$type": "IInteractActions",
+                            "Type": "Actions",
+                            "Actions": []
+                          },
+                          "TidContent": "LevelPlay_2000001_InteractContent_0_3"
+                        },
+                        "EntityId": 2000080
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 13,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "ISequenceBtNode",
+                      "Type": "Sequence",
+                      "Id": 14,
+                      "Desc": "限时规则",
+                      "Children": [
+                        {
+                          "$type": "IQuestFailedBtNode",
+                          "Type": "QuestFailed",
+                          "Id": 15,
+                          "Desc": "失败检测",
+                          "FailedCondition": {
+                            "Timer": {
+                              "Time": 30,
+                              "NullMask": 1
+                            },
+                            "CanGiveUp": true,
+                            "IsTransferFailure": true,
+                            "IsTeamDeathFailure": true,
+                            "AddTimeConfig": {
+                              "MonsterConfig": {
+                                "NormalAddTime": 5,
+                                "SpecialTime": [
+                                  {
+                                    "EntityId": 2000081,
+                                    "AddTime": 10
+                                  }
+                                ],
+                                "NullMask": 1
+                              }
+                            },
+                            "NullMask": 7
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "ISequenceBtNode",
+                      "Type": "Sequence",
+                      "Id": 16,
+                      "Desc": "挑战流程",
+                      "Children": [
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 17,
+                          "Desc": "",
+                          "TidTip": "LevelPlay_2000001_ChildQuestTip_0_6",
+                          "EnterActions": [],
+                          "FinishActions": [],
+                          "TrackTarget": {
+                            "TrackType": {
+                              "$type": "ITrackLocations",
+                              "Locations": []
+                            }
+                          },
+                          "Condition": {
+                            "$type": "IKillChildQuestCondition",
+                            "Type": "Kill",
+                            "ExistTargets": [],
+                            "TargetsToAwake": [
+                              2000082,
+                              2000081
+                            ]
+                          },
+                          "NullMask": 1536
+                        },
+                        {
+                          "$type": "IQuestSucceedBtNode",
+                          "Type": "QuestSucceed",
+                          "Id": 18,
+                          "Desc": "挑战成功"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 35
+  }
+}

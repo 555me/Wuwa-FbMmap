@@ -1,0 +1,404 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "151700000.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_906_151700754",
+      "e_906_151700932"
+    ],
+    "Reference": [
+      "e_906_151700754",
+      "e_906_151700932",
+      "q_915700000"
+    ],
+    "WeakReference": [
+      "q_915700000"
+    ],
+    "Type": "Hidden",
+    "Id": 151700000,
+    "DungeonId": 906,
+    "TidName": "Quest_151700000_QuestName_151_1",
+    "Key": "摩托保底解锁",
+    "TidDesc": "Quest_151700000_QuestDesc_151_1",
+    "RegionId": "Region26",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 915700000
+        }
+      ],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "是否要传送",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "Access": "Public"
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 5,
+              "Desc": "判定位置",
+              "TidTip": "Quest_151700000_ChildQuestTip_151_2",
+              "EnterActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        151700754,
+                        151700932
+                      ]
+                    }
+                  },
+                  "ActionId": 3000002,
+                  "ActionGuid": "ce24d54174d2442f9da860f87ee5f25f",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Type": "Any",
+                  "Conditions": [
+                    {
+                      "$type": "ICheckInRangeCondition",
+                      "Type": "CheckInRange",
+                      "RangeEntities": [
+                        151700754
+                      ],
+                      "InRange": true
+                    },
+                    {
+                      "$type": "ICheckSystemFunction",
+                      "Type": "CheckSystemFunction",
+                      "SystemId": 10098
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 6,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 7,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 8,
+                      "Desc": "摩托随主线正常解锁",
+                      "TidTip": "Quest_151700000_ChildQuestTip_151_3",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "PhoneSystemInteract",
+                          "Params": {
+                            "UnionIndex": 1,
+                            "Data1": {
+                              "$type": "IPhoneSystemInteract",
+                              "InteractType": {
+                                "$type": "ISendPhoneMessage",
+                                "PhoneRecordActionConfig": {
+                                  "PhoneMessageId": 30006,
+                                  "NullMask": 1
+                                }
+                              }
+                            }
+                          },
+                          "ActionId": 3000005,
+                          "ActionGuid": "61b8b1b826b2464887f1d88e358bcac5",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "DestroyEntity",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IDestroyEntity",
+                              "EntityIds": [
+                                151700754,
+                                151700932
+                              ],
+                              "DelayDestroy": true,
+                              "NullMask": 1
+                            }
+                          },
+                          "ActionId": 3000004,
+                          "ActionGuid": "6456a99915ef4655827940992b86ebbe",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICheckSystemFunction",
+                              "Type": "CheckSystemFunction",
+                              "SystemId": 10098
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1536
+                    }
+                  ]
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 9,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 10,
+                      "Desc": "出学院范围改变量",
+                      "TidTip": "Quest_151700000_ChildQuestTip_151_4",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "SetVar",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ISetVar",
+                              "VarLeft": {
+                                "$type": "IGlobalVarRef",
+                                "Source": "Global",
+                                "Keyword": "3_0_是否正常解锁摩托"
+                              },
+                              "VarRight": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue"
+                                }
+                              }
+                            }
+                          },
+                          "ActionId": 3000007,
+                          "ActionGuid": "c7b6f367a2e147fe9b2b3a37e22d426f",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICheckSystemFunction",
+                              "Type": "CheckSystemFunction",
+                              "SystemId": 10098,
+                              "Compare": "Ne"
+                            },
+                            {
+                              "$type": "ICheckInRangeCondition",
+                              "Type": "CheckInRange",
+                              "RangeEntities": [
+                                151700754
+                              ]
+                            },
+                            {
+                              "$type": "ICheckInRangeCondition",
+                              "Type": "CheckInRange",
+                              "RangeEntities": [
+                                151700932
+                              ],
+                              "InRange": true
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1536
+                    }
+                  ]
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 11,
+              "Desc": "判定不是正常解锁",
+              "PendingClientResults": true,
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "IGlobalVarRef",
+                          "Source": "Global",
+                          "Keyword": "3_0_是否正常解锁摩托"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Value": {
+                            "$type": "BooleanValue"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 12,
+                    "Desc": "",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 13,
+                        "Desc": "保底解锁摩托+发短信",
+                        "TidTip": "Quest_151700000_ChildQuestTip_151_14",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "PhoneSystemInteract",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IPhoneSystemInteract",
+                                "InteractType": {
+                                  "$type": "ISendPhoneMessage",
+                                  "PhoneRecordActionConfig": {
+                                    "PhoneMessageId": 30005,
+                                    "NullMask": 1
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 3000001,
+                            "ActionGuid": "94cb23e76256469c9db3e9f10d26773f",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "ToggleHighlightExploreUi",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IShowHighlightExploreSkillIcon",
+                                "HighlightType": "CommonYellow",
+                                "SkillType": 6002,
+                                "Duration": 8.0,
+                                "NullMask": 3
+                              }
+                            },
+                            "ActionId": 3000003,
+                            "ActionGuid": "26ee7e18576a46d19771ebc1c7a62cef",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "DestroyEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IDestroyEntity",
+                                "EntityIds": [
+                                  151700754,
+                                  151700932
+                                ],
+                                "DelayDestroy": true,
+                                "NullMask": 1
+                              }
+                            },
+                            "ActionId": 3000006,
+                            "ActionGuid": "43fd5bf391c94dd39e5a95fd94ef1491",
+                            "NullMask": 2
+                          }
+                        ],
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IGlobalVarRef",
+                                "Source": "Global",
+                                "Keyword": "3_0_是否正常解锁摩托"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "NullMask": 1536
+                      }
+                    ]
+                  }
+                }
+              ],
+              "NullMask": 8192
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32775
+  }
+}

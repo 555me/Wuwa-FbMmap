@@ -1,0 +1,767 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "880000004.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_8_109002516",
+      "e_8_109002500",
+      "f_4_2",
+      "f_4_15"
+    ],
+    "Type": "Branch",
+    "Id": 880000004,
+    "DungeonId": 8,
+    "TidName": "Quest_880000004_QuestName_0_2",
+    "Key": "收集任务第一天",
+    "TidDesc": "Quest_880000004_QuestDesc_0_2",
+    "RegionId": "Region6",
+    "DistributeType": "Passive",
+    "ProvideType": {},
+    "FinishActions": [
+      {
+        "Name": "CommonTip",
+        "Params": {
+          "Data0": {
+            "$type": "ICommonTip",
+            "TipOption": {
+              "$type": "ICommonTipMissionCompleteNew",
+              "Type": "MissionCompleteNew",
+              "TipTextKey": "QuestFinishCommonTips"
+            }
+          }
+        },
+        "ActionId": 3000007,
+        "ActionGuid": "e4922670aa01412d85d65641702aff8f",
+        "Timeout": 10.0,
+        "NullMask": 10
+      }
+    ],
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "是否已接取找人任务",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        },
+        {
+          "Name": "找人成功",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 40,
+              "Desc": "了解场景，领取任务",
+              "TidTip": "Quest_880000004_ChildQuestTip_0_11",
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackEntities",
+                  "Type": "Entities",
+                  "EntityIds": [
+                    109002516
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "IDoInteractQuestCondition",
+                "AddOptions": [
+                  {
+                    "Option": {
+                      "Guid": "ba845d7ccecb4838a356a3646948fa5a",
+                      "Type": {
+                        "$type": "IInteractFlow",
+                        "Flow": {
+                          "FlowListName": "剧情_活动_V1.0收集活动",
+                          "FlowId": 2,
+                          "StateId": 2
+                        }
+                      },
+                      "TidContent": "Quest_880000004_InteractContent_0_6",
+                      "DoIntactType": "Option",
+                      "NullMask": 4
+                    },
+                    "EntityId": 109002516
+                  }
+                ]
+              }
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 15,
+              "Desc": "",
+              "UIConfig": {
+                "MainTitle": {
+                  "TidTitle": "Quest_880000004_QuestScheduleMainTitle_0_2",
+                  "QuestScheduleType": {
+                    "$type": "IQuestScheduleNone"
+                  }
+                },
+                "SubTitles": [
+                  {
+                    "TidTitle": "Quest_880000004_QuestScheduleSubTitle_0_3",
+                    "QuestScheduleType": {
+                      "$type": "IQuestScheduleChildQuestCompleted",
+                      "Type": "ChildQuestCompleted",
+                      "ChildQuestId": 104,
+                      "ShowTracking": true,
+                      "ShowComplete": true,
+                      "NullMask": 3
+                    }
+                  },
+                  {
+                    "TidTitle": "Quest_880000004_QuestScheduleSubTitle_0_4",
+                    "QuestScheduleType": {
+                      "$type": "IQuestScheduleChildQuestCompleted",
+                      "Type": "ChildQuestCompleted",
+                      "ChildQuestId": 83,
+                      "ShowTracking": true,
+                      "ShowComplete": true,
+                      "NullMask": 3
+                    }
+                  }
+                ]
+              },
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 82,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IConditionBtNode",
+                      "Type": "Condition",
+                      "Id": 105,
+                      "Desc": "检测背包内存在道具时开放提交",
+                      "Condition": {
+                        "Type": "Any",
+                        "Conditions": [
+                          {
+                            "$type": "ICheckItems",
+                            "Type": "CheckItems",
+                            "Compare": "Ne",
+                            "Items": [
+                              {
+                                "ItemId": 80050004
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "ICheckItems",
+                            "Type": "CheckItems",
+                            "Compare": "Ne",
+                            "Items": [
+                              {
+                                "ItemId": 80000008
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "ICheckItems",
+                            "Type": "CheckItems",
+                            "Compare": "Ne",
+                            "Items": [
+                              {
+                                "ItemId": 80000009
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "ICheckItems",
+                            "Type": "CheckItems",
+                            "Compare": "Ne",
+                            "Items": [
+                              {
+                                "ItemId": 80000006
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "WaitUntilTrue": true,
+                      "NullMask": 4
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 83,
+                      "Desc": "（第一天）尝试提交道具",
+                      "TidTip": "Quest_880000004_ChildQuestTip_0_12",
+                      "FinishActions": [
+                        {
+                          "Name": "PlayFlow",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IPlayFlow",
+                              "FlowListName": "剧情_活动_V1.0收集活动",
+                              "FlowId": 2,
+                              "StateId": 5
+                            }
+                          },
+                          "ActionId": 3000011,
+                          "ActionGuid": "8c83adfeab3e4a07b69db8164cf6f459",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackEntities",
+                          "Type": "Entities",
+                          "EntityIds": [
+                            109002516
+                          ]
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IHandInItemsCondition",
+                        "Type": "HandInItems",
+                        "HandInItems": {
+                          "Items": [
+                            {
+                              "ItemIds": [
+                                80050004,
+                                80000008,
+                                80000009,
+                                80000006
+                              ],
+                              "Count": 1
+                            }
+                          ],
+                          "TidDescText": "Quest_880000004_HandInItemsDesc_0_2",
+                          "RepeatItems": true,
+                          "NullMask": 1
+                        },
+                        "AddOption": {
+                          "Option": {
+                            "Guid": "24128d4981d2413d953cc01e810f8010",
+                            "Type": {
+                              "$type": "IInteractActions",
+                              "Type": "Actions",
+                              "Actions": []
+                            },
+                            "TidContent": "Quest_880000004_InteractContent_0_7",
+                            "DoIntactType": "Option",
+                            "NullMask": 4
+                          },
+                          "EntityId": 109002516
+                        }
+                      },
+                      "NullMask": 1024
+                    }
+                  ]
+                },
+                {
+                  "$type": "IAlwaysFalseBtNode",
+                  "Type": "AlwaysFalse",
+                  "Id": 100,
+                  "Desc": "",
+                  "Child": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 106,
+                    "Desc": "",
+                    "Children": [
+                      {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 102,
+                        "Desc": "走找人支线发奖励部分",
+                        "Children": [
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 103,
+                            "Desc": "判定是否接了找人任务",
+                            "TidTip": "Quest_880000004_ChildQuestTip_0_13",
+                            "Condition": {
+                              "$type": "ICompareVarConditionInChildQuest",
+                              "Type": "CompareVar",
+                              "Conditions": [
+                                {
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "是否已接取找人任务"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "HideUi": true,
+                            "NullMask": 2048
+                          },
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 104,
+                            "Desc": "判断是否找人成功",
+                            "RewardId": 63101,
+                            "TidTip": "Quest_880000004_ChildQuestTip_0_14",
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackEntities",
+                                "Type": "Entities",
+                                "EntityIds": [
+                                  109002500
+                                ]
+                              }
+                            },
+                            "Condition": {
+                              "$type": "ICompareVarConditionInChildQuest",
+                              "Type": "CompareVar",
+                              "Conditions": [
+                                {
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "找人成功"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "NullMask": 4
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "IAlwaysFalseBtNode",
+                  "Type": "AlwaysFalse",
+                  "Id": 98,
+                  "Desc": "",
+                  "Child": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 99,
+                    "Desc": "",
+                    "Children": [
+                      {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 20,
+                        "Desc": "判定身上道具是否足够",
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICheckItems",
+                                  "Type": "CheckItems",
+                                  "Items": [
+                                    {
+                                      "ItemId": 80050004
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$type": "ICheckItems",
+                                  "Type": "CheckItems",
+                                  "Items": [
+                                    {
+                                      "ItemId": 80000008
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$type": "ICheckItems",
+                                  "Type": "CheckItems",
+                                  "Items": [
+                                    {
+                                      "ItemId": 80000009
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$type": "ICheckItems",
+                                  "Type": "CheckItems",
+                                  "Items": [
+                                    {
+                                      "ItemId": 80000006
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "ISequenceBtNode",
+                              "Type": "Sequence",
+                              "Id": 23,
+                              "Desc": "道具不足",
+                              "Children": [
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 25,
+                                  "Desc": "确认本日可找的NPC",
+                                  "TidTip": "Quest_880000004_ChildQuestTip_0_15",
+                                  "Condition": {
+                                    "$type": "IPlayFlowQuestCondition",
+                                    "Type": "PlayFlow",
+                                    "Flow": {
+                                      "FlowListName": "剧情_活动_V1.0收集活动",
+                                      "FlowId": 15,
+                                      "StateId": 1
+                                    }
+                                  },
+                                  "HideUi": true,
+                                  "NullMask": 2048
+                                },
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 72,
+                                  "Desc": "是否已接取找人任务",
+                                  "TidTip": "Quest_880000004_ChildQuestTip_0_16",
+                                  "Condition": {
+                                    "$type": "ICompareVarConditionInChildQuest",
+                                    "Type": "CompareVar",
+                                    "Conditions": [
+                                      {
+                                        "Var1": {
+                                          "$type": "ISelfVarRef",
+                                          "Source": "Self",
+                                          "Name": "是否已接取找人任务"
+                                        },
+                                        "Var2": {
+                                          "$type": "IConstVarRef",
+                                          "Value": {
+                                            "$type": "BooleanValue"
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "HideUi": true,
+                                  "NullMask": 2048
+                                },
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 95,
+                                  "Desc": "引导去找人",
+                                  "TidTip": "Quest_880000004_ChildQuestTip_0_17",
+                                  "EnterActions": [
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "是否已接取找人任务"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue",
+                                              "Value": true
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 3000003,
+                                      "ActionGuid": "fdd10ca1ee8340649ae73c1063062f8c",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "FinishActions": [
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "找人成功"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue",
+                                              "Value": true
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 3000004,
+                                      "ActionGuid": "a7e3a6e6ca094055a3c2ff6123fc3656",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "Condition": {
+                                    "$type": "IDoInteractQuestCondition",
+                                    "AddOptions": [
+                                      {
+                                        "Option": {
+                                          "Guid": "d244bc3177f74f53b394fdf774b44e34",
+                                          "Type": {
+                                            "$type": "IInteractFlow",
+                                            "Flow": {
+                                              "FlowListName": "剧情_活动_V1.0收集活动",
+                                              "FlowId": 2,
+                                              "StateId": 4
+                                            }
+                                          },
+                                          "TidContent": "Quest_880000004_InteractContent_0_8",
+                                          "DoIntactType": "Option",
+                                          "NullMask": 4
+                                        },
+                                        "EntityId": 109002500
+                                      }
+                                    ]
+                                  },
+                                  "HideUi": true,
+                                  "NullMask": 3584
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "Condition": {
+                              "Type": "Any",
+                              "Conditions": [
+                                {
+                                  "$type": "ICheckItems",
+                                  "Type": "CheckItems",
+                                  "Compare": "Ne",
+                                  "Items": [
+                                    {
+                                      "ItemId": 80050004
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$type": "ICheckItems",
+                                  "Type": "CheckItems",
+                                  "Compare": "Ne",
+                                  "Items": [
+                                    {
+                                      "ItemId": 80000008
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$type": "ICheckItems",
+                                  "Type": "CheckItems",
+                                  "Compare": "Ne",
+                                  "Items": [
+                                    {
+                                      "ItemId": 80000009
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$type": "ICheckItems",
+                                  "Type": "CheckItems",
+                                  "Compare": "Ne",
+                                  "Items": [
+                                    {
+                                      "ItemId": 80000006
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "ISequenceBtNode",
+                              "Type": "Sequence",
+                              "Id": 107,
+                              "Desc": "道具充足",
+                              "Children": [
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 91,
+                                  "Desc": "可随时交互再次确认本日可以找的NPC",
+                                  "TidTip": "Quest_880000004_ChildQuestTip_0_18",
+                                  "Condition": {
+                                    "$type": "IDoInteractQuestCondition",
+                                    "AddOptions": [
+                                      {
+                                        "Option": {
+                                          "Guid": "f9463887250b49a597f366ddc9134c07",
+                                          "Type": {
+                                            "$type": "IInteractFlow",
+                                            "Flow": {
+                                              "FlowListName": "剧情_活动_V1.0收集活动",
+                                              "FlowId": 15,
+                                              "StateId": 1
+                                            }
+                                          },
+                                          "TidContent": "Quest_880000004_InteractContent_0_9",
+                                          "DoIntactType": "Option",
+                                          "NullMask": 4
+                                        },
+                                        "EntityId": 109002516
+                                      }
+                                    ]
+                                  },
+                                  "HideUi": true,
+                                  "NullMask": 2048
+                                },
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 92,
+                                  "Desc": "是否已接取找人任务",
+                                  "TidTip": "Quest_880000004_ChildQuestTip_0_19",
+                                  "Condition": {
+                                    "$type": "ICompareVarConditionInChildQuest",
+                                    "Type": "CompareVar",
+                                    "Conditions": [
+                                      {
+                                        "Var1": {
+                                          "$type": "ISelfVarRef",
+                                          "Source": "Self",
+                                          "Name": "是否已接取找人任务"
+                                        },
+                                        "Var2": {
+                                          "$type": "IConstVarRef",
+                                          "Value": {
+                                            "$type": "BooleanValue"
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "HideUi": true,
+                                  "NullMask": 2048
+                                },
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 93,
+                                  "Desc": "引导去找人",
+                                  "TidTip": "Quest_880000004_ChildQuestTip_0_20",
+                                  "EnterActions": [
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "是否已接取找人任务"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue",
+                                              "Value": true
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 3000012,
+                                      "ActionGuid": "3c54a3e1d5a24dda855750f06488571a",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "FinishActions": [
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "找人成功"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue",
+                                              "Value": true
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 3000013,
+                                      "ActionGuid": "33e517e5f32549edb986f260f87caa52",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "Condition": {
+                                    "$type": "IDoInteractQuestCondition",
+                                    "AddOptions": [
+                                      {
+                                        "Option": {
+                                          "Guid": "d387a4743e1542b79215bf621b6658b8",
+                                          "Type": {
+                                            "$type": "IInteractFlow",
+                                            "Flow": {
+                                              "FlowListName": "剧情_活动_V1.0收集活动",
+                                              "FlowId": 2,
+                                              "StateId": 4
+                                            }
+                                          },
+                                          "TidContent": "Quest_880000004_InteractContent_0_10",
+                                          "DoIntactType": "Option",
+                                          "NullMask": 4
+                                        },
+                                        "EntityId": 109002500
+                                      }
+                                    ]
+                                  },
+                                  "HideUi": true,
+                                  "NullMask": 3584
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": ""
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 131202
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "13000000.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_906_692000142"
+    ],
+    "Name": "TsEntity_特殊_摩托模拟赛条件监听",
+    "BlueprintType": "Gameplay097",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_28751fbf1756e4c7980b006fa89e8f1730dfd704e40db5749b883456bee8a239",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Large",
+            "AoiZRadius": "Layer1",
+            "PackId": 6005,
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "激活态",
+            "State": "关卡.Common.状态.常态",
+            "LockConfig": {
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 200.0,
+            "Options": []
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckVehicleCondition",
+                      "Type": "CheckVehicleCondition",
+                      "Condition": {
+                        "$type": "ICheckIsPlayerUsingVehicle",
+                        "Type": "PlayerInVehicle",
+                        "VehicleType": "Motorcycle",
+                        "CheckType": true,
+                        "NullMask": 1
+                      }
+                    },
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "EventKeyA",
+                      "ResetAfterConditionMet": true,
+                      "NullMask": 1
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.激活"
+                      }
+                    },
+                    "ActionId": 6,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "SetPlayerOperationRestriction",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IDisableAllPlayerOperation",
+                        "Type": "DisableAll",
+                        "DisplayMode": "HideUi",
+                        "NullMask": 1
+                      }
+                    },
+                    "ActionId": 7,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "PlayEffect2",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IPlayCommonEffect",
+                        "Path": "/Game/Aki/Effect/EffectGroup/BigWorld/LHL/DA_Fx_Group_Sl2_LHL_Motor_Bust_01.DA_Fx_Group_Sl2_LHL_Motor_Bust_01",
+                        "Pos2": {
+                          "$type": "IEffectPlayerPos2",
+                          "Offset": {
+                            "NullMask": 7
+                          },
+                          "AttachSocket": "Bip001Spine1"
+                        }
+                      }
+                    },
+                    "ActionId": 1,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "AddBuffToPlayer",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IAddBuffToPlayer",
+                        "BuffIds": [
+                          636920005,
+                          636920008
+                        ]
+                      }
+                    },
+                    "ActionId": 3,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "Wait",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IWait",
+                        "Time": 0.30000001192092896
+                      }
+                    },
+                    "ActionId": 8,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "VehicleExitPlayer",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IVehicleExitPlayer",
+                        "DestroyVehicle": true,
+                        "ExitType": {
+                          "$type": "IExitVehicleStandUp",
+                          "Type": "StandUp"
+                        },
+                        "NullMask": 1
+                      }
+                    },
+                    "ActionId": 9,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "FadeInScreen",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IFadeInScreen",
+                        "Ease": {
+                          "Type": "InOutCubic",
+                          "Duration": 1.0
+                        },
+                        "ScreenType": "Black",
+                        "NullMask": 2
+                      }
+                    },
+                    "ActionId": 11,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "SetVar",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ISetVar",
+                        "VarLeft": {
+                          "$type": "IOtherVarRef",
+                          "Source": "Other",
+                          "RefId": 692000142,
+                          "Name": "是否撞上障碍物"
+                        },
+                        "VarRight": {
+                          "$type": "IConstVarRef",
+                          "Value": {
+                            "$type": "BooleanValue",
+                            "Value": true
+                          }
+                        }
+                      }
+                    },
+                    "ActionId": 2,
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckClientEvent",
+                      "Type": "CheckClientEvent",
+                      "EventName": "关卡.Common.d232366b.e143d42b"
+                    }
+                  ]
+                },
+                "Actions": [],
+                "SendSelfEvent": "EventKeyA",
+                "OnlyTriggerWhenConditionBecomesTrue": true,
+                "NullMask": 1
+              }
+            ]
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {}
+          }
+        }
+      ]
+    },
+    "Id": 13000000,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -165487.046875,
+        "Y": -835574.625,
+        "Z": 16879.80078125,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "AreaId": 36105,
+    "NullMask": 2058
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "273750002.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "q_273750001",
+      "q_120000002",
+      "q_273750000",
+      "f_273750000_15"
+    ],
+    "WeakReference": [
+      "q_273750001",
+      "q_120000002",
+      "q_273750000"
+    ],
+    "Type": "Hidden",
+    "Id": 273750002,
+    "DungeonId": 8,
+    "TidName": "Quest_273750002_QuestName_273_3",
+    "Key": "拾取全部乐谱2",
+    "TidDesc": "Quest_273750002_QuestDesc_273_3",
+    "RegionId": "Region29",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 273750001
+        }
+      ],
+      "NullMask": 2
+    },
+    "UnlockDelayTime": {
+      "Minute": 10
+    },
+    "ActiveActions": [],
+    "FinishActions": [],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 4,
+              "Desc": "原条件或主体已完成",
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 6,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 2,
+                      "Desc": "",
+                      "TidTip": "Quest_273750002_ChildQuestTip_273_3",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "PlayFlow",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IPlayFlow",
+                              "FlowListName": "剧情_4_0_支线_未尽之曲",
+                              "FlowId": 15,
+                              "StateId": 1
+                            }
+                          },
+                          "ActionId": 3000014,
+                          "ActionGuid": "6012ed2d1fe44da58263b61e7b188e37",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "CalculateVar",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICalculateVar",
+                              "Var1": {
+                                "$type": "IGlobalVarRef",
+                                "Type": "Int",
+                                "Source": "Global",
+                                "Keyword": "songback"
+                              },
+                              "Op": "Add",
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 1
+                                }
+                              },
+                              "Result": {
+                                "$type": "IGlobalVarRef",
+                                "Type": "Int",
+                                "Source": "Global",
+                                "Keyword": "songback"
+                              }
+                            }
+                          },
+                          "ActionId": 3000015,
+                          "ActionGuid": "d9c136f28c6e4e9d95fe3c011cabc9d0",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "IQuestStateEqualCondition",
+                              "Type": "CompareQuestState",
+                              "QuestId": 120000002,
+                              "State": "Finish"
+                            },
+                            {
+                              "$type": "IQuestStateEqualCondition",
+                              "Type": "CompareQuestState",
+                              "QuestId": 273750000,
+                              "State": "Finish",
+                              "Compare": "Ne"
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1536
+                    }
+                  ]
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 7,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 5,
+                      "Desc": "主体已完成",
+                      "TidTip": "Quest_273750002_ChildQuestTip_273_4",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "IQuestStateEqualCondition",
+                              "Type": "CompareQuestState",
+                              "QuestId": 273750000,
+                              "State": "Finish"
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1536
+                    }
+                  ]
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 164070
+  }
+}

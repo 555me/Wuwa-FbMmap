@@ -1,0 +1,204 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "2000028.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_2000288",
+      "e_100_2000289",
+      "e_100_2000291",
+      "e_100_2000290"
+    ],
+    "Reference": [
+      "e_100_32000013",
+      "e_100_2000288",
+      "e_100_2000289",
+      "e_100_2000291",
+      "e_100_2000290"
+    ],
+    "Id": 2000028,
+    "Key": "POI切换-切换回退",
+    "Type": "MonsterTreasure",
+    "TidName": "LevelPlay_2000028_LevelPlayName_0_3",
+    "LevelId": 100,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 32000013,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {},
+          "Children": [
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 2,
+              "Desc": "",
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICheckDataLayerCondition",
+                        "DataLayerId": 2,
+                        "IsLoad": true,
+                        "Type": "CheckDataLayer"
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "IParallelSelectBtNode",
+                    "Type": "ParallelSelect",
+                    "Id": 5,
+                    "Desc": "POI切换前流程",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 7,
+                        "Desc": "",
+                        "TidTip": "LevelPlay_2000028_ChildQuestTip_0_5",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IKillChildQuestCondition",
+                          "Type": "Kill",
+                          "ExistTargets": [],
+                          "TargetsToAwake": [
+                            2000288,
+                            2000289
+                          ]
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IQuestFailedBtNode",
+                        "Type": "QuestFailed",
+                        "Id": 10,
+                        "Desc": "DataLayer1卸载时失败",
+                        "FailedCondition": {
+                          "IsTransferFailure": true,
+                          "IsTeamDeathFailure": true,
+                          "CheckDataLayer": {
+                            "DataLayerId": 2
+                          },
+                          "NullMask": 7
+                        }
+                      }
+                    ],
+                    "Count": "Any"
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICheckDataLayerCondition",
+                        "DataLayerId": 3,
+                        "IsLoad": true,
+                        "Type": "CheckDataLayer"
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "IParallelSelectBtNode",
+                    "Type": "ParallelSelect",
+                    "Id": 6,
+                    "Desc": "POI切换后流程",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 8,
+                        "Desc": "",
+                        "TidTip": "LevelPlay_2000028_ChildQuestTip_0_6",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IKillChildQuestCondition",
+                          "Type": "Kill",
+                          "ExistTargets": [],
+                          "TargetsToAwake": [
+                            2000291,
+                            2000290
+                          ]
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IQuestFailedBtNode",
+                        "Type": "QuestFailed",
+                        "Id": 9,
+                        "Desc": "DataLayer2卸载时失败",
+                        "FailedCondition": {
+                          "IsTransferFailure": true,
+                          "IsTeamDeathFailure": true,
+                          "CheckDataLayer": {
+                            "DataLayerId": 3
+                          },
+                          "NullMask": 7
+                        }
+                      }
+                    ],
+                    "Count": "Any"
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 3
+  }
+}

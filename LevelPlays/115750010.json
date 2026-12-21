@@ -1,0 +1,924 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "115750010.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "e_8_115750223",
+      "e_8_115750220",
+      "e_8_115750267",
+      "e_8_115750224",
+      "e_8_115750228",
+      "e_8_115750226",
+      "bf_115700001"
+    ],
+    "Id": 115750010,
+    "Key": "滚方块3_1关卡9",
+    "Type": "Riddle",
+    "TidName": "LevelPlay_115750010_LevelPlayName_115_2",
+    "LevelId": 8,
+    "IsOnlineStandalone": true,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 115750223,
+    "EnterRadius": 24000,
+    "LeaveRadius": 25000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "ExploratoryConfig": {
+      "AddType": 63
+    },
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "滚方块玩法通关",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "IsIgnoreOnRollBack": true,
+          "NullMask": 1
+        },
+        {
+          "Name": "滚方块当前难度",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "滚方块总难度",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "滚方块节点结束",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 101001,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 101026,
+              "Desc": "",
+              "SaveConfig": {
+                "EnableRollbackWhileSwitchOnlineMode": true,
+                "DisableRollbackWhileReconnect": true,
+                "EnterActions": [
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 115750220,
+                        "State": "关卡.Common.状态.常态"
+                      }
+                    },
+                    "ActionId": 4000201,
+                    "ActionGuid": "370b3fd5d05a419fbd6fcec095d34c41",
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 115750267,
+                        "State": "关卡.Common.状态.常态"
+                      }
+                    },
+                    "ActionId": 4000202,
+                    "ActionGuid": "6e2cce209ea546918a5871c85310216f",
+                    "NullMask": 2
+                  }
+                ],
+                "NullMask": 14
+              },
+              "Children": [
+                {
+                  "$type": "IConditionSelectorBtNode",
+                  "Type": "ConditionSelector",
+                  "Id": 101025,
+                  "Desc": "该玩法通关检查",
+                  "PendingClientResults": true,
+                  "Slots": [
+                    {
+                      "Condition": {
+                        "Conditions": [
+                          {
+                            "$type": "ICompareVarCondition",
+                            "Var1": {
+                              "$type": "ISelfVarRef",
+                              "Source": "Self",
+                              "Name": "滚方块玩法通关"
+                            },
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "Node": {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 101003,
+                        "Desc": "",
+                        "Children": [
+                          {
+                            "$type": "IParallelSelectBtNode",
+                            "Type": "ParallelSelect",
+                            "Id": 101017,
+                            "Desc": "",
+                            "Children": [
+                              {
+                                "$type": "IChildQuestBtNode",
+                                "Type": "ChildQuest",
+                                "Id": 101018,
+                                "Desc": "等待滚方块实体激活",
+                                "TidTip": "LevelPlay_115750010_ChildQuestTip_115_2",
+                                "EnterActions": [
+                                  {
+                                    "Name": "ToggleMapMarkState",
+                                    "Async": true,
+                                    "Params": {
+                                      "UnionIndex": 1,
+                                      "Data1": {
+                                        "$type": "IShowMapMark",
+                                        "MarkId": 3150009,
+                                        "NullMask": 1
+                                      }
+                                    },
+                                    "ActionId": 4000369,
+                                    "ActionGuid": "47a08e29f63e4367be038a430d405f84",
+                                    "NullMask": 3
+                                  }
+                                ],
+                                "FinishActions": [],
+                                "Condition": {
+                                  "$type": "ICheckEntityStateQuestCondition",
+                                  "Type": "CheckEntityState",
+                                  "Conditions": [
+                                    {
+                                      "EntityId": 115750220,
+                                      "State": "关卡.Common.状态.激活"
+                                    }
+                                  ]
+                                },
+                                "HideUi": true,
+                                "NullMask": 3584
+                              }
+                            ],
+                            "Count": "Any"
+                          },
+                          {
+                            "$type": "IParallelSelectBtNode",
+                            "Type": "ParallelSelect",
+                            "Id": 101004,
+                            "Desc": "",
+                            "Children": [
+                              {
+                                "$type": "IChildQuestBtNode",
+                                "Type": "ChildQuest",
+                                "Id": 101006,
+                                "Desc": "滚方块",
+                                "TidTip": "LevelPlay_115750010_ChildQuestTip_115_3",
+                                "FinishActions": [
+                                  {
+                                    "Name": "ShowHidedGroup",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IShowHidedGroup",
+                                        "GroupKey": "l_115750010_RollBlock"
+                                      }
+                                    },
+                                    "ActionId": 4000209,
+                                    "ActionGuid": "a4e8202548e345908d65548868a7ae3a",
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "SetVar",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "ISetVar",
+                                        "VarLeft": {
+                                          "$type": "ISelfVarRef",
+                                          "Source": "Self",
+                                          "Name": "滚方块节点结束"
+                                        },
+                                        "VarRight": {
+                                          "$type": "IConstVarRef",
+                                          "Value": {
+                                            "$type": "BooleanValue",
+                                            "Value": true
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "ActionId": 4000210,
+                                    "ActionGuid": "ed0b5ea3cae64ccf9fa654e71d84e7e3",
+                                    "NullMask": 2
+                                  }
+                                ],
+                                "Condition": {
+                                  "$type": "IFinishRollBlock",
+                                  "Type": "FinishRollBlock",
+                                  "CenterEntityId": 115750224,
+                                  "LaunchMethod": [
+                                    {
+                                      "$type": "IRollBlockLaunchMethodRange",
+                                      "Type": "Range",
+                                      "TargetId": 115750228
+                                    }
+                                  ],
+                                  "RollBlockGroupId": 750001,
+                                  "RollBlockTemplateId": 750001,
+                                  "CurrentDifficultyVarRef": {
+                                    "$type": "ISelfVarRef",
+                                    "Type": "Int",
+                                    "Source": "Self",
+                                    "Name": "滚方块当前难度"
+                                  },
+                                  "AllDifficultyCountVarRef": {
+                                    "$type": "ISelfVarRef",
+                                    "Type": "Int",
+                                    "Source": "Self",
+                                    "Name": "滚方块总难度"
+                                  },
+                                  "EnterActions": [
+                                    {
+                                      "Name": "AdjustPlayerCamera",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IAdjustPlayerCamera",
+                                          "Option": {
+                                            "$type": "IAdjustFixedCamera",
+                                            "Type": "Fixed",
+                                            "Priority": 100,
+                                            "FadeInTime": 1.5,
+                                            "FadeOutTime": 2.0,
+                                            "Offset": {
+                                              "NullMask": 7
+                                            },
+                                            "Fov": 75.0,
+                                            "CenterPos": {
+                                              "X": -21905.080078125,
+                                              "Y": -881118.9375,
+                                              "Z": 5007.77001953125,
+                                              "NullMask": 7
+                                            },
+                                            "CenterRot": {
+                                              "Y": -58.0,
+                                              "Z": 146.27000427246094,
+                                              "NullMask": 6
+                                            },
+                                            "BlendIn": {
+                                              "Type": "EaseInOut",
+                                              "BlendExp": 2.0
+                                            },
+                                            "BlendOut": {
+                                              "Type": "EaseInOut",
+                                              "BlendExp": 2.5
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 4000204,
+                                      "Timeout": 1.5,
+                                      "NullMask": 10
+                                    },
+                                    {
+                                      "Name": "HideGroup",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IHideGroup",
+                                          "GroupKey": "l_115750010_RollBlock",
+                                          "HideConfig": {
+                                            "$type": "IHideWorldMonsterAndMonsterTreasureGroup",
+                                            "HideRangeEntities": [
+                                              115750226
+                                            ]
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 4000205,
+                                      "ActionGuid": "db5ebd1bc9ea4b5c979a567ca1861d1a",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "ChangeEntityState",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeEntityStateDirectly",
+                                          "EntityId": 115750220,
+                                          "State": "关卡.Common.状态.激活"
+                                        }
+                                      },
+                                      "ActionId": 4000206,
+                                      "ActionGuid": "7425dd880b5e493d80712e59c599cd70",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "Log",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ILog",
+                                          "Level": "Info",
+                                          "Content": "Hello World"
+                                        }
+                                      },
+                                      "ActionId": 4000207,
+                                      "ActionGuid": "dc1a7d69ec8b4dfd9ceb4242bfbe7c54",
+                                      "Timeout": 2.0,
+                                      "NullMask": 10
+                                    }
+                                  ],
+                                  "ExitActions": [],
+                                  "CompleteActions": [
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "滚方块玩法通关"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue",
+                                              "Value": true
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 4000208,
+                                      "ActionGuid": "811e55a3bb4242d28c2d1f9d8181e5af",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "NullMask": 60
+                                },
+                                "HideUi": true,
+                                "NullMask": 3072
+                              },
+                              {
+                                "$type": "IParallelSelectBtNode",
+                                "Type": "ParallelSelect",
+                                "Id": 101014,
+                                "Desc": "引导",
+                                "Children": [
+                                  {
+                                    "$type": "IChildQuestBtNode",
+                                    "Type": "ChildQuest",
+                                    "Id": 101015,
+                                    "Desc": "保底",
+                                    "TidTip": "LevelPlay_115750010_ChildQuestTip_115_4",
+                                    "EnterActions": [],
+                                    "FinishActions": [],
+                                    "Condition": {
+                                      "$type": "ICompareVarConditionInChildQuest",
+                                      "Type": "CompareVar",
+                                      "Conditions": [
+                                        {
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "滚方块节点结束"
+                                          },
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue",
+                                              "Value": true
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "HideUi": true,
+                                    "NullMask": 3584
+                                  },
+                                  {
+                                    "$type": "IChildQuestBtNode",
+                                    "Type": "ChildQuest",
+                                    "Id": 101021,
+                                    "Desc": "引导:虚影块",
+                                    "TidTip": "LevelPlay_115750010_ChildQuestTip_115_6",
+                                    "EnterActions": [],
+                                    "FinishActions": [
+                                      {
+                                        "Name": "Wait",
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "IWait",
+                                            "Time": 3.0
+                                          }
+                                        },
+                                        "ActionId": 4000213,
+                                        "ActionGuid": "3886a34213414753899842ab06e577eb",
+                                        "NullMask": 2
+                                      },
+                                      {
+                                        "Name": "GuideTrigger",
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "ICompleteGuide",
+                                            "GuideId": 37016
+                                          }
+                                        },
+                                        "ActionId": 4000111,
+                                        "ActionGuid": "7e043989126c4b61b04a29c81e612310",
+                                        "NullMask": 3
+                                      },
+                                      {
+                                        "Name": "GuideTrigger",
+                                        "Async": true,
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "ICompleteGuide",
+                                            "GuideId": 37028
+                                          }
+                                        },
+                                        "ActionId": 4000214,
+                                        "ActionGuid": "e886df7ba9514ceaadeb78ddc6ce0cd4",
+                                        "NullMask": 3
+                                      }
+                                    ],
+                                    "Condition": {
+                                      "$type": "ICompareVarConditionInChildQuest",
+                                      "Type": "CompareVar",
+                                      "Conditions": [
+                                        {
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "滚方块当前难度"
+                                          },
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Type": "Int",
+                                            "Value": {
+                                              "$type": "IntValue",
+                                              "Value": 1
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "HideUi": true,
+                                    "NullMask": 3584
+                                  },
+                                  {
+                                    "$type": "IChildQuestBtNode",
+                                    "Type": "ChildQuest",
+                                    "Id": 101027,
+                                    "Desc": "引导:弹跳地板",
+                                    "TidTip": "LevelPlay_115750010_ChildQuestTip_115_10",
+                                    "EnterActions": [],
+                                    "FinishActions": [
+                                      {
+                                        "Name": "Wait",
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "IWait",
+                                            "Time": 2.5
+                                          }
+                                        },
+                                        "ActionId": 4000394,
+                                        "ActionGuid": "6294e95329bd40058e766e517ddf2142",
+                                        "NullMask": 2
+                                      },
+                                      {
+                                        "Name": "GuideTrigger",
+                                        "Async": true,
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "ICompleteGuide",
+                                            "GuideId": 37017
+                                          }
+                                        },
+                                        "ActionId": 4000395,
+                                        "ActionGuid": "726ba5af396648a997aa49a1448fda17",
+                                        "NullMask": 3
+                                      }
+                                    ],
+                                    "Condition": {
+                                      "$type": "ICompareVarConditionInChildQuest",
+                                      "Type": "CompareVar",
+                                      "Conditions": [
+                                        {
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "滚方块当前难度"
+                                          },
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Type": "Int",
+                                            "Value": {
+                                              "$type": "IntValue",
+                                              "Value": 4
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "HideUi": true,
+                                    "NullMask": 3584
+                                  },
+                                  {
+                                    "$type": "IChildQuestBtNode",
+                                    "Type": "ChildQuest",
+                                    "Id": 101022,
+                                    "Desc": "引导:激光装置",
+                                    "TidTip": "LevelPlay_115750010_ChildQuestTip_115_7",
+                                    "EnterActions": [],
+                                    "FinishActions": [
+                                      {
+                                        "Name": "Wait",
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "IWait",
+                                            "Time": 2.5
+                                          }
+                                        },
+                                        "ActionId": 4000215,
+                                        "ActionGuid": "c83921e961284afbacaf00cdd13d60a6",
+                                        "NullMask": 2
+                                      },
+                                      {
+                                        "Name": "GuideTrigger",
+                                        "Async": true,
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "ICompleteGuide",
+                                            "GuideId": 37029
+                                          }
+                                        },
+                                        "ActionId": 4000216,
+                                        "ActionGuid": "dd42cc8e133f477e904cd6feca654584",
+                                        "NullMask": 3
+                                      }
+                                    ],
+                                    "Condition": {
+                                      "$type": "ICompareVarConditionInChildQuest",
+                                      "Type": "CompareVar",
+                                      "Conditions": [
+                                        {
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "滚方块当前难度"
+                                          },
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Type": "Int",
+                                            "Value": {
+                                              "$type": "IntValue",
+                                              "Value": 5
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "HideUi": true,
+                                    "NullMask": 3584
+                                  },
+                                  {
+                                    "$type": "IChildQuestBtNode",
+                                    "Type": "ChildQuest",
+                                    "Id": 101024,
+                                    "Desc": "引导:双子方块",
+                                    "TidTip": "LevelPlay_115750010_ChildQuestTip_115_8",
+                                    "EnterActions": [],
+                                    "FinishActions": [
+                                      {
+                                        "Name": "Wait",
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "IWait",
+                                            "Time": 2.5
+                                          }
+                                        },
+                                        "ActionId": 4000217,
+                                        "ActionGuid": "52890ef6f6d5480ebcf0e6275a716ddf",
+                                        "NullMask": 2
+                                      },
+                                      {
+                                        "Name": "GuideTrigger",
+                                        "Async": true,
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "ICompleteGuide",
+                                            "GuideId": 37020
+                                          }
+                                        },
+                                        "ActionId": 4000218,
+                                        "ActionGuid": "293dec8b31e14b85be3eb0221656ec82",
+                                        "NullMask": 3
+                                      }
+                                    ],
+                                    "Condition": {
+                                      "$type": "ICompareVarConditionInChildQuest",
+                                      "Type": "CompareVar",
+                                      "Conditions": [
+                                        {
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "滚方块当前难度"
+                                          },
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Type": "Int",
+                                            "Value": {
+                                              "$type": "IntValue",
+                                              "Value": 8
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "HideUi": true,
+                                    "NullMask": 3584
+                                  }
+                                ],
+                                "Count": "Any"
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "IConditionSelectorBtNode",
+                            "Type": "ConditionSelector",
+                            "Id": 101007,
+                            "Desc": "检查通关",
+                            "PendingClientResults": true,
+                            "Slots": [
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareVarCondition",
+                                      "Var1": {
+                                        "$type": "ISelfVarRef",
+                                        "Source": "Self",
+                                        "Name": "滚方块玩法通关"
+                                      },
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Value": {
+                                          "$type": "BooleanValue"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "ISequenceBtNode",
+                                  "Type": "Sequence",
+                                  "Id": 101010,
+                                  "Desc": "未通关",
+                                  "Children": [
+                                    {
+                                      "$type": "IActionBtNode",
+                                      "Type": "Action",
+                                      "Id": 101013,
+                                      "Desc": "",
+                                      "Actions": [
+                                        {
+                                          "Name": "RestorePlayerCameraAdjustment",
+                                          "Params": {
+                                            "Data0": {
+                                              "$type": "IRestorePlayerCameraAdjustment"
+                                            }
+                                          },
+                                          "ActionId": 4000219,
+                                          "ActionGuid": "2e864b806d824d93b4fe211a7b60e18c",
+                                          "NullMask": 2
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "$type": "IQuestFailedBtNode",
+                                      "Type": "QuestFailed",
+                                      "Id": 101011,
+                                      "Desc": "",
+                                      "AutoFailed": true,
+                                      "FinishActions": [],
+                                      "NullMask": 24
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "NullMask": 8192
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "NullMask": 8192
+                }
+              ]
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 101008,
+              "Desc": "已通关",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 101009,
+                  "Desc": "通关行为",
+                  "TidTip": "LevelPlay_115750010_ChildQuestTip_115_9",
+                  "EnterActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "CommonTip",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ICommonTip",
+                          "TipOption": {
+                            "$type": "ICommonTipReachChallenge",
+                            "Type": "ReachChallenge",
+                            "TidMainText": "LevelPlay_115750010_ReachChallengeMainText_115_1"
+                          }
+                        }
+                      },
+                      "ActionId": 4000220,
+                      "ActionGuid": "ebd5c42d141d49fbb7b9ee22a85a5235",
+                      "Timeout": 10.0,
+                      "NullMask": 10
+                    },
+                    {
+                      "Name": "ChangeEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeEntityStateDirectly",
+                          "EntityId": 115750220,
+                          "State": "关卡.Common.状态.完成"
+                        }
+                      },
+                      "ActionId": 4000221,
+                      "ActionGuid": "5a8759952f164150b79d563d3a2ba106",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "Wait",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IWait",
+                          "Time": 0.5
+                        }
+                      },
+                      "ActionId": 4000222,
+                      "ActionGuid": "8573a21a62d8445f8cb89bb9e3f8c937",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "RestorePlayerCameraAdjustment",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IRestorePlayerCameraAdjustment"
+                        }
+                      },
+                      "ActionId": 4000223,
+                      "ActionGuid": "6263ee2496c044bb8afcc29e996dfb2d",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "Log",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ILog",
+                          "Level": "Info",
+                          "Content": "RollBlockFinish"
+                        }
+                      },
+                      "ActionId": 4000224,
+                      "ActionGuid": "67c49fcbc1194acdb1b09671886ea168",
+                      "Timeout": 2.0,
+                      "NullMask": 10
+                    },
+                    {
+                      "Name": "CalculateVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ICalculateVar",
+                          "Var1": {
+                            "$type": "IGlobalVarRef",
+                            "Type": "Int",
+                            "Source": "Global",
+                            "Keyword": "3_1RollBlock"
+                          },
+                          "Op": "Add",
+                          "Var2": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue",
+                              "Value": 1
+                            }
+                          },
+                          "Result": {
+                            "$type": "IGlobalVarRef",
+                            "Type": "Int",
+                            "Source": "Global",
+                            "Keyword": "3_1RollBlock"
+                          }
+                        }
+                      },
+                      "ActionId": 4000225,
+                      "ActionGuid": "aee878ebce7246f5a08490d0c9dd0f2e",
+                      "NullMask": 2
+                    }
+                  ],
+                  "Condition": {
+                    "$type": "ICheckConditionGroupQuestCondition",
+                    "Type": "CheckConditionGroup",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICompareVarCondition",
+                          "Var1": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          },
+                          "Var2": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "HideUi": true,
+                  "NullMask": 3584
+                },
+                {
+                  "$type": "IQuestSucceedBtNode",
+                  "Type": "QuestSucceed",
+                  "Id": 101012,
+                  "Desc": "",
+                  "FinishActions": [],
+                  "NullMask": 4
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "RewardConfig": {
+      "CompleteRewardIds": [
+        1411
+      ],
+      "NullMask": 4
+    },
+    "NullMask": 66
+  }
+}

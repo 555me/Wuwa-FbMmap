@@ -1,0 +1,168 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "200700000.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_8_200700003"
+    ],
+    "Reference": [
+      "e_8_200700003",
+      "q_145000004"
+    ],
+    "WeakReference": [
+      "q_145000004"
+    ],
+    "Type": "Hidden",
+    "Id": 200700000,
+    "DungeonId": 8,
+    "TidName": "Quest_200700000_QuestName_200_1",
+    "Key": "大世界割草隐藏任务",
+    "TidDesc": "Quest_200700000_QuestDesc_200_1",
+    "RegionId": "Region11",
+    "DistributeType": "Activity",
+    "IsHideInTaskList": true,
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "pass",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 6,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 5,
+                  "Desc": "完成黑海岸任务激活传送点",
+                  "TidTip": "Quest_200700000_ChildQuestTip_200_3",
+                  "EnterActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "UnlockTeleportTrigger",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IUnlockTeleportTrigger",
+                          "TeleportId": 380046
+                        }
+                      },
+                      "ActionId": 3000001,
+                      "ActionGuid": "1fb3b1428438418d94f1fab326a75fe2",
+                      "NullMask": 2
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ICheckConditionGroupQuestCondition",
+                    "Type": "CheckConditionGroup",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "IQuestStateEqualCondition",
+                          "Type": "CompareQuestState",
+                          "QuestId": 145000004,
+                          "State": "Finish"
+                        }
+                      ]
+                    }
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 4,
+                  "Desc": "卡在这步不完成",
+                  "TidTip": "Quest_200700000_ChildQuestTip_200_2",
+                  "EnterActions": [
+                    {
+                      "Name": "AwakeEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAwakeEntity",
+                          "EntityIds": [
+                            200700003
+                          ]
+                        }
+                      },
+                      "ActionId": 3000002,
+                      "ActionGuid": "eabcc7cba06746e8be25507f5800db22",
+                      "NullMask": 2
+                    }
+                  ],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ICompareVarConditionInChildQuest",
+                    "Type": "CompareVar",
+                    "Conditions": [
+                      {
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "pass"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 999
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                }
+              ],
+              "Count": "Two"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 4103
+  }
+}

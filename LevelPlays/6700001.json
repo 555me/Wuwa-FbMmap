@@ -1,0 +1,236 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "6700001.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "e_8_6700003",
+      "e_8_123700025",
+      "q_6700000"
+    ],
+    "Id": 6700001,
+    "Key": "1.2追月节占卜",
+    "Type": "Riddle",
+    "TidName": "LevelPlay_6700001_LevelPlayName_6_2",
+    "LevelId": 8,
+    "InternalDest": "",
+    "LevelPlayEntityId": 6700003,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayDestroy": true,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "IFixedDateTimeRefresh",
+      "Type": "FixedDateTime",
+      "UpdateType": "Daily"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "Branch",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IConditionBtNode",
+              "Type": "Condition",
+              "Id": 12,
+              "Desc": "等待实体创建",
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICompareEntityStateCondition",
+                    "Type": "CompareEntityState",
+                    "EntityId": 123700025,
+                    "State": "关卡.Common.状态.激活"
+                  }
+                ]
+              },
+              "WaitUntilTrue": true,
+              "NullMask": 4
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 4,
+              "Desc": "初始化变量",
+              "Actions": [
+                {
+                  "Name": "RandomVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IRandomVar",
+                      "LeftVar": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 1
+                        }
+                      },
+                      "RightVar": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 7
+                        }
+                      },
+                      "Result": {
+                        "$type": "IOtherVarRef",
+                        "Type": "Int",
+                        "Source": "Other",
+                        "RefId": 123700025,
+                        "Name": "ZhanbuBranch"
+                      }
+                    }
+                  },
+                  "ActionId": 4000006,
+                  "ActionGuid": "745b7802a0ac4bb1ae2b8a33df19cf88",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "IOtherVarRef",
+                        "Type": "Int",
+                        "Source": "Other",
+                        "RefId": 123700025,
+                        "Name": "ZhanbuRseult"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 4000007,
+                  "ActionGuid": "62997bdd16db4f4c8593331ff0f87928",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IConditionBtNode",
+              "Type": "Condition",
+              "Id": 11,
+              "Desc": "等待结果变量",
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICompareVarCondition",
+                    "Var1": {
+                      "$type": "IOtherVarRef",
+                      "Type": "Int",
+                      "Source": "Other",
+                      "RefId": 123700025,
+                      "Name": "ZhanbuRseult"
+                    },
+                    "Compare": "Ge",
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue",
+                        "Value": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              "WaitUntilTrue": true,
+              "NullMask": 4
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 10,
+              "Desc": "清空随机对话",
+              "Actions": [
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "IOtherVarRef",
+                        "Type": "Int",
+                        "Source": "Other",
+                        "RefId": 123700025,
+                        "Name": "ZhanbuBranch"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 4000010,
+                  "ActionGuid": "a25e7ee538bd4cacbd5d490cafbdd216",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "DestroyQuest",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IDestroyQuest",
+                      "QuestId": 6700000
+                    }
+                  },
+                  "ActionId": 4000003,
+                  "ActionGuid": "18d876827f5044dc860529b11adaec05",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 2
+  }
+}

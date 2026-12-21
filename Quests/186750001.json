@@ -1,0 +1,183 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "186750001.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_8_186750000",
+      "q_162750003",
+      "f_186750000_3"
+    ],
+    "WeakReference": [
+      "q_162750003"
+    ],
+    "Type": "Activity",
+    "Id": 186750001,
+    "DungeonId": 8,
+    "TidName": "Quest_186750001_QuestName_186_1",
+    "Key": "2_6狩猎寻痕完成后彩蛋",
+    "TidDesc": "Quest_186750001_QuestDesc_186_1",
+    "RewardId": 44001,
+    "RegionId": "Region24",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 162750003
+        }
+      ],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "FinishActions": [
+      {
+        "Name": "CommonTip",
+        "Params": {
+          "Data0": {
+            "$type": "ICommonTip",
+            "TipOption": {
+              "$type": "ICommonTipMissionCompleteNew",
+              "Type": "MissionCompleteNew",
+              "QuestType": "Activity",
+              "TipTextKey": "QuestFinishCommonTips"
+            }
+          }
+        },
+        "ActionId": 3000008,
+        "ActionGuid": "2680742acfc74160aaa8749778af931e",
+        "Timeout": 10.0,
+        "NullMask": 10
+      }
+    ],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "用于判定已接取彩蛋任务",
+              "TidTip": "Quest_186750001_ChildQuestTip_162_3",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckEntitiesExist",
+                      "Type": "CheckEntitesExist",
+                      "EntityIds": [
+                        186750000
+                      ],
+                      "IsExist": true
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "高难彩蛋关结束后",
+              "FixProcessor": {
+                "FixActions": [
+                  {
+                    "Timing": "OnProgress",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICheckEntitiesExist",
+                          "Type": "CheckEntitesExist",
+                          "EntityIds": [
+                            186750000
+                          ]
+                        }
+                      ]
+                    },
+                    "ThenActions": [
+                      {
+                        "Name": "FinishCondition",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IFinishCondition"
+                          }
+                        },
+                        "ActionId": 3000004,
+                        "ActionGuid": "6dae78966d854688b5f2ffda89e0ed21",
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              "RewardId": 44001,
+              "TidTip": "Quest_186750001_ChildQuestTip_186_1",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackEntities",
+                  "Type": "Entities",
+                  "EntityIds": [
+                    186750000
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "IDoInteractQuestCondition",
+                "AddOptions": [
+                  {
+                    "Option": {
+                      "Guid": "bf7ef0cba3ee4b1991701b0e933f303d",
+                      "Type": {
+                        "$type": "IInteractFlow",
+                        "Flow": {
+                          "FlowListName": "剧情_2_6_狩猎寻痕",
+                          "FlowId": 3,
+                          "StateId": 1
+                        }
+                      },
+                      "NullMask": 5
+                    },
+                    "EntityId": 186750000
+                  }
+                ]
+              },
+              "NullMask": 1540
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 164070
+  }
+}

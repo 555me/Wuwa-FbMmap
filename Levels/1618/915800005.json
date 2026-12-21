@@ -1,0 +1,257 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "915800005.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_1618_251800028",
+      "e_1618_915800012",
+      "e_1618_251800029"
+    ],
+    "Name": "TsEntity_特殊_条件监听男",
+    "BlueprintType": "Gameplay097",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_28751fbf1756e4c7980b006fa89e8f1730dfd704e40db5749b883456bee8a239",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Large",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "激活态",
+            "State": "关卡.Common.状态.常态",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.常态",
+                "Action": [],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              },
+              {
+                "State": "关卡.Common.状态.激活",
+                "Action": [
+                  {
+                    "Name": "SlideRailStart",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "ISlideRailStart",
+                        "RailEntityId": 251800028,
+                        "SlidePerformDaPath": "/Game/Aki/Data/Level/RailSlide/DA_RailSlide_SwordRiderQianmian.DA_RailSlide_SwordRiderQianmian"
+                      }
+                    },
+                    "ActionId": 1,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "SlideRailStart",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "ISlideRailStart",
+                        "RailEntityId": 251800028,
+                        "SlidePerformDaPath": "/Game/Aki/Data/Level/RailSlide/DA_RailSlide_SwordRiderQianmian.DA_RailSlide_SwordRiderQianmian",
+                        "SlideRailFollowConfig": {
+                          "EntityId": 915800012,
+                          "FollowDaPath": "/Game/Aki/Data/Level/RailSlideFollower/DA_DefaultRailSlideFollowerConfig_Piao_TJ.DA_DefaultRailSlideFollowerConfig_Piao_TJ"
+                        }
+                      }
+                    },
+                    "ActionId": 3,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "AdjustPlayerCamera",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IAdjustPlayerCamera",
+                        "Option": {
+                          "$type": "IAdjustHorizontalCamera",
+                          "Type": "Horizontal",
+                          "Priority": 100,
+                          "FadeInTime": 1.5,
+                          "FadeOutTime": 2.5,
+                          "ArmLength": 350.0,
+                          "MinumArmLength": 350.0,
+                          "MaxiumArmLength": 350.0,
+                          "Offset": {
+                            "Z": 50.0,
+                            "NullMask": 4
+                          },
+                          "Fov": 120.0,
+                          "IsDisableResetFocus": true,
+                          "SplineEntityId": 251800029,
+                          "IsCameraFollowSplineRoll": true,
+                          "NullMask": 528
+                        }
+                      }
+                    },
+                    "ActionId": 2,
+                    "Timeout": 1.5,
+                    "NullMask": 10
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 200.0,
+            "Options": [],
+            "NotInterruptPlotModeLevelD": true,
+            "NullMask": 4096
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Disabled": true,
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareTimePeriod",
+                      "Type": "CompareTimePeriod"
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.激活",
+                      "Compare": "Ne"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.激活"
+                      }
+                    },
+                    "ActionId": 1000004,
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareTimePeriod",
+                      "Type": "CompareTimePeriod",
+                      "TimePeriod": "Night"
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.常态",
+                      "Compare": "Ne"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.常态"
+                      }
+                    },
+                    "ActionId": 1000006,
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              }
+            ],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Listeners": []
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {}
+          }
+        }
+      ]
+    },
+    "Id": 915800005,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -87280.0,
+        "Y": 101170.0,
+        "Z": -26230.0,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "IsScaleEnabled": true,
+    "NullMask": 1034
+  }
+}

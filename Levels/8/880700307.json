@@ -1,0 +1,233 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "880700307.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Name": "TsEntity_2_1_捕鱼码头交互",
+    "BlueprintType": "branch2.1_Gameplay130",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {},
+            "Camp": "CommonFriend",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne",
+            "NotAllowHidedByTargetRange": true,
+            "NullMask": 128
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 1000.0,
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "OpenSystemBoard",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IOpenSystemBoard",
+                          "SystemType": "FishingDock",
+                          "BoardId": 3,
+                          "NullMask": 16
+                        }
+                      },
+                      "ActionId": 1,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "VehicleTeleport",
+                      "Async": true,
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ITeleportVehicle",
+                          "TargetVehicle": {
+                            "$type": "IFishingBoatVehicle",
+                            "Type": "FishingBoat"
+                          },
+                          "Pos": {},
+                          "AppointedDock": 3,
+                          "IsTeleportNoLoading": true,
+                          "NullMask": 3
+                        }
+                      },
+                      "ActionId": 2,
+                      "NullMask": 3
+                    }
+                  ]
+                },
+                "TidContent": "Entity_ad88798c1488cbef1ce3282f8eb7492d2cad70b0034b16590094159bb7f8d5e4",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckVehicleCondition",
+                      "Type": "CheckVehicleCondition",
+                      "Condition": {
+                        "$type": "ICheckIsPlayerUsingVehicle",
+                        "Type": "PlayerInVehicle",
+                        "VehicleType": "FishingBoat",
+                        "CheckType": true,
+                        "NullMask": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "激活态",
+            "State": "关卡.Common.状态.常态",
+            "LockConfig": {
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/2_1_Prefab/TPrefab_SM_Pro_Instance_wharf.TPrefab_SM_Pro_Instance_wharf",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1152559349
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State2"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckVehicleCondition",
+                      "Type": "CheckVehicleCondition",
+                      "Condition": {
+                        "$type": "ICheckIsPlayerUsingVehicle",
+                        "Type": "PlayerInVehicle",
+                        "VehicleType": "FishingBoat",
+                        "CheckType": true,
+                        "NullMask": 1
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.激活"
+                      }
+                    },
+                    "ActionId": 1000002,
+                    "ActionGuid": "dd1d26b438c94443b61fbd74f303338a",
+                    "NullMask": 2
+                  }
+                ]
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckVehicleCondition",
+                      "Type": "CheckVehicleCondition",
+                      "Condition": {
+                        "$type": "ICheckIsPlayerUsingVehicle",
+                        "Type": "PlayerInVehicle",
+                        "VehicleType": "FishingBoat",
+                        "NullMask": 1
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.常态"
+                      }
+                    },
+                    "ActionId": 1000003,
+                    "ActionGuid": "f56853413f58435e9f86d16ccd21ffba",
+                    "NullMask": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Listeners": []
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {}
+          }
+        }
+      ]
+    },
+    "Id": 880700307,
+    "IsHidden": true,
+    "Transform": {
+      "Pos": {
+        "X": 680486.0,
+        "Y": 333945.0,
+        "Z": 14.260000228881836,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "AreaId": 28003,
+    "NullMask": 2064
+  }
+}

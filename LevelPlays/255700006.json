@@ -1,0 +1,720 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "255700006.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Id": 255700006,
+    "Key": "角色爬塔行为树优化，支持挑战成功和失败表现",
+    "Type": "Dungeon",
+    "BindSystems": [
+      "RoleTower"
+    ],
+    "TidName": "LevelPlay_255700006_LevelPlayName_255_2",
+    "LevelId": 10001,
+    "InternalDest": "",
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "当前波次",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "最大波次",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "是否为本阶段最后一层",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        },
+        {
+          "Name": "主战角色死亡信号",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        },
+        {
+          "Name": "副本时间耗尽信号",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        },
+        {
+          "Name": "层ID",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "启用系统",
+          "EnableSystem": {
+            "$type": "IRoleTowerSystemConfig",
+            "Type": "RoleTower",
+            "Vars": [
+              {},
+              {
+                "VarType": "MaxBatch"
+              },
+              {
+                "VarType": "IsLastFloor"
+              },
+              {
+                "VarType": "IsMainRoleDead"
+              },
+              {
+                "VarType": "IsChallengeTimeExhausted"
+              },
+              {
+                "VarType": "CurrentFloorId"
+              }
+            ]
+          },
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 31,
+              "Desc": "",
+              "Actions": [
+                {
+                  "Name": "AddBuffToPlayer",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAddBuffToPlayer",
+                      "BuffIds": [
+                        631110004
+                      ]
+                    }
+                  },
+                  "ActionId": 4000009,
+                  "ActionGuid": "a429a48bbdbe49a8b5063a76d671d036",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDisableModulePlayerOperation",
+                      "Type": "DisableModule",
+                      "UiOption": {
+                        "$type": "IEnableSectionalUi",
+                        "Type": "EnableSectionalUi",
+                        "ShowQuestTrack": true,
+                        "ShowEsc": true,
+                        "ShowScreenEffect": true,
+                        "ShowRoleFormation": true,
+                        "ShowRoleStatus": true,
+                        "ShowBossStatus": true,
+                        "ShowGuideLayer": true,
+                        "ShowMonsterHpBar": true,
+                        "ShowDamageText": true,
+                        "ShowPing": true,
+                        "ShowPositionOfficial": true,
+                        "NullMask": 20479
+                      }
+                    }
+                  },
+                  "ActionId": 4000011,
+                  "ActionGuid": "ea5463cf36304dd995c856b46dbbd56b",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "GuideTrigger",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "ICompleteGuide",
+                      "Conditions": [],
+                      "GuideId": 36129,
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 4000013,
+                  "ActionGuid": "f327061aeebe4ec3b1001fe49d629b06",
+                  "NullMask": 3
+                }
+              ]
+            },
+            {
+              "$type": "IRepeaterBtNode",
+              "Type": "Repeater",
+              "Id": 8,
+              "Desc": "当前波次>最大波次则退出",
+              "Child": {
+                "$type": "IParallelSelectBtNode",
+                "Type": "ParallelSelect",
+                "Id": 5,
+                "Desc": "",
+                "Children": [
+                  {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 22,
+                    "Desc": "",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 9,
+                        "Desc": "准备阶段",
+                        "TidTip": "LevelPlay_255700006_ChildQuestTip_255_2",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IFinishRoleTowerCondition",
+                          "Type": "FinishRoleTower",
+                          "Step": {
+                            "$type": "IRoleTowerConditionStepPrepare"
+                          },
+                          "Batch": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "当前波次"
+                          }
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 10,
+                        "Desc": "战斗阶段",
+                        "TidTip": "LevelPlay_255700006_ChildQuestTip_255_3",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IFinishRoleTowerCondition",
+                          "Type": "FinishRoleTower",
+                          "Step": {
+                            "$type": "IRoleTowerConditionStepBattle",
+                            "Type": "Battle"
+                          },
+                          "Batch": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "当前波次"
+                          }
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 15,
+                        "Desc": "挑战成功Tips阶段",
+                        "PendingClientResults": true,
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "是否为本阶段最后一层"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "IActionBtNode",
+                              "Type": "Action",
+                              "Id": 17,
+                              "Desc": "挑战成功Tips阶段",
+                              "Actions": [
+                                {
+                                  "Name": "SetPlayerOperationRestriction",
+                                  "Params": {
+                                    "UnionIndex": 1,
+                                    "Data1": {
+                                      "$type": "IDisableAllPlayerOperation",
+                                      "Type": "DisableAll"
+                                    }
+                                  },
+                                  "ActionId": 4000014,
+                                  "ActionGuid": "c36de3b43aba4cfd9402f3dbb6a473df",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "CommonTip",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ICommonTip",
+                                      "TipOption": {
+                                        "$type": "ICommonTipChallengeSuccess",
+                                        "Type": "ChallengeSuccess",
+                                        "TidMainText": "LevelPlay_255700006_ChallengeSuccessMainText_255_2"
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 4000001,
+                                  "ActionGuid": "df5c57ee67114628bbfae93ee3626679",
+                                  "Timeout": 10.0,
+                                  "NullMask": 10
+                                },
+                                {
+                                  "Name": "Wait",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IWait",
+                                      "Time": 3.0
+                                    }
+                                  },
+                                  "ActionId": 4000008,
+                                  "ActionGuid": "d039f71a40eb458e99ddd8d120915950",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SetVar",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISetVar",
+                                      "VarLeft": {
+                                        "$type": "ISelfVarRef",
+                                        "Source": "Self",
+                                        "Name": "是否为本阶段最后一层"
+                                      },
+                                      "VarRight": {
+                                        "$type": "IConstVarRef",
+                                        "Value": {
+                                          "$type": "BooleanValue"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 4000010,
+                                  "ActionGuid": "be085bd0c79c4a6996d556064027c8f1",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SetPlayerOperationRestriction",
+                                  "Params": {
+                                    "UnionIndex": 1,
+                                    "Data1": {
+                                      "$type": "IEnableAllPlayerOperation"
+                                    }
+                                  },
+                                  "ActionId": 4000017,
+                                  "ActionGuid": "163b731ba2ae49feb3690c36ef68ef4c",
+                                  "NullMask": 2
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "NullMask": 8192
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 11,
+                        "Desc": "结算阶段",
+                        "TidTip": "LevelPlay_255700006_ChildQuestTip_255_6",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IFinishRoleTowerCondition",
+                          "Type": "FinishRoleTower",
+                          "Step": {
+                            "$type": "IRoleTowerConditionStepSettle",
+                            "Type": "Settle"
+                          },
+                          "Batch": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "当前波次"
+                          }
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 12,
+                        "Desc": "队伍升星阶段",
+                        "TidTip": "LevelPlay_255700006_ChildQuestTip_255_7",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IFinishRoleTowerCondition",
+                          "Type": "FinishRoleTower",
+                          "Step": {
+                            "$type": "IRoleTowerConditionStepTeamUpgrade",
+                            "Type": "TeamUpgrade"
+                          },
+                          "Batch": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "当前波次"
+                          }
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 13,
+                        "Desc": "子关卡加载阶段",
+                        "TidTip": "LevelPlay_255700006_ChildQuestTip_255_8",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IFinishRoleTowerCondition",
+                          "Type": "FinishRoleTower",
+                          "Step": {
+                            "$type": "IRoleTowerConditionStepLoadSubLevel",
+                            "Type": "LoadSubLevel"
+                          },
+                          "Batch": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "当前波次"
+                          }
+                        },
+                        "NullMask": 1536
+                      }
+                    ]
+                  },
+                  {
+                    "$type": "IAlwaysFalseBtNode",
+                    "Type": "AlwaysFalse",
+                    "Id": 30,
+                    "Desc": "",
+                    "Child": {
+                      "$type": "IParallelSelectBtNode",
+                      "Type": "ParallelSelect",
+                      "Id": 23,
+                      "Desc": "",
+                      "Children": [
+                        {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 24,
+                          "Desc": "主战角色死亡",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 25,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_255700006_ChildQuestTip_255_15",
+                              "EnterActions": [],
+                              "FinishActions": [
+                                {
+                                  "Name": "SetPlayerOperationRestriction",
+                                  "Params": {
+                                    "UnionIndex": 1,
+                                    "Data1": {
+                                      "$type": "IDisableAllPlayerOperation",
+                                      "Type": "DisableAll"
+                                    }
+                                  },
+                                  "ActionId": 4000015,
+                                  "ActionGuid": "bb74e0d73bf343179244b9fe4461d315",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "CommonTip",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ICommonTip",
+                                      "TipOption": {
+                                        "$type": "ICommonTipChallengeFail",
+                                        "Type": "ChallengeFail",
+                                        "TidMainText": "LevelPlay_255700006_ChallengeFailMainText_255_2"
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 4000003,
+                                  "ActionGuid": "b54ca31de5a34f38b8dbad73b69f5b96",
+                                  "Timeout": 10.0,
+                                  "NullMask": 10
+                                },
+                                {
+                                  "Name": "Wait",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IWait",
+                                      "Time": 3.0
+                                    }
+                                  },
+                                  "ActionId": 4000004,
+                                  "ActionGuid": "79603298dd2542059d375acac6fcfe1f",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SetPlayerOperationRestriction",
+                                  "Params": {
+                                    "UnionIndex": 1,
+                                    "Data1": {
+                                      "$type": "IEnableAllPlayerOperation"
+                                    }
+                                  },
+                                  "ActionId": 4000018,
+                                  "ActionGuid": "e8709a6891ff4178a6d53c5c3c9c1659",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SettlementDungeon",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISettlementDungeon"
+                                    }
+                                  },
+                                  "ActionId": 4000002,
+                                  "ActionGuid": "61f935a169cb495a94121f3a6cdb74c8",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICompareVarConditionInChildQuest",
+                                "Type": "CompareVar",
+                                "Conditions": [
+                                  {
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "主战角色死亡信号"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue",
+                                        "Value": true
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        },
+                        {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 26,
+                          "Desc": "副本时间耗尽",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 27,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_255700006_ChildQuestTip_255_16",
+                              "EnterActions": [],
+                              "FinishActions": [
+                                {
+                                  "Name": "SetPlayerOperationRestriction",
+                                  "Params": {
+                                    "UnionIndex": 1,
+                                    "Data1": {
+                                      "$type": "IDisableAllPlayerOperation",
+                                      "Type": "DisableAll"
+                                    }
+                                  },
+                                  "ActionId": 4000016,
+                                  "ActionGuid": "23fc302cc6af491ab00ebfbe8ef8db2c",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "CommonTip",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ICommonTip",
+                                      "TipOption": {
+                                        "$type": "ICommonTipChallengeFail",
+                                        "Type": "ChallengeFail",
+                                        "TidMainText": "LevelPlay_255700006_ChallengeFailMainText_255_3"
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 4000005,
+                                  "ActionGuid": "5aba1c8cefc74fd29e4563226356c762",
+                                  "Timeout": 10.0,
+                                  "NullMask": 10
+                                },
+                                {
+                                  "Name": "Wait",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IWait",
+                                      "Time": 3.0
+                                    }
+                                  },
+                                  "ActionId": 4000012,
+                                  "ActionGuid": "d39917f953e14de4b9909170afe44a3c",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SetPlayerOperationRestriction",
+                                  "Params": {
+                                    "UnionIndex": 1,
+                                    "Data1": {
+                                      "$type": "IEnableAllPlayerOperation"
+                                    }
+                                  },
+                                  "ActionId": 4000019,
+                                  "ActionGuid": "a62d8d9a3c584cd9ab5ca143ea81d24b",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SettlementDungeon",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISettlementDungeon"
+                                    }
+                                  },
+                                  "ActionId": 4000006,
+                                  "ActionGuid": "d330147607644e10bbd69d4b38f7b93d",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICompareVarConditionInChildQuest",
+                                "Type": "CompareVar",
+                                "Conditions": [
+                                  {
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "副本时间耗尽信号"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue",
+                                        "Value": true
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        }
+                      ],
+                      "Count": "Any"
+                    }
+                  }
+                ],
+                "Count": "Any"
+              },
+              "ExitCondition": {
+                "Conditions": [
+                  {
+                    "$type": "ICompareVarCondition",
+                    "Var1": {
+                      "$type": "ISelfVarRef",
+                      "Type": "Int",
+                      "Source": "Self",
+                      "Name": "当前波次"
+                    },
+                    "Compare": "Gt",
+                    "Var2": {
+                      "$type": "ISelfVarRef",
+                      "Type": "Int",
+                      "Source": "Self",
+                      "Name": "最大波次"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 14,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "CustomTrackUiIcon": 9,
+    "NullMask": 262160
+  }
+}

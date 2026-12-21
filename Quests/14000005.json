@@ -1,0 +1,218 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "14000005.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_100_14000043"
+    ],
+    "Reference": [
+      "e_100_14000042",
+      "e_100_14000043",
+      "f_31000173_1"
+    ],
+    "Type": "Test",
+    "Id": 14000005,
+    "DungeonId": 100,
+    "TidName": "Quest_14000005_QuestName_0_2",
+    "Key": "试用角色",
+    "TidDesc": "Quest_14000005_QuestDesc_0_2",
+    "RegionId": "RegionTest",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "AddInteractOption": {
+      "Option": {
+        "Guid": "90c23a6ed61b4112a79b542d81828c34",
+        "Type": {
+          "$type": "IInteractFlow",
+          "Flow": {
+            "FlowListName": "剧情_通用",
+            "FlowId": 1,
+            "StateId": 1
+          }
+        },
+        "TidContent": "Quest_14000005_InteractContent_0_3",
+        "NullMask": 4
+      },
+      "EntityId": 14000042
+    },
+    "ActiveActions": [],
+    "ReferenceAllEntity": [
+      14000043
+    ],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 7,
+              "Desc": "",
+              "SaveConfig": {},
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 4,
+                  "Desc": "交互开启挑战",
+                  "TidTip": "Quest_14000005_ChildQuestTip_0_3",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IDoInteractQuestCondition",
+                    "AddOptions": [
+                      {
+                        "Option": {
+                          "Guid": "711e03b6d79f4888a0903a2f8db1de1a",
+                          "Type": {
+                            "$type": "IInteractActions",
+                            "Type": "Actions",
+                            "Actions": [
+                              {
+                                "Name": "Log",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ILog",
+                                    "Level": "Info",
+                                    "Content": "开始挑战"
+                                  }
+                                },
+                                "ActionId": 3000001,
+                                "ActionGuid": "af5d92d0e67346b0a7690ae15508c45e",
+                                "NullMask": 2
+                              }
+                            ]
+                          },
+                          "TidContent": "Quest_14000005_InteractContent_0_4",
+                          "NullMask": 4
+                        },
+                        "EntityId": 14000042
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 5,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IQuestFailedBtNode",
+                      "Type": "QuestFailed",
+                      "Id": 6,
+                      "Desc": "",
+                      "FailedCondition": {
+                        "Timer": {
+                          "Time": 30,
+                          "NullMask": 1
+                        },
+                        "IsTransferFailure": true,
+                        "IsTeamDeathFailure": true,
+                        "NullMask": 7
+                      },
+                      "FinishActions": [],
+                      "NullMask": 16
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 2,
+                      "Desc": "",
+                      "TidTip": "Quest_14000005_ChildQuestTip_0_4",
+                      "EnterActions": [
+                        {
+                          "Name": "AddTrialCharacter",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IAddTrialCharacter",
+                              "CharacterId": 100007,
+                              "CharacterGroup": [
+                                100007
+                              ],
+                              "ActiveRange": {
+                                "CheckPoint": {
+                                  "X": -83977.9765625,
+                                  "Y": -49140.87109375,
+                                  "Z": 15.0,
+                                  "NullMask": 7
+                                },
+                                "CheckEnterRange": 5000,
+                                "CheckLeaveRange": 10000
+                              }
+                            }
+                          },
+                          "ActionId": 3000002,
+                          "ActionGuid": "9fbeb9cd60dc45aa9b69a4f714377a2f",
+                          "NullMask": 2
+                        }
+                      ],
+                      "FinishActions": [
+                        {
+                          "Name": "RemoveTrialCharacter",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IRemoveTrialCharacter",
+                              "CharacterId": 100007,
+                              "CharacterGroup": [
+                                100007
+                              ]
+                            }
+                          },
+                          "ActionId": 3000003,
+                          "ActionGuid": "3a6c0fbcf3b14dd78e27df8c60ea256f",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IKillChildQuestCondition",
+                        "Type": "Kill",
+                        "ExistTargets": [],
+                        "TargetsToAwake": [
+                          14000043
+                        ]
+                      },
+                      "NullMask": 1536
+                    }
+                  ],
+                  "Count": "Any"
+                },
+                {
+                  "$type": "IQuestSucceedBtNode",
+                  "Type": "QuestSucceed",
+                  "Id": 3,
+                  "Desc": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1081507
+  }
+}

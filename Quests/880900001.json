@@ -1,0 +1,304 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "880900001.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_8_880900021",
+      "e_8_880900019",
+      "e_8_880900020"
+    ],
+    "Reference": [
+      "e_8_880900018",
+      "e_8_880900054",
+      "e_8_880900021",
+      "e_8_880900019",
+      "e_8_880900020",
+      "f_880900001_3"
+    ],
+    "Type": "Branch",
+    "Id": 880900001,
+    "DungeonId": 8,
+    "TidName": "Quest_880900001_QuestName_880_1",
+    "Key": "转盘第一天（玩法打小怪）",
+    "TidDesc": "Quest_880900001_QuestDesc_880_1",
+    "RewardId": 5040011,
+    "RegionId": "Region6",
+    "DistributeType": "Passive",
+    "ProvideType": {},
+    "ActiveActions": [],
+    "FinishActions": [
+      {
+        "Name": "CommonTip",
+        "Params": {
+          "Data0": {
+            "$type": "ICommonTip",
+            "TipOption": {
+              "$type": "ICommonTipMissionCompleteNew",
+              "Type": "MissionCompleteNew",
+              "TipTextKey": "QuestFinishCommonTips"
+            }
+          }
+        },
+        "ActionId": 3000034,
+        "ActionGuid": "4f97351f594e42d4ba3fc80111843333",
+        "Timeout": 10.0,
+        "NullMask": 10
+      }
+    ],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "和NPC了解要做的事情",
+              "TidTip": "Quest_880900001_ChildQuestTip_880_1",
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackEntities",
+                  "Type": "Entities",
+                  "EntityIds": [
+                    880900018
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "IDoInteractQuestCondition",
+                "AddOptions": [
+                  {
+                    "Option": {
+                      "Guid": "edb96df33ab248acb10f437cbc0365b6",
+                      "Type": {
+                        "$type": "IInteractFlow",
+                        "Flow": {
+                          "FlowListName": "剧情_V1.1转盘活动",
+                          "FlowId": 3,
+                          "StateId": 1
+                        }
+                      },
+                      "TidContent": "Quest_880900001_InteractContent_880_1",
+                      "NullMask": 4
+                    },
+                    "EntityId": 880900018
+                  }
+                ]
+              }
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 6,
+              "Desc": "",
+              "SaveConfig": {},
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 4,
+                  "Desc": "前往战斗地点",
+                  "TidTip": "Quest_880900001_ChildQuestTip_880_2",
+                  "EnterActions": [
+                    {
+                      "Name": "HideTargetRange",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IHideTargetRange",
+                          "RangeEntity": 880900054,
+                          "HideConfig": {
+                            "$type": "IHideWorldMonsterAndMonsterTreasure"
+                          }
+                        }
+                      },
+                      "ActionId": 3000013,
+                      "ActionGuid": "4035112436a84b31a9ad757b307f5213",
+                      "NullMask": 2
+                    }
+                  ],
+                  "FinishActions": [
+                    {
+                      "Name": "AwakeEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAwakeEntity",
+                          "EntityIds": [
+                            880900021,
+                            880900019,
+                            880900020
+                          ]
+                        }
+                      },
+                      "ActionId": 3000017,
+                      "ActionGuid": "c778f3df681748318a115117034dbddc",
+                      "NullMask": 2
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": [
+                        {
+                          "X": 330.2099914550781,
+                          "Y": 199970.5,
+                          "Z": 4424.6201171875,
+                          "NullMask": 7
+                        }
+                      ]
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IReachAreaQuestCondition",
+                    "Type": "ReachArea",
+                    "Pos": {
+                      "X": 330.2099914550781,
+                      "Y": 199970.5,
+                      "Z": 4354.6201171875,
+                      "NullMask": 7
+                    },
+                    "Range": 4000
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 8,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 5,
+                      "Desc": "检测玩法完成",
+                      "TidTip": "Quest_880900001_ChildQuestTip_880_3",
+                      "FinishActions": [
+                        {
+                          "Name": "ShowTargetRange",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IShowTargetRange",
+                              "RangeEntities": [
+                                880900054
+                              ],
+                              "DelayShow": true
+                            }
+                          },
+                          "ActionId": 3000015,
+                          "ActionGuid": "ef1171b5ad154fa795d6fb0b632c3518",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackEntities",
+                          "Type": "Entities",
+                          "EntityIds": [
+                            880900021,
+                            880900019,
+                            880900020
+                          ]
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IKillChildQuestCondition",
+                        "Type": "Kill",
+                        "ExistTargets": [
+                          880900021,
+                          880900019,
+                          880900020
+                        ],
+                        "TargetsToAwake": []
+                      },
+                      "NullMask": 1024
+                    },
+                    {
+                      "$type": "IQuestFailedBtNode",
+                      "Type": "QuestFailed",
+                      "Id": 7,
+                      "Desc": "超出战斗限制范围失败",
+                      "FailedCondition": {
+                        "IsTransferFailure": true,
+                        "IsTeamDeathFailure": true,
+                        "RangeLimiting": {
+                          "Point": {
+                            "X": 330.2099914550781,
+                            "Y": 199970.5,
+                            "Z": 4354.6201171875,
+                            "NullMask": 7
+                          },
+                          "Range": 6500
+                        },
+                        "NullMask": 7
+                      },
+                      "FinishActions": [],
+                      "NullMask": 16
+                    }
+                  ],
+                  "Count": "Any"
+                }
+              ]
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 9,
+              "Desc": "回到NPC处拿取奖励",
+              "RewardId": 5040011,
+              "TidTip": "Quest_880900001_ChildQuestTip_880_4",
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackEntities",
+                  "Type": "Entities",
+                  "EntityIds": [
+                    880900018
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "IDoInteractQuestCondition",
+                "AddOptions": [
+                  {
+                    "Option": {
+                      "Guid": "11e5d4abe25146599dd46623a42f2b94",
+                      "Type": {
+                        "$type": "IInteractFlow",
+                        "Flow": {
+                          "FlowListName": "剧情_V1.1转盘活动",
+                          "FlowId": 3,
+                          "StateId": 2
+                        }
+                      },
+                      "TidContent": "Quest_880900001_InteractContent_880_2",
+                      "NullMask": 4
+                    },
+                    "EntityId": 880900018
+                  }
+                ]
+              },
+              "NullMask": 4
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 163971
+  }
+}

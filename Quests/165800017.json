@@ -1,0 +1,734 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "165800017.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_906_165800033",
+      "e_906_164800035"
+    ],
+    "Reference": [
+      "e_906_165800033",
+      "e_906_164800035",
+      "q_168800009",
+      "q_165800016",
+      "f_168800001_4"
+    ],
+    "WeakReference": [
+      "q_168800009",
+      "q_165800016"
+    ],
+    "Type": "Activity",
+    "Id": 165800017,
+    "DungeonId": 906,
+    "TidName": "Quest_165800017_QuestName_165_1",
+    "Key": "西格莉卡coop4",
+    "TidDesc": "Quest_165800017_QuestDesc_165_1",
+    "IsAutoTrack": true,
+    "IsAutoCoverCurTrack": true,
+    "RegionId": "Region26",
+    "ChapterId": 6003,
+    "TagId": 10,
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [
+        {
+          "$type": "IPreChildQuestCondtion",
+          "Type": "PreChildQuest",
+          "PreChildQuest": {
+            "QuestId": 168800009,
+            "ChildQuestId": 222
+          }
+        },
+        {
+          "$type": "IPreChildQuestCondtion",
+          "Type": "PreChildQuest",
+          "PreChildQuest": {
+            "QuestId": 168800009,
+            "ChildQuestId": 223
+          }
+        },
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 165800016
+        }
+      ],
+      "NullMask": 3
+    },
+    "ActiveActions": [],
+    "FinishActions": [
+      {
+        "Name": "CommonTip",
+        "Params": {
+          "Data0": {
+            "$type": "ICommonTip",
+            "TipOption": {
+              "$type": "ICommonTipMissionCompleteNew",
+              "Type": "MissionCompleteNew",
+              "QuestType": "Activity",
+              "TipTextKey": "QuestFinishCommonTips"
+            }
+          }
+        },
+        "ActionId": 3000035,
+        "ActionGuid": "4d7fac7abc2d4b8e9983971079fd1c76",
+        "Timeout": 10.0,
+        "NullMask": 10
+      }
+    ],
+    "FocusModeSetting": {
+      "CanAcceptInFocusMode": true,
+      "IsFocusModeWhiteList": true,
+      "NullMask": 12
+    },
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "下线过",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "IsIgnoreOnRollBack": true,
+          "NullMask": 1
+        },
+        {
+          "Name": "播过剧情",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "IsIgnoreOnRollBack": true,
+          "NullMask": 1
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 4,
+              "Desc": "如果下线过，且没有播过剧情，只播剧情不传送",
+              "SaveConfig": {
+                "DisableRollbackWhileReconnect": true,
+                "InitConditionActions": [
+                  {
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ISaveConfigEnterMethod",
+                          "Type": "SaveConfigEnterMethod",
+                          "Compare": "Ne"
+                        },
+                        {
+                          "$type": "ICompareVarCondition",
+                          "Var1": {
+                            "$type": "ISelfVarRef",
+                            "Source": "Self",
+                            "Name": "下线过"
+                          },
+                          "Var2": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "Action": [
+                      {
+                        "Name": "SetVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ISetVar",
+                            "VarLeft": {
+                              "$type": "ISelfVarRef",
+                              "Source": "Self",
+                              "Name": "下线过"
+                            },
+                            "VarRight": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue",
+                                "Value": true
+                              }
+                            }
+                          }
+                        },
+                        "ActionId": 3000008,
+                        "ActionGuid": "77b2518041bf432fb383d9619bfa5f39",
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                ],
+                "NullMask": 20
+              },
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 8,
+                  "Desc": "",
+                  "TidTip": "Quest_165800017_ChildQuestTip_165_1",
+                  "EnterActions": [
+                    {
+                      "Name": "AwakeEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAwakeEntity",
+                          "EntityIds": [
+                            165800033,
+                            164800035
+                          ]
+                        }
+                      },
+                      "ActionId": 3000010,
+                      "ActionGuid": "a391bad586cb4b389f9a7a07e9deed2e",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "AddPlayBubble",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAddPlayBubble",
+                          "EntityIds": [
+                            165800033
+                          ],
+                          "EnterRadius": 750.0,
+                          "LeaveRadius": 1500.0,
+                          "Flow": {
+                            "FlowListName": "剧情_3.2_西格莉卡coop",
+                            "FlowId": 4,
+                            "StateId": 2,
+                            "NullMask": 1
+                          },
+                          "WaitTime": 10,
+                          "NullMask": 11
+                        }
+                      },
+                      "ActionId": 3000015,
+                      "ActionGuid": "40436a5c730c486f9fe84f1fc986f169",
+                      "NullMask": 2
+                    }
+                  ],
+                  "FinishActions": [
+                    {
+                      "Name": "PlayFlow",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IPlayFlow",
+                          "FlowListName": "剧情_3.2_西格莉卡coop",
+                          "FlowId": 4,
+                          "StateId": 3
+                        }
+                      },
+                      "ActionId": 3000020,
+                      "ActionGuid": "f450c51e500c4b9f8ae2e6e617a1fb34",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "DestroyEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IDestroyEntity",
+                          "EntityIds": [
+                            165800033
+                          ]
+                        }
+                      },
+                      "ActionId": 3000022,
+                      "ActionGuid": "c0004e79aa21436584dd7475f95928a7",
+                      "NullMask": 2
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": [
+                        {
+                          "X": -64070.0,
+                          "Y": -538194.0,
+                          "Z": 48310.80078125,
+                          "NullMask": 7
+                        }
+                      ]
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IReachAreaQuestCondition",
+                    "Type": "ReachArea",
+                    "Pos": {
+                      "X": -64070.0,
+                      "Y": -538227.0,
+                      "Z": 48202.76953125,
+                      "NullMask": 7
+                    },
+                    "Range": 400
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IAlwaysFalseBtNode",
+                  "Type": "AlwaysFalse",
+                  "Id": 5,
+                  "Desc": "通过alwaysFalse检测界面关闭，避免卡流程",
+                  "Child": {
+                    "$type": "IConditionSelectorBtNode",
+                    "Type": "ConditionSelector",
+                    "Id": 20,
+                    "Desc": "检测是否下过线",
+                    "PendingClientResults": true,
+                    "Slots": [
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISelfVarRef",
+                                "Source": "Self",
+                                "Name": "下线过"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 6,
+                          "Desc": "如果没下线",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 7,
+                              "Desc": "等待界面关闭",
+                              "HideTip": true,
+                              "TidTip": "Quest_165800017_ChildQuestTip_164_5",
+                              "EnterActions": [],
+                              "FinishActions": [
+                                {
+                                  "Name": "Wait",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IWait",
+                                      "Time": 0.5
+                                    }
+                                  },
+                                  "ActionId": 3000031,
+                                  "ActionGuid": "5d6c6e7d945b44c8990638372562e6e2",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IShowUiCondition",
+                                "Type": "ShowUi",
+                                "UiType": {
+                                  "$type": "IShowUiAll"
+                                }
+                              },
+                              "HideUi": true,
+                              "NullMask": 3600
+                            },
+                            {
+                              "$type": "IConditionSelectorBtNode",
+                              "Type": "ConditionSelector",
+                              "Id": 23,
+                              "Desc": "如果没播过剧情，则播剧情",
+                              "PendingClientResults": true,
+                              "Slots": [
+                                {
+                                  "Condition": {
+                                    "Conditions": [
+                                      {
+                                        "$type": "ICompareVarCondition",
+                                        "Var1": {
+                                          "$type": "ISelfVarRef",
+                                          "Source": "Self",
+                                          "Name": "播过剧情"
+                                        },
+                                        "Var2": {
+                                          "$type": "IConstVarRef",
+                                          "Value": {
+                                            "$type": "BooleanValue"
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "Node": {
+                                    "$type": "ISequenceBtNode",
+                                    "Type": "Sequence",
+                                    "Id": 24,
+                                    "Desc": "",
+                                    "Children": [
+                                      {
+                                        "$type": "IChildQuestBtNode",
+                                        "Type": "ChildQuest",
+                                        "Id": 25,
+                                        "Desc": "播剧情",
+                                        "HideTip": true,
+                                        "TidTip": "Quest_165800017_ChildQuestTip_164_13",
+                                        "EnterActions": [],
+                                        "FinishActions": [
+                                          {
+                                            "Name": "SetVar",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "ISetVar",
+                                                "VarLeft": {
+                                                  "$type": "ISelfVarRef",
+                                                  "Source": "Self",
+                                                  "Name": "播过剧情"
+                                                },
+                                                "VarRight": {
+                                                  "$type": "IConstVarRef",
+                                                  "Value": {
+                                                    "$type": "BooleanValue",
+                                                    "Value": true
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 3000009,
+                                            "NullMask": 2
+                                          }
+                                        ],
+                                        "TrackTarget": {
+                                          "TrackType": {
+                                            "$type": "ITrackLocations",
+                                            "Locations": []
+                                          }
+                                        },
+                                        "Condition": {
+                                          "$type": "IPlayFlowQuestCondition",
+                                          "Type": "PlayFlow",
+                                          "Flow": {
+                                            "FlowListName": "剧情_3.2_西格莉卡coop",
+                                            "FlowId": 4,
+                                            "StateId": 1
+                                          }
+                                        },
+                                        "HideUi": true,
+                                        "NullMask": 3600
+                                      },
+                                      {
+                                        "$type": "IParallelSelectBtNode",
+                                        "Type": "ParallelSelect",
+                                        "Id": 26,
+                                        "Desc": "播剧情后，根据位置决定是否传送",
+                                        "Children": [
+                                          {
+                                            "$type": "IChildQuestBtNode",
+                                            "Type": "ChildQuest",
+                                            "Id": 27,
+                                            "Desc": "在陆赫斯",
+                                            "HideTip": true,
+                                            "TidTip": "Quest_165800017_ChildQuestTip_164_9",
+                                            "EnterActions": [],
+                                            "FinishActions": [
+                                              {
+                                                "Name": "SetPlayerPos",
+                                                "Params": {
+                                                  "Data0": {
+                                                    "$type": "ISetPlayerPos",
+                                                    "TelePortConfig": {
+                                                      "$type": "IFixedPos",
+                                                      "TargetPos": {
+                                                        "X": -63534.30078125,
+                                                        "Y": -537358.1875,
+                                                        "Z": 48127.6015625,
+                                                        "A": -71.0,
+                                                        "NullMask": 15
+                                                      }
+                                                    },
+                                                    "TransitionOption": {
+                                                      "$type": "ITeleportTransitionWithCustomLoading",
+                                                      "Type": "CustomLoading",
+                                                      "ConfigId": 9224
+                                                    }
+                                                  }
+                                                },
+                                                "ActionId": 3000025,
+                                                "ActionGuid": "b30ac6d7659042c89bdf33609d10ff5a",
+                                                "NullMask": 2
+                                              }
+                                            ],
+                                            "TrackTarget": {
+                                              "TrackType": {
+                                                "$type": "ITrackLocations",
+                                                "Locations": []
+                                              }
+                                            },
+                                            "Condition": {
+                                              "$type": "IReachAreaQuestCondition",
+                                              "Type": "ReachArea",
+                                              "Pos": {
+                                                "X": -64329.0,
+                                                "Y": -552826.375,
+                                                "Z": 36234.69921875,
+                                                "NullMask": 7
+                                              },
+                                              "Range": 500
+                                            },
+                                            "HideUi": true,
+                                            "NullMask": 3600
+                                          },
+                                          {
+                                            "$type": "IChildQuestBtNode",
+                                            "Type": "ChildQuest",
+                                            "Id": 28,
+                                            "Desc": "在洛瑟拉",
+                                            "HideTip": true,
+                                            "TidTip": "Quest_165800017_ChildQuestTip_164_10",
+                                            "EnterActions": [],
+                                            "FinishActions": [
+                                              {
+                                                "Name": "SetPlayerPos",
+                                                "Params": {
+                                                  "Data0": {
+                                                    "$type": "ISetPlayerPos",
+                                                    "TelePortConfig": {
+                                                      "$type": "IFixedPos",
+                                                      "TargetPos": {
+                                                        "X": -63534.30078125,
+                                                        "Y": -537358.1875,
+                                                        "Z": 48127.6015625,
+                                                        "A": -71.0,
+                                                        "NullMask": 15
+                                                      }
+                                                    },
+                                                    "TransitionOption": {
+                                                      "$type": "ITeleportTransitionWithCustomLoading",
+                                                      "Type": "CustomLoading",
+                                                      "ConfigId": 9224
+                                                    }
+                                                  }
+                                                },
+                                                "ActionId": 3000026,
+                                                "ActionGuid": "fe16e7a666824444bb2a750f145e6968",
+                                                "NullMask": 2
+                                              }
+                                            ],
+                                            "TrackTarget": {
+                                              "TrackType": {
+                                                "$type": "ITrackLocations",
+                                                "Locations": []
+                                              }
+                                            },
+                                            "Condition": {
+                                              "$type": "IReachAreaQuestCondition",
+                                              "Type": "ReachArea",
+                                              "Pos": {
+                                                "X": -55350.0,
+                                                "Y": -562690.0,
+                                                "Z": 36780.0,
+                                                "NullMask": 7
+                                              },
+                                              "Range": 500
+                                            },
+                                            "HideUi": true,
+                                            "NullMask": 3600
+                                          },
+                                          {
+                                            "$type": "IChildQuestBtNode",
+                                            "Type": "ChildQuest",
+                                            "Id": 29,
+                                            "Desc": "都不在",
+                                            "HideTip": true,
+                                            "TidTip": "Quest_165800017_ChildQuestTip_164_11",
+                                            "EnterActions": [
+                                              {
+                                                "Name": "Wait",
+                                                "Params": {
+                                                  "Data0": {
+                                                    "$type": "IWait",
+                                                    "Time": 3.0
+                                                  }
+                                                },
+                                                "ActionId": 3000028,
+                                                "ActionGuid": "bda64e5e6c45417aa129ad6d10edfd97",
+                                                "NullMask": 2
+                                              }
+                                            ],
+                                            "FinishActions": [],
+                                            "TrackTarget": {
+                                              "TrackType": {
+                                                "$type": "ITrackLocations",
+                                                "Locations": []
+                                              }
+                                            },
+                                            "Condition": {
+                                              "$type": "ICompareVarConditionInChildQuest",
+                                              "Type": "CompareVar",
+                                              "Conditions": [
+                                                {
+                                                  "Var1": {
+                                                    "$type": "IConstVarRef",
+                                                    "Type": "Int",
+                                                    "Value": {
+                                                      "$type": "IntValue"
+                                                    }
+                                                  },
+                                                  "Var2": {
+                                                    "$type": "IConstVarRef",
+                                                    "Type": "Int",
+                                                    "Value": {
+                                                      "$type": "IntValue"
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            "HideUi": true,
+                                            "NullMask": 3600
+                                          }
+                                        ],
+                                        "Count": "Any"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ],
+                              "NullMask": 8192
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISelfVarRef",
+                                "Source": "Self",
+                                "Name": "下线过"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue",
+                                  "Value": true
+                                }
+                              }
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISelfVarRef",
+                                "Source": "Self",
+                                "Name": "播过剧情"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 21,
+                          "Desc": "如果下钱且没播过剧情",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 22,
+                              "Desc": "重新登录时播剧情",
+                              "HideTip": true,
+                              "TidTip": "Quest_165800017_ChildQuestTip_164_12",
+                              "EnterActions": [],
+                              "FinishActions": [
+                                {
+                                  "Name": "SetVar",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISetVar",
+                                      "VarLeft": {
+                                        "$type": "ISelfVarRef",
+                                        "Source": "Self",
+                                        "Name": "播过剧情"
+                                      },
+                                      "VarRight": {
+                                        "$type": "IConstVarRef",
+                                        "Value": {
+                                          "$type": "BooleanValue",
+                                          "Value": true
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 3000027,
+                                  "ActionGuid": "7480d6acc84d4e14b40bf4bcc533a4a0",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IPlayFlowQuestCondition",
+                                "Type": "PlayFlow",
+                                "Flow": {
+                                  "FlowListName": "剧情_3.2_西格莉卡coop",
+                                  "FlowId": 4,
+                                  "StateId": 1
+                                }
+                              },
+                              "HideUi": true,
+                              "NullMask": 3600
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "NullMask": 8192
+                  }
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 164711
+  }
+}

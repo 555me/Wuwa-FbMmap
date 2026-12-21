@@ -1,0 +1,322 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Templates",
+  "rootType": "Entity.IEntityTemplate",
+  "source": "39000030.bytes",
+  "data": {
+    "ObjType": "EntityTemplate",
+    "Name": "玩法_3_4洛瑟菈_投影机关",
+    "BlueprintType": "branch3.4_39_Gameplay23",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {
+              "MainType": "Mechanism",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer2",
+            "EntityPropertyId": 2,
+            "IsForceDestroy": true,
+            "NullMask": 131072
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "封锁态",
+            "State": "关卡.Common.状态.常态",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.激活",
+                "Action": [
+                  {
+                    "Name": "OpenSimpleGameplay",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IOpenSimpleGameplay",
+                        "GameplayConfig": {
+                          "$type": "IProjectionMachine",
+                          "Type": "ProjectionMachine",
+                          "ItemId": 70140004,
+                          "PhotoAsset": "/Game/Aki/UI/UIResources/UiWorldMap/Image/MapTiles/T_MapTiles_1_-3_UI.T_MapTiles_1_-3_UI",
+                          "PhotoFilter": {
+                            "DefaultParam1": 0.5,
+                            "DefaultParam2": 0.5,
+                            "TargetParam1": 0.800000011920929,
+                            "TargetParam2": 0.30000001192092896
+                          }
+                        },
+                        "FinishSendSelfEvent": "EventKeyA",
+                        "FailSendSelfEvent": "EventKeyB"
+                      }
+                    },
+                    "ActionId": 1000001,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "PlayerMoveToPoint",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IPlayerMoveToPoint",
+                        "Pos": {
+                          "NullMask": 7
+                        }
+                      }
+                    },
+                    "ActionId": 1000002,
+                    "NullMask": 3
+                  },
+                  {
+                    "Name": "PlayerLookAt",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IPlayerLookAt",
+                        "Pos": {
+                          "NullMask": 7
+                        },
+                        "PlayAnimation": true,
+                        "NullMask": 2
+                      }
+                    },
+                    "ActionId": 1000003,
+                    "Timeout": 5.0,
+                    "NullMask": 10
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/3_4/TPrefab_3_4_Luosela_ProjectionDevice.TPrefab_3_4_Luosela_ProjectionDevice",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1152559349
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State2"
+                },
+                {
+                  "LevelTag": 1298716444,
+                  "SceneInteractionState": "State3"
+                },
+                {
+                  "LevelTag": -1984184746,
+                  "SceneInteractionState": "State4"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 6
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "ICylinderTriggerShape",
+              "Type": "Cylinder",
+              "Center": {
+                "Z": 40.0,
+                "NullMask": 4
+              },
+              "Radius": 100,
+              "Height": 150
+            }
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Match": {
+              "OnlyPlayer": true,
+              "NullMask": 2
+            },
+            "Condition": {
+              "Conditions": [
+                {
+                  "$type": "ICompareEntitySelfStateCondition",
+                  "Type": "CompareEntitySelfState",
+                  "State": "关卡.Common.状态.常态"
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Name": "AdjustPlayerCamera",
+                "Params": {
+                  "Data0": {
+                    "$type": "IAdjustPlayerCamera",
+                    "Option": {
+                      "$type": "IAdjustFixedCamera",
+                      "Type": "Fixed",
+                      "Priority": 100,
+                      "FadeInTime": 1.0,
+                      "FadeOutTime": 1.0,
+                      "Offset": {
+                        "NullMask": 7
+                      },
+                      "Fov": 100.0,
+                      "CenterPos": {},
+                      "CenterRot": {}
+                    }
+                  }
+                },
+                "ActionId": 1000009,
+                "Timeout": 1.0,
+                "NullMask": 10
+              }
+            ],
+            "ExitConfig": {
+              "ExtraRange": 10,
+              "Actions": [
+                {
+                  "Name": "RestorePlayerCameraAdjustment",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IRestorePlayerCameraAdjustment"
+                    }
+                  },
+                  "ActionId": 1000011,
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 5
+            },
+            "MatchRoleOption": [
+              {
+                "$type": "IMatchPlayerRole"
+              }
+            ],
+            "NullMask": 8
+          }
+        },
+        {
+          "Key": "TrampleComponent",
+          "Value": {
+            "$type": "ITrampleComponent",
+            "Condition": {
+              "Conditions": [
+                {
+                  "$type": "ICompareEntitySelfStateCondition",
+                  "Type": "CompareEntitySelfState",
+                  "State": "关卡.Common.状态.常态"
+                },
+                {
+                  "$type": "ICompareVarCondition",
+                  "Var1": {
+                    "$type": "ISelfVarRef",
+                    "Source": "Self",
+                    "Name": "投影准备"
+                  },
+                  "Var2": {
+                    "$type": "IConstVarRef",
+                    "Value": {
+                      "$type": "BooleanValue"
+                    }
+                  }
+                }
+              ]
+            },
+            "Match": {
+              "OnlyPlayer": true,
+              "NullMask": 2
+            },
+            "MatchRoleOption": [
+              {
+                "$type": "IMatchPlayerRole"
+              }
+            ],
+            "DownTime": 0.800000011920929,
+            "IsResetGear": true,
+            "NullMask": 3
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "EventKeyA",
+                      "ResetAfterConditionMet": true,
+                      "NullMask": 1
+                    }
+                  ]
+                },
+                "Actions": [],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "EventKeyB",
+                      "ResetAfterConditionMet": true,
+                      "NullMask": 1
+                    }
+                  ]
+                },
+                "Actions": [],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              }
+            ]
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Vars": [
+              {
+                "Name": "投影准备",
+                "Value": {
+                  "$type": "BooleanValue"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "Id": 39000030,
+    "BpPath": "/Game/Aki/UniverseEditor/Entity/Gameplay/3_4/玩法_3_4洛瑟菈_投影机关.玩法_3_4洛瑟菈_投影机关",
+    "EntityType": "Trample2",
+    "WorldEditorTemplateConfig": {
+      "Icon": "/Game/Aki/UniverseEditor/WorldEditor/Texture/Icon/T_IconMap_Play_03_UI.T_IconMap_Play_03_UI",
+      "MainType": "玩法",
+      "SubType": "",
+      "Tags": ""
+    },
+    "NullMask": 8
+  }
+}

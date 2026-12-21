@@ -1,0 +1,169 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "178000005.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_8_275000052",
+      "q_159000002",
+      "f_178000002_3"
+    ],
+    "WeakReference": [
+      "q_159000002"
+    ],
+    "Type": "POI2",
+    "Id": 178000005,
+    "DungeonId": 8,
+    "TidName": "Quest_178000005_QuestName_178_1",
+    "Key": "风沙散于荒野_任务接取",
+    "TidDesc": "Quest_178000005_QuestDesc_178_1",
+    "RegionId": "Region29",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [
+        {
+          "$type": "IPreChildQuestCondtion",
+          "Type": "PreChildQuest",
+          "PreChildQuest": {
+            "QuestId": 159000002,
+            "ChildQuestId": 31
+          }
+        },
+        {
+          "$type": "IOpenDateConditon",
+          "Type": "OpenDate",
+          "DateId": 9006,
+          "NullMask": 1
+        }
+      ],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "FinishActions": [],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2000005,
+              "Desc": "开启任务",
+              "TidTip": "Quest_178000005_ChildQuestTip_275_1",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": [
+                    {
+                      "X": 1168711.625,
+                      "Y": -519137.6875,
+                      "Z": 45560.6015625,
+                      "NullMask": 7
+                    }
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "NullMask": 7
+                },
+                "Range": 500,
+                "RangeEntities": [
+                  275000052
+                ],
+                "NullMask": 4
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2000006,
+              "Desc": "收到短信",
+              "TidTip": "Quest_178000005_ChildQuestTip_275_2",
+              "EnterActions": [
+                {
+                  "Name": "PhoneSystemInteract",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPhoneSystemInteract",
+                      "InteractType": {
+                        "$type": "ISendPhoneMessage",
+                        "PhoneRecordActionConfig": {
+                          "PhoneMessageId": 40007,
+                          "NullMask": 1
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 3000002,
+                  "ActionGuid": "e96f4545cf2647518190c7baca28094a",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "PlayFlow",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "IPlayFlow",
+                      "FlowListName": "剧情_4_0_POI_风沙散于荒野",
+                      "FlowId": 3,
+                      "StateId": 1
+                    }
+                  },
+                  "ActionId": 3000003,
+                  "ActionGuid": "b689a4bf4f22427f84c520debf48da2f",
+                  "NullMask": 3
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IReadPhoneMessageQuestCondition",
+                "Type": "ReadPhoneMessage",
+                "PhoneMessageId": 40007,
+                "ProgressType": {},
+                "NullMask": 1
+              },
+              "TrackCustomBoard": {
+                "TrackPhoneMessageBoard": {
+                  "PhoneMessageId": 40007,
+                  "NullMask": 1
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 163942
+  }
+}

@@ -1,0 +1,981 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "260850008.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_912_260850766",
+      "e_912_260850767",
+      "e_912_260850768"
+    ],
+    "Reference": [
+      "e_912_260850107",
+      "e_912_260850766",
+      "e_912_260850767",
+      "e_912_260850768",
+      "e_912_260850838",
+      "e_912_260850143",
+      "e_912_260850643",
+      "e_912_260850976",
+      "e_912_260850188"
+    ],
+    "Id": 260850008,
+    "Key": "火匣主题玩法3匣内_外层",
+    "Type": "Riddle",
+    "TidName": "LevelPlay_260850008_LevelPlayName_260_1",
+    "LevelId": 912,
+    "InternalDest": "",
+    "LevelPlayEntityId": 260850107,
+    "EnterRadius": 24000,
+    "LeaveRadius": 25000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 10000,
+      "TrackPriority": 98
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "DisableOnline": true,
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 12,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 13,
+                  "Desc": "主流程",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 29,
+                      "Desc": "初始化",
+                      "TidTip": "LevelPlay_260850008_ChildQuestTip_260_33",
+                      "EnterActions": [
+                        {
+                          "Name": "AddBuffToPlayer",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IAddBuffToPlayer",
+                              "BuffIds": [
+                                600100004
+                              ]
+                            }
+                          },
+                          "ActionId": 4000002,
+                          "ActionGuid": "0ba632a2d6ad4dda81c4b86c45ee888f",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "EnableTemporaryTeleport",
+                          "Params": {
+                            "UnionIndex": 1,
+                            "Data1": {
+                              "$type": "IEnableTemporaryTeleport",
+                              "RangeEntity": 260850838
+                            }
+                          },
+                          "ActionId": 4000022,
+                          "ActionGuid": "03c059e9ffde46e2aed385bee1b1f075",
+                          "NullMask": 2
+                        }
+                      ],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IAwakeAndLoadEntityCondition",
+                        "Type": "AwakeAndLoadEntity",
+                        "EntityIds": [
+                          260850766,
+                          260850767,
+                          260850768
+                        ],
+                        "IsWaitForShow": true,
+                        "NullMask": 1
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IParallelSelectBtNode",
+                      "Type": "ParallelSelect",
+                      "Id": 60,
+                      "Desc": "判断是否进行过引导",
+                      "Children": [
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 61,
+                          "Desc": "没有进行过引导，弹窗",
+                          "TidTip": "LevelPlay_260850008_ChildQuestTip_260_34",
+                          "EnterActions": [],
+                          "FinishActions": [
+                            {
+                              "Name": "GuideTrigger",
+                              "Async": true,
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ICompleteGuide",
+                                  "Conditions": [],
+                                  "GuideId": 34350,
+                                  "NullMask": 1
+                                }
+                              },
+                              "ActionId": 4000070,
+                              "ActionGuid": "2a78918ec50449a6815a14b64cc3b45e",
+                              "NullMask": 3
+                            },
+                            {
+                              "Name": "SetVar",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ISetVar",
+                                  "VarLeft": {
+                                    "$type": "IGlobalVarRef",
+                                    "Source": "Global",
+                                    "Keyword": "火匣通用图文"
+                                  },
+                                  "VarRight": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              },
+                              "ActionId": 4000072,
+                              "ActionGuid": "9ebe4cce54a3477ba5da8c05f0876ed1",
+                              "NullMask": 2
+                            }
+                          ],
+                          "TrackTarget": {
+                            "TrackType": {
+                              "$type": "ITrackLocations",
+                              "Locations": []
+                            }
+                          },
+                          "Condition": {
+                            "$type": "ICompareVarConditionInChildQuest",
+                            "Type": "CompareVar",
+                            "Conditions": [
+                              {
+                                "Var1": {
+                                  "$type": "IGlobalVarRef",
+                                  "Source": "Global",
+                                  "Keyword": "火匣通用图文"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue"
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "NullMask": 1536
+                        },
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 62,
+                          "Desc": "进行过引导，跳过",
+                          "TidTip": "LevelPlay_260850008_ChildQuestTip_260_35",
+                          "EnterActions": [],
+                          "FinishActions": [],
+                          "TrackTarget": {
+                            "TrackType": {
+                              "$type": "ITrackLocations",
+                              "Locations": []
+                            }
+                          },
+                          "Condition": {
+                            "$type": "ICompareVarConditionInChildQuest",
+                            "Type": "CompareVar",
+                            "Conditions": [
+                              {
+                                "Var1": {
+                                  "$type": "IGlobalVarRef",
+                                  "Source": "Global",
+                                  "Keyword": "火匣通用图文"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue",
+                                    "Value": true
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "NullMask": 1536
+                        }
+                      ],
+                      "Count": "Any"
+                    },
+                    {
+                      "$type": "ISequenceBtNode",
+                      "Type": "Sequence",
+                      "Id": 5,
+                      "Desc": "查看损坏花车",
+                      "UIConfig": {
+                        "MainTitle": {
+                          "TidTitle": "LevelPlay_260850008_QuestScheduleMainTitle_260_1",
+                          "QuestScheduleType": {
+                            "$type": "IQuestScheduleNone"
+                          }
+                        },
+                        "SubTitles": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": [
+                              {
+                                "X": 310406.0,
+                                "Y": 390564.0,
+                                "Z": 1580.0,
+                                "NullMask": 7
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "Children": [
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 4,
+                          "Desc": "查看损坏花车",
+                          "TidTip": "LevelPlay_260850008_ChildQuestTip_260_2",
+                          "EnterActions": [],
+                          "FinishActions": [
+                            {
+                              "Name": "ChangeEntityState",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IChangeEntityStateDirectly",
+                                  "EntityId": 260850143,
+                                  "State": "关卡.Common.状态.激活"
+                                }
+                              },
+                              "ActionId": 4000046,
+                              "ActionGuid": "4ebeba5aa1714b1984784b388c523152",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "AdjustPlayerCamera",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IAdjustPlayerCamera",
+                                  "Option": {
+                                    "$type": "IAdjustFixedCamera",
+                                    "Type": "Fixed",
+                                    "Priority": 100,
+                                    "FadeInTime": 0.5,
+                                    "FadeOutTime": 0.5,
+                                    "Offset": {
+                                      "NullMask": 7
+                                    },
+                                    "Fov": 90.0,
+                                    "CenterPos": {
+                                      "X": 309447.09375,
+                                      "Y": 392463.15625,
+                                      "Z": 3665.340087890625,
+                                      "NullMask": 7
+                                    },
+                                    "CenterRot": {
+                                      "Y": -34.63999938964844,
+                                      "Z": -38.84000015258789,
+                                      "NullMask": 6
+                                    }
+                                  }
+                                }
+                              },
+                              "ActionId": 4000047,
+                              "ActionGuid": "fe68d2401ac34ddfae5d30fed2884e2e",
+                              "Timeout": 0.5,
+                              "NullMask": 10
+                            },
+                            {
+                              "Name": "Wait",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IWait",
+                                  "Time": 3.0
+                                }
+                              },
+                              "ActionId": 4000048,
+                              "ActionGuid": "5a334c4efd7445c688b5be8a613e07e1",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "RestorePlayerCameraAdjustment",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IRestorePlayerCameraAdjustment"
+                                }
+                              },
+                              "ActionId": 4000049,
+                              "ActionGuid": "add3b3a028e64016a689f6a312a539d7",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "ModifySceneItemAttributeTag",
+                              "Params": {
+                                "UnionIndex": 1,
+                                "Data1": {
+                                  "$type": "IModifyTargetSceneItemAttributeTag",
+                                  "IsAddTag": true,
+                                  "PerformanceTag": [
+                                    -1315701315
+                                  ],
+                                  "EntityIds": [
+                                    260850143
+                                  ]
+                                }
+                              },
+                              "ActionId": 4000008,
+                              "ActionGuid": "912001d2d5c748b1983ff37312f38886",
+                              "NullMask": 2
+                            }
+                          ],
+                          "TrackTarget": {
+                            "TrackType": {
+                              "$type": "ITrackLocations",
+                              "Locations": []
+                            }
+                          },
+                          "Condition": {
+                            "$type": "IReachAreaQuestCondition",
+                            "Type": "ReachArea",
+                            "Pos": {
+                              "X": 308554.40625,
+                              "Y": 390845.1875,
+                              "Z": 1545.1300048828125,
+                              "NullMask": 7
+                            },
+                            "Range": 500
+                          },
+                          "NullMask": 1536
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "IParallelSelectBtNode",
+                      "Type": "ParallelSelect",
+                      "Id": 66,
+                      "Desc": "",
+                      "Children": [
+                        {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 67,
+                          "Desc": "正常流程",
+                          "Children": [
+                            {
+                              "$type": "ISequenceBtNode",
+                              "Type": "Sequence",
+                              "Id": 7,
+                              "Desc": "跟随吻火螭进入内层空间",
+                              "UIConfig": {
+                                "MainTitle": {
+                                  "TidTitle": "LevelPlay_260850008_QuestScheduleMainTitle_260_2",
+                                  "QuestScheduleType": {
+                                    "$type": "IQuestScheduleNone"
+                                  }
+                                },
+                                "SubTitles": [],
+                                "TrackTarget": {
+                                  "TrackType": {
+                                    "$type": "ITrackLocations",
+                                    "Locations": [
+                                      {
+                                        "X": 314175.875,
+                                        "Y": 390932.28125,
+                                        "Z": 1576.0,
+                                        "NullMask": 7
+                                      }
+                                    ]
+                                  }
+                                }
+                              },
+                              "Children": [
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 8,
+                                  "Desc": "",
+                                  "TidTip": "LevelPlay_260850008_ChildQuestTip_260_6",
+                                  "EnterActions": [],
+                                  "FinishActions": [
+                                    {
+                                      "Name": "GuideTrigger",
+                                      "Async": true,
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ICompleteGuide",
+                                          "Conditions": [],
+                                          "GuideId": 34352,
+                                          "NullMask": 1
+                                        }
+                                      },
+                                      "ActionId": 4000077,
+                                      "ActionGuid": "ce441b9635f6458ea3c8a31208db187c",
+                                      "NullMask": 3
+                                    }
+                                  ],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": [
+                                        {
+                                          "NullMask": 7
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IReachAreaQuestCondition",
+                                    "Type": "ReachArea",
+                                    "Pos": {
+                                      "X": 313938.96875,
+                                      "Y": 390915.25,
+                                      "Z": 1576.0,
+                                      "NullMask": 7
+                                    },
+                                    "Range": 500
+                                  },
+                                  "NullMask": 1536
+                                }
+                              ]
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 27,
+                              "Desc": "内层流程1是否完成",
+                              "TidTip": "LevelPlay_260850008_ChildQuestTip_260_29",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": [
+                                    {
+                                      "X": 314038.0,
+                                      "Y": 390876.0,
+                                      "Z": 1565.469970703125,
+                                      "NullMask": 7
+                                    }
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICompareVarConditionInChildQuest",
+                                "Type": "CompareVar",
+                                "Conditions": [
+                                  {
+                                    "Var1": {
+                                      "$type": "IGlobalVarRef",
+                                      "Source": "Global",
+                                      "Keyword": "3_7火匣3内层阶段1完成"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue",
+                                        "Value": true
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "NullMask": 1536
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 16,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_260850008_ChildQuestTip_260_17",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": [
+                                    {
+                                      "X": 314553.0625,
+                                      "Y": 390862.96875,
+                                      "Z": 1666.6400146484375,
+                                      "NullMask": 7
+                                    }
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckEntityStateQuestCondition",
+                                "Type": "CheckEntityState",
+                                "Conditions": [
+                                  {
+                                    "EntityId": 260850643,
+                                    "State": "关卡.Common.状态.激活"
+                                  }
+                                ]
+                              },
+                              "NullMask": 1536
+                            },
+                            {
+                              "$type": "ISequenceBtNode",
+                              "Type": "Sequence",
+                              "Id": 17,
+                              "Desc": "回到内层匣子空间",
+                              "UIConfig": {
+                                "MainTitle": {
+                                  "TidTitle": "LevelPlay_260850008_QuestScheduleMainTitle_260_5",
+                                  "QuestScheduleType": {
+                                    "$type": "IQuestScheduleNone"
+                                  }
+                                },
+                                "SubTitles": [],
+                                "TrackTarget": {
+                                  "TrackType": {
+                                    "$type": "ITrackLocations",
+                                    "Locations": [
+                                      {
+                                        "X": 313963.84375,
+                                        "Y": 390872.59375,
+                                        "Z": 1576.0,
+                                        "NullMask": 7
+                                      }
+                                    ]
+                                  }
+                                }
+                              },
+                              "Children": [
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 18,
+                                  "Desc": "",
+                                  "TidTip": "LevelPlay_260850008_ChildQuestTip_260_19",
+                                  "EnterActions": [],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IReachAreaQuestCondition",
+                                    "Type": "ReachArea",
+                                    "Pos": {
+                                      "X": 313963.84375,
+                                      "Y": 390872.59375,
+                                      "Z": 1576.0,
+                                      "NullMask": 7
+                                    },
+                                    "Range": 500
+                                  },
+                                  "NullMask": 1536
+                                }
+                              ]
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 28,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_260850008_ChildQuestTip_260_30",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": [
+                                    {
+                                      "X": 314001.40625,
+                                      "Y": 390833.34375,
+                                      "Z": 1576.0,
+                                      "NullMask": 7
+                                    },
+                                    {
+                                      "X": 314529.9375,
+                                      "Y": 390861.71875,
+                                      "Z": 1702.0799560546875,
+                                      "NullMask": 7
+                                    }
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckEntityStateQuestCondition",
+                                "Type": "CheckEntityState",
+                                "Conditions": [
+                                  {
+                                    "EntityId": 260850143,
+                                    "State": "关卡.Common.状态.完成"
+                                  }
+                                ]
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        },
+                        {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 68,
+                          "Desc": "保底流程",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 69,
+                              "Desc": "花车状态检测（和正常流程最后一个节点条件维持一致）",
+                              "FixProcessor": {
+                                "FixActions": [
+                                  {
+                                    "Timing": "OnProgress",
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "IGlobalVarRef",
+                                            "Source": "Global",
+                                            "Keyword": "3_7散点火匣吻火螭3_1"
+                                          },
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue",
+                                              "Value": true
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "IGlobalVarRef",
+                                            "Source": "Global",
+                                            "Keyword": "3_7散点火匣吻火螭3_2"
+                                          },
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue",
+                                              "Value": true
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "IGlobalVarRef",
+                                            "Source": "Global",
+                                            "Keyword": "3_7散点火匣吻火螭3_3"
+                                          },
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue",
+                                              "Value": true
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "ThenActions": [
+                                      {
+                                        "Name": "ChangeEntityState",
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "IChangeEntityStateDirectly",
+                                            "EntityId": 260850143,
+                                            "State": "关卡.Common.状态.完成"
+                                          }
+                                        },
+                                        "ActionId": 4000082,
+                                        "ActionGuid": "15ce25da6c0549bf8a7cf3fa140e89ce",
+                                        "NullMask": 2
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              "TidTip": "LevelPlay_260850008_ChildQuestTip_260_41",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckEntityStateQuestCondition",
+                                "Type": "CheckEntityState",
+                                "Conditions": [
+                                  {
+                                    "EntityId": 260850143,
+                                    "State": "关卡.Common.状态.完成"
+                                  }
+                                ]
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        }
+                      ],
+                      "Count": "Any"
+                    },
+                    {
+                      "$type": "ISequenceBtNode",
+                      "Type": "Sequence",
+                      "Id": 24,
+                      "Desc": "查看修复好的花车",
+                      "UIConfig": {
+                        "MainTitle": {
+                          "TidTitle": "LevelPlay_260850008_QuestScheduleMainTitle_260_7",
+                          "QuestScheduleType": {
+                            "$type": "IQuestScheduleNone"
+                          }
+                        },
+                        "SubTitles": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackEntities",
+                            "Type": "Entities",
+                            "EntityIds": [
+                              260850143
+                            ]
+                          }
+                        }
+                      },
+                      "Children": [
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 25,
+                          "Desc": "",
+                          "TidTip": "LevelPlay_260850008_ChildQuestTip_260_26",
+                          "EnterActions": [],
+                          "FinishActions": [
+                            {
+                              "Name": "SetVar",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ISetVar",
+                                  "VarLeft": {
+                                    "$type": "IGlobalVarRef",
+                                    "Source": "Global",
+                                    "Keyword": "3_7散点火匣3"
+                                  },
+                                  "VarRight": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              },
+                              "ActionId": 4000029,
+                              "ActionGuid": "eac5c5295893430eb17cf64a32503689",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "SetPlayerOperationRestriction",
+                              "Params": {
+                                "UnionIndex": 1,
+                                "Data1": {
+                                  "$type": "IDisableAllPlayerOperation",
+                                  "Type": "DisableAll",
+                                  "NullMask": 1
+                                }
+                              },
+                              "ActionId": 4000073,
+                              "ActionGuid": "fe1f2152088d4bd3aa98317e78f6e7e8",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "ChangeEntityState",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IChangeEntityStateDirectly",
+                                  "EntityId": 260850976,
+                                  "State": "关卡.Common.状态.激活"
+                                }
+                              },
+                              "ActionId": 4000078,
+                              "ActionGuid": "30ebf94268d14e0bb86c2f9dd0cb5a7e",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "Wait",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IWait",
+                                  "Time": 1.0
+                                }
+                              },
+                              "ActionId": 4000079,
+                              "ActionGuid": "a07a839d1bee4adf8af6c4525df79a1b",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "MoveWithSpline",
+                              "Async": true,
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IMoveWithSpline",
+                                  "MoveTarget": {
+                                    "$type": "IEntitySplineMoveTarget",
+                                    "EntityId": 260850143
+                                  },
+                                  "SplineEntityId": 260850188,
+                                  "IsLookDir": true,
+                                  "NullMask": 32
+                                }
+                              },
+                              "ActionId": 4000017,
+                              "ActionGuid": "73333cf37fe34928b3a72993f5b2c41d",
+                              "NullMask": 3
+                            },
+                            {
+                              "Name": "WaitUntilLevelSequenceReachMark",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IWaitUntilLevelSequenceReachMark",
+                                  "EntityId": 260850976,
+                                  "Mark": "B"
+                                }
+                              },
+                              "ActionId": 4000080,
+                              "ActionGuid": "576957936dde4dfbb91c62cbae7e2b79",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "SetPlayerOperationRestriction",
+                              "Params": {
+                                "UnionIndex": 1,
+                                "Data1": {
+                                  "$type": "IEnableAllPlayerOperation"
+                                }
+                              },
+                              "ActionId": 4000081,
+                              "ActionGuid": "7100cf066af24918bf735f58736fc582",
+                              "NullMask": 2
+                            }
+                          ],
+                          "TrackTarget": {
+                            "TrackType": {
+                              "$type": "ITrackLocations",
+                              "Locations": []
+                            }
+                          },
+                          "Condition": {
+                            "$type": "IReachAreaQuestCondition",
+                            "Type": "ReachArea",
+                            "Pos": {
+                              "X": 310153.0625,
+                              "Y": 390853.5,
+                              "Z": 1580.989990234375,
+                              "NullMask": 7
+                            },
+                            "Range": 1500
+                          },
+                          "NullMask": 1536
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 45,
+                      "Desc": "",
+                      "TidTip": "LevelPlay_260850008_ChildQuestTip_260_31",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IReachAreaQuestCondition",
+                        "Type": "ReachArea",
+                        "Pos": {
+                          "NullMask": 7
+                        },
+                        "Range": 500
+                      },
+                      "NullMask": 1536
+                    }
+                  ]
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [
+                {
+                  "Name": "GiantToggleModel",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IGiantToggleModel",
+                      "IsEnabled": true
+                    }
+                  },
+                  "ActionId": 4000001,
+                  "ActionGuid": "20c31b1ad18b4e319c0dc3b01ad66903",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ],
+          "NullMask": 8
+        }
+      }
+    },
+    "NullMask": 1027
+  }
+}

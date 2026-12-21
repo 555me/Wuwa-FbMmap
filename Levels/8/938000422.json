@@ -1,0 +1,265 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "938000422.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Name": "TsEntity_可破坏物_舰娘_悬赏令任务用7_8",
+    "BlueprintType": "branch4.0_303_Gameplay_4_0/鸣式裂缝流程1",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {
+              "MainType": "SceneObj",
+              "NullMask": 1
+            },
+            "Camp": "Monster",
+            "AoiLayer": "Layer6",
+            "HeadStateViewConfig": {
+              "HeadStateViewType": "Durability",
+              "ZOffset": 250
+            },
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "DestructibleItem",
+          "Value": {
+            "$type": "IDestructibleItem",
+            "HitBullet": {
+              "$type": "IHitBulletTypePlayerAttack",
+              "Type": "PlayerAttack"
+            },
+            "AttackerHitTimeScaleRatio": {
+              "TimeRatio": 2.0,
+              "ValueRatio": 0.10000000149011612
+            },
+            "DurabilityId": 700020001,
+            "Durability": 1200,
+            "DurabilityStateConfig": {
+              "DurabilityStates": [
+                {
+                  "State": "物体.物体阶段.完全破坏"
+                }
+              ]
+            },
+            "HitPoint": {
+              "NullMask": 4
+            }
+          }
+        },
+        {
+          "Key": "FightInteractComponent",
+          "Value": {
+            "$type": "IFightInteractComponent",
+            "LockRange": 350,
+            "LockOffset": {
+              "NullMask": 7
+            }
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {
+              "PerformDuration": 5.0,
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "物体阶段",
+            "State": "物体.物体阶段.完整",
+            "StateChangeBehaviors": [
+              {
+                "State": "物体.物体阶段.完全破坏",
+                "Action": [
+                  {
+                    "Name": "Wait",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IWait",
+                        "Time": 5.0
+                      }
+                    },
+                    "ActionId": 1000001,
+                    "ActionGuid": "9072fd0947564e02a2c7d6b7737890d9",
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "DestroySelf",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IDestroySelf"
+                      }
+                    },
+                    "ActionId": 1000003,
+                    "ActionGuid": "5c4aab4b69e94693a941cb23a8738509",
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/4_0Prefeb/MSLF/TPrefab_SM_JianNiang_Destructible_XuanShang.TPrefab_SM_JianNiang_Destructible_XuanShang",
+              "PrefabStateList": [
+                {
+                  "LevelTag": 573535163
+                },
+                {
+                  "LevelTag": 1897095482,
+                  "SceneInteractionState": "State2"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "PerformanceTags": [
+              -2009036211
+            ],
+            "NullMask": 9
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "ISphereTriggerShape",
+              "Type": "Sphere",
+              "Center": {
+                "X": 30.0,
+                "Y": -10.0,
+                "Z": 200.0,
+                "NullMask": 7
+              },
+              "Radius": 300
+            }
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Match": {
+              "OnlyPlayer": true,
+              "Categories": [],
+              "States": [],
+              "NullMask": 22
+            },
+            "Condition": {
+              "Conditions": [
+                {
+                  "$type": "ICompareEntitySelfStateCondition",
+                  "Type": "CompareEntitySelfState",
+                  "State": "物体.物体阶段.完整"
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Name": "AddBuffToPlayer",
+                "Params": {
+                  "Data0": {
+                    "$type": "IAddBuffToPlayer",
+                    "BuffIds": [
+                      621500214
+                    ]
+                  }
+                },
+                "ActionId": 1000002,
+                "ActionGuid": "b931539199af4a02a720bcee63a6c9eb",
+                "NullMask": 2
+              }
+            ],
+            "ExitConfig": {
+              "ExitByNotEnterCondition": true,
+              "Actions": [
+                {
+                  "Name": "RemoveBuffFromPlayer",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IRemoveBuffFromPlayer",
+                      "BuffIds": [
+                        621500214
+                      ]
+                    }
+                  },
+                  "ActionId": 1000004,
+                  "ActionGuid": "be3353eebbf44c38948e9c7578b06d2a",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 8
+            }
+          }
+        },
+        {
+          "Key": "InteractAudioComponent",
+          "Value": {
+            "$type": "IInteractAudioComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "SceneItemMovementComponent",
+          "Value": {
+            "$type": "ISceneItemMovementComponent"
+          }
+        },
+        {
+          "Key": "AttachTargetComponent",
+          "Value": {
+            "$type": "IAttachTargetComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 938000422,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": 1255840.0,
+        "Y": -358600.0,
+        "Z": 735.0,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": -60.0,
+        "NullMask": 4
+      },
+      "Scale": {}
+    },
+    "IsScaleEnabled": true,
+    "AreaId": 4001408,
+    "NullMask": 3080
+  }
+}

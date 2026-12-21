@@ -1,0 +1,295 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Templates",
+  "rootType": "Entity.IEntityTemplate",
+  "source": "21750007.bytes",
+  "data": {
+    "ObjType": "EntityTemplate",
+    "Name": "TsEntity_NPC_甲中人",
+    "BlueprintType": "branch3.5_NPC_JiaZhongRen",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_024d5f992dc6cc88ca46b530ec90fbb714deb69ce26cac572fe7d239f273f869",
+            "IsShowNameOnHead": true,
+            "Category": {
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsOnlineStandalone": true,
+            "IsForceDestroy": true,
+            "NullMask": 133122
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 200.0,
+            "DoIntactType": "Option",
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "OpenSimpleGameplay",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IOpenSimpleGameplay",
+                          "GameplayConfig": {
+                            "$type": "IDollGrabShowcase",
+                            "Type": "DollGrabShowcase"
+                          }
+                        }
+                      },
+                      "ActionId": 1,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "TidContent": "Entity_24143a482f051bb455bb54c4d2f764f3b2b0bf55ebd84a9545ff674744d07fa6"
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "OpenSystemBoard",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IOpenSystemBoard",
+                          "SystemType": "DollGrabDelivery",
+                          "NullMask": 16384
+                        }
+                      },
+                      "ActionId": 3,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "TidContent": "Entity_61a29c136e4ab5647233468eb672feda81e95ce2c1e893981b0b97f746508d2f"
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "OpenSimpleGameplay",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IOpenSimpleGameplay",
+                          "GameplayConfig": {
+                            "$type": "IDollGrab",
+                            "Type": "DollGrab"
+                          }
+                        }
+                      },
+                      "ActionId": 2,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "TidContent": "Entity_18c4a0d6349bdf9e8a9bad65a8741febeb46c05bafb3af37543475d6a5cd5ede",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckDollGrabShowcaseItemComboAchieved",
+                      "Type": "CheckDollGrabShowcaseItemComboAchieved",
+                      "Count": 3
+                    }
+                  ]
+                }
+              }
+            ],
+            "NotInterruptPlotModeLevelD": true,
+            "NullMask": 4224
+          }
+        },
+        {
+          "Key": "AiComponent",
+          "Value": {
+            "$type": "IAiComponent"
+          }
+        },
+        {
+          "Key": "NpcPerformComponent",
+          "Value": {
+            "$type": "INpcPerformComponent",
+            "IsStare": true,
+            "IsShowStrike": true,
+            "ShowOnStandby": {
+              "$type": "INpcStandbyShowFinitely",
+              "Montages": [
+                {
+                  "RegisteredMontageId": {
+                    "MontageId": 751377,
+                    "IsAbp": true,
+                    "NullMask": 1
+                  }
+                },
+                {
+                  "RegisteredMontageId": {
+                    "MontageId": 751376,
+                    "IsAbp": true,
+                    "NullMask": 1
+                  }
+                }
+              ]
+            },
+            "ConditionalShowOnInteracts": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckDollGrabShowcaseItemComboAchieved",
+                      "Type": "CheckDollGrabShowcaseItemComboAchieved"
+                    }
+                  ]
+                },
+                "Perform": {
+                  "Montage": "/Game/Aki/Character/NPC/AlienNPC/Level_S/SS1JiaZhongRen/CommonAnim/Montage/Interact_01.Interact_01",
+                  "NotInterruptMontageWhenFinishedInteract": true,
+                  "NullMask": 1
+                }
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckDollGrabShowcaseItemComboAchieved",
+                      "Type": "CheckDollGrabShowcaseItemComboAchieved",
+                      "Compare": "Gt"
+                    }
+                  ]
+                },
+                "Perform": {
+                  "Montage": "/Game/Aki/Character/NPC/AlienNPC/Level_S/SS1JiaZhongRen/CommonAnim/Montage/Interact_03.Interact_03",
+                  "NotInterruptMontageWhenFinishedInteract": true,
+                  "NullMask": 1
+                }
+              }
+            ],
+            "ShowOnUiInteract": {
+              "$type": "INpcUiInteractOnDollGrabDelivery",
+              "Type": "DollGrabDelivery",
+              "OnFirstAchievementPerform": {
+                "EventMontage": "/Game/Aki/Character/NPC/AlienNPC/Level_S/SS1JiaZhongRen/CommonAnim/Montage/Interact_02.Interact_02",
+                "Flow": {
+                  "FlowListName": "剧情_3.5玄方_功能NPC",
+                  "FlowId": 24,
+                  "StateId": 1
+                }
+              },
+              "OnSubsequentAchievementPerform": {
+                "EventMontage": "/Game/Aki/Character/NPC/AlienNPC/Level_S/SS1JiaZhongRen/CommonAnim/Montage/Interact_04.Interact_04",
+                "Flow": {
+                  "FlowListName": "剧情_3.5玄方_功能NPC",
+                  "FlowId": 24,
+                  "StateId": 1
+                }
+              },
+              "OnNeverAchievementPerform": {
+                "Flow": {
+                  "FlowListName": "剧情_3.5玄方_功能NPC",
+                  "FlowId": 25,
+                  "StateId": 1
+                },
+                "PerformDuration": 3.0,
+                "NullMask": 1
+              },
+              "OnAlreadyAchievementPerform": {
+                "Flow": {
+                  "FlowListName": "剧情_3.5玄方_功能NPC",
+                  "FlowId": 25,
+                  "StateId": 1
+                },
+                "PerformDuration": 3.0,
+                "NullMask": 1
+              }
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Vars": []
+          }
+        },
+        {
+          "Key": "BubbleComponent",
+          "Value": {
+            "$type": "IBubbleComponent",
+            "NpcIds": [],
+            "EnterRange": 500.0,
+            "LeaveRange": 1500.0,
+            "Flows": []
+          }
+        },
+        {
+          "Key": "EntityVisibleComponent",
+          "Value": {
+            "$type": "IEntityVisibleComponent",
+            "VisibleConditions": []
+          }
+        },
+        {
+          "Key": "LevelAiComponent",
+          "Value": {
+            "$type": "ILevelAIComponent",
+            "Disabled": true,
+            "States": [],
+            "NullMask": 3
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "INpcModel",
+              "Type": "Npc",
+              "BlueprintPath": "/Game/Aki/Character/NPC/AlienNPC/Level_S/SS1JiaZhongRen/BP_SS1JiaZhongRen.BP_SS1JiaZhongRen_C",
+              "NpcModel": {
+                "$type": "IMeshNpcModel",
+                "Mesh": "/Game/Aki/Character/NPC/AlienNPC/Level_S/SS1JiaZhongRen/Model/SS1JiaZhongRen.SS1JiaZhongRen"
+              },
+              "Abp": "/Game/Aki/Character/NPC/AlienNPC/Level_S/SS1JiaZhongRen/ABP_SS1JiaZhongRen.ABP_SS1JiaZhongRen_C"
+            },
+            "HalfHeight": 145,
+            "NullMask": 3
+          }
+        },
+        {
+          "Key": "SceneRadioEmitComponent",
+          "Value": {
+            "$type": "ISceneRadioEmitComponent",
+            "Disabled": true,
+            "EmitterId": "",
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 21750007,
+    "BpPath": "/Game/Aki/UniverseEditor/Entity/NPC/3_X/WaWaJi/TsEntity_NPC_JiaZhongRen.TsEntity_NPC_JiaZhongRen",
+    "EntityType": "Npc",
+    "WorldEditorTemplateConfig": {
+      "Icon": "/Game/Aki/UniverseEditor/WorldEditor/Texture/Icon/T_IconMap_Task_03_UI.T_IconMap_Task_03_UI",
+      "MainType": "Npc",
+      "SubType": "可交互NPC",
+      "Tags": ""
+    },
+    "NullMask": 8
+  }
+}

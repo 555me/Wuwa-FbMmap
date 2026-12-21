@@ -1,0 +1,156 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "168800013.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "q_168800009"
+    ],
+    "WeakReference": [
+      "q_168800009"
+    ],
+    "Type": "Hidden",
+    "Id": 168800013,
+    "DungeonId": 906,
+    "TidName": "Quest_168800013_QuestName_168_2",
+    "Key": "切换礼堂子关卡",
+    "TidDesc": "Quest_168800013_QuestDesc_168_2",
+    "RegionId": "Region26",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 168800009
+        }
+      ],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "DungeonId": 2518,
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "切换礼堂影院氛围",
+              "TidTip": "Quest_168800013_ChildQuestTip_168_2",
+              "EnterActions": [
+                {
+                  "Name": "SetAudioState",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "ISetAudioState",
+                      "AudioConfig": {
+                        "Group": "sence_cinema_3_2",
+                        "State": "active"
+                      }
+                    }
+                  },
+                  "ActionId": 3000232,
+                  "ActionGuid": "c209f44f56b348cc9cc9604b9804af3b",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "FadeInScreen",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFadeInScreen",
+                      "Ease": {
+                        "Type": "InOutCubic"
+                      },
+                      "ScreenType": "Black",
+                      "NullMask": 2
+                    }
+                  },
+                  "ActionId": 3000177,
+                  "ActionGuid": "f0dff977e3fe4ca1a48ec6aabcba9639",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SwitchSubLevels",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISwitchSubLevelsDirectly",
+                      "LoadLevels": [
+                        "/Game/Aki/Map/Level/WorldInstance/3_1_Litang/Art/Instance_Litang_Light",
+                        "/Game/Aki/Map/Level/WorldInstance/3_1_Litang/Audio/Instance_3_2_Litang_Audio"
+                      ],
+                      "UnloadLevels": [
+                        "/Game/Aki/Map/Level/WorldInstance/3_1_Litang/Audio/Instance_Litang_Audio",
+                        "/Game/Aki/Map/Level/WorldInstance/3_1_Litang/Art/Instance_Litang_Light_01"
+                      ]
+                    }
+                  },
+                  "ActionId": 3000178,
+                  "ActionGuid": "83021558d3294c78aae7708bd5dd5903",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "FadeOutScreen",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFadeOutScreen",
+                      "Ease": {
+                        "Type": "InOutCubic",
+                        "Duration": 1.0
+                      }
+                    }
+                  },
+                  "ActionId": 3000179,
+                  "ActionGuid": "0362ade1e046419aaba2c1346f5dc50a",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 168800009,
+                      "State": "Finish"
+                    },
+                    {
+                      "$type": "ICompareDungeonId",
+                      "Type": "CompareDungeonId",
+                      "DungeonId": 2518
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ],
+          "NullMask": 4
+        }
+      }
+    },
+    "NullMask": 32774
+  }
+}

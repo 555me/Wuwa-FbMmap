@@ -1,0 +1,207 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "14900005.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_14900106"
+    ],
+    "Reference": [
+      "e_100_14900107",
+      "e_100_14900106"
+    ],
+    "Id": 14900005,
+    "Key": "第一人称镜头测试",
+    "Type": "MonsterTreasure",
+    "TidName": "LevelPlay_14900005_LevelPlayName_14_1",
+    "LevelId": 100,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "第一人称镜头测试",
+    "LevelPlayEntityId": 14900107,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "ICompletedRefresh",
+      "Type": "Completed"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {},
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "",
+              "TidTip": "LevelPlay_14900005_ChildQuestTip_14_1",
+              "EnterActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        14900106
+                      ]
+                    }
+                  },
+                  "ActionId": 4000002,
+                  "ActionGuid": "cbf23406a3c64524bb7c9ee694046d7e",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDisableModulePlayerOperation",
+                      "Type": "DisableModule",
+                      "MoveOption": {
+                        "$type": "IDisableMoveOperation",
+                        "Type": "Disable",
+                        "Forward": true,
+                        "ForceWalk": true,
+                        "ForbidSprint": true,
+                        "NullMask": 5
+                      },
+                      "SkillOption": {
+                        "$type": "IDisableSkillOperation",
+                        "Type": "Disable",
+                        "DisplayMode": "Hide",
+                        "NullMask": 1
+                      }
+                    }
+                  },
+                  "ActionId": 4000008,
+                  "ActionGuid": "e007f4d314024f50b21ed959e93c71e0",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckEntityStateQuestCondition",
+                "Type": "CheckEntityState",
+                "Conditions": [
+                  {
+                    "EntityId": 14900106,
+                    "State": "关卡.Common.状态.激活"
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 4,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 5,
+                  "Desc": "",
+                  "FailedCondition": {
+                    "CanGiveUp": true,
+                    "IsTransferFailure": true,
+                    "IsTeamDeathFailure": true,
+                    "EntityStateCondition": {
+                      "Conditions": [
+                        {
+                          "EntityId": 14900106,
+                          "State": "关卡.Common.状态.常态"
+                        }
+                      ]
+                    },
+                    "NullMask": 7
+                  },
+                  "FinishActions": [
+                    {
+                      "Name": "SetPlayerOperationRestriction",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IEnableAllPlayerOperation"
+                        }
+                      },
+                      "ActionId": 4000009,
+                      "ActionGuid": "4bbfe644fb46498a88544725f5ab3eed",
+                      "NullMask": 2
+                    }
+                  ],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 6,
+                  "Desc": "",
+                  "TidTip": "LevelPlay_14900005_ChildQuestTip_14_4",
+                  "EnterActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IReachAreaQuestCondition",
+                    "Type": "ReachArea",
+                    "Pos": {
+                      "NullMask": 7
+                    },
+                    "Range": 500
+                  },
+                  "NullMask": 512
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 3
+  }
+}

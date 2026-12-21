@@ -1,0 +1,448 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "189700004.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_906_189700022",
+      "q_189700001",
+      "q_181700012",
+      "q_181700013"
+    ],
+    "WeakReference": [
+      "q_189700001",
+      "q_181700012",
+      "q_181700013"
+    ],
+    "Type": "Hidden",
+    "Id": 189700004,
+    "DungeonId": 906,
+    "TidName": "Quest_189700004_QuestName_189_1",
+    "Key": "打劫时间点判断+短信发放",
+    "TidDesc": "Quest_189700004_QuestDesc_189_1",
+    "RegionId": "Region26",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Type": "Two",
+      "Conditions": [
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 189700001
+        },
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 181700012
+        },
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 181700013
+        },
+        {
+          "$type": "ISystemStateConditon",
+          "Type": "SystemState",
+          "Config": {
+            "$type": "ICheckRoadBuildState",
+            "Type": "RoadBuildState",
+            "RoadId": 5,
+            "IsBuilt": true
+          }
+        }
+      ],
+      "NullMask": 3
+    },
+    "ActiveActions": [],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 10,
+              "Desc": "",
+              "TidTip": "Quest_189700004_ChildQuestTip_189_1",
+              "EnterActions": [
+                {
+                  "Name": "SetEntityVisible",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetEntityVisible",
+                      "EntityIds": [
+                        189700022
+                      ]
+                    }
+                  },
+                  "ActionId": 3000001,
+                  "Disabled": true,
+                  "ActionGuid": "32e0af1121e84d05a401ad20b5236bd3",
+                  "NullMask": 6
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "SetEntityVisible",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetEntityVisible",
+                      "EntityIds": [
+                        189700022
+                      ]
+                    }
+                  },
+                  "ActionId": 3000013,
+                  "ActionGuid": "e28a5fa1ccfa4f97b97de32648a9dd55",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IWaitTimeCondition",
+                "Type": "WaitTime",
+                "Days": 2
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 2,
+              "Desc": "判断到达打劫时间点是否已发现阴谋并通报",
+              "PendingClientResults": true,
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "IGlobalVarRef",
+                          "Type": "String",
+                          "Source": "Global",
+                          "Keyword": "3_0车站4打劫通报时间点"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "String",
+                          "Value": {
+                            "$type": "StringValue",
+                            "Value": "未通报"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 4,
+                    "Desc": "",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 11,
+                        "Desc": "",
+                        "TidTip": "Quest_189700004_ChildQuestTip_189_7",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IReachAreaQuestCondition",
+                          "Type": "ReachArea",
+                          "Pos": {
+                            "X": -48403.609375,
+                            "Y": -569935.3125,
+                            "Z": 36616.83984375,
+                            "NullMask": 7
+                          },
+                          "Range": 50000
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 5,
+                        "Desc": "失败短信",
+                        "Actions": [
+                          {
+                            "Name": "PhoneSystemInteract",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IPhoneSystemInteract",
+                                "InteractType": {
+                                  "$type": "ISendPhoneMessage",
+                                  "PhoneRecordActionConfig": {
+                                    "PhoneMessageId": 30048,
+                                    "NullMask": 1
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 3000003,
+                            "ActionGuid": "896815a886284baaa73b8a74e78b8df0",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SwitchDataLayers",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISwitchDataLayers",
+                                "LoadDataLayers": [
+                                  700069
+                                ],
+                                "UnloadDataLayers": [
+                                  700068
+                                ]
+                              }
+                            },
+                            "ActionId": 3000007,
+                            "ActionGuid": "c8470b973bb34a9193897b2ca421cb4f",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SetVar",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetVar",
+                                "VarLeft": {
+                                  "$type": "IGlobalVarRef",
+                                  "Type": "Int",
+                                  "Source": "Global",
+                                  "Keyword": "3_0_支线是否成功拯救车站"
+                                },
+                                "VarRight": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue"
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 3000009,
+                            "ActionGuid": "1462806ce9e547a5b1503075245ab638",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SetVar",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetVar",
+                                "VarLeft": {
+                                  "$type": "IGlobalVarRef",
+                                  "Type": "Int",
+                                  "Source": "Global",
+                                  "Keyword": "3_0_车站4初始生态是否关闭"
+                                },
+                                "VarRight": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 1
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 3000011,
+                            "ActionGuid": "00248c58d3e14d97ae589ab50ea06bfb",
+                            "NullMask": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "IGlobalVarRef",
+                          "Type": "String",
+                          "Source": "Global",
+                          "Keyword": "3_0车站4打劫通报时间点"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "String",
+                          "Value": {
+                            "$type": "StringValue",
+                            "Value": "成功通报"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 8,
+                    "Desc": "",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 12,
+                        "Desc": "回到学院",
+                        "TidTip": "Quest_189700004_ChildQuestTip_189_8",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IReachAreaQuestCondition",
+                          "Type": "ReachArea",
+                          "Pos": {
+                            "X": -48403.609375,
+                            "Y": -569935.3125,
+                            "Z": 36616.83984375,
+                            "NullMask": 7
+                          },
+                          "Range": 50000
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 9,
+                        "Desc": "成功短信",
+                        "Actions": [
+                          {
+                            "Name": "PhoneSystemInteract",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IPhoneSystemInteract",
+                                "InteractType": {
+                                  "$type": "ISendPhoneMessage",
+                                  "PhoneRecordActionConfig": {
+                                    "PhoneMessageId": 30048,
+                                    "NullMask": 1
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 3000006,
+                            "ActionGuid": "6b39368943f944dbaa65d35e39169adb",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SwitchDataLayers",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISwitchDataLayers",
+                                "LoadDataLayers": [
+                                  700070
+                                ],
+                                "UnloadDataLayers": [
+                                  700068
+                                ]
+                              }
+                            },
+                            "ActionId": 3000008,
+                            "ActionGuid": "eb6ba3de131c4ee4bb4805fa5ef103f1",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SetVar",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetVar",
+                                "VarLeft": {
+                                  "$type": "IGlobalVarRef",
+                                  "Type": "Int",
+                                  "Source": "Global",
+                                  "Keyword": "3_0_支线是否成功拯救车站"
+                                },
+                                "VarRight": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 1
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 3000010,
+                            "ActionGuid": "0d4f4b433526484e833e0c2f0b61dc48",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SetVar",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetVar",
+                                "VarLeft": {
+                                  "$type": "IGlobalVarRef",
+                                  "Type": "Int",
+                                  "Source": "Global",
+                                  "Keyword": "3_0_车站4初始生态是否关闭"
+                                },
+                                "VarRight": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 1
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 3000012,
+                            "ActionGuid": "2f2bf0cd9f534767a145c5b0a50d6047",
+                            "NullMask": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "NullMask": 8192
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32870
+  }
+}

@@ -1,0 +1,558 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "150750002.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_8_150750976",
+      "e_8_150750981",
+      "e_8_150750982",
+      "e_8_150751010",
+      "e_8_150751011",
+      "e_8_150751012"
+    ],
+    "Reference": [
+      "e_8_150750976",
+      "e_8_150750981",
+      "e_8_150750982",
+      "e_8_150751010",
+      "e_8_150751011",
+      "e_8_150751012",
+      "f_150750002_2"
+    ],
+    "Type": "Hidden",
+    "Id": 150750002,
+    "DungeonId": 8,
+    "TidName": "Quest_150750002_QuestName_150_1",
+    "Key": "隐藏任务-开启飞镖支线",
+    "TidDesc": "Quest_150750002_QuestDesc_150_1",
+    "RegionId": "Region29",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "FinishActions": [],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 29,
+              "Desc": "唤醒实体",
+              "Actions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        150750976,
+                        150750981,
+                        150750982,
+                        150751010,
+                        150751011,
+                        150751012
+                      ]
+                    }
+                  },
+                  "ActionId": 3000001,
+                  "ActionGuid": "cc5ffd327c0f4b429b159cee09f86f0e",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 14,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 22,
+                  "Desc": "黑市开启玩法",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 16,
+                      "Desc": "第一次黑市NPC交互",
+                      "RewardId": 5270201,
+                      "TidTip": "Quest_150750002_ChildQuestTip_150_2",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "Condition": {
+                        "$type": "IDoInteractQuestCondition",
+                        "AddOptions": [
+                          {
+                            "Option": {
+                              "Guid": "ecce0e3b81f84e0f8c8a2407043c1641",
+                              "Type": {
+                                "$type": "IInteractActions",
+                                "Type": "Actions",
+                                "Actions": [
+                                  {
+                                    "Name": "PlayFlow",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IPlayFlow",
+                                        "FlowListName": "剧情_4_0_支线_飞镖玩法",
+                                        "FlowId": 2,
+                                        "StateId": 1
+                                      }
+                                    },
+                                    "ActionId": 3000006,
+                                    "ActionGuid": "65f429dbc89747668dc4f59292783b11",
+                                    "NullMask": 2
+                                  }
+                                ]
+                              },
+                              "TidContent": "Quest_150750002_InteractContent_150_1",
+                              "NullMask": 4
+                            },
+                            "EntityId": 150751010
+                          }
+                        ]
+                      },
+                      "HideUi": true,
+                      "NullMask": 3588
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 25,
+                      "Desc": "开启玩法",
+                      "TidTip": "Quest_150750002_ChildQuestTip_150_6",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "ChangeEntityState",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IChangeEntityStateDirectly",
+                              "EntityId": 150750982,
+                              "State": "关卡.Common.状态.激活"
+                            }
+                          },
+                          "ActionId": 3000002,
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "GuideTrigger",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICompleteGuide",
+                              "GuideId": 34423
+                            }
+                          },
+                          "ActionId": 3000009,
+                          "ActionGuid": "1dd36bd6cee140b0b3dc2ab6cdb7337e",
+                          "NullMask": 2
+                        }
+                      ],
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "IGlobalVarRef",
+                                "Source": "Global",
+                                "Keyword": "飞镖_是否第一次接受擂主"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue",
+                                  "Value": true
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "HideUi": true,
+                      "NullMask": 3584
+                    }
+                  ]
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 23,
+                  "Desc": "旧伊甸开启玩法",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 15,
+                      "Desc": "第一次旧伊甸NPC交互",
+                      "RewardId": 5270201,
+                      "TidTip": "Quest_150750002_ChildQuestTip_150_3",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "Condition": {
+                        "$type": "IDoInteractQuestCondition",
+                        "AddOptions": [
+                          {
+                            "Option": {
+                              "Guid": "f2da72d4952043efabc3bf49b69cdd93",
+                              "Type": {
+                                "$type": "IInteractActions",
+                                "Type": "Actions",
+                                "Actions": [
+                                  {
+                                    "Name": "PlayFlow",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IPlayFlow",
+                                        "FlowListName": "剧情_4_0_支线_飞镖玩法",
+                                        "FlowId": 2,
+                                        "StateId": 1
+                                      }
+                                    },
+                                    "ActionId": 3000007,
+                                    "ActionGuid": "c6dc3d2fe0f64ebc83f779de66598583",
+                                    "NullMask": 2
+                                  }
+                                ]
+                              },
+                              "TidContent": "Quest_150750002_InteractContent_150_2",
+                              "NullMask": 4
+                            },
+                            "EntityId": 150751012
+                          }
+                        ]
+                      },
+                      "HideUi": true,
+                      "NullMask": 3588
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 31,
+                      "Desc": "开启玩法",
+                      "TidTip": "Quest_150750002_ChildQuestTip_150_7",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "ChangeEntityState",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IChangeEntityStateDirectly",
+                              "EntityId": 150750981,
+                              "State": "关卡.Common.状态.激活"
+                            }
+                          },
+                          "ActionId": 3000004,
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "GuideTrigger",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICompleteGuide",
+                              "GuideId": 34423
+                            }
+                          },
+                          "ActionId": 3000010,
+                          "ActionGuid": "59303f391f0447c1b92a0cd2db6d3fb8",
+                          "NullMask": 2
+                        }
+                      ],
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "IGlobalVarRef",
+                                "Source": "Global",
+                                "Keyword": "飞镖_是否第一次接受擂主"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue",
+                                  "Value": true
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "HideUi": true,
+                      "NullMask": 3584
+                    }
+                  ]
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 24,
+                  "Desc": "水牛岩开启玩法",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 13,
+                      "Desc": "第一次水牛岩NPC交互",
+                      "RewardId": 5270201,
+                      "TidTip": "Quest_150750002_ChildQuestTip_150_4",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "Condition": {
+                        "$type": "IDoInteractQuestCondition",
+                        "AddOptions": [
+                          {
+                            "Option": {
+                              "Guid": "68ae80977a0540cbb6c8ad6bbd61784e",
+                              "Type": {
+                                "$type": "IInteractActions",
+                                "Type": "Actions",
+                                "Actions": [
+                                  {
+                                    "Name": "PlayFlow",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IPlayFlow",
+                                        "FlowListName": "剧情_4_0_支线_飞镖玩法",
+                                        "FlowId": 2,
+                                        "StateId": 1
+                                      }
+                                    },
+                                    "ActionId": 3000008,
+                                    "ActionGuid": "cffe5a951ca4481f96c4ba86c32abe3e",
+                                    "NullMask": 2
+                                  }
+                                ]
+                              },
+                              "TidContent": "Quest_150750002_InteractContent_150_3",
+                              "NullMask": 4
+                            },
+                            "EntityId": 150751011
+                          }
+                        ]
+                      },
+                      "HideUi": true,
+                      "NullMask": 3588
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 32,
+                      "Desc": "开启玩法",
+                      "TidTip": "Quest_150750002_ChildQuestTip_150_8",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "ChangeEntityState",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IChangeEntityStateDirectly",
+                              "EntityId": 150750976,
+                              "State": "关卡.Common.状态.激活"
+                            }
+                          },
+                          "ActionId": 3000005,
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "GuideTrigger",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICompleteGuide",
+                              "GuideId": 34423
+                            }
+                          },
+                          "ActionId": 3000011,
+                          "ActionGuid": "89cffe95e36f40738c4cae16d670f507",
+                          "NullMask": 2
+                        }
+                      ],
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "IGlobalVarRef",
+                                "Source": "Global",
+                                "Keyword": "飞镖_是否第一次接受擂主"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue",
+                                  "Value": true
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "HideUi": true,
+                      "NullMask": 3584
+                    }
+                  ]
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 39,
+                  "Desc": "第一次未接受挑战跳过",
+                  "TidTip": "Quest_150750002_ChildQuestTip_150_12",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "Condition": {
+                    "$type": "ICheckConditionGroupQuestCondition",
+                    "Type": "CheckConditionGroup",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICompareVarCondition",
+                          "Var1": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "飞镖_是否第一次接受擂主"
+                          },
+                          "Var2": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue"
+                            }
+                          }
+                        },
+                        {
+                          "$type": "ICheckItems",
+                          "Type": "CheckItems",
+                          "Compare": "Ge",
+                          "Items": [
+                            {
+                              "ItemId": 70050082,
+                              "Count": 1
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "HideUi": true,
+                  "NullMask": 3584
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 41,
+              "Desc": "判断是否接受了挑战",
+              "TidTip": "Quest_150750002_ChildQuestTip_150_14",
+              "EnterActions": [],
+              "FinishActions": [],
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Type": "Any",
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "IGlobalVarRef",
+                        "Source": "Global",
+                        "Keyword": "飞镖_是否接受过擂主挑战"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Value": {
+                          "$type": "BooleanValue",
+                          "Value": true
+                        }
+                      }
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "IGlobalVarRef",
+                        "Source": "Global",
+                        "Keyword": "飞镖_是否第一次接受擂主"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Value": {
+                          "$type": "BooleanValue",
+                          "Value": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "HideUi": true,
+              "NullMask": 3584
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 28,
+              "Desc": "销毁NPC",
+              "Actions": [
+                {
+                  "Name": "DestroyEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IDestroyEntity",
+                      "EntityIds": [
+                        150750976,
+                        150750981,
+                        150750982,
+                        150751010,
+                        150751011,
+                        150751012
+                      ],
+                      "DelayDestroy": true,
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 3000003,
+                  "ActionGuid": "f7b5dee371604ec299efc16154381056",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 163939
+  }
+}

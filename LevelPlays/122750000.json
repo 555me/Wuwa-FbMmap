@@ -1,0 +1,196 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "122750000.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_3919_122750000"
+    ],
+    "Reference": [
+      "e_3919_122700000",
+      "e_3919_122750000",
+      "e_3919_122750001",
+      "bf_122700000"
+    ],
+    "Id": 122750000,
+    "Key": "BossCE-神王",
+    "Type": "Dungeon",
+    "TidName": "LevelPlay_122750000_LevelPlayName_122_3",
+    "LevelId": 3919,
+    "InstanceId": 89,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "BossCE-神王",
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "count",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          },
+          "Access": "Global",
+          "NullMask": 1
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 101001,
+          "Desc": "",
+          "SaveConfig": {
+            "EnterActions": [
+              {
+                "Name": "ChangeEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeEntityStateDirectly",
+                    "EntityId": 122700000,
+                    "State": "关卡.Common.状态.常态"
+                  }
+                },
+                "ActionId": 4000001,
+                "ActionGuid": "f25ec219573a45ec946f4fc5d0db7dac",
+                "NullMask": 2
+              }
+            ],
+            "NullMask": 8
+          },
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 101003,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 101004,
+                  "Desc": "击败BOSS",
+                  "TidTip": "LevelPlay_122750000_ChildQuestTip_122_8",
+                  "EnterActions": [
+                    {
+                      "Name": "ChangeEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeEntityStateDirectly",
+                          "EntityId": 122700000,
+                          "State": "关卡.Common.状态.激活"
+                        }
+                      },
+                      "ActionId": 4000002,
+                      "ActionGuid": "863efd4b683840ad9ec70205410fa7b2",
+                      "NullMask": 2
+                    }
+                  ],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IKillChildQuestCondition",
+                    "Type": "Kill",
+                    "ExistTargets": [],
+                    "TargetsToAwake": [
+                      122750000
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 101005,
+                  "Desc": "",
+                  "FailedCondition": {
+                    "IsTeamDeathFailure": true,
+                    "NullMask": 7
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 101006,
+              "Desc": "",
+              "FinishActions": [
+                {
+                  "Name": "FinishDungeon",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFinishDungeon",
+                      "IsSuccess": true
+                    }
+                  },
+                  "ActionId": 4000003,
+                  "ActionGuid": "19b0d7207ba0491daee9c22634f4b4fd",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Log",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ILog",
+                      "Level": "Info",
+                      "Content": "该层挑战成功"
+                    }
+                  },
+                  "ActionId": 4000011,
+                  "ActionGuid": "bcd033d4cdd84ab2a82d16a3a6efac65",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetEntityVisible",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetEntityVisible",
+                      "EntityIds": [
+                        122750001
+                      ],
+                      "Visible": true
+                    }
+                  },
+                  "ActionId": 4000012,
+                  "ActionGuid": "625841b8a6554180991348055f773da4",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 35
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "151700010.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "q_915000001"
+    ],
+    "WeakReference": [
+      "q_915000001"
+    ],
+    "Type": "Hidden",
+    "Id": 151700010,
+    "DungeonId": 906,
+    "TidName": "Quest_151700010_QuestName_151_1",
+    "Key": "摩托活动开放及关闭判定",
+    "TidDesc": "Quest_151700010_QuestDesc_151_1",
+    "RegionId": "Region26",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [
+        {
+          "$type": "IPreChildQuestCondtion",
+          "Type": "PreChildQuest",
+          "PreChildQuest": {
+            "QuestId": 915000001,
+            "ChildQuestId": 305
+          }
+        }
+      ],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "判断活动是否开启",
+              "TidTip": "Quest_151700010_ChildQuestTip_151_1",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "IGlobalVarRef",
+                        "Source": "Global",
+                        "Keyword": "摩托活动是否开放"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Value": {
+                          "$type": "BooleanValue",
+                          "Value": true
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 3000001,
+                  "ActionGuid": "22a3b0c95c9245b4bd918bfdf33f5d0b",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ICheckActivityStateCondition",
+                "Type": "CheckActivityState",
+                "ActivityId": 108200001,
+                "ActivityState": "Open"
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "判定活动是否关闭",
+              "TidTip": "Quest_151700010_ChildQuestTip_151_2",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "IGlobalVarRef",
+                        "Source": "Global",
+                        "Keyword": "摩托活动是否开放"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Value": {
+                          "$type": "BooleanValue"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 3000002,
+                  "ActionGuid": "255d1d413d184a159e0bf03df602c9cd",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ICheckActivityStateCondition",
+                "Type": "CheckActivityState",
+                "ActivityId": 108200001,
+                "ActivityState": "Close"
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32774
+  }
+}

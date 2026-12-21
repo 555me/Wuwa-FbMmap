@@ -1,0 +1,283 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "210000008.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "e_90_131000000",
+      "e_90_452000000",
+      "e_90_210000000",
+      "p_210000008"
+    ],
+    "Id": 210000008,
+    "Key": "高危区-塔1-第4层",
+    "Type": "Dungeon",
+    "TidName": "LevelPlay_210000008_LevelPlayName_0_2",
+    "LevelId": 90,
+    "InternalDest": "",
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "Monster1",
+          "Type": "Prefab",
+          "Value": {
+            "$type": "PrefabValue",
+            "Value": 1
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "UIConfig": {
+            "UiType": "LevelPlay",
+            "MainTitle": {
+              "TidTitle": "LevelPlay_210000008_QuestScheduleMainTitle_0_2",
+              "QuestScheduleType": {
+                "$type": "IQuestScheduleTowerChallengeTitle",
+                "Type": "TowerChallengeTitle"
+              }
+            },
+            "SubTitles": [
+              {
+                "TidTitle": "LevelPlay_210000008_QuestScheduleSubTitle_0_4",
+                "QuestScheduleType": {
+                  "$type": "IQuestScheduleTimeLeft",
+                  "Type": "TimeLeft",
+                  "IconType": "Tower"
+                }
+              },
+              {
+                "TidTitle": "LevelPlay_210000008_QuestScheduleSubTitle_0_5",
+                "QuestScheduleType": {
+                  "$type": "IQuestScheduleTimeLeft",
+                  "Type": "TimeLeft",
+                  "TimeLeft": 120,
+                  "IconType": "Tower"
+                }
+              },
+              {
+                "TidTitle": "LevelPlay_210000008_QuestScheduleSubTitle_0_6",
+                "QuestScheduleType": {
+                  "$type": "IQuestScheduleTimeLeft",
+                  "Type": "TimeLeft",
+                  "TimeLeft": 180,
+                  "IconType": "Tower"
+                }
+              }
+            ]
+          },
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "",
+              "TidTip": "LevelPlay_210000008_ChildQuestTip_0_3",
+              "EnterActions": [
+                {
+                  "Name": "SetEntityVisible",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetEntityVisible",
+                      "EntityIds": [
+                        452000000
+                      ]
+                    }
+                  },
+                  "ActionId": 4000045,
+                  "ActionGuid": "97735768c49f4b3cba16a8678af0742b",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "AddBuffToPlayer",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAddBuffToPlayer",
+                      "BuffIds": [
+                        600100011
+                      ]
+                    }
+                  },
+                  "ActionId": 4000050,
+                  "ActionGuid": "058b209f1cb84aefa374408a8dd69009",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 210000000,
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  },
+                  "ActionId": 4000046,
+                  "ActionGuid": "72684d0aa2c24557b334ce2348d422b2",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "RemoveBuffFromPlayer",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IRemoveBuffFromPlayer",
+                      "BuffIds": [
+                        600100011
+                      ]
+                    }
+                  },
+                  "ActionId": 4000047,
+                  "ActionGuid": "23bfd018e40947008a3b5cb13715aed1",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackEntities",
+                  "Type": "Entities",
+                  "EntityIds": [
+                    131000000
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "ICheckEntityStateQuestCondition",
+                "Type": "CheckEntityState",
+                "Conditions": [
+                  {
+                    "EntityId": 131000000,
+                    "State": "关卡.Common.状态.激活"
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 4,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 5,
+                  "Desc": "",
+                  "FailedCondition": {
+                    "Timer": {
+                      "Time": 300,
+                      "NullMask": 1
+                    },
+                    "IsTransferFailure": true,
+                    "IsTeamDeathFailure": true,
+                    "NullMask": 7
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 6,
+                  "Desc": "",
+                  "TidTip": "LevelPlay_210000008_ChildQuestTip_0_4",
+                  "EnterActions": [
+                    {
+                      "Name": "CreatePrefab",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ICreatePrefab",
+                          "PosEntityId": 131000000,
+                          "Config": {
+                            "$type": "IPrefabConfig",
+                            "PrefabId": 210000008
+                          },
+                          "VarName": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Prefab",
+                            "Source": "Self",
+                            "Name": "Monster1"
+                          }
+                        }
+                      },
+                      "ActionId": 4000048,
+                      "ActionGuid": "adfa78a4c46941809b3db56492336a1d",
+                      "NullMask": 2
+                    }
+                  ],
+                  "FinishActions": [],
+                  "Condition": {
+                    "$type": "IMonsterCreatorQuestCondition",
+                    "Type": "MonsterCreator",
+                    "MonsterCreatorEntityIds": [],
+                    "PrefabVar": {
+                      "$type": "ISelfVarRef",
+                      "Type": "Prefab",
+                      "Source": "Self",
+                      "Name": "Monster1"
+                    }
+                  },
+                  "NullMask": 1536
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [
+                {
+                  "Name": "FinishDungeon",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFinishDungeon",
+                      "IsSuccess": true
+                    }
+                  },
+                  "ActionId": 4000049,
+                  "ActionGuid": "daca42fcc8ad4067b7ac6ab44e4fbcd0",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 2
+  }
+}

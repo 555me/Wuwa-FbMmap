@@ -1,0 +1,193 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "38750022.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "f_38750004_2"
+    ],
+    "Type": "Test",
+    "Id": 38750022,
+    "DungeonId": 100,
+    "TidName": "Quest_38750022_QuestName_38_1",
+    "Key": "播放玩家蒙太奇_15_剧情刷新输入限制",
+    "TidDesc": "Quest_38750022_QuestDesc_38_1",
+    "IsAutoTrack": true,
+    "RegionId": "RegionTest",
+    "DistributeType": "Passive",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "播放玩家蒙太奇测试",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "准备完成后开始，观察后继续",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "开始播放中进出剧情",
+              "TidTip": "Quest_38750022_ChildQuestTip_38_2",
+              "Condition": {
+                "$type": "ICompareVarConditionInChildQuest",
+                "Type": "CompareVar",
+                "Conditions": [
+                  {
+                    "Var1": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 5,
+              "Desc": "B6：角色蒙太奇与C级剧情并行",
+              "Children": [
+                {
+                  "$type": "IActionBtNode",
+                  "Type": "Action",
+                  "Id": 3,
+                  "Desc": "同步播放20秒，不允许输入打断",
+                  "Actions": [
+                    {
+                      "Name": "PlayPlayerRoleMontage",
+                      "Async": true,
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IPlayPlayerRoleMontage",
+                          "Config": {
+                            "$type": "IPlayerRoleMontagePlay",
+                            "MontageId": 96,
+                            "LoopDuration": -1.0,
+                            "NullMask": 40
+                          }
+                        }
+                      },
+                      "ActionId": 3000070,
+                      "NullMask": 3
+                    }
+                  ]
+                },
+                {
+                  "$type": "IActionBtNode",
+                  "Type": "Action",
+                  "Id": 4,
+                  "Desc": "4秒后进入C级剧情，3秒后退出，看剧情是否会打断蒙太奇播放",
+                  "Actions": [
+                    {
+                      "Name": "Wait",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IWait",
+                          "Time": 4.0,
+                          "NullMask": 2
+                        }
+                      },
+                      "ActionId": 3000071,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "PlayFlow",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IPlayFlow",
+                          "FlowListName": "剧情_SZY_TEST_4.0",
+                          "FlowId": 2,
+                          "StateId": 2,
+                          "FlowGuid": "97cc19886a3a4f9fa0938796e29e6e63"
+                        }
+                      },
+                      "ActionId": 3000072,
+                      "NullMask": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 8,
+              "Desc": "",
+              "Actions": [
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 5.0
+                    }
+                  },
+                  "ActionId": 3000093,
+                  "ActionGuid": "fe7dce7a7b9c416d9b9ab397793d9394",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 7,
+              "Desc": "测试结束",
+              "FinishActions": [
+                {
+                  "Name": "PlayPlayerRoleMontage",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPlayPlayerRoleMontage",
+                      "Config": {
+                        "$type": "IPlayerRoleMontageStop",
+                        "Type": "Stop"
+                      }
+                    }
+                  },
+                  "ActionId": 3000073,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 2.0,
+                      "NullMask": 2
+                    }
+                  },
+                  "ActionId": 3000074,
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 34
+  }
+}

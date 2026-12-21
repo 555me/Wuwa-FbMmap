@@ -1,0 +1,285 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "314000001.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Name": "TsEntity_声骸锅_400410",
+    "BlueprintType": "NPC_Shenghai3",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_c79bb628c7385204205a0f9487d3e8068453fca6ef751956efa926960224c82b",
+            "Category": {
+              "MainType": "SceneObj",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "EntityPropertyId": 2,
+            "NotAllowHidedByTargetRange": true,
+            "IsOnlineStandalone": true,
+            "FixProcessor": {
+              "FixActions": [
+                {
+                  "Timing": "Default",
+                  "Condition": {
+                    "Conditions": []
+                  },
+                  "ThenActions": [
+                    {
+                      "Name": "ChangeSelfEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeSelfEntityState",
+                          "EntityState": "关卡.Common.状态.常态"
+                        }
+                      },
+                      "ActionId": 1000008,
+                      "ActionGuid": "38243a836d5a41b8aeec474244ae0d10",
+                      "NullMask": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            "NullMask": 2176
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "失败态",
+            "State": "关卡.Common.状态.常态",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.常态",
+                "DelayChangeState": {
+                  "Time": 20.0,
+                  "NewState": "关卡.Common.状态.激活"
+                }
+              },
+              {
+                "State": "关卡.Common.状态.激活",
+                "DelayChangeState": {
+                  "Time": 6.0,
+                  "NewState": "关卡.Common.状态.常态"
+                }
+              },
+              {
+                "State": "关卡.Common.状态.失败",
+                "DelayChangeState": {
+                  "Time": 3.200000047683716,
+                  "NewState": "关卡.Common.状态.完成"
+                }
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 200.0,
+            "DoIntactType": "Option",
+            "Options": [
+              {
+                "Guid": "0a30202dd4fc4f7d8a98d9cd990a9132",
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "ChangeSelfEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeSelfEntityState",
+                          "EntityState": "关卡.Common.状态.完成"
+                        }
+                      },
+                      "ActionId": 1000005,
+                      "ActionGuid": "2401b15899f54bb6964091e77d3e4b76",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "OpenSystemBoard",
+                      "Async": true,
+                      "Params": {
+                        "Data0": {
+                          "$type": "IOpenSystemBoard",
+                          "SystemType": "Cook",
+                          "BoardId": 1
+                        }
+                      },
+                      "ActionId": 1000004,
+                      "ActionGuid": "51d1443c60d2487b9bd4e021244f4415",
+                      "NullMask": 3
+                    }
+                  ]
+                },
+                "TidContent": "Entity_b78ac0bf6dfea3f63868170ce6cba7a56a4a798893ed8ca98c5ce61c0d146c2d",
+                "Condition": {
+                  "Type": "Any",
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.常态"
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  ]
+                }
+              }
+            ],
+            "InteractIcon": "Cook",
+            "TidContent": "Entity_c79bb628c7385204205a0f9487d3e8068453fca6ef751956efa926960224c82b",
+            "NullMask": 64
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/Cook/TPrefab_SK_SB1Pisalu.TPrefab_SK_SB1Pisalu",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1152559349
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State2"
+                },
+                {
+                  "LevelTag": 1298716444,
+                  "SceneInteractionState": "State3"
+                },
+                {
+                  "LevelTag": -1704709390,
+                  "SceneInteractionState": "State6"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "endcook",
+                      "ResetAfterConditionMet": true,
+                      "NullMask": 1
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.常态"
+                      }
+                    },
+                    "ActionId": 1000003,
+                    "ActionGuid": "ffa24a637aa840f6a1eca2767a59cd16",
+                    "NullMask": 2
+                  }
+                ]
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "opencook",
+                      "ResetAfterConditionMet": true,
+                      "NullMask": 1
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.完成"
+                      }
+                    },
+                    "ActionId": 1000001,
+                    "ActionGuid": "f28ef42b03024fb3bd78fa6a09a3e745",
+                    "NullMask": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Listeners": []
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {}
+          }
+        }
+      ]
+    },
+    "Id": 314000001,
+    "Transform": {
+      "Pos": {
+        "X": 703799.125,
+        "Y": 586470.1875,
+        "Z": 164.60000610351562,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": 147.63999938964844,
+        "NullMask": 4
+      },
+      "Scale": {}
+    },
+    "AreaId": 1693,
+    "NullMask": 2048
+  }
+}

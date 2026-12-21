@@ -1,0 +1,227 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "122006324.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_8_122006325"
+    ],
+    "Name": "TsEntity_玩法_火球2",
+    "BlueprintType": "Gameplay408",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_010568a026900d9b4bbd867b71d016966cb8502e5f5a7f8fed5193c830a11153",
+            "Category": {},
+            "Camp": "CommonFriend",
+            "AoiLayer": "Large",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne"
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "物体阶段",
+            "State": "物体.物体阶段.完整",
+            "StateChangeBehaviors": [
+              {
+                "State": "物体.物体阶段.完全破坏",
+                "Action": [
+                  {
+                    "Name": "TriggerCameraShake",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "ITriggerCameraShake",
+                        "CameraShakeConfig": {
+                          "$type": "IConstantCameraShake"
+                        },
+                        "CameraShakeBp": "/Game/Aki/Data/Camera/Level/CS_TempShake.CS_TempShake"
+                      }
+                    },
+                    "ActionId": 1,
+                    "NullMask": 2
+                  }
+                ],
+                "NullMask": 1
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Match": {
+              "OnlyPlayer": true,
+              "NullMask": 2
+            },
+            "Condition": {
+              "Conditions": [
+                {
+                  "$type": "ICompareEntitySelfStateCondition",
+                  "Type": "CompareEntitySelfState",
+                  "State": "物体.物体阶段.完整"
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Name": "ChangeSelfEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeSelfEntityState",
+                    "EntityState": "物体.物体阶段.完全破坏"
+                  }
+                },
+                "ActionId": 2,
+                "NullMask": 2
+              },
+              {
+                "Name": "FireBullet",
+                "Params": {
+                  "Data0": {
+                    "$type": "IFireBullet",
+                    "Type": {
+                      "$type": "IFireBulletTrackTarget",
+                      "BulletId": 200300011,
+                      "Launcher": {
+                        "$type": "IPlayerEntity",
+                        "Type": "Player"
+                      },
+                      "Target": {
+                        "$type": "IPlayerEntity",
+                        "Type": "Player"
+                      }
+                    }
+                  }
+                },
+                "ActionId": 3,
+                "NullMask": 2
+              }
+            ],
+            "MatchRoleOption": [
+              {
+                "$type": "IMatchPhantomRole",
+                "Type": "Phantom",
+                "Id": 5008001
+              }
+            ],
+            "NullMask": 8
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {
+              "PerformDuration": 3.0,
+              "NullMask": 1
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "FightInteractComponent",
+          "Value": {
+            "$type": "IFightInteractComponent",
+            "Disabled": true,
+            "LockRange": -1,
+            "LockOffset": {
+              "Z": 100.0,
+              "NullMask": 7
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "TargetGearComponent",
+          "Value": {
+            "$type": "ITargetGearComponent",
+            "Type": "物体阶段",
+            "CycleStates": [
+              "物体.物体阶段.完整",
+              "物体.物体阶段.完全破坏"
+            ],
+            "HitLogicType": {
+              "$type": "IHitLogicChangeNextAndLockTargetState",
+              "Type": "ChangeNextAndLockTargetState",
+              "TargetState": "物体.物体阶段.完全破坏"
+            },
+            "Patrol": {
+              "Speed": 1000,
+              "SplineEntityId": 122006325,
+              "IsLookDir": true,
+              "NullMask": 2
+            },
+            "HitCd": 1.0,
+            "NullMask": 5
+          }
+        },
+        {
+          "Key": "SceneItemMovementComponent",
+          "Value": {
+            "$type": "ISceneItemMovementComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "ISphereTriggerShape",
+              "Type": "Sphere",
+              "Center": {
+                "Z": 400.0,
+                "NullMask": 7
+              },
+              "Radius": 400
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 518051
+            },
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 122006324,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -147170.0,
+        "Y": 211310.0,
+        "Z": 9750.0,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": 140.0,
+        "NullMask": 4
+      }
+    },
+    "AreaId": 606,
+    "NullMask": 2058
+  }
+}

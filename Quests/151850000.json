@@ -1,0 +1,264 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "151850000.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "l_8_151850014"
+    ],
+    "Reference": [
+      "l_8_151850014",
+      "l_8_151850007",
+      "q_151850000",
+      "q_121000038"
+    ],
+    "WeakReference": [
+      "q_121000038"
+    ],
+    "Type": "Hidden",
+    "Id": 151850000,
+    "DungeonId": 8,
+    "TidName": "Quest_151850000_QuestName_151_1",
+    "Key": "放水前完成npc对话完成状态判定",
+    "TidDesc": "Quest_151850000_QuestDesc_151_1",
+    "RegionId": "Region24",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "FixProcessor": {
+            "FixActions": [
+              {
+                "Timing": "Default",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckLevelPlayState",
+                      "Type": "CheckLevelPlayState",
+                      "LevelId": 151850014,
+                      "State": "Running"
+                    },
+                    {
+                      "$type": "ICheckLevelPlayState",
+                      "Type": "CheckLevelPlayState",
+                      "LevelId": 151850007,
+                      "State": "Running"
+                    }
+                  ]
+                },
+                "ThenActions": [
+                  {
+                    "Name": "EnableLevelPlay",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IEnableLevelPlay",
+                        "Configs": [
+                          {
+                            "LevelPlayId": 151850014
+                          }
+                        ]
+                      }
+                    },
+                    "ActionId": 3000004,
+                    "ActionGuid": "e332e29f2dc445f6851cd17d6d232e28",
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "DestroyQuest",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IDestroyQuest",
+                        "QuestId": 151850000
+                      }
+                    },
+                    "ActionId": 3000005,
+                    "ActionGuid": "af94eb53323e4968a209f97547f2511c",
+                    "NullMask": 2
+                  }
+                ]
+              }
+            ]
+          },
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 4,
+              "Desc": "开启玩法",
+              "Actions": [
+                {
+                  "Name": "EnableLevelPlay",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IEnableLevelPlay",
+                      "Configs": [
+                        {
+                          "LevelPlayId": 151850014,
+                          "Enable": true
+                        }
+                      ]
+                    }
+                  },
+                  "ActionId": 3000001,
+                  "ActionGuid": "2b1388fbf6424403b9eb7a49df1f544e",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 5,
+              "Desc": "",
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICheckChildQuestFinished",
+                        "Type": "CheckChildQuestFinished",
+                        "QuestId": 121000038,
+                        "ChildQuestId": 44,
+                        "NullMask": 1
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 6,
+                    "Desc": "完成放水后来到河床底下",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 7,
+                        "Desc": "关闭玩法",
+                        "Actions": [
+                          {
+                            "Name": "EnableLevelPlay",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IEnableLevelPlay",
+                                "Configs": [
+                                  {
+                                    "LevelPlayId": 151850014
+                                  }
+                                ]
+                              }
+                            },
+                            "ActionId": 3000002,
+                            "ActionGuid": "63d4eba6272048ef8ddd7f2878534f46",
+                            "NullMask": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICheckChildQuestFinished",
+                        "Type": "CheckChildQuestFinished",
+                        "QuestId": 121000038,
+                        "ChildQuestId": 44,
+                        "Compare": "Ne",
+                        "NullMask": 1
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 8,
+                    "Desc": "未完成放水时来到河床底下",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 2,
+                        "Desc": "检测玩法是否完成",
+                        "TidTip": "Quest_151850000_ChildQuestTip_151_1",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "EnableLevelPlay",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IEnableLevelPlay",
+                                "Configs": [
+                                  {
+                                    "LevelPlayId": 151850014
+                                  }
+                                ]
+                              }
+                            },
+                            "ActionId": 3000003,
+                            "ActionGuid": "76c2c522ba9840839656f5befeed6938",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICheckConditionGroupQuestCondition",
+                          "Type": "CheckConditionGroup",
+                          "Condition": {
+                            "Type": "Any",
+                            "Conditions": [
+                              {
+                                "$type": "ICheckLevelPlayState",
+                                "Type": "CheckLevelPlayState",
+                                "LevelId": 151850014,
+                                "State": "Complete"
+                              },
+                              {
+                                "$type": "ICheckLevelPlayState",
+                                "Type": "CheckLevelPlayState",
+                                "LevelId": 151850007,
+                                "Compare": "Ne"
+                              }
+                            ]
+                          }
+                        },
+                        "NullMask": 1536
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32871
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "17750002.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Name": "TsEntity_特殊_客户端触发器2",
+    "BlueprintType": "Gameplay129_1_2",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_93100b05c2f7173887d9de1f89eb522dbe517fbe1c2f51ed972ccf479a7b8ce0",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "NullMask": 7
+              },
+              "Size": {
+                "X": 400.0,
+                "Y": 400.0,
+                "Z": 400.0,
+                "NullMask": 7
+              }
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchDynamic",
+                "Type": "DynamicEntityMatch",
+                "MatchEntity": [
+                  {
+                    "Category": {
+                      "VehicleType": "Motorcycle",
+                      "NullMask": 32768
+                    }
+                  }
+                ]
+              }
+            },
+            "OnTriggerEnter": {
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICheckVehicleCondition",
+                    "Type": "CheckVehicleCondition",
+                    "Condition": {
+                      "$type": "ICheckIsPlayerUsingVehicle",
+                      "Type": "PlayerInVehicle",
+                      "VehicleType": "Motorcycle",
+                      "CheckType": true,
+                      "OnlinePlayerConditionTargetOption": {
+                        "$type": "IOnlinePlayerConditionTargetParticipator",
+                        "Type": "Participator",
+                        "AnyPlayer": true
+                      },
+                      "NullMask": 1
+                    }
+                  }
+                ]
+              },
+              "Actions": [
+                {
+                  "Name": "VehicleSetSpeedImmediately",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleSetSpeedImmediately",
+                      "SetSpeedConfig": {
+                        "$type": "ISetHorizontalVerticalSpeedImmediately",
+                        "Type": "HorizontalVerticalSpeed",
+                        "HorizontalSpeed": {
+                          "$type": "IProcessedValueConstraint",
+                          "Type": "Constraint",
+                          "Value": {
+                            "$type": "IConstraintValueMax"
+                          }
+                        },
+                        "VerticalSpeed": {
+                          "$type": "IProcessedValueConstant"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 2,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "LeisureInteract",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ILeisureInteract",
+                      "Option": {
+                        "$type": "IMotorBounce",
+                        "Type": "MotorBounce",
+                        "Height": 2000,
+                        "Time": 0.5,
+                        "MotionCurve": "/Game/Aki/Data/Fight/Curves/CV_Bounce_Motion.CV_Bounce_Motion",
+                        "NullMask": 1
+                      }
+                    }
+                  },
+                  "ActionId": 3,
+                  "NullMask": 2
+                }
+              ]
+            },
+            "OnTriggerExit": {
+              "Actions": [
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 0.5
+                    }
+                  },
+                  "ActionId": 4,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Log",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ILog",
+                      "Level": "Info",
+                      "Content": "客户端触发器：离开"
+                    }
+                  },
+                  "ActionId": 6,
+                  "NullMask": 2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Id": 17750002,
+    "Transform": {
+      "Pos": {
+        "X": 166010.0,
+        "Y": -132920.0,
+        "NullMask": 3
+      },
+      "Rot": {},
+      "Scale": {}
+    }
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "610000092.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_77_610000096",
+      "e_77_610000093"
+    ],
+    "Name": "TsEntity_玩法_时间回放控制器",
+    "BlueprintType": "Gameplay310",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_6384d609be33652db99b3182fceb428e1da3d96f63bd2f1396313378f0460377",
+            "Category": {},
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer2",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne"
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "完成态",
+            "State": "关卡.Common.状态.常态",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.激活",
+                "DelayChangeState": {
+                  "Time": 4.0,
+                  "NewState": "关卡.Common.状态.常态"
+                }
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "TimelineTrackControlComponent",
+          "Value": {
+            "$type": "ITimelineTrackControlComponent",
+            "Disabled": true,
+            "ControlGroups": [
+              {
+                "TidContent": "Entity_c6c094bc0054f9cbe34102ff49f86b3928b5ac09f3d2ac87e170d0500675921f",
+                "SegmentTime": 0.5,
+                "ControlConfigs": [
+                  {
+                    "$type": "IEntityTrackControl",
+                    "Type": "Entity",
+                    "EntityId": 610000093,
+                    "ControlPoints": [
+                      {
+                        "State": "关卡.时间回放.状态1"
+                      },
+                      {
+                        "State": "关卡.时间回放.状态2"
+                      },
+                      {
+                        "State": "关卡.时间回放.状态3"
+                      },
+                      {
+                        "State": "关卡.时间回放.状态4"
+                      }
+                    ]
+                  }
+                ],
+                "NullMask": 1
+              }
+            ],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 200.0,
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "ChangeEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeEntityStateDirectly",
+                          "EntityId": 610000096,
+                          "State": "关卡.Common.状态.激活"
+                        }
+                      }
+                    },
+                    {
+                      "Name": "AdjustPlayerCamera",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAdjustPlayerCamera",
+                          "Option": {
+                            "$type": "IAdjustFixedCamera",
+                            "Type": "Fixed",
+                            "Priority": 10,
+                            "FadeInTime": 1.0,
+                            "FadeOutTime": 1.0,
+                            "Offset": {
+                              "NullMask": 7
+                            },
+                            "Fov": 75.0,
+                            "CenterPos": {
+                              "X": 27995.810546875,
+                              "Y": -7197.330078125,
+                              "Z": -3541.139892578125,
+                              "NullMask": 7
+                            },
+                            "CenterRot": {
+                              "Y": -21.059999465942383,
+                              "Z": -90.0,
+                              "NullMask": 6
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "TidContent": "Entity_56410fc65314dfb59c33f8736cd275adf93ddcb134268f7e6de3ddd075aea033",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 610000096,
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  ]
+                }
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "ChangeSelfEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeSelfEntityState",
+                          "EntityState": "关卡.Common.状态.激活"
+                        }
+                      }
+                    },
+                    {
+                      "Name": "ChangeEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeEntityStateLoop",
+                          "Type": "Loop",
+                          "EntityId": 610000093
+                        }
+                      }
+                    },
+                    {
+                      "Name": "Wait",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IWait",
+                          "Time": 4.0
+                        }
+                      }
+                    }
+                  ]
+                },
+                "TidContent": "Entity_0f67fcdfcb95f1d18f5b0c48cfd6d4e08927af3e90ba13951bb2da9740b925fa",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 610000096,
+                      "State": "关卡.Common.状态.激活"
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  ]
+                }
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "ChangeSelfEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeSelfEntityState",
+                          "EntityState": "关卡.Common.状态.激活"
+                        }
+                      }
+                    },
+                    {
+                      "Name": "ChangeEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeEntityStateLoop",
+                          "Type": "Loop",
+                          "EntityId": 610000093,
+                          "Circulation": "Next"
+                        }
+                      }
+                    },
+                    {
+                      "Name": "Wait",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IWait",
+                          "Time": 4.0
+                        }
+                      }
+                    }
+                  ]
+                },
+                "TidContent": "Entity_5e48ec51900606bc6647f68fa7bf0c430dd07bfd197fce8052b9fd97e6d301a3",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 610000096,
+                      "State": "关卡.Common.状态.激活"
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Key": "AttachTargetComponent",
+          "Value": {
+            "$type": "IAttachTargetComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 561001
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Disabled": true,
+            "Match": {
+              "OnlyPlayer": true,
+              "Categories": [],
+              "States": [],
+              "NullMask": 22
+            },
+            "Actions": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Disabled": true,
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "NullMask": 7
+              },
+              "Size": {
+                "X": 400.0,
+                "Y": 400.0,
+                "Z": 200.0,
+                "NullMask": 7
+              }
+            },
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 610000092,
+    "Transform": {
+      "Pos": {
+        "X": 27998.099609375,
+        "Y": -7728.68994140625,
+        "Z": -3980.0,
+        "NullMask": 7
+      }
+    },
+    "NullMask": 2
+  }
+}

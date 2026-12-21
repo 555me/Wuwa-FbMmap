@@ -1,0 +1,1832 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "98850003.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Id": 98850003,
+    "Key": "声骸对战玩法副本行为树_教学关4",
+    "Type": "Dungeon",
+    "BindSystems": [
+      "Bvb"
+    ],
+    "TidName": "LevelPlay_98850003_LevelPlayName_98_2",
+    "LevelId": 9500,
+    "InternalDest": "",
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "下一回合",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "战中对话随机数",
+          "Type": "Float",
+          "Value": {
+            "$type": "FloatValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "播放开场表演，播放完毕后开始对局",
+              "TidTip": "LevelPlay_98850003_ChildQuestTip_98_2",
+              "FinishActions": [
+                {
+                  "Name": "AddBuffToPlayer",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAddBuffToPlayer",
+                      "BuffIds": [
+                        638200001,
+                        640018026
+                      ]
+                    }
+                  },
+                  "ActionId": 4000322,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDisableModulePlayerOperation",
+                      "Type": "DisableModule",
+                      "MoveOption": {
+                        "$type": "IDisableMoveOperation",
+                        "Type": "Disable",
+                        "Forward": true,
+                        "Back": true,
+                        "Left": true,
+                        "Right": true
+                      },
+                      "SkillOption": {
+                        "$type": "IDisableSkillOperation",
+                        "Type": "Disable",
+                        "NullMask": 1
+                      },
+                      "CameraOption": {
+                        "$type": "IEnableCameraOperation"
+                      },
+                      "UiOption": {
+                        "$type": "IEnableUiOperation"
+                      },
+                      "SceneInteractionOption": {
+                        "$type": "IDisableSceneInteractionOperation",
+                        "Type": "Disable"
+                      }
+                    }
+                  },
+                  "ActionId": 4000323,
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Type": "Any",
+                  "Conditions": [
+                    {
+                      "$type": "ICheckSystemEventBvb",
+                      "Type": "CheckBVBEvent",
+                      "EventName": "WaitForGameBegin"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISystemVarRef",
+                        "Type": "Int",
+                        "Source": "System",
+                        "Var": {
+                          "$type": "IBvbDungeonStage",
+                          "Type": "BvbDungeonStage"
+                        }
+                      },
+                      "Compare": "Ge",
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 2
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1024
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 6,
+              "Desc": "第一回合",
+              "Children": [
+                {
+                  "$type": "IActionBtNode",
+                  "Type": "Action",
+                  "Id": 14,
+                  "Desc": "开始新回合",
+                  "Actions": [
+                    {
+                      "Name": "BvbSendSystemEvent",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IBvbSendSystemEvent",
+                          "EventData": {
+                            "$type": "IBvbStartRoundData",
+                            "Type": "StartRound"
+                          }
+                        }
+                      },
+                      "ActionId": 4000326,
+                      "ActionGuid": "fd6c4c68e90f4be4b381636b2810f100",
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 7,
+                  "Desc": "打牌阶段",
+                  "Children": [
+                    {
+                      "$type": "IActionBtNode",
+                      "Type": "Action",
+                      "Id": 74,
+                      "Desc": "开启出牌AI",
+                      "Actions": [
+                        {
+                          "Name": "BvbSendSystemEvent",
+                          "Params": {
+                            "UnionIndex": 1,
+                            "Data1": {
+                              "$type": "IBvbSendSystemEvent",
+                              "EventData": {
+                                "$type": "IBvbStartAiData",
+                                "Type": "StartAI"
+                              }
+                            }
+                          },
+                          "ActionId": 4000073,
+                          "ActionGuid": "bf3ea7dac7414d34b8cb4f54cde2403e",
+                          "NullMask": 2
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 10,
+                      "Desc": "检测玩家开始出牌",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_98_4",
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Type": "Any",
+                          "Conditions": [
+                            {
+                              "$type": "ICheckSystemEventBvb",
+                              "Type": "CheckBVBEvent",
+                              "EventName": "PlayerTurnStart"
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Compare": "Ge",
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 6
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 11,
+                      "Desc": "检测玩家结束出牌",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_98_5",
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Type": "Any",
+                          "Conditions": [
+                            {
+                              "$type": "ICheckSystemEventBvb",
+                              "Type": "CheckBVBEvent",
+                              "EventName": "PlayerTurnEnd"
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Compare": "Ge",
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 8
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 8,
+                  "Desc": "声骸对战阶段",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 12,
+                      "Desc": "检测玩家对战胜利",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_98_6",
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 9
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 13,
+                      "Desc": "检测玩家失败",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_98_7",
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 10
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 71,
+                      "Desc": "检测平局",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_681_20",
+                      "FinishActions": [
+                        {
+                          "Name": "CommonTip",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICommonTip",
+                              "TipOption": {
+                                "$type": "ICommonTipGeneralFloatingTip",
+                                "Type": "GeneralFloatingTip",
+                                "TidMainText": "LevelPlay_98850003_GeneralFloatingTipMainText_681_2"
+                              },
+                              "Duration": 3,
+                              "NullMask": 1
+                            }
+                          },
+                          "ActionId": 4000021,
+                          "ActionGuid": "3a971ec5ccf440fd8c46902c1c39921a",
+                          "Timeout": 3.0,
+                          "NullMask": 10
+                        },
+                        {
+                          "Name": "Wait",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IWait",
+                              "Time": 5.0
+                            }
+                          },
+                          "ActionId": 4000022,
+                          "ActionGuid": "f1926f4e3ed64f83b3e204c18621d807",
+                          "NullMask": 2
+                        }
+                      ],
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 11
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1024
+                    },
+                    {
+                      "$type": "IAlwaysFalseBtNode",
+                      "Type": "AlwaysFalse",
+                      "Id": 25,
+                      "Desc": "",
+                      "Child": {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 26,
+                        "Desc": "对战开始30s后添加烧血Buff",
+                        "TidTip": "LevelPlay_98850003_ChildQuestTip_98_8",
+                        "FinishActions": [
+                          {
+                            "Name": "BvbSendSystemEvent",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IBvbSendSystemEvent",
+                                "EventData": {
+                                  "$type": "IBvbBurnBuffTimeUpData",
+                                  "Type": "BurnBuffTimeUp"
+                                }
+                              }
+                            },
+                            "ActionId": 4000330,
+                            "ActionGuid": "a8f18f8b6ced43ef9adee2302e83c353",
+                            "NullMask": 2
+                          }
+                        ],
+                        "Condition": {
+                          "$type": "ITimerQuestCondition",
+                          "Type": "Timer",
+                          "Time": 40,
+                          "NullMask": 1
+                        },
+                        "NullMask": 1024
+                      }
+                    }
+                  ],
+                  "Count": "Any"
+                }
+              ]
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 29,
+              "Desc": "第二回合",
+              "Children": [
+                {
+                  "$type": "IActionBtNode",
+                  "Type": "Action",
+                  "Id": 30,
+                  "Desc": "开始新回合",
+                  "Actions": [
+                    {
+                      "Name": "BvbSendSystemEvent",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IBvbSendSystemEvent",
+                          "EventData": {
+                            "$type": "IBvbStartRoundData",
+                            "Type": "StartRound"
+                          }
+                        }
+                      },
+                      "ActionId": 4000335,
+                      "ActionGuid": "d93d9b1716d44bdd8bdeaede467b67c5",
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 32,
+                  "Desc": "打牌阶段",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 33,
+                      "Desc": "检测玩家开始出牌",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_98_9",
+                      "EnterActions": [
+                        {
+                          "Name": "BvbSendSystemEvent",
+                          "Params": {
+                            "UnionIndex": 1,
+                            "Data1": {
+                              "$type": "IBvbSendSystemEvent",
+                              "EventData": {
+                                "$type": "IBvbStartAiData",
+                                "Type": "StartAI"
+                              }
+                            }
+                          },
+                          "ActionId": 4000336,
+                          "ActionGuid": "a72b4184e9d04b168b74eb6428333a41",
+                          "NullMask": 2
+                        }
+                      ],
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Type": "Any",
+                          "Conditions": [
+                            {
+                              "$type": "ICheckSystemEventBvb",
+                              "Type": "CheckBVBEvent",
+                              "EventName": "PlayerTurnStart"
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Compare": "Ge",
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 6
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 512
+                    },
+                    {
+                      "$type": "IParallelSelectBtNode",
+                      "Type": "ParallelSelect",
+                      "Id": 65,
+                      "Desc": "",
+                      "Children": [
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 34,
+                          "Desc": "检测玩家结束出牌",
+                          "TidTip": "LevelPlay_98850003_ChildQuestTip_98_10",
+                          "Condition": {
+                            "$type": "ICheckConditionGroupQuestCondition",
+                            "Type": "CheckConditionGroup",
+                            "Condition": {
+                              "Type": "Any",
+                              "Conditions": [
+                                {
+                                  "$type": "ICheckSystemEventBvb",
+                                  "Type": "CheckBVBEvent",
+                                  "EventName": "PlayerTurnEnd"
+                                },
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISystemVarRef",
+                                    "Type": "Int",
+                                    "Source": "System",
+                                    "Var": {
+                                      "$type": "IBvbDungeonStage",
+                                      "Type": "BvbDungeonStage"
+                                    }
+                                  },
+                                  "Compare": "Ge",
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Type": "Int",
+                                    "Value": {
+                                      "$type": "IntValue",
+                                      "Value": 8
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "$type": "IAlwaysFalseBtNode",
+                          "Type": "AlwaysFalse",
+                          "Id": 66,
+                          "Desc": "",
+                          "Child": {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 67,
+                            "Desc": "引导约束",
+                            "TidTip": "LevelPlay_98850003_ChildQuestTip_681_16",
+                            "EnterActions": [
+                              {
+                                "Name": "BvbPlayerOperationConstraint",
+                                "Params": {
+                                  "UnionIndex": 1,
+                                  "Data1": {
+                                    "$type": "IBvbPlayerOperationConstraint",
+                                    "EnableOperation": {
+                                      "$type": "IBvbDeploy",
+                                      "HandCardIndex": 2,
+                                      "NullMask": 1
+                                    },
+                                    "IsTheLast": true,
+                                    "TidPromptTxt": "LevelPlay_98850003_BvbPlayerOperationConstraintPromptTxt_681_14",
+                                    "NullMask": 1
+                                  }
+                                },
+                                "ActionId": 4000308,
+                                "ActionGuid": "860c0d3ada654aad9ef9ebfdb0b24d66",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "CompleteGuide",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ICompleteGuide",
+                                    "Conditions": [],
+                                    "GuideId": 20228,
+                                    "NullMask": 1
+                                  }
+                                },
+                                "ActionId": 4000302,
+                                "ActionGuid": "5ff4803f85a942a7844e077db13c4d40",
+                                "NullMask": 2
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IReachAreaQuestCondition",
+                              "Type": "ReachArea",
+                              "Pos": {
+                                "NullMask": 7
+                              },
+                              "Range": 500
+                            },
+                            "NullMask": 512
+                          }
+                        }
+                      ],
+                      "Count": "Any"
+                    }
+                  ]
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 35,
+                  "Desc": "声骸对战阶段",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 36,
+                      "Desc": "检测玩家对战胜利",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_98_11",
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 9
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 37,
+                      "Desc": "检测玩家失败",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_98_12",
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 10
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 73,
+                      "Desc": "检测平局",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_681_22",
+                      "FinishActions": [
+                        {
+                          "Name": "CommonTip",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICommonTip",
+                              "TipOption": {
+                                "$type": "ICommonTipGeneralFloatingTip",
+                                "Type": "GeneralFloatingTip",
+                                "TidMainText": "LevelPlay_98850003_GeneralFloatingTipMainText_681_4"
+                              },
+                              "Duration": 3,
+                              "NullMask": 1
+                            }
+                          },
+                          "ActionId": 4000023,
+                          "ActionGuid": "e2f6f065c99447a8a39163e5ccc165ea",
+                          "Timeout": 3.0,
+                          "NullMask": 10
+                        },
+                        {
+                          "Name": "Wait",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IWait",
+                              "Time": 5.0
+                            }
+                          },
+                          "ActionId": 4000024,
+                          "ActionGuid": "ba5b7916ed154029958303bca8a52747",
+                          "NullMask": 2
+                        }
+                      ],
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 11
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1024
+                    },
+                    {
+                      "$type": "IAlwaysFalseBtNode",
+                      "Type": "AlwaysFalse",
+                      "Id": 38,
+                      "Desc": "",
+                      "Child": {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 39,
+                        "Desc": "对战开始30s后添加烧血Buff",
+                        "TidTip": "LevelPlay_98850003_ChildQuestTip_98_13",
+                        "FinishActions": [
+                          {
+                            "Name": "BvbSendSystemEvent",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IBvbSendSystemEvent",
+                                "EventData": {
+                                  "$type": "IBvbBurnBuffTimeUpData",
+                                  "Type": "BurnBuffTimeUp"
+                                }
+                              }
+                            },
+                            "ActionId": 4000337,
+                            "ActionGuid": "5d60bce8b9444c328cac3625f95f57bd",
+                            "NullMask": 2
+                          }
+                        ],
+                        "Condition": {
+                          "$type": "ITimerQuestCondition",
+                          "Type": "Timer",
+                          "Time": 40,
+                          "NullMask": 1
+                        },
+                        "NullMask": 1024
+                      }
+                    }
+                  ],
+                  "Count": "Any"
+                }
+              ]
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 43,
+              "Desc": "第三回合",
+              "Children": [
+                {
+                  "$type": "IActionBtNode",
+                  "Type": "Action",
+                  "Id": 44,
+                  "Desc": "开始新回合",
+                  "Actions": [
+                    {
+                      "Name": "BvbSendSystemEvent",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IBvbSendSystemEvent",
+                          "EventData": {
+                            "$type": "IBvbStartRoundData",
+                            "Type": "StartRound"
+                          }
+                        }
+                      },
+                      "ActionId": 4000405,
+                      "ActionGuid": "8d096ed111db448d9339d59fa3692f1f",
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 45,
+                  "Desc": "打牌阶段",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 46,
+                      "Desc": "检测玩家开始出牌",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_681_1",
+                      "EnterActions": [
+                        {
+                          "Name": "BvbSendSystemEvent",
+                          "Params": {
+                            "UnionIndex": 1,
+                            "Data1": {
+                              "$type": "IBvbSendSystemEvent",
+                              "EventData": {
+                                "$type": "IBvbStartAiData",
+                                "Type": "StartAI"
+                              }
+                            }
+                          },
+                          "ActionId": 4000406,
+                          "ActionGuid": "d469a1f681b747fc81600a7e838c2ca1",
+                          "NullMask": 2
+                        }
+                      ],
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Type": "Any",
+                          "Conditions": [
+                            {
+                              "$type": "ICheckSystemEventBvb",
+                              "Type": "CheckBVBEvent",
+                              "EventName": "PlayerTurnStart"
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Compare": "Ge",
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 6
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 512
+                    },
+                    {
+                      "$type": "IParallelSelectBtNode",
+                      "Type": "ParallelSelect",
+                      "Id": 68,
+                      "Desc": "",
+                      "Children": [
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 47,
+                          "Desc": "检测玩家结束出牌",
+                          "TidTip": "LevelPlay_98850003_ChildQuestTip_681_2",
+                          "Condition": {
+                            "$type": "ICheckConditionGroupQuestCondition",
+                            "Type": "CheckConditionGroup",
+                            "Condition": {
+                              "Type": "Any",
+                              "Conditions": [
+                                {
+                                  "$type": "ICheckSystemEventBvb",
+                                  "Type": "CheckBVBEvent",
+                                  "EventName": "PlayerTurnEnd"
+                                },
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISystemVarRef",
+                                    "Type": "Int",
+                                    "Source": "System",
+                                    "Var": {
+                                      "$type": "IBvbDungeonStage",
+                                      "Type": "BvbDungeonStage"
+                                    }
+                                  },
+                                  "Compare": "Ge",
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Type": "Int",
+                                    "Value": {
+                                      "$type": "IntValue",
+                                      "Value": 8
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "$type": "IAlwaysFalseBtNode",
+                          "Type": "AlwaysFalse",
+                          "Id": 69,
+                          "Desc": "",
+                          "Child": {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 70,
+                            "Desc": "引导约束",
+                            "TidTip": "LevelPlay_98850003_ChildQuestTip_681_18",
+                            "EnterActions": [
+                              {
+                                "Name": "GuideTrigger",
+                                "Async": true,
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ICompleteGuide",
+                                    "Conditions": [],
+                                    "GuideId": 20231,
+                                    "NullMask": 1
+                                  }
+                                },
+                                "ActionId": 4000391,
+                                "ActionGuid": "f6903d0afb544f16a9c86ad8d8420298",
+                                "NullMask": 3
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IGuideCondition",
+                              "Type": "Guide",
+                              "GuideGroupId": 20231
+                            },
+                            "NullMask": 512
+                          }
+                        }
+                      ],
+                      "Count": "Any"
+                    }
+                  ]
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 48,
+                  "Desc": "声骸对战阶段",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 49,
+                      "Desc": "检测玩家对战胜利",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_681_3",
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 9
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 50,
+                      "Desc": "检测玩家失败",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_681_4",
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 10
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 72,
+                      "Desc": "检测平局",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_681_21",
+                      "FinishActions": [
+                        {
+                          "Name": "CommonTip",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICommonTip",
+                              "TipOption": {
+                                "$type": "ICommonTipGeneralFloatingTip",
+                                "Type": "GeneralFloatingTip",
+                                "TidMainText": "LevelPlay_98850003_GeneralFloatingTipMainText_681_3"
+                              },
+                              "Duration": 3,
+                              "NullMask": 1
+                            }
+                          },
+                          "ActionId": 4000025,
+                          "ActionGuid": "48ab33b761e2480eb58e1d10817e53c6",
+                          "Timeout": 3.0,
+                          "NullMask": 10
+                        },
+                        {
+                          "Name": "Wait",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IWait",
+                              "Time": 5.0
+                            }
+                          },
+                          "ActionId": 4000026,
+                          "ActionGuid": "00c9738fe6b745e2853a21b562c6b40d",
+                          "NullMask": 2
+                        }
+                      ],
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 11
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1024
+                    },
+                    {
+                      "$type": "IAlwaysFalseBtNode",
+                      "Type": "AlwaysFalse",
+                      "Id": 51,
+                      "Desc": "",
+                      "Child": {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 52,
+                        "Desc": "对战开始30s后添加烧血Buff",
+                        "TidTip": "LevelPlay_98850003_ChildQuestTip_681_5",
+                        "FinishActions": [
+                          {
+                            "Name": "BvbSendSystemEvent",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IBvbSendSystemEvent",
+                                "EventData": {
+                                  "$type": "IBvbBurnBuffTimeUpData",
+                                  "Type": "BurnBuffTimeUp"
+                                }
+                              }
+                            },
+                            "ActionId": 4000408,
+                            "ActionGuid": "9e12f4ee23d940e0aab9ed46128bd8ea",
+                            "NullMask": 2
+                          }
+                        ],
+                        "Condition": {
+                          "$type": "ITimerQuestCondition",
+                          "Type": "Timer",
+                          "Time": 40,
+                          "NullMask": 1
+                        },
+                        "NullMask": 1024
+                      }
+                    }
+                  ],
+                  "Count": "Any"
+                }
+              ]
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 55,
+              "Desc": "第四回合",
+              "Children": [
+                {
+                  "$type": "IActionBtNode",
+                  "Type": "Action",
+                  "Id": 56,
+                  "Desc": "开始新回合",
+                  "Actions": [
+                    {
+                      "Name": "BvbSendSystemEvent",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IBvbSendSystemEvent",
+                          "EventData": {
+                            "$type": "IBvbStartRoundData",
+                            "Type": "StartRound"
+                          }
+                        }
+                      },
+                      "ActionId": 4000415,
+                      "ActionGuid": "6298f79de7d34c27ac7919a0598d299a",
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 57,
+                  "Desc": "打牌阶段",
+                  "Children": [
+                    {
+                      "$type": "IActionBtNode",
+                      "Type": "Action",
+                      "Id": 78,
+                      "Desc": "开启出牌AI",
+                      "Actions": [
+                        {
+                          "Name": "BvbSendSystemEvent",
+                          "Params": {
+                            "UnionIndex": 1,
+                            "Data1": {
+                              "$type": "IBvbSendSystemEvent",
+                              "EventData": {
+                                "$type": "IBvbStartAiData",
+                                "Type": "StartAI"
+                              }
+                            }
+                          },
+                          "ActionId": 4000080,
+                          "ActionGuid": "90080828dc124bd4b9696e095acda100",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "Wait",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IWait",
+                              "Time": 5.0
+                            }
+                          },
+                          "ActionId": 4000081,
+                          "ActionGuid": "2421e5904a7c4c17b228f32b915507c4",
+                          "NullMask": 2
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 58,
+                      "Desc": "检测玩家开始出牌",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_681_6",
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Type": "Any",
+                          "Conditions": [
+                            {
+                              "$type": "ICheckSystemEventBvb",
+                              "Type": "CheckBVBEvent",
+                              "EventName": "PlayerTurnStart"
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Compare": "Ge",
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 6
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 59,
+                      "Desc": "检测玩家结束出牌",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_681_7",
+                      "EnterActions": [
+                        {
+                          "Name": "GuideTrigger",
+                          "Async": true,
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICompleteGuide",
+                              "Conditions": [],
+                              "GuideId": 20195,
+                              "NullMask": 1
+                            }
+                          },
+                          "ActionId": 4000324,
+                          "ActionGuid": "f7d1908ab6184304af4051fc145d5431",
+                          "NullMask": 3
+                        }
+                      ],
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Type": "Any",
+                          "Conditions": [
+                            {
+                              "$type": "ICheckSystemEventBvb",
+                              "Type": "CheckBVBEvent",
+                              "EventName": "PlayerTurnEnd"
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Compare": "Ge",
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 8
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 512
+                    }
+                  ]
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 60,
+                  "Desc": "声骸对战阶段",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 61,
+                      "Desc": "检测玩家对战胜利",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_681_8",
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 9
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 62,
+                      "Desc": "检测玩家失败",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_681_9",
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 10
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 54,
+                      "Desc": "检测平局",
+                      "TidTip": "LevelPlay_98850003_ChildQuestTip_681_19",
+                      "FinishActions": [
+                        {
+                          "Name": "CommonTip",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICommonTip",
+                              "TipOption": {
+                                "$type": "ICommonTipGeneralFloatingTip",
+                                "Type": "GeneralFloatingTip",
+                                "TidMainText": "LevelPlay_98850003_GeneralFloatingTipMainText_681_1"
+                              },
+                              "Duration": 3,
+                              "NullMask": 1
+                            }
+                          },
+                          "ActionId": 4000003,
+                          "ActionGuid": "4881c8316986450dae41e8ff8abe9e70",
+                          "Timeout": 3.0,
+                          "NullMask": 10
+                        },
+                        {
+                          "Name": "Wait",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IWait",
+                              "Time": 5.0
+                            }
+                          },
+                          "ActionId": 4000004,
+                          "ActionGuid": "78d2d19feed24027a164695338fe93dd",
+                          "NullMask": 2
+                        }
+                      ],
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISystemVarRef",
+                                "Type": "Int",
+                                "Source": "System",
+                                "Var": {
+                                  "$type": "IBvbDungeonStage",
+                                  "Type": "BvbDungeonStage"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 11
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1024
+                    },
+                    {
+                      "$type": "IAlwaysFalseBtNode",
+                      "Type": "AlwaysFalse",
+                      "Id": 63,
+                      "Desc": "",
+                      "Child": {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 64,
+                        "Desc": "对战开始30s后添加烧血Buff",
+                        "TidTip": "LevelPlay_98850003_ChildQuestTip_681_10",
+                        "FinishActions": [
+                          {
+                            "Name": "BvbSendSystemEvent",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IBvbSendSystemEvent",
+                                "EventData": {
+                                  "$type": "IBvbBurnBuffTimeUpData",
+                                  "Type": "BurnBuffTimeUp"
+                                }
+                              }
+                            },
+                            "ActionId": 4000417,
+                            "ActionGuid": "9c21a29c9ede4f21ab3e4bc45e9b5d1b",
+                            "NullMask": 2
+                          }
+                        ],
+                        "Condition": {
+                          "$type": "ITimerQuestCondition",
+                          "Type": "Timer",
+                          "Time": 40,
+                          "NullMask": 1
+                        },
+                        "NullMask": 1024
+                      }
+                    }
+                  ],
+                  "Count": "Any"
+                }
+              ]
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 9,
+              "Desc": "结算阶段",
+              "Slots": [
+                {
+                  "Condition": {
+                    "Type": "Any",
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISystemVarRef",
+                          "Type": "Int",
+                          "Source": "System",
+                          "Var": {
+                            "$type": "IBvbNpcHpValue",
+                            "Type": "BvbNpcHpValue"
+                          }
+                        },
+                        "Compare": "Le",
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue"
+                          }
+                        }
+                      },
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISystemVarRef",
+                          "Type": "Int",
+                          "Source": "System",
+                          "Var": {
+                            "$type": "IBvbPlayerHpValue",
+                            "Type": "BvbPlayerHpValue"
+                          }
+                        },
+                        "Compare": "Ge",
+                        "Var2": {
+                          "$type": "ISystemVarRef",
+                          "Type": "Int",
+                          "Source": "System",
+                          "Var": {
+                            "$type": "IBvbNpcHpValue",
+                            "Type": "BvbNpcHpValue"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 15,
+                    "Desc": "玩家胜利",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 16,
+                        "Desc": "",
+                        "Actions": [
+                          {
+                            "Name": "FinishDungeon",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFinishDungeon",
+                                "IsSuccess": true
+                              }
+                            },
+                            "ActionId": 4000345,
+                            "ActionGuid": "1e77fbd7a57840568472d83467040931",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SettlementDungeon",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISettlementDungeon"
+                              }
+                            },
+                            "ActionId": 4000346,
+                            "ActionGuid": "8ef89311bec14b28827fe027570d6643",
+                            "NullMask": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Type": "Any",
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISystemVarRef",
+                          "Type": "Int",
+                          "Source": "System",
+                          "Var": {
+                            "$type": "IBvbPlayerHpValue",
+                            "Type": "BvbPlayerHpValue"
+                          }
+                        },
+                        "Compare": "Le",
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue"
+                          }
+                        }
+                      },
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISystemVarRef",
+                          "Type": "Int",
+                          "Source": "System",
+                          "Var": {
+                            "$type": "IBvbPlayerHpValue",
+                            "Type": "BvbPlayerHpValue"
+                          }
+                        },
+                        "Compare": "Lt",
+                        "Var2": {
+                          "$type": "ISystemVarRef",
+                          "Type": "Int",
+                          "Source": "System",
+                          "Var": {
+                            "$type": "IBvbNpcHpValue",
+                            "Type": "BvbNpcHpValue"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 20,
+                    "Desc": "玩家失败",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 23,
+                        "Desc": "",
+                        "Actions": [
+                          {
+                            "Name": "FinishDungeon",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFinishDungeon"
+                              }
+                            },
+                            "ActionId": 4000350,
+                            "ActionGuid": "5cd30c379a704bb780d9f050d1c1b0a3",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SettlementDungeon",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISettlementDungeon"
+                              }
+                            },
+                            "ActionId": 4000351,
+                            "ActionGuid": "09242b58dab34575b53bd2a9b7a02a66",
+                            "NullMask": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 16
+  }
+}

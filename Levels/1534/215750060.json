@@ -1,0 +1,242 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "215750060.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_1534_215750049"
+    ],
+    "Name": "玩法_3_1_量子跑光点_沿样条6",
+    "BlueprintType": "branch3.1_39_RunPoint_Spline",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {},
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer2",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "CollectComponent",
+          "Value": {
+            "$type": "ICollectComponent"
+          }
+        },
+        {
+          "Key": "AdsorbComponent",
+          "Value": {
+            "$type": "IAdsorbComponent",
+            "Disabled": true,
+            "Range": 180.0,
+            "StartVelocity": 1000.0,
+            "Acceleration": 3000.0,
+            "AdsorbLimitedTime": 2,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "RefreshComponent",
+          "Value": {
+            "$type": "IRefreshComponent",
+            "RefreshRule": {
+              "$type": "ICdRefreshRule",
+              "Cd": 3
+            }
+          }
+        },
+        {
+          "Key": "RewardComponent",
+          "Value": {
+            "$type": "IRewardComponent",
+            "Disabled": true,
+            "RewardType": "Collect",
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {
+              "PerformDuration": 1.0,
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "AttachTargetComponent",
+          "Value": {
+            "$type": "IAttachTargetComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "InteractAudioComponent",
+          "Value": {
+            "$type": "IInteractAudioComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/3_1/TPrefab_3_1_Quantum_RunPoint_Spline.TPrefab_3_1_Quantum_RunPoint_Spline",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1152559349
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State2"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Match": {
+              "OnlyPlayer": true,
+              "Categories": [],
+              "States": [],
+              "NullMask": 22
+            },
+            "Condition": {
+              "Conditions": [
+                {
+                  "$type": "ICompareEntitySelfStateCondition",
+                  "Type": "CompareEntitySelfState",
+                  "State": "关卡.Common.状态.常态"
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Name": "AddBuffToPlayer",
+                "Params": {
+                  "Data0": {
+                    "$type": "IAddBuffToPlayer",
+                    "BuffIds": [
+                      643901010
+                    ]
+                  }
+                },
+                "ActionId": 1000001,
+                "NullMask": 2
+              },
+              {
+                "Name": "ChangeSelfEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeSelfEntityState",
+                    "EntityState": "关卡.Common.状态.激活"
+                  }
+                },
+                "ActionId": 2,
+                "NullMask": 2
+              },
+              {
+                "Name": "EnableSplineMoveModel",
+                "Params": {
+                  "UnionIndex": 1,
+                  "Data1": {
+                    "$type": "IEnableSplineMoveModel",
+                    "Config": {
+                      "$type": "IOpenSplineMove",
+                      "Target": {
+                        "$type": "IPlayerEntity",
+                        "Type": "Player"
+                      },
+                      "SplineEntityId": 215750049,
+                      "Pattern": {
+                        "$type": "IRacingTrackMove",
+                        "Type": "RacingTrack",
+                        "IsOneWay": true,
+                        "NullMask": 3
+                      }
+                    }
+                  }
+                },
+                "ActionId": 3,
+                "NullMask": 2
+              }
+            ]
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "ISphereTriggerShape",
+              "Type": "Sphere",
+              "Center": {
+                "NullMask": 7
+              },
+              "Radius": 200
+            }
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "激活态",
+            "State": "关卡.Common.状态.常态",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.激活",
+                "DelayChangeState": {
+                  "Time": 3.0,
+                  "NewState": "关卡.Common.状态.常态"
+                },
+                "PendingConditionAvailable": true,
+                "NullMask": 2
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        }
+      ]
+    },
+    "Id": 215750060,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -70804.859375,
+        "Y": -903675.75,
+        "Z": 26430.099609375,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": -46.380001068115234,
+        "NullMask": 4
+      },
+      "Scale": {}
+    },
+    "NullMask": 10
+  }
+}

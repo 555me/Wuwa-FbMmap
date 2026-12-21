@@ -1,0 +1,258 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "158750004.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_2515_158750004"
+    ],
+    "Reference": [
+      "e_2515_158750003",
+      "e_2515_158750004",
+      "q_311000002"
+    ],
+    "WeakReference": [
+      "q_311000002"
+    ],
+    "Id": 158750004,
+    "Key": "角色生态_2.6_奥古斯塔_锁漂泊者",
+    "Type": "Quest",
+    "TidName": "LevelPlay_158750004_LevelPlayName_158_10",
+    "LevelId": 2515,
+    "InternalDest": "角色生态_2.6_奥古斯塔_锁漂泊者",
+    "LevelPlayEntityId": 158750003,
+    "EnterRadius": 6050,
+    "LeaveRadius": 6500,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "ICompletedRefresh",
+      "Type": "Completed"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 311000002
+        }
+      ],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "玩家是否在奥试用漂范围内",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "Access": "Public"
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {},
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 28,
+              "Desc": "确定时间是否6~18点，是的话唤醒触发器",
+              "TidTip": "LevelPlay_158750004_ChildQuestTip_158_18",
+              "FinishActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        158750004
+                      ]
+                    }
+                  },
+                  "ActionId": 4000001,
+                  "ActionGuid": "10fd6b85b8cf4231b8439c0274bc10ef",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IHourToHourCondition",
+                      "Type": "HourToHour",
+                      "Start": {
+                        "Hour": 6
+                      },
+                      "End": {
+                        "Hour": 18
+                      }
+                    }
+                  ]
+                }
+              },
+              "HideUi": true,
+              "NullMask": 3072
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 21,
+              "Desc": "进入发放范围",
+              "TidTip": "LevelPlay_158750004_ChildQuestTip_158_19",
+              "EnterActions": [],
+              "FinishActions": [],
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "X": -7.329999923706055,
+                  "Y": -2109.139892578125,
+                  "Z": 447.9700012207031,
+                  "NullMask": 7
+                },
+                "Range": 820
+              },
+              "HideUi": true,
+              "NullMask": 3584
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 39,
+              "Desc": "发试用",
+              "Actions": [
+                {
+                  "Name": "AddTrialCharacter",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAddTrialCharacter",
+                      "CharacterId": 5001001,
+                      "CharacterGroup": [
+                        100605
+                      ],
+                      "CharacterGroupNew": [
+                        {
+                          "CharacterId": 15020105
+                        }
+                      ],
+                      "AutoChange": true,
+                      "CreateTempTeam": true,
+                      "ActiveRange": {
+                        "CheckPoint": {
+                          "X": -7.329999923706055,
+                          "Y": -2109.139892578125,
+                          "Z": 447.9700012207031,
+                          "NullMask": 7
+                        },
+                        "CheckEnterRange": 800,
+                        "CheckLeaveRange": 850
+                      },
+                      "NullMask": 14
+                    }
+                  },
+                  "ActionId": 4000002,
+                  "ActionGuid": "c967c549392a421f9acf0e9575edf880",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 34,
+              "Desc": "检测离开触发器改变量，通过后移除试用，失败回退",
+              "TidTip": "LevelPlay_158750004_ChildQuestTip_158_20",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "RemoveTrialCharacter",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IRemoveTrialCharacter",
+                      "CharacterId": 5001001,
+                      "CharacterGroup": [
+                        15020105,
+                        15010105
+                      ]
+                    }
+                  },
+                  "ActionId": 4000003,
+                  "ActionGuid": "37df1d2cf0334516b51fedf693c72438",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICompareVarConditionInChildQuest",
+                "Type": "CompareVar",
+                "Conditions": [
+                  {
+                    "Var1": {
+                      "$type": "ISelfVarRef",
+                      "Source": "Self",
+                      "Name": "玩家是否在奥试用漂范围内"
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Value": {
+                        "$type": "BooleanValue"
+                      }
+                    }
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestFailedBtNode",
+              "Type": "QuestFailed",
+              "Id": 29,
+              "Desc": "",
+              "AutoFailed": true,
+              "NullMask": 8
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 30,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 7
+  }
+}

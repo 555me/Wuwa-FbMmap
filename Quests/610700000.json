@@ -1,0 +1,1886 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "610700000.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_100_610700013",
+      "e_100_610700003",
+      "e_100_610700014",
+      "e_100_610700017",
+      "e_100_610700008",
+      "e_100_610700018"
+    ],
+    "Reference": [
+      "e_100_610700002",
+      "e_100_610700013",
+      "e_100_610700003",
+      "e_100_610700005",
+      "e_100_610700014",
+      "e_100_610700011",
+      "e_100_610700007",
+      "e_100_610700017",
+      "e_100_610700008",
+      "e_100_610700015",
+      "e_100_610700018",
+      "e_100_610700016"
+    ],
+    "Type": "Test",
+    "Id": 610700000,
+    "DungeonId": 100,
+    "TidName": "Quest_610700000_QuestName_610_1",
+    "Key": "试用角色手动加回",
+    "TidDesc": "Quest_610700000_QuestDesc_610_1",
+    "RewardId": 1001,
+    "RegionId": "RegionTest",
+    "DistributeType": "Passive",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "手动加回试用",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "IsIgnoreOnRollBack": true,
+          "NullMask": 1
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "",
+              "TidTip": "Quest_610700000_ChildQuestTip_610_1",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": [
+                    {
+                      "X": -154033.46875,
+                      "Y": 47135.3203125,
+                      "Z": 15.0,
+                      "NullMask": 7
+                    }
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "X": -154033.46875,
+                  "Y": 47135.3203125,
+                  "Z": 15.0,
+                  "NullMask": 7
+                },
+                "Range": 500
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 4,
+              "Desc": "添加试用-阶段1范围",
+              "Actions": [
+                {
+                  "Name": "AddTrialCharacter",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAddTrialCharacter",
+                      "CharacterId": 5001001,
+                      "CharacterGroup": [],
+                      "CharacterGroupNew": [
+                        {
+                          "CharacterId": 5101001
+                        }
+                      ],
+                      "AutoChange": true,
+                      "EnterRangeEntities": [
+                        610700002
+                      ],
+                      "EnableMapAndTeleport": true,
+                      "IsDisableRollBackRestoreCharacter": {
+                        "$type": "ISelfVarRef",
+                        "Source": "Self",
+                        "Name": "手动加回试用"
+                      },
+                      "NullMask": 102
+                    }
+                  },
+                  "ActionId": 3000001,
+                  "ActionGuid": "3ff49ffce9d7437aaf29eec9c967bffd",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 6,
+              "Desc": "任务大阶段1",
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 15,
+                  "Desc": "任务阶段1-1",
+                  "SaveConfig": {
+                    "PosRollbackCfg": {
+                      "RangeEntityId": 610700002,
+                      "PositionEntityId": 610700013,
+                      "NullMask": 1
+                    },
+                    "EnterActions": [
+                      {
+                        "Name": "AwakeEntity",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IAwakeEntity",
+                            "EntityIds": [
+                              610700013
+                            ]
+                          }
+                        },
+                        "ActionId": 3000016,
+                        "ActionGuid": "9ac421fe046c480faf2dae7bfb274830",
+                        "NullMask": 2
+                      }
+                    ],
+                    "NullMask": 8
+                  },
+                  "Children": [
+                    {
+                      "$type": "IConditionSelectorBtNode",
+                      "Type": "ConditionSelector",
+                      "Id": 9,
+                      "Desc": "判断离开任务范围",
+                      "Slots": [
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Source": "Self",
+                                  "Name": "手动加回试用"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue",
+                                    "Value": true
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 11,
+                            "Desc": "显示额外回程步骤",
+                            "TidTip": "Quest_610700000_ChildQuestTip_610_9",
+                            "EnterActions": [
+                              {
+                                "Name": "AwakeEntity",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IAwakeEntity",
+                                    "EntityIds": [
+                                      610700003
+                                    ]
+                                  }
+                                },
+                                "ActionId": 3000003,
+                                "ActionGuid": "d7c4dc24fb4a43718e0f0445aa335a50",
+                                "NullMask": 2
+                              }
+                            ],
+                            "FinishActions": [
+                              {
+                                "Name": "DestroyEntity",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IDestroyEntity",
+                                    "EntityIds": [
+                                      610700003
+                                    ]
+                                  }
+                                },
+                                "ActionId": 3000002,
+                                "ActionGuid": "e99f26f54c4e47caa7d22732b678a873",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "RestoreTrialCharacter",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IRestoreTrialCharacter"
+                                  }
+                                },
+                                "ActionId": 3000004,
+                                "ActionGuid": "388bcca240c9434ba07099fadb037f95",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetVar",
+                                    "VarLeft": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "手动加回试用"
+                                    },
+                                    "VarRight": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue"
+                                      }
+                                    }
+                                  }
+                                },
+                                "ActionId": 3000005,
+                                "ActionGuid": "338f3437908f4dd5b7c7b947200ca378",
+                                "NullMask": 2
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackEntities",
+                                "Type": "Entities",
+                                "EntityIds": [
+                                  610700003
+                                ]
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IDoInteractQuestCondition",
+                              "AddOptions": [
+                                {
+                                  "Option": {
+                                    "Guid": "788919bead034c67b3f1305b84ad01c0",
+                                    "Type": {
+                                      "$type": "IInteractActions",
+                                      "Type": "Actions",
+                                      "Actions": []
+                                    },
+                                    "TidContent": "Quest_610700000_InteractContent_610_1",
+                                    "NullMask": 4
+                                  },
+                                  "EntityId": 610700003
+                                }
+                              ]
+                            },
+                            "NullMask": 1536
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "IParallelSelectBtNode",
+                      "Type": "ParallelSelect",
+                      "Id": 8,
+                      "Desc": "",
+                      "Children": [
+                        {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 14,
+                          "Desc": "正常流程1-1",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 7,
+                              "Desc": "正常节点1",
+                              "TidTip": "Quest_610700000_ChildQuestTip_610_4",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": [
+                                    {
+                                      "X": -154593.6875,
+                                      "Y": 47039.0,
+                                      "NullMask": 3
+                                    }
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IReachAreaQuestCondition",
+                                "Type": "ReachArea",
+                                "Pos": {
+                                  "X": -154593.6875,
+                                  "Y": 47039.0,
+                                  "NullMask": 3
+                                },
+                                "Range": 300
+                              },
+                              "NullMask": 1536
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 12,
+                              "Desc": "正常节点2",
+                              "TidTip": "Quest_610700000_ChildQuestTip_610_10",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": [
+                                    {
+                                      "X": -155404.0625,
+                                      "Y": 47039.0,
+                                      "NullMask": 3
+                                    }
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IReachAreaQuestCondition",
+                                "Type": "ReachArea",
+                                "Pos": {
+                                  "X": -155404.0625,
+                                  "Y": 47039.0,
+                                  "NullMask": 3
+                                },
+                                "Range": 300
+                              },
+                              "NullMask": 1536
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 13,
+                              "Desc": "正常节点3",
+                              "TidTip": "Quest_610700000_ChildQuestTip_610_11",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": [
+                                    {
+                                      "X": -156445.734375,
+                                      "Y": 47039.0,
+                                      "Z": 15.0,
+                                      "NullMask": 7
+                                    }
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IReachAreaQuestCondition",
+                                "Type": "ReachArea",
+                                "Pos": {
+                                  "X": -156445.734375,
+                                  "Y": 47039.0,
+                                  "Z": 15.0,
+                                  "NullMask": 7
+                                },
+                                "Range": 300
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        },
+                        {
+                          "$type": "IQuestFailedBtNode",
+                          "Type": "QuestFailed",
+                          "Id": 5,
+                          "Desc": "范围内局部失败",
+                          "FailedCondition": {
+                            "CanGiveUp": true,
+                            "IsTeamDeathFailure": true,
+                            "RangeLimiting": {
+                              "Point": {
+                                "NullMask": 7
+                              },
+                              "Range": 10000,
+                              "OverRangeCountdown": 5.0,
+                              "RangeEntities": [
+                                610700005
+                              ],
+                              "NullMask": 18
+                            },
+                            "FailedTeleport": {
+                              "Position": {
+                                "NullMask": 15
+                              },
+                              "PositionEntityId": 610700013,
+                              "ConfirmId": 76,
+                              "TransitionOption": {
+                                "$type": "ITeleportTransitionWithFadeInScreen",
+                                "Type": "FadeInScreen"
+                              },
+                              "NullMask": 1
+                            },
+                            "NullMask": 7
+                          },
+                          "FinishActions": [
+                            {
+                              "Name": "CommonTip",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ICommonTip",
+                                  "TipOption": {
+                                    "$type": "ICommonTipGeneralFloatingTip",
+                                    "Type": "GeneralFloatingTip",
+                                    "TidMainText": "Quest_610700000_GeneralFloatingTipMainText_610_2"
+                                  }
+                                }
+                              },
+                              "ActionId": 3000018,
+                              "ActionGuid": "b52a334721b94f94ba633d47ffabeb67",
+                              "Timeout": 10.0,
+                              "NullMask": 10
+                            }
+                          ],
+                          "NullMask": 16
+                        },
+                        {
+                          "$type": "IQuestFailedBtNode",
+                          "Type": "QuestFailed",
+                          "Id": 10,
+                          "Desc": "离开任务阶段范围",
+                          "FailedCondition": {
+                            "RangeLimiting": {
+                              "Priority": "High",
+                              "Point": {
+                                "NullMask": 7
+                              },
+                              "Range": 10000,
+                              "RangeEntities": [
+                                610700002
+                              ],
+                              "NullMask": 25
+                            },
+                            "NullMask": 2
+                          },
+                          "FinishActions": [
+                            {
+                              "Name": "SetVar",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ISetVar",
+                                  "VarLeft": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "手动加回试用"
+                                  },
+                                  "VarRight": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              },
+                              "ActionId": 3000006,
+                              "ActionGuid": "7f92a2848de34a5b8984c05c994bd953",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "CommonTip",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ICommonTip",
+                                  "TipOption": {
+                                    "$type": "ICommonTipGeneralFloatingTip",
+                                    "Type": "GeneralFloatingTip",
+                                    "TidMainText": "Quest_610700000_GeneralFloatingTipMainText_610_4"
+                                  }
+                                }
+                              },
+                              "ActionId": 3000019,
+                              "ActionGuid": "4f973f8e5c934816994afc6c8866f73f",
+                              "Timeout": 10.0,
+                              "NullMask": 10
+                            }
+                          ],
+                          "NullMask": 16
+                        }
+                      ],
+                      "Count": "Any"
+                    }
+                  ]
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 18,
+                  "Desc": "任务阶段1-2",
+                  "SaveConfig": {
+                    "PosRollbackCfg": {
+                      "RangeEntityId": 610700002,
+                      "PositionEntityId": 610700014,
+                      "NullMask": 1
+                    },
+                    "EnterActions": [
+                      {
+                        "Name": "AwakeEntity",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IAwakeEntity",
+                            "EntityIds": [
+                              610700014
+                            ]
+                          }
+                        },
+                        "ActionId": 3000017,
+                        "ActionGuid": "9152e575e86e4fecb0d338d54bb2c175",
+                        "NullMask": 2
+                      }
+                    ],
+                    "NullMask": 8
+                  },
+                  "Children": [
+                    {
+                      "$type": "IConditionSelectorBtNode",
+                      "Type": "ConditionSelector",
+                      "Id": 19,
+                      "Desc": "判断离开任务范围",
+                      "Slots": [
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Source": "Self",
+                                  "Name": "手动加回试用"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue",
+                                    "Value": true
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 20,
+                            "Desc": "显示额外回程步骤",
+                            "TidTip": "Quest_610700000_ChildQuestTip_610_20",
+                            "EnterActions": [
+                              {
+                                "Name": "AwakeEntity",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IAwakeEntity",
+                                    "EntityIds": [
+                                      610700003
+                                    ]
+                                  }
+                                },
+                                "ActionId": 3000008,
+                                "ActionGuid": "a40e21242b8b401d80176479e7fb433e",
+                                "NullMask": 2
+                              }
+                            ],
+                            "FinishActions": [
+                              {
+                                "Name": "DestroyEntity",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IDestroyEntity",
+                                    "EntityIds": [
+                                      610700003
+                                    ]
+                                  }
+                                },
+                                "ActionId": 3000009,
+                                "ActionGuid": "d218127ca25e44eb9876fc939d628d01",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "FadeInScreen",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IFadeInScreen",
+                                    "Ease": {
+                                      "Type": "InOutCubic",
+                                      "Duration": 1.0
+                                    },
+                                    "ScreenType": "Black",
+                                    "NullMask": 2
+                                  }
+                                },
+                                "ActionId": 3000010,
+                                "ActionGuid": "ebce4c24380c47f6a30d37c9aabaa8e9",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "RestoreTrialCharacter",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IRestoreTrialCharacter"
+                                  }
+                                },
+                                "ActionId": 3000011,
+                                "ActionGuid": "30c21bcf8ad24b679f7fd49dc1675bc3",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetVar",
+                                    "VarLeft": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "手动加回试用"
+                                    },
+                                    "VarRight": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue"
+                                      }
+                                    }
+                                  }
+                                },
+                                "ActionId": 3000012,
+                                "ActionGuid": "04eaea7ae9524db9b1598a43b04e16b7",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetPlayerPos",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetPlayerPos",
+                                    "TelePortConfig": {
+                                      "$type": "INearestEntity",
+                                      "Type": "NearestEntity",
+                                      "EntityIds": [
+                                        610700014
+                                      ]
+                                    }
+                                  }
+                                },
+                                "ActionId": 3000013,
+                                "ActionGuid": "09e3c21185fb464cb7178cd4e9c9c457",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "FadeOutScreen",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IFadeOutScreen",
+                                    "Ease": {
+                                      "Type": "InOutCubic",
+                                      "Duration": 1.0
+                                    }
+                                  }
+                                },
+                                "ActionId": 3000014,
+                                "ActionGuid": "49016864d9e043f383e29a0e6e55c78c",
+                                "NullMask": 2
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackEntities",
+                                "Type": "Entities",
+                                "EntityIds": [
+                                  610700003
+                                ]
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IDoInteractQuestCondition",
+                              "AddOptions": [
+                                {
+                                  "Option": {
+                                    "Guid": "9e079e31bdfe4d229efe1cc26b0f75de",
+                                    "Type": {
+                                      "$type": "IInteractActions",
+                                      "Type": "Actions",
+                                      "Actions": []
+                                    },
+                                    "TidContent": "Quest_610700000_InteractContent_610_2",
+                                    "NullMask": 4
+                                  },
+                                  "EntityId": 610700003
+                                }
+                              ]
+                            },
+                            "NullMask": 1536
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "IParallelSelectBtNode",
+                      "Type": "ParallelSelect",
+                      "Id": 21,
+                      "Desc": "",
+                      "Children": [
+                        {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 22,
+                          "Desc": "正常流程1-1",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 23,
+                              "Desc": "正常节点1",
+                              "TidTip": "Quest_610700000_ChildQuestTip_610_21",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": [
+                                    {
+                                      "X": -157113.6875,
+                                      "Y": 47039.0,
+                                      "NullMask": 3
+                                    }
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IReachAreaQuestCondition",
+                                "Type": "ReachArea",
+                                "Pos": {
+                                  "X": -157113.6875,
+                                  "Y": 47039.0,
+                                  "NullMask": 3
+                                },
+                                "Range": 300
+                              },
+                              "NullMask": 1536
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 24,
+                              "Desc": "正常节点2",
+                              "TidTip": "Quest_610700000_ChildQuestTip_610_22",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": [
+                                    {
+                                      "X": -157824.0625,
+                                      "Y": 47039.0,
+                                      "NullMask": 3
+                                    }
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IReachAreaQuestCondition",
+                                "Type": "ReachArea",
+                                "Pos": {
+                                  "X": -157824.0625,
+                                  "Y": 47039.0,
+                                  "NullMask": 3
+                                },
+                                "Range": 300
+                              },
+                              "NullMask": 1536
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 25,
+                              "Desc": "正常节点3",
+                              "TidTip": "Quest_610700000_ChildQuestTip_610_23",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": [
+                                    {
+                                      "X": -158955.734375,
+                                      "Y": 47039.0,
+                                      "Z": 15.0,
+                                      "NullMask": 7
+                                    }
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IReachAreaQuestCondition",
+                                "Type": "ReachArea",
+                                "Pos": {
+                                  "X": -158955.734375,
+                                  "Y": 47039.0,
+                                  "Z": 15.0,
+                                  "NullMask": 7
+                                },
+                                "Range": 300
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        },
+                        {
+                          "$type": "IQuestFailedBtNode",
+                          "Type": "QuestFailed",
+                          "Id": 26,
+                          "Desc": "范围内局部失败",
+                          "FailedCondition": {
+                            "CanGiveUp": true,
+                            "IsTeamDeathFailure": true,
+                            "RangeLimiting": {
+                              "Point": {
+                                "NullMask": 7
+                              },
+                              "Range": 10000,
+                              "OverRangeCountdown": 5.0,
+                              "RangeEntities": [
+                                610700011
+                              ],
+                              "NullMask": 18
+                            },
+                            "FailedTeleport": {
+                              "Position": {
+                                "NullMask": 15
+                              },
+                              "PositionEntityId": 610700014,
+                              "ConfirmId": 76,
+                              "TransitionOption": {
+                                "$type": "ITeleportTransitionWithFadeInScreen",
+                                "Type": "FadeInScreen"
+                              },
+                              "NullMask": 1
+                            },
+                            "NullMask": 7
+                          },
+                          "FinishActions": [
+                            {
+                              "Name": "CommonTip",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ICommonTip",
+                                  "TipOption": {
+                                    "$type": "ICommonTipGeneralFloatingTip",
+                                    "Type": "GeneralFloatingTip",
+                                    "TidMainText": "Quest_610700000_GeneralFloatingTipMainText_610_3"
+                                  }
+                                }
+                              },
+                              "ActionId": 3000020,
+                              "ActionGuid": "96486c65d0a349a5a18761640a40a392",
+                              "Timeout": 10.0,
+                              "NullMask": 10
+                            }
+                          ],
+                          "NullMask": 16
+                        },
+                        {
+                          "$type": "IQuestFailedBtNode",
+                          "Type": "QuestFailed",
+                          "Id": 27,
+                          "Desc": "离开任务阶段范围",
+                          "FailedCondition": {
+                            "RangeLimiting": {
+                              "Priority": "High",
+                              "Point": {
+                                "NullMask": 7
+                              },
+                              "Range": 10000,
+                              "RangeEntities": [
+                                610700002
+                              ],
+                              "NullMask": 25
+                            },
+                            "NullMask": 2
+                          },
+                          "FinishActions": [
+                            {
+                              "Name": "SetVar",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ISetVar",
+                                  "VarLeft": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "手动加回试用"
+                                  },
+                                  "VarRight": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              },
+                              "ActionId": 3000015,
+                              "ActionGuid": "82114507d65045f5833b41c4576b31d6",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "CommonTip",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ICommonTip",
+                                  "TipOption": {
+                                    "$type": "ICommonTipGeneralFloatingTip",
+                                    "Type": "GeneralFloatingTip",
+                                    "TidMainText": "Quest_610700000_GeneralFloatingTipMainText_610_5"
+                                  }
+                                }
+                              },
+                              "ActionId": 3000021,
+                              "ActionGuid": "2bdaa460705f4bc0a4942ee4d731927c",
+                              "Timeout": 10.0,
+                              "NullMask": 10
+                            }
+                          ],
+                          "NullMask": 16
+                        }
+                      ],
+                      "Count": "Any"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 16,
+              "Desc": "阶段过渡-更新试用范围",
+              "Actions": [
+                {
+                  "Name": "UpdateTrialCharacter",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IUpdateTrialCharacter",
+                      "EnterRangeEntities": [
+                        610700007
+                      ],
+                      "DungeonList": [
+                        1514
+                      ],
+                      "NullMask": 40
+                    }
+                  },
+                  "ActionId": 3000007,
+                  "ActionGuid": "8973e7629a0a42b38a8789fef071a874",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 28,
+              "Desc": "任务大阶段2",
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 29,
+                  "Desc": "任务阶段2-1",
+                  "SaveConfig": {
+                    "PosRollbackCfg": {
+                      "RangeEntityId": 610700007,
+                      "PositionEntityId": 610700017,
+                      "NullMask": 1
+                    },
+                    "EnterActions": [
+                      {
+                        "Name": "AwakeEntity",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IAwakeEntity",
+                            "EntityIds": [
+                              610700017
+                            ]
+                          }
+                        },
+                        "ActionId": 3000022,
+                        "ActionGuid": "b2409af3c2b44f6882f22dfe9511d90b",
+                        "NullMask": 2
+                      }
+                    ],
+                    "NullMask": 8
+                  },
+                  "Children": [
+                    {
+                      "$type": "IConditionSelectorBtNode",
+                      "Type": "ConditionSelector",
+                      "Id": 30,
+                      "Desc": "判断离开任务范围",
+                      "Slots": [
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Source": "Self",
+                                  "Name": "手动加回试用"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue",
+                                    "Value": true
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 31,
+                            "Desc": "显示额外回程步骤",
+                            "TidTip": "Quest_610700000_ChildQuestTip_610_24",
+                            "EnterActions": [
+                              {
+                                "Name": "AwakeEntity",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IAwakeEntity",
+                                    "EntityIds": [
+                                      610700008
+                                    ]
+                                  }
+                                },
+                                "ActionId": 3000023,
+                                "ActionGuid": "6e77e5efca2340228a9a27e89b6462a0",
+                                "NullMask": 2
+                              }
+                            ],
+                            "FinishActions": [
+                              {
+                                "Name": "DestroyEntity",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IDestroyEntity",
+                                    "EntityIds": [
+                                      610700008
+                                    ]
+                                  }
+                                },
+                                "ActionId": 3000024,
+                                "ActionGuid": "1e201d64fa264ceda21af615aeb71e98",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "RestoreTrialCharacter",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IRestoreTrialCharacter"
+                                  }
+                                },
+                                "ActionId": 3000025,
+                                "ActionGuid": "0db501752cf44848b761f414e708a6a0",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetVar",
+                                    "VarLeft": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "手动加回试用"
+                                    },
+                                    "VarRight": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue"
+                                      }
+                                    }
+                                  }
+                                },
+                                "ActionId": 3000026,
+                                "ActionGuid": "8e298fee96524cbdbdf38937e6e6113e",
+                                "NullMask": 2
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackEntities",
+                                "Type": "Entities",
+                                "EntityIds": [
+                                  610700008
+                                ]
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IDoInteractQuestCondition",
+                              "AddOptions": [
+                                {
+                                  "Option": {
+                                    "Guid": "e16f97dd5e5847808fdf26c67d0f68fd",
+                                    "Type": {
+                                      "$type": "IInteractActions",
+                                      "Type": "Actions",
+                                      "Actions": []
+                                    },
+                                    "TidContent": "Quest_610700000_InteractContent_610_3",
+                                    "NullMask": 4
+                                  },
+                                  "EntityId": 610700008
+                                }
+                              ]
+                            },
+                            "NullMask": 1536
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "IParallelSelectBtNode",
+                      "Type": "ParallelSelect",
+                      "Id": 32,
+                      "Desc": "",
+                      "Children": [
+                        {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 33,
+                          "Desc": "正常流程2-1",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 34,
+                              "Desc": "正常节点1",
+                              "TidTip": "Quest_610700000_ChildQuestTip_610_25",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": [
+                                    {
+                                      "X": -159593.703125,
+                                      "Y": 47039.0,
+                                      "NullMask": 3
+                                    }
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IReachAreaQuestCondition",
+                                "Type": "ReachArea",
+                                "Pos": {
+                                  "X": -159593.703125,
+                                  "Y": 47039.0,
+                                  "NullMask": 3
+                                },
+                                "Range": 300
+                              },
+                              "NullMask": 1536
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 35,
+                              "Desc": "正常节点2",
+                              "TidTip": "Quest_610700000_ChildQuestTip_610_26",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": [
+                                    {
+                                      "X": -160404.09375,
+                                      "Y": 47039.0,
+                                      "NullMask": 3
+                                    }
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IReachAreaQuestCondition",
+                                "Type": "ReachArea",
+                                "Pos": {
+                                  "X": -160404.09375,
+                                  "Y": 47039.0,
+                                  "NullMask": 3
+                                },
+                                "Range": 300
+                              },
+                              "NullMask": 1536
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 36,
+                              "Desc": "正常节点3",
+                              "TidTip": "Quest_610700000_ChildQuestTip_610_27",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": [
+                                    {
+                                      "X": -161505.703125,
+                                      "Y": 47039.0,
+                                      "Z": 15.0,
+                                      "NullMask": 7
+                                    }
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IReachAreaQuestCondition",
+                                "Type": "ReachArea",
+                                "Pos": {
+                                  "X": -161505.703125,
+                                  "Y": 47039.0,
+                                  "Z": 15.0,
+                                  "NullMask": 7
+                                },
+                                "Range": 300
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        },
+                        {
+                          "$type": "IQuestFailedBtNode",
+                          "Type": "QuestFailed",
+                          "Id": 37,
+                          "Desc": "范围内局部失败",
+                          "FailedCondition": {
+                            "CanGiveUp": true,
+                            "IsTeamDeathFailure": true,
+                            "RangeLimiting": {
+                              "Point": {
+                                "NullMask": 7
+                              },
+                              "Range": 10000,
+                              "OverRangeCountdown": 5.0,
+                              "RangeEntities": [
+                                610700015
+                              ],
+                              "NullMask": 18
+                            },
+                            "FailedTeleport": {
+                              "Position": {
+                                "NullMask": 15
+                              },
+                              "PositionEntityId": 610700017,
+                              "ConfirmId": 76,
+                              "TransitionOption": {
+                                "$type": "ITeleportTransitionWithFadeInScreen",
+                                "Type": "FadeInScreen"
+                              },
+                              "NullMask": 1
+                            },
+                            "NullMask": 7
+                          },
+                          "FinishActions": [
+                            {
+                              "Name": "CommonTip",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ICommonTip",
+                                  "TipOption": {
+                                    "$type": "ICommonTipGeneralFloatingTip",
+                                    "Type": "GeneralFloatingTip",
+                                    "TidMainText": "Quest_610700000_GeneralFloatingTipMainText_610_6"
+                                  }
+                                }
+                              },
+                              "ActionId": 3000027,
+                              "ActionGuid": "b19aa61a5dc5494aa446c7c61705390e",
+                              "Timeout": 10.0,
+                              "NullMask": 10
+                            }
+                          ],
+                          "NullMask": 16
+                        },
+                        {
+                          "$type": "IQuestFailedBtNode",
+                          "Type": "QuestFailed",
+                          "Id": 38,
+                          "Desc": "离开任务阶段范围",
+                          "FailedCondition": {
+                            "RangeLimiting": {
+                              "Priority": "High",
+                              "Point": {
+                                "NullMask": 7
+                              },
+                              "Range": 10000,
+                              "RangeEntities": [
+                                610700007
+                              ],
+                              "NullMask": 25
+                            },
+                            "NullMask": 2
+                          },
+                          "FinishActions": [
+                            {
+                              "Name": "SetVar",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ISetVar",
+                                  "VarLeft": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "手动加回试用"
+                                  },
+                                  "VarRight": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              },
+                              "ActionId": 3000028,
+                              "ActionGuid": "6315443b2dec454d89bca22358483af9",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "CommonTip",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ICommonTip",
+                                  "TipOption": {
+                                    "$type": "ICommonTipGeneralFloatingTip",
+                                    "Type": "GeneralFloatingTip",
+                                    "TidMainText": "Quest_610700000_GeneralFloatingTipMainText_610_7"
+                                  }
+                                }
+                              },
+                              "ActionId": 3000029,
+                              "ActionGuid": "e16f91052edd456d966e970cac8da23c",
+                              "Timeout": 10.0,
+                              "NullMask": 10
+                            }
+                          ],
+                          "NullMask": 16
+                        }
+                      ],
+                      "Count": "Any"
+                    }
+                  ]
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 39,
+                  "Desc": "任务阶段2-2",
+                  "SaveConfig": {
+                    "PosRollbackCfg": {
+                      "RangeEntityId": 610700007,
+                      "PositionEntityId": 610700018,
+                      "NullMask": 1
+                    },
+                    "EnterActions": [
+                      {
+                        "Name": "AwakeEntity",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IAwakeEntity",
+                            "EntityIds": [
+                              610700018
+                            ]
+                          }
+                        },
+                        "ActionId": 3000030,
+                        "ActionGuid": "0bf0a85a0d694fc3b833c159e3450071",
+                        "NullMask": 2
+                      }
+                    ],
+                    "NullMask": 8
+                  },
+                  "Children": [
+                    {
+                      "$type": "IConditionSelectorBtNode",
+                      "Type": "ConditionSelector",
+                      "Id": 40,
+                      "Desc": "判断离开任务范围",
+                      "Slots": [
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Source": "Self",
+                                  "Name": "手动加回试用"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue",
+                                    "Value": true
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 41,
+                            "Desc": "显示额外回程步骤",
+                            "TidTip": "Quest_610700000_ChildQuestTip_610_28",
+                            "EnterActions": [
+                              {
+                                "Name": "AwakeEntity",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IAwakeEntity",
+                                    "EntityIds": [
+                                      610700008
+                                    ]
+                                  }
+                                },
+                                "ActionId": 3000031,
+                                "ActionGuid": "9cc4a4f8a2804f20a4148e9a96cf0b5b",
+                                "NullMask": 2
+                              }
+                            ],
+                            "FinishActions": [
+                              {
+                                "Name": "DestroyEntity",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IDestroyEntity",
+                                    "EntityIds": [
+                                      610700008
+                                    ]
+                                  }
+                                },
+                                "ActionId": 3000032,
+                                "ActionGuid": "b163462179cd4686a5768431e942b407",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "FadeInScreen",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IFadeInScreen",
+                                    "Ease": {
+                                      "Type": "InOutCubic",
+                                      "Duration": 1.0
+                                    },
+                                    "ScreenType": "Black",
+                                    "NullMask": 2
+                                  }
+                                },
+                                "ActionId": 3000033,
+                                "ActionGuid": "da87bc7850564731a70997fe74635a13",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "RestoreTrialCharacter",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IRestoreTrialCharacter"
+                                  }
+                                },
+                                "ActionId": 3000034,
+                                "ActionGuid": "f62f41c6b61c4b6dbe05f3cf0cd7c926",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetVar",
+                                    "VarLeft": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "手动加回试用"
+                                    },
+                                    "VarRight": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue"
+                                      }
+                                    }
+                                  }
+                                },
+                                "ActionId": 3000035,
+                                "ActionGuid": "e7807b03db9140ef892258d5afbcf665",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetPlayerPos",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetPlayerPos",
+                                    "TelePortConfig": {
+                                      "$type": "INearestEntity",
+                                      "Type": "NearestEntity",
+                                      "EntityIds": [
+                                        610700018
+                                      ]
+                                    }
+                                  }
+                                },
+                                "ActionId": 3000036,
+                                "ActionGuid": "7042e097ad5f4232a84e3c62a9663f57",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "FadeOutScreen",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IFadeOutScreen",
+                                    "Ease": {
+                                      "Type": "InOutCubic",
+                                      "Duration": 1.0
+                                    }
+                                  }
+                                },
+                                "ActionId": 3000037,
+                                "ActionGuid": "df57276ae8364fbeab7dfad031fd2ce4",
+                                "NullMask": 2
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackEntities",
+                                "Type": "Entities",
+                                "EntityIds": [
+                                  610700008
+                                ]
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IDoInteractQuestCondition",
+                              "AddOptions": [
+                                {
+                                  "Option": {
+                                    "Guid": "72ade61a9e3745abad891e0c79cfb901",
+                                    "Type": {
+                                      "$type": "IInteractActions",
+                                      "Type": "Actions",
+                                      "Actions": []
+                                    },
+                                    "TidContent": "Quest_610700000_InteractContent_610_4",
+                                    "NullMask": 4
+                                  },
+                                  "EntityId": 610700008
+                                }
+                              ]
+                            },
+                            "NullMask": 1536
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "IParallelSelectBtNode",
+                      "Type": "ParallelSelect",
+                      "Id": 42,
+                      "Desc": "",
+                      "Children": [
+                        {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 43,
+                          "Desc": "正常流程2-1",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 44,
+                              "Desc": "正常节点1",
+                              "TidTip": "Quest_610700000_ChildQuestTip_610_29",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": [
+                                    {
+                                      "X": -162113.703125,
+                                      "Y": 47039.0,
+                                      "NullMask": 3
+                                    }
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IReachAreaQuestCondition",
+                                "Type": "ReachArea",
+                                "Pos": {
+                                  "X": -162113.703125,
+                                  "Y": 47039.0,
+                                  "NullMask": 3
+                                },
+                                "Range": 300
+                              },
+                              "NullMask": 1536
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 45,
+                              "Desc": "正常节点2",
+                              "TidTip": "Quest_610700000_ChildQuestTip_610_30",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": [
+                                    {
+                                      "X": -162824.09375,
+                                      "Y": 47039.0,
+                                      "NullMask": 3
+                                    }
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IReachAreaQuestCondition",
+                                "Type": "ReachArea",
+                                "Pos": {
+                                  "X": -162824.09375,
+                                  "Y": 47039.0,
+                                  "NullMask": 3
+                                },
+                                "Range": 300
+                              },
+                              "NullMask": 1536
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 46,
+                              "Desc": "正常节点3",
+                              "TidTip": "Quest_610700000_ChildQuestTip_610_31",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": [
+                                    {
+                                      "X": -163955.703125,
+                                      "Y": 47039.0,
+                                      "Z": 15.0,
+                                      "NullMask": 7
+                                    }
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IReachAreaQuestCondition",
+                                "Type": "ReachArea",
+                                "Pos": {
+                                  "X": -163955.703125,
+                                  "Y": 47039.0,
+                                  "Z": 15.0,
+                                  "NullMask": 7
+                                },
+                                "Range": 300
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        },
+                        {
+                          "$type": "IQuestFailedBtNode",
+                          "Type": "QuestFailed",
+                          "Id": 47,
+                          "Desc": "范围内局部失败",
+                          "FailedCondition": {
+                            "CanGiveUp": true,
+                            "IsTeamDeathFailure": true,
+                            "RangeLimiting": {
+                              "Point": {
+                                "NullMask": 7
+                              },
+                              "Range": 10000,
+                              "OverRangeCountdown": 5.0,
+                              "RangeEntities": [
+                                610700016
+                              ],
+                              "NullMask": 18
+                            },
+                            "FailedTeleport": {
+                              "Position": {
+                                "NullMask": 15
+                              },
+                              "PositionEntityId": 610700018,
+                              "ConfirmId": 76,
+                              "TransitionOption": {
+                                "$type": "ITeleportTransitionWithFadeInScreen",
+                                "Type": "FadeInScreen"
+                              },
+                              "NullMask": 1
+                            },
+                            "NullMask": 7
+                          },
+                          "FinishActions": [
+                            {
+                              "Name": "CommonTip",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ICommonTip",
+                                  "TipOption": {
+                                    "$type": "ICommonTipGeneralFloatingTip",
+                                    "Type": "GeneralFloatingTip",
+                                    "TidMainText": "Quest_610700000_GeneralFloatingTipMainText_610_8"
+                                  }
+                                }
+                              },
+                              "ActionId": 3000038,
+                              "ActionGuid": "87ce688620194e23a9a9bf190164571b",
+                              "Timeout": 10.0,
+                              "NullMask": 10
+                            }
+                          ],
+                          "NullMask": 16
+                        },
+                        {
+                          "$type": "IQuestFailedBtNode",
+                          "Type": "QuestFailed",
+                          "Id": 48,
+                          "Desc": "离开任务阶段范围",
+                          "FailedCondition": {
+                            "RangeLimiting": {
+                              "Priority": "High",
+                              "Point": {
+                                "NullMask": 7
+                              },
+                              "Range": 10000,
+                              "RangeEntities": [
+                                610700007
+                              ],
+                              "NullMask": 25
+                            },
+                            "NullMask": 2
+                          },
+                          "FinishActions": [
+                            {
+                              "Name": "SetVar",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ISetVar",
+                                  "VarLeft": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "手动加回试用"
+                                  },
+                                  "VarRight": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              },
+                              "ActionId": 3000039,
+                              "ActionGuid": "926fa25e7e4044038bdd83f60dcc0d4f",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "CommonTip",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ICommonTip",
+                                  "TipOption": {
+                                    "$type": "ICommonTipGeneralFloatingTip",
+                                    "Type": "GeneralFloatingTip",
+                                    "TidMainText": "Quest_610700000_GeneralFloatingTipMainText_610_9"
+                                  }
+                                }
+                              },
+                              "ActionId": 3000040,
+                              "ActionGuid": "e31710f311e844538650007f39de0269",
+                              "Timeout": 10.0,
+                              "NullMask": 10
+                            }
+                          ],
+                          "NullMask": 16
+                        }
+                      ],
+                      "Count": "Any"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 17,
+              "Desc": "",
+              "TidTip": "Quest_610700000_ChildQuestTip_610_19",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "NullMask": 7
+                },
+                "Range": 500
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32995
+  }
+}

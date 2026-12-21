@@ -1,0 +1,215 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "135000031.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_8_135001817",
+      "e_8_135001822",
+      "e_8_135001823",
+      "e_8_135001824",
+      "e_8_135001825",
+      "e_8_135002009"
+    ],
+    "Reference": [
+      "e_8_36700022",
+      "e_8_135001817",
+      "e_8_135001822",
+      "e_8_135001823",
+      "e_8_135001824",
+      "e_8_135001825",
+      "e_8_135002009"
+    ],
+    "Id": 135000031,
+    "Key": "幻象决斗——首领对决#2",
+    "Type": "Challenge",
+    "TidName": "LevelPlay_135000031_LevelPlayName_0_2",
+    "LevelId": 8,
+    "InternalDest": "",
+    "LevelPlayEntityId": 36700022,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {
+      "ActiveType": "Action"
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {},
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 10,
+              "Desc": "生成敌人",
+              "Actions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        135001817,
+                        135001822,
+                        135001823,
+                        135001824,
+                        135001825
+                      ]
+                    }
+                  },
+                  "ActionId": 4000050,
+                  "ActionGuid": "e3c59915fbc44be28428c9101d5f571b",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        135002009
+                      ]
+                    }
+                  },
+                  "ActionId": 4000051,
+                  "ActionGuid": "67f7726b8ed84709bc3e35568c2556c3",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 2,
+              "Desc": "存档点&回退点",
+              "Children": [
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 11,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "ISequenceBtNode",
+                      "Type": "Sequence",
+                      "Id": 6,
+                      "Desc": "",
+                      "Children": [
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 8,
+                          "Desc": "击败敌人判定",
+                          "TidTip": "LevelPlay_135000031_ChildQuestTip_0_2",
+                          "EnterActions": [],
+                          "FinishActions": [
+                            {
+                              "Name": "DestroyEntity",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IDestroyEntity",
+                                  "EntityIds": [
+                                    135002009,
+                                    135001825,
+                                    135001823,
+                                    135001822,
+                                    135001824,
+                                    135001817
+                                  ]
+                                }
+                              },
+                              "ActionId": 4000052,
+                              "ActionGuid": "0450d694d5624e83a7488d3824237b90",
+                              "NullMask": 2
+                            }
+                          ],
+                          "Condition": {
+                            "$type": "IKillChildQuestCondition",
+                            "Type": "Kill",
+                            "ExistTargets": [
+                              135001817,
+                              135001825,
+                              135001823,
+                              135001822,
+                              135001824
+                            ],
+                            "TargetsToAwake": []
+                          },
+                          "HideUi": true,
+                          "NullMask": 3584
+                        },
+                        {
+                          "$type": "IQuestSucceedBtNode",
+                          "Type": "QuestSucceed",
+                          "Id": 3,
+                          "Desc": "",
+                          "FinishActions": [],
+                          "NullMask": 4
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "ISequenceBtNode",
+                      "Type": "Sequence",
+                      "Id": 12,
+                      "Desc": "",
+                      "Children": [
+                        {
+                          "$type": "IQuestFailedBtNode",
+                          "Type": "QuestFailed",
+                          "Id": 13,
+                          "Desc": "",
+                          "FailedCondition": {
+                            "IsTransferFailure": true,
+                            "IsTeamDeathFailure": true,
+                            "RangeLimiting": {
+                              "Point": {
+                                "X": 24010.580078125,
+                                "Y": 225054.15625,
+                                "Z": 2436.3701171875,
+                                "NullMask": 7
+                              },
+                              "Range": 13000
+                            },
+                            "NullMask": 7
+                          },
+                          "FinishActions": [],
+                          "NullMask": 16
+                        }
+                      ]
+                    }
+                  ],
+                  "Count": "Any"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 3
+  }
+}

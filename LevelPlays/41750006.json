@@ -1,0 +1,328 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "41750006.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_41750046"
+    ],
+    "Reference": [
+      "e_100_41750047",
+      "e_100_41750046"
+    ],
+    "Id": 41750006,
+    "Key": "杂色消除倒计时",
+    "Type": "Riddle",
+    "TidName": "LevelPlay_41750006_LevelPlayName_41_3",
+    "LevelId": 100,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 41750047,
+    "EnterRadius": 24000,
+    "LeaveRadius": 25000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {},
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 17,
+              "Desc": "唤醒实体",
+              "Actions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        41750046
+                      ]
+                    }
+                  },
+                  "ActionId": 4000005,
+                  "ActionGuid": "c46cf9cb4c5646dcb0f1c9b37efefa5b",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 18,
+              "Desc": "判定进入玩法区",
+              "TidTip": "LevelPlay_41750006_ChildQuestTip_41_17",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "X": 160940.0,
+                  "Y": 56980.0,
+                  "Z": 1275.0,
+                  "NullMask": 7
+                },
+                "Range": 3000
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 15,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 8,
+                  "Desc": "",
+                  "FailedCondition": {
+                    "IsTransferFailure": true,
+                    "IsTeamDeathFailure": true,
+                    "RangeLimiting": {
+                      "Point": {
+                        "X": 160940.0,
+                        "Y": 56980.0,
+                        "Z": 1275.0,
+                        "NullMask": 7
+                      },
+                      "Range": 8000
+                    },
+                    "NullMask": 7
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 14,
+                  "Desc": "开启频率显形",
+                  "TidTip": "LevelPlay_41750006_ChildQuestTip_41_16",
+                  "EnterActions": [
+                    {
+                      "Name": "ToggleHighlightExploreUi",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IToggleAndHighlightItem",
+                          "Type": "ToggleAndHighlightItem",
+                          "HighlightType": "CommonYellow",
+                          "ItemId": 71700001,
+                          "SkillType": 3001,
+                          "IsShowTips": true,
+                          "NullMask": 7
+                        }
+                      },
+                      "ActionId": 4000009,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "AddBuffToPlayer",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAddBuffToPlayer",
+                          "BuffIds": [
+                            640050013
+                          ]
+                        }
+                      },
+                      "ActionId": 4000007,
+                      "ActionGuid": "38bc0555b2a741659cb393052264d55a",
+                      "NullMask": 2
+                    }
+                  ],
+                  "FinishActions": [
+                    {
+                      "Name": "ToggleHighlightExploreUi",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IHideHighlightExploreSkillIcon",
+                          "Type": "Hide"
+                        }
+                      },
+                      "ActionId": 4000011,
+                      "NullMask": 2
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IUseSkillQuestCondition",
+                    "Type": "UseSkill",
+                    "Check": {
+                      "$type": "IUseSkillCheckBySkillId",
+                      "Type": "CheckSkillId",
+                      "SkillId": 71015001
+                    }
+                  },
+                  "NullMask": 1536
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 5,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 6,
+                  "Desc": "",
+                  "FailedCondition": {
+                    "Timer": {
+                      "Time": 20,
+                      "NullMask": 1
+                    },
+                    "CanGiveUp": true,
+                    "RangeLimiting": {
+                      "Point": {
+                        "X": 160940.0,
+                        "Y": 56980.0,
+                        "Z": 1275.0,
+                        "NullMask": 7
+                      },
+                      "Range": 8000
+                    },
+                    "NullMask": 1
+                  },
+                  "FinishActions": [
+                    {
+                      "Name": "CommonTip",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ICommonTip",
+                          "TipOption": {
+                            "$type": "ICommonTipChallengeFail",
+                            "Type": "ChallengeFail",
+                            "TidMainText": "LevelPlay_41750006_ChallengeFailMainText_41_4"
+                          }
+                        }
+                      },
+                      "ActionId": 4000008,
+                      "ActionGuid": "1f98ebd796df45138e7fedeb8ca3f563",
+                      "Timeout": 10.0,
+                      "NullMask": 10
+                    }
+                  ],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 2,
+                  "Desc": "杂色消除",
+                  "TidTip": "LevelPlay_41750006_ChildQuestTip_41_4",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ICheckEntityStateQuestCondition",
+                    "Type": "CheckEntityState",
+                    "Conditions": [
+                      {
+                        "EntityId": 41750046,
+                        "State": "关卡.Common.状态.完成"
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [
+                {
+                  "Name": "RemoveBuffFromPlayer",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IRemoveBuffFromPlayer",
+                      "BuffIds": [
+                        640050013
+                      ]
+                    }
+                  },
+                  "ActionId": 4000010,
+                  "ActionGuid": "cc1feb049dda4e67b0a912e31372ff91",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "CommonTip",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ICommonTip",
+                      "TipOption": {
+                        "$type": "ICommonTipReachChallenge",
+                        "Type": "ReachChallenge",
+                        "TidMainText": "LevelPlay_41750006_ReachChallengeMainText_41_2"
+                      }
+                    }
+                  },
+                  "ActionId": 4000012,
+                  "ActionGuid": "b5dec55302a34648a12dbe11d834640b",
+                  "Timeout": 10.0,
+                  "NullMask": 10
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1027
+  }
+}

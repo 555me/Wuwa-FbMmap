@@ -1,0 +1,253 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "13000006.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_13000151",
+      "e_100_13000152"
+    ],
+    "Reference": [
+      "e_100_13000153",
+      "e_100_13000152",
+      "e_100_13000151"
+    ],
+    "Id": 13000006,
+    "Key": "日灵拉环",
+    "Type": "Riddle",
+    "TidName": "LevelPlay_13000006_LevelPlayName_13_1",
+    "LevelId": 100,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 13000153,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 4,
+          "Desc": "",
+          "SaveConfig": {},
+          "SunSpiritProcess": {
+            "LauncherId": 13000152,
+            "IsRecycle": true,
+            "NullMask": 1
+          },
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 5,
+              "Desc": "初始化唤醒实体",
+              "Actions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        13000151,
+                        13000152
+                      ]
+                    }
+                  },
+                  "ActionId": 4000012,
+                  "ActionGuid": "147e21d871524dc396e14df92149eb21",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 6,
+              "Desc": "等待交互启动器",
+              "TidTip": "LevelPlay_13000006_ChildQuestTip_13_3",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckEntityStateQuestCondition",
+                "Type": "CheckEntityState",
+                "Conditions": [
+                  {
+                    "EntityId": 13000152,
+                    "State": "关卡.Common.状态.激活"
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 7,
+              "Desc": "日灵飞往机关",
+              "Actions": [
+                {
+                  "Name": "PerformSunSpiritGearRoundTrip",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPerformSunSpiritGearRoundTrip",
+                      "SunSpiritGearId": 13000151
+                    }
+                  },
+                  "ActionId": 4000013,
+                  "ActionGuid": "6adc8b1f61044a63b7b70ec36167e0a2",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 8,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 9,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IActionBtNode",
+                      "Type": "Action",
+                      "Id": 10,
+                      "Desc": "开始拉环",
+                      "Actions": [
+                        {
+                          "Name": "ChangeEntityState",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IChangeEntityStateDirectly",
+                              "EntityId": 13000151,
+                              "State": "关卡.Common.状态.激活"
+                            }
+                          },
+                          "ActionId": 4000014,
+                          "ActionGuid": "8d792c40a7c149b582c58921af70116b",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "Wait",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IWait",
+                              "Time": 1.5
+                            }
+                          },
+                          "ActionId": 4000017,
+                          "ActionGuid": "9adf8209da43424689b2091ed96e08e2",
+                          "NullMask": 2
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "IActionBtNode",
+                      "Type": "Action",
+                      "Id": 12,
+                      "Desc": "日灵飞回",
+                      "Actions": [
+                        {
+                          "Name": "PerformSunSpiritGearRoundTrip",
+                          "Params": {
+                            "UnionIndex": 1,
+                            "Data1": {
+                              "$type": "IPerformSunSpiritGearRoundTrip",
+                              "PerformType": "BackFromGear",
+                              "SunSpiritGearId": 13000151
+                            }
+                          },
+                          "ActionId": 4000015,
+                          "ActionGuid": "4496d279b9f64e69ad0ea63de039e15c",
+                          "NullMask": 2
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 13,
+                  "Desc": "",
+                  "FailedCondition": {
+                    "IsTransferFailure": true,
+                    "IsTeamDeathFailure": true,
+                    "RangeLimiting": {
+                      "Point": {
+                        "X": -103985.5234375,
+                        "Y": -107744.46875,
+                        "Z": 12.970000267028809,
+                        "NullMask": 7
+                      },
+                      "Range": 2000
+                    },
+                    "NullMask": 6
+                  },
+                  "FinishActions": [
+                    {
+                      "Name": "PerformSunSpiritGearRoundTrip",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IPerformSunSpiritGearRoundTrip",
+                          "PerformType": "BackFromGear",
+                          "SunSpiritGearId": 13000151
+                        }
+                      },
+                      "ActionId": 4000016,
+                      "ActionGuid": "4ed761e0e3a7456abc0426043ca23725",
+                      "NullMask": 2
+                    }
+                  ],
+                  "NullMask": 16
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 14,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 3
+  }
+}

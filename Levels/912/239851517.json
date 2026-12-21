@@ -1,0 +1,1872 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "239851517.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_912_239850304",
+      "f_13850000_38"
+    ],
+    "Name": "TsEntity_任务_带状态的空实体_巨人交互选项",
+    "BlueprintType": "Quest070",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {},
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne",
+            "IsForceDestroy": true,
+            "NullMask": 131105
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "激活态",
+            "State": "关卡.Common.状态.常态",
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 1400.0,
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState",
+                          "IsLock": true
+                        }
+                      },
+                      "ActionId": 1,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "GiantTriggerResponse",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IGiantTriggerResponse",
+                          "ResponseFunctions": [
+                            {
+                              "$type": "IGiantResponsePlayFlow",
+                              "Type": "PlayFlow",
+                              "FlowConfig": {
+                                "FlowListName": "剧情_3.7_巨人响应",
+                                "FlowId": 38,
+                                "StateId": 1
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "ActionId": 2,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "GiantTriggerResponse",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IGiantTriggerResponse",
+                          "ResponseFunctions": [
+                            {
+                              "$type": "IGiantResponsePlayAnimation",
+                              "GiantAnimationId": 850003
+                            }
+                          ]
+                        }
+                      },
+                      "ActionId": 3,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "Wait",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IWait",
+                          "Time": 3.0
+                        }
+                      },
+                      "ActionId": 4,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "GiantTriggerResponse",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IGiantTriggerResponse",
+                          "ResponseFunctions": [
+                            {
+                              "$type": "IGiantResponsePlayAnimation",
+                              "GiantAnimationId": 850002
+                            }
+                          ]
+                        }
+                      },
+                      "ActionId": 5,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "交互选项切换"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 6,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState"
+                        }
+                      },
+                      "ActionId": 7,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "是否巨人交互完成"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 96,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "Icon": "GiantBell",
+                "TidContent": "Entity_fe1a6fc0e18d1754f9ae02dae3f7915ff58ebc964419b1605384789028133d6b",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 239850304,
+                      "State": "关卡.Common.状态.解锁"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交互选项切换"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 1
+                        }
+                      }
+                    }
+                  ]
+                },
+                "OptionLockTypeList": [
+                  "OnMotor"
+                ],
+                "NullMask": 17
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState",
+                          "IsLock": true
+                        }
+                      },
+                      "ActionId": 8,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "GiantTriggerResponse",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IGiantTriggerResponse",
+                          "ResponseFunctions": [
+                            {
+                              "$type": "IGiantResponsePlayAnimation",
+                              "GiantAnimationId": 850001
+                            }
+                          ]
+                        }
+                      },
+                      "ActionId": 9,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "交互选项切换"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 10,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState"
+                        }
+                      },
+                      "ActionId": 11,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "是否巨人交互完成"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 57,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "Icon": "GiantBell",
+                "TidContent": "Entity_50e17e960b3cfead86cfa55a3f0aaf2f683e6500ce3585ccb1a964e7d0eb7adf",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 239850304,
+                      "State": "关卡.Common.状态.解锁"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交互选项切换"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 2
+                        }
+                      }
+                    }
+                  ]
+                },
+                "OptionLockTypeList": [
+                  "OnMotor"
+                ],
+                "NullMask": 17
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState",
+                          "IsLock": true
+                        }
+                      },
+                      "ActionId": 12,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "GiantTriggerResponse",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IGiantTriggerResponse",
+                          "ResponseFunctions": [
+                            {
+                              "$type": "IGiantResponsePlayAnimation",
+                              "GiantAnimationId": 850001
+                            }
+                          ]
+                        }
+                      },
+                      "ActionId": 13,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "交互选项切换"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 14,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState"
+                        }
+                      },
+                      "ActionId": 15,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "是否巨人交互完成"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 58,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "Icon": "GiantBell",
+                "TidContent": "Entity_50e17e960b3cfead86cfa55a3f0aaf2f683e6500ce3585ccb1a964e7d0eb7adf",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 239850304,
+                      "State": "关卡.Common.状态.解锁"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交互选项切换"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 3
+                        }
+                      }
+                    }
+                  ]
+                },
+                "OptionLockTypeList": [
+                  "OnMotor"
+                ],
+                "NullMask": 17
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState",
+                          "IsLock": true
+                        }
+                      },
+                      "ActionId": 16,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "GiantTriggerResponse",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IGiantTriggerResponse",
+                          "ResponseFunctions": [
+                            {
+                              "$type": "IGiantResponsePlayAnimation",
+                              "GiantAnimationId": 850001
+                            }
+                          ]
+                        }
+                      },
+                      "ActionId": 17,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "交互选项切换"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 18,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState"
+                        }
+                      },
+                      "ActionId": 19,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "是否巨人交互完成"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 59,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "Icon": "GiantBell",
+                "TidContent": "Entity_50e17e960b3cfead86cfa55a3f0aaf2f683e6500ce3585ccb1a964e7d0eb7adf",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 239850304,
+                      "State": "关卡.Common.状态.解锁"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交互选项切换"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 4
+                        }
+                      }
+                    }
+                  ]
+                },
+                "OptionLockTypeList": [
+                  "OnMotor"
+                ],
+                "NullMask": 17
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState",
+                          "IsLock": true
+                        }
+                      },
+                      "ActionId": 20,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "GiantTriggerResponse",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IGiantTriggerResponse",
+                          "ResponseFunctions": [
+                            {
+                              "$type": "IGiantResponsePlayAnimation",
+                              "GiantAnimationId": 850002
+                            }
+                          ]
+                        }
+                      },
+                      "ActionId": 21,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "交互选项切换"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 22,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState"
+                        }
+                      },
+                      "ActionId": 23,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "是否巨人交互完成"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 60,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "TidContent": "Entity_32bdb5088f07cc63351322620abb1f191cd7cbd315b86546ea3617ead270f53e",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 239850304,
+                      "State": "关卡.Common.状态.解锁"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交互选项切换"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 2
+                        }
+                      }
+                    }
+                  ]
+                },
+                "OptionLockTypeList": [
+                  "OnMotor"
+                ],
+                "NullMask": 16
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState",
+                          "IsLock": true
+                        }
+                      },
+                      "ActionId": 24,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "GiantTriggerResponse",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IGiantTriggerResponse",
+                          "ResponseFunctions": [
+                            {
+                              "$type": "IGiantResponsePlayAnimation",
+                              "GiantAnimationId": 850002
+                            }
+                          ]
+                        }
+                      },
+                      "ActionId": 25,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "交互选项切换"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 26,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState"
+                        }
+                      },
+                      "ActionId": 27,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "是否巨人交互完成"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 61,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "TidContent": "Entity_32bdb5088f07cc63351322620abb1f191cd7cbd315b86546ea3617ead270f53e",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 239850304,
+                      "State": "关卡.Common.状态.解锁"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交互选项切换"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 3
+                        }
+                      }
+                    }
+                  ]
+                },
+                "OptionLockTypeList": [
+                  "OnMotor"
+                ],
+                "NullMask": 16
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState",
+                          "IsLock": true
+                        }
+                      },
+                      "ActionId": 28,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "GiantTriggerResponse",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IGiantTriggerResponse",
+                          "ResponseFunctions": [
+                            {
+                              "$type": "IGiantResponsePlayAnimation",
+                              "GiantAnimationId": 850002
+                            }
+                          ]
+                        }
+                      },
+                      "ActionId": 29,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "交互选项切换"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 30,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState"
+                        }
+                      },
+                      "ActionId": 31,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "是否巨人交互完成"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 62,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "TidContent": "Entity_32bdb5088f07cc63351322620abb1f191cd7cbd315b86546ea3617ead270f53e",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 239850304,
+                      "State": "关卡.Common.状态.解锁"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交互选项切换"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 4
+                        }
+                      }
+                    }
+                  ]
+                },
+                "OptionLockTypeList": [
+                  "OnMotor"
+                ],
+                "NullMask": 16
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState",
+                          "IsLock": true
+                        }
+                      },
+                      "ActionId": 32,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "GiantTriggerResponse",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IGiantTriggerResponse",
+                          "ResponseFunctions": [
+                            {
+                              "$type": "IGiantResponsePlayAnimation",
+                              "GiantAnimationId": 850003
+                            }
+                          ]
+                        }
+                      },
+                      "ActionId": 33,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "交互选项切换"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 34,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState"
+                        }
+                      },
+                      "ActionId": 35,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "是否巨人交互完成"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 63,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "TidContent": "Entity_bfbc65df34efe926a91633c7eba18c5ec5ff6403c1cbc739e5e4aecf25d024ea",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 239850304,
+                      "State": "关卡.Common.状态.解锁"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交互选项切换"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 3
+                        }
+                      }
+                    }
+                  ]
+                },
+                "OptionLockTypeList": [
+                  "OnMotor"
+                ],
+                "NullMask": 16
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState",
+                          "IsLock": true
+                        }
+                      },
+                      "ActionId": 36,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "GiantTriggerResponse",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IGiantTriggerResponse",
+                          "ResponseFunctions": [
+                            {
+                              "$type": "IGiantResponsePlayAnimation",
+                              "GiantAnimationId": 850003
+                            }
+                          ]
+                        }
+                      },
+                      "ActionId": 37,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "交互选项切换"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 38,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState"
+                        }
+                      },
+                      "ActionId": 39,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "是否巨人交互完成"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 64,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "TidContent": "Entity_bfbc65df34efe926a91633c7eba18c5ec5ff6403c1cbc739e5e4aecf25d024ea",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 239850304,
+                      "State": "关卡.Common.状态.解锁"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交互选项切换"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 4
+                        }
+                      }
+                    }
+                  ]
+                },
+                "OptionLockTypeList": [
+                  "OnMotor"
+                ],
+                "NullMask": 16
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState",
+                          "IsLock": true
+                        }
+                      },
+                      "ActionId": 40,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "GiantTriggerResponse",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IGiantTriggerResponse",
+                          "ResponseFunctions": [
+                            {
+                              "$type": "IGiantResponsePlayAnimation",
+                              "GiantAnimationId": 850004
+                            }
+                          ]
+                        }
+                      },
+                      "ActionId": 41,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "交互选项切换"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 42,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState"
+                        }
+                      },
+                      "ActionId": 43,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "是否巨人交互完成"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 65,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "TidContent": "Entity_00bf35490850cfd59fb481d5fe942ec092ab23daea94a82d9ab33e6d425248aa",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 239850304,
+                      "State": "关卡.Common.状态.解锁"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交互选项切换"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 4
+                        }
+                      }
+                    }
+                  ]
+                },
+                "OptionLockTypeList": [
+                  "OnMotor"
+                ],
+                "NullMask": 16
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState",
+                          "IsLock": true
+                        }
+                      },
+                      "ActionId": 44,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "交互选项切换"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 45,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState"
+                        }
+                      },
+                      "ActionId": 46,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "是否巨人交互完成"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 66,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "Icon": "GiantBell",
+                "TidContent": "Entity_a9477ff92ed958d092f39b50f48eeb5a2997bc8d36056ce404c07273c29954ef",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 239850304,
+                      "State": "关卡.Common.状态.解锁"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交互选项切换"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 5
+                        }
+                      }
+                    }
+                  ]
+                },
+                "OptionLockTypeList": [
+                  "OnMotor"
+                ],
+                "NullMask": 17
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState",
+                          "IsLock": true
+                        }
+                      },
+                      "ActionId": 47,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "交互选项切换"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 48,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState"
+                        }
+                      },
+                      "ActionId": 49,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "是否巨人交互完成"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 67,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "Icon": "GiantBell",
+                "TidContent": "Entity_a9477ff92ed958d092f39b50f48eeb5a2997bc8d36056ce404c07273c29954ef",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 239850304,
+                      "State": "关卡.Common.状态.解锁"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交互选项切换"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 6
+                        }
+                      }
+                    }
+                  ]
+                },
+                "OptionLockTypeList": [
+                  "OnMotor"
+                ],
+                "NullMask": 17
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState",
+                          "IsLock": true
+                        }
+                      },
+                      "ActionId": 50,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "交互选项切换"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 51,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState"
+                        }
+                      },
+                      "ActionId": 52,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "是否巨人交互完成"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 68,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "Icon": "GiantBell",
+                "TidContent": "Entity_a9477ff92ed958d092f39b50f48eeb5a2997bc8d36056ce404c07273c29954ef",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 239850304,
+                      "State": "关卡.Common.状态.解锁"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "交互选项切换"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 7
+                        }
+                      }
+                    }
+                  ]
+                },
+                "OptionLockTypeList": [
+                  "OnMotor"
+                ],
+                "NullMask": 17
+              },
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "SetInteractionLockState",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ISetInteractionLockState"
+                        }
+                      },
+                      "ActionId": 53,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "RestorePlayerCameraAdjustment",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IRestorePlayerCameraAdjustment"
+                        }
+                      },
+                      "ActionId": 55,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "ChangeEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeEntityStateDirectly",
+                          "EntityId": 239850304,
+                          "State": "关卡.Common.状态.常态"
+                        }
+                      },
+                      "ActionId": 56,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "IGlobalVarRef",
+                            "Source": "Global",
+                            "Keyword": "是否巨人交互完成"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 69,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "Icon": "Leave",
+                "TidContent": "Entity_8f4c1d8225a5fda49d5ad06a5903d9006974c6abc535950f79f6e4ad6bcb29b0",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 239850304,
+                      "State": "关卡.Common.状态.解锁"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "IGlobalVarRef",
+                        "Source": "Global",
+                        "Keyword": "是否巨人交互完成"
+                      },
+                      "Compare": "Ne",
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Value": {
+                          "$type": "BooleanValue",
+                          "Value": true
+                        }
+                      }
+                    }
+                  ]
+                },
+                "OptionLockTypeList": [
+                  "OnMotor"
+                ],
+                "NullMask": 17
+              }
+            ],
+            "InteractIcon": "GiantBell",
+            "InteractPointOffset": {
+              "NullMask": 7
+            },
+            "NotInterruptPlotModeLevelD": true,
+            "NullMask": 4161
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "Disabled": true,
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {},
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "InteractGearComponent",
+          "Value": {
+            "$type": "IInteractGearComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "SceneItemMovementComponent",
+          "Value": {
+            "$type": "ISceneItemMovementComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "AttachTargetComponent",
+          "Value": {
+            "$type": "IAttachTargetComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Vars": [
+              {
+                "Name": "交互选项切换",
+                "Type": "Int",
+                "Value": {
+                  "$type": "IntValue"
+                },
+                "Access": "Public"
+              }
+            ]
+          }
+        },
+        {
+          "Key": "SceneItemEventListenerComponent",
+          "Value": {
+            "$type": "ISceneItemEventListenerComponent",
+            "Disabled": true,
+            "Events": [],
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 239851517,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": 49147.640625,
+        "Y": 49145.8515625,
+        "Z": 2610.64990234375,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "IsScaleEnabled": true,
+    "AreaId": 46009,
+    "NullMask": 3082
+  }
+}

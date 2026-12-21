@@ -1,0 +1,244 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "14000015.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_41_14000016",
+      "e_41_14000018",
+      "e_41_14000017"
+    ],
+    "Name": "TsEntity_特殊_传送门1_条件监听",
+    "BlueprintType": "Gameplay097",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_28751fbf1756e4c7980b006fa89e8f1730dfd704e40db5749b883456bee8a239",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne"
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "传送门",
+            "State": "关卡.传送门.闲置",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.传送门.激活",
+                "Action": [
+                  {
+                    "Name": "Log",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ILog",
+                        "Level": "Info",
+                        "Content": "进入传送门1，将磁石传送至传送门2的坐标位置"
+                      }
+                    }
+                  },
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 14000016,
+                        "State": "关卡.传送门.传送中"
+                      }
+                    }
+                  },
+                  {
+                    "Name": "SetJigsawItem",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "ISetJigsawItem",
+                        "Config": {
+                          "ItemEntityId": 14000018,
+                          "FoundationEntityId": 14000017,
+                          "Destination": {
+                            "ColumnIndex": 1
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.传送门.闲置"
+                      }
+                    }
+                  },
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 14000016,
+                        "State": "关卡.传送门.传送完成"
+                      }
+                    }
+                  }
+                ],
+                "NullMask": 1
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Disabled": true,
+            "Range": 200.0,
+            "Options": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.传送门.闲置"
+                    },
+                    {
+                      "$type": "ICheckJigsawInfoCondition",
+                      "Type": "CheckJigsawInfo",
+                      "JigsawCondition": {
+                        "$type": "ICheckJigsawItemPlaceIndex",
+                        "ItemEntityId": 14000018,
+                        "FoundationEntityId": 14000017,
+                        "PlaceIndex": {
+                          "RowIndex": 1
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.传送门.激活"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.传送门.传送完成"
+                    },
+                    {
+                      "$type": "ICheckJigsawInfoCondition",
+                      "Type": "CheckJigsawInfo",
+                      "JigsawCondition": {
+                        "$type": "ICheckJigsawItemPlaceIndex",
+                        "ItemEntityId": 14000018,
+                        "FoundationEntityId": 14000017,
+                        "PlaceIndex": {
+                          "RowIndex": 1
+                        },
+                        "Compare": "Ne"
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.传送门.闲置"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Listeners": []
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {}
+          }
+        }
+      ]
+    },
+    "Id": 14000015,
+    "Transform": {
+      "Pos": {
+        "X": -2161.56005859375,
+        "Y": 348.8299865722656,
+        "Z": 208.02000427246094,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "NullMask": 2
+  }
+}

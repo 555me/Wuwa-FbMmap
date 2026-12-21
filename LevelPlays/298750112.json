@@ -1,0 +1,1416 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "298750112.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_8_298750394",
+      "e_8_298750396",
+      "e_8_298750395"
+    ],
+    "Reference": [
+      "e_8_298750434",
+      "e_8_298750394",
+      "e_8_298750396",
+      "e_8_298750395",
+      "q_120000001",
+      "q_298750001",
+      "q_298750008",
+      "f_298750001_24"
+    ],
+    "WeakReference": [
+      "q_120000001",
+      "q_298750001",
+      "q_298750008"
+    ],
+    "Id": 298750112,
+    "Key": "骰子自由挑战_117_弗朗索瓦兹",
+    "Type": "Quest",
+    "TidName": "LevelPlay_298750112_LevelPlayName_298_1",
+    "LevelId": 8,
+    "InternalDest": "",
+    "LevelPlayEntityId": 298750434,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "ICompletedRefresh",
+      "Type": "Completed"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [
+        {
+          "$type": "IPreChildQuestCondtion",
+          "Type": "PreChildQuest",
+          "PreChildQuest": {
+            "QuestId": 120000001,
+            "ChildQuestId": 39
+          }
+        }
+      ],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "本次返回序号",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "本次返回挑战组",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "弗朗索瓦兹",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "一次挑战流程",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 3,
+              "Desc": "唤醒NPC与棋盘",
+              "HideTip": true,
+              "TidTip": "LevelPlay_298750112_ChildQuestTip_298_18",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        298750394,
+                        298750396,
+                        298750395
+                      ]
+                    }
+                  },
+                  "ActionId": 4000051,
+                  "ActionGuid": "d3ed0b791e34459c9ccc890292a60a9a",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICompareVarConditionInChildQuest",
+                "Type": "CompareVar",
+                "Conditions": [
+                  {
+                    "Var1": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    }
+                  }
+                ]
+              },
+              "HideUiExceptTaskList": true,
+              "NullMask": 5648
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "引导完成，监听任务已接取",
+              "HideTip": true,
+              "TidTip": "LevelPlay_298750112_ChildQuestTip_298_19",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 298750001,
+                      "State": "Finish"
+                    },
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 298750008,
+                      "State": "Progress"
+                    }
+                  ]
+                }
+              },
+              "HideUiExceptTaskList": true,
+              "NullMask": 5648
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 4,
+              "Desc": "交互与返回监听",
+              "Children": [
+                {
+                  "$type": "IRepeaterBtNode",
+                  "Type": "Repeater",
+                  "Id": 5,
+                  "Desc": "关界面后可再次交互",
+                  "Child": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 6,
+                    "Desc": "处理完结果再交互",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 7,
+                        "Desc": "等待结果处理完成",
+                        "HideTip": true,
+                        "TidTip": "LevelPlay_298750112_ChildQuestTip_298_10007",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICheckConditionGroupQuestCondition",
+                          "Type": "CheckConditionGroup",
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "IGlobalVarRef",
+                                  "Type": "Int",
+                                  "Source": "Global",
+                                  "Keyword": "骰子_弗朗索瓦兹_返回次数"
+                                },
+                                "Var2": {
+                                  "$type": "IGlobalVarRef",
+                                  "Type": "Int",
+                                  "Source": "Global",
+                                  "Keyword": "骰子_弗朗索瓦兹_已处理次数"
+                                }
+                              },
+                              {
+                                "$type": "ICompareDungeonId",
+                                "Type": "CompareDungeonId",
+                                "DungeonId": 8
+                              }
+                            ]
+                          }
+                        },
+                        "HideUiExceptTaskList": true,
+                        "NullMask": 5648
+                      },
+                      {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 8,
+                        "Desc": "初见或复刷",
+                        "PendingClientResults": true,
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "IGlobalVarRef",
+                                    "Source": "Global",
+                                    "Keyword": "骰子_弗朗索瓦兹_初见完成"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "ISequenceBtNode",
+                              "Type": "Sequence",
+                              "Id": 510,
+                              "Desc": "初见交互与挑战选择",
+                              "Children": [
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 500,
+                                  "Desc": "初见交互",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750112_ChildQuestTip_298_500",
+                                  "EnterActions": [],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IDoInteractQuestCondition",
+                                    "AddOptions": [
+                                      {
+                                        "Option": {
+                                          "Guid": "1314a591b04742619212b3688005fb4c",
+                                          "Type": {
+                                            "$type": "IInteractActions",
+                                            "Type": "Actions",
+                                            "Actions": []
+                                          },
+                                          "Icon": "DiceNpcBattlePreparation",
+                                          "TidContent": "LevelPlay_298750112_InteractContent_298_2",
+                                          "Condition": {
+                                            "Conditions": [
+                                              {
+                                                "$type": "ICompareVarCondition",
+                                                "Var1": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_弗朗索瓦兹_初见完成"
+                                                },
+                                                "Var2": {
+                                                  "$type": "IConstVarRef",
+                                                  "Value": {
+                                                    "$type": "BooleanValue"
+                                                  }
+                                                }
+                                              },
+                                              {
+                                                "$type": "ICompareVarCondition",
+                                                "Var1": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_弗朗索瓦兹_返回次数"
+                                                },
+                                                "Var2": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_弗朗索瓦兹_已处理次数"
+                                                }
+                                              },
+                                              {
+                                                "$type": "ICompareDungeonId",
+                                                "Type": "CompareDungeonId",
+                                                "DungeonId": 8
+                                              }
+                                            ]
+                                          },
+                                          "OptionLockTypeList": [
+                                            "OnMotor"
+                                          ],
+                                          "OptionUnlockTypeList": [
+                                            "OnMecha"
+                                          ],
+                                          "NullMask": 53
+                                        },
+                                        "EntityId": 298750394,
+                                        "NullMask": 1
+                                      }
+                                    ]
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                },
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 501,
+                                  "Desc": "卸机甲后播放初见对白",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750112_ChildQuestTip_298_501",
+                                  "EnterActions": [
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "IGlobalVarRef",
+                                            "Source": "Global",
+                                            "Keyword": "骰子_弗朗索瓦兹_选择挑战"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 4000040,
+                                      "ActionGuid": "cc0ebb9c10944cf3ac72becd7041c92d",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "ChangeTeamPosition",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeTeamPosition",
+                                          "PositionId": -101
+                                        }
+                                      },
+                                      "ActionId": 8000345,
+                                      "ActionGuid": "1eba422a576e4dddbd6c379be95d1ff9",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IPlayFlowQuestCondition",
+                                    "Type": "PlayFlow",
+                                    "Flow": {
+                                      "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                      "FlowId": 24,
+                                      "StateId": 2,
+                                      "FlowGuid": "e2f3f94c334245099fe765611c0655ec"
+                                    }
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                },
+                                {
+                                  "$type": "IConditionSelectorBtNode",
+                                  "Type": "ConditionSelector",
+                                  "Id": 502,
+                                  "Desc": "判断对白是否选择挑战",
+                                  "PendingClientResults": true,
+                                  "Slots": [
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "IGlobalVarRef",
+                                              "Source": "Global",
+                                              "Keyword": "骰子_弗朗索瓦兹_选择挑战"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue",
+                                                "Value": true
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 503,
+                                        "Desc": "选择挑战，执行原完成动作",
+                                        "Actions": [
+                                          {
+                                            "Name": "SetVar",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "ISetVar",
+                                                "VarLeft": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_弗朗索瓦兹_初见完成"
+                                                },
+                                                "VarRight": {
+                                                  "$type": "IConstVarRef",
+                                                  "Value": {
+                                                    "$type": "BooleanValue",
+                                                    "Value": true
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 4000257,
+                                            "ActionGuid": "be61a56856c276387e10c161092e7a66",
+                                            "NullMask": 2
+                                          },
+                                          {
+                                            "Name": "OpenSystemBoard",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IOpenSystemBoard",
+                                                "SystemType": "DiceNpcBattlePreparation",
+                                                "BoardId": 118,
+                                                "NullMask": 16
+                                              }
+                                            },
+                                            "ActionId": 4000258,
+                                            "ActionGuid": "1bdfb69e49b727bec38b18aa8b28a3fe",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "IGlobalVarRef",
+                                              "Source": "Global",
+                                              "Keyword": "骰子_弗朗索瓦兹_选择挑战"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 504,
+                                        "Desc": "选择离开，返回等待交互",
+                                        "Actions": []
+                                      }
+                                    }
+                                  ],
+                                  "NullMask": 8192
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "IGlobalVarRef",
+                                    "Source": "Global",
+                                    "Keyword": "骰子_弗朗索瓦兹_初见完成"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "ISequenceBtNode",
+                              "Type": "Sequence",
+                              "Id": 610,
+                              "Desc": "复刷交互与挑战选择",
+                              "Children": [
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 600,
+                                  "Desc": "复刷交互",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750112_ChildQuestTip_298_600",
+                                  "EnterActions": [],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IDoInteractQuestCondition",
+                                    "AddOptions": [
+                                      {
+                                        "Option": {
+                                          "Guid": "24e7c433191d49d69e81221a0e61d629",
+                                          "Type": {
+                                            "$type": "IInteractActions",
+                                            "Type": "Actions",
+                                            "Actions": []
+                                          },
+                                          "Icon": "DiceNpcBattlePreparation",
+                                          "TidContent": "LevelPlay_298750112_InteractContent_298_4",
+                                          "Condition": {
+                                            "Conditions": [
+                                              {
+                                                "$type": "ICompareVarCondition",
+                                                "Var1": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_弗朗索瓦兹_初见完成"
+                                                },
+                                                "Var2": {
+                                                  "$type": "IConstVarRef",
+                                                  "Value": {
+                                                    "$type": "BooleanValue",
+                                                    "Value": true
+                                                  }
+                                                }
+                                              },
+                                              {
+                                                "$type": "ICompareVarCondition",
+                                                "Var1": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_弗朗索瓦兹_返回次数"
+                                                },
+                                                "Var2": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_弗朗索瓦兹_已处理次数"
+                                                }
+                                              },
+                                              {
+                                                "$type": "ICompareDungeonId",
+                                                "Type": "CompareDungeonId",
+                                                "DungeonId": 8
+                                              }
+                                            ]
+                                          },
+                                          "OptionLockTypeList": [
+                                            "OnMotor"
+                                          ],
+                                          "OptionUnlockTypeList": [
+                                            "OnMecha"
+                                          ],
+                                          "NullMask": 53
+                                        },
+                                        "EntityId": 298750394,
+                                        "NullMask": 1
+                                      }
+                                    ]
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                },
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 601,
+                                  "Desc": "卸机甲后播放复刷对白",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750112_ChildQuestTip_298_601",
+                                  "EnterActions": [
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "IGlobalVarRef",
+                                            "Source": "Global",
+                                            "Keyword": "骰子_弗朗索瓦兹_选择挑战"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 4000041,
+                                      "ActionGuid": "9176c7cf5f034afe89bae315574f3bc1",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "ChangeTeamPosition",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeTeamPosition",
+                                          "PositionId": -101
+                                        }
+                                      },
+                                      "ActionId": 8000347,
+                                      "ActionGuid": "499d687814154b41854d8c763ba45ad7",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IPlayFlowQuestCondition",
+                                    "Type": "PlayFlow",
+                                    "Flow": {
+                                      "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                      "FlowId": 24,
+                                      "StateId": 4,
+                                      "FlowGuid": "c25c6257bd7b49a9943cd68afd457403"
+                                    }
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                },
+                                {
+                                  "$type": "IConditionSelectorBtNode",
+                                  "Type": "ConditionSelector",
+                                  "Id": 602,
+                                  "Desc": "判断对白是否选择挑战",
+                                  "PendingClientResults": true,
+                                  "Slots": [
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "IGlobalVarRef",
+                                              "Source": "Global",
+                                              "Keyword": "骰子_弗朗索瓦兹_选择挑战"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue",
+                                                "Value": true
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 603,
+                                        "Desc": "选择挑战，执行原完成动作",
+                                        "Actions": [
+                                          {
+                                            "Name": "OpenSystemBoard",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IOpenSystemBoard",
+                                                "SystemType": "DiceNpcBattlePreparation",
+                                                "BoardId": 118,
+                                                "NullMask": 16
+                                              }
+                                            },
+                                            "ActionId": 4000271,
+                                            "ActionGuid": "021ee1350939b49a13889a0f944667ff",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "IGlobalVarRef",
+                                              "Source": "Global",
+                                              "Keyword": "骰子_弗朗索瓦兹_选择挑战"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 604,
+                                        "Desc": "选择离开，返回等待交互",
+                                        "Actions": []
+                                      }
+                                    }
+                                  ],
+                                  "NullMask": 8192
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "NullMask": 8192
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 9,
+                  "Desc": "处理一次返回",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 11,
+                      "Desc": "等待新返回记录",
+                      "HideTip": true,
+                      "TidTip": "LevelPlay_298750112_ChildQuestTip_298_10011",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "IGlobalVarRef",
+                                "Type": "Int",
+                                "Source": "Global",
+                                "Keyword": "骰子_弗朗索瓦兹_返回次数"
+                              },
+                              "Compare": "Gt",
+                              "Var2": {
+                                "$type": "IGlobalVarRef",
+                                "Type": "Int",
+                                "Source": "Global",
+                                "Keyword": "骰子_弗朗索瓦兹_已处理次数"
+                              }
+                            },
+                            {
+                              "$type": "ICompareDungeonId",
+                              "Type": "CompareDungeonId",
+                              "DungeonId": 8
+                            }
+                          ]
+                        }
+                      },
+                      "HideUiExceptTaskList": true,
+                      "NullMask": 5648
+                    },
+                    {
+                      "$type": "IActionBtNode",
+                      "Type": "Action",
+                      "Id": 12,
+                      "Desc": "保存本次记录",
+                      "Actions": [
+                        {
+                          "Name": "SetVar",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ISetVar",
+                              "VarLeft": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "本次返回序号"
+                              },
+                              "VarRight": {
+                                "$type": "IGlobalVarRef",
+                                "Type": "Int",
+                                "Source": "Global",
+                                "Keyword": "骰子_弗朗索瓦兹_返回次数"
+                              }
+                            }
+                          },
+                          "ActionId": 8000109,
+                          "ActionGuid": "30dc1ee1c8ee4e46b03161c3d38580d7",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "SetVar",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ISetVar",
+                              "VarLeft": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "本次返回挑战组"
+                              },
+                              "VarRight": {
+                                "$type": "IGlobalVarRef",
+                                "Type": "Int",
+                                "Source": "Global",
+                                "Keyword": "骰子_弗朗索瓦兹_返回挑战组"
+                              }
+                            }
+                          },
+                          "ActionId": 8000110,
+                          "ActionGuid": "a3cbf93c11fd4b3eadb45212bc66d96a",
+                          "NullMask": 2
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "IConditionSelectorBtNode",
+                      "Type": "ConditionSelector",
+                      "Id": 23,
+                      "Desc": "按本次难度选择结果",
+                      "PendingClientResults": true,
+                      "Slots": [
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "本次返回挑战组"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 1055
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IConditionSelectorBtNode",
+                            "Type": "ConditionSelector",
+                            "Id": 30,
+                            "Desc": "判断战后对白",
+                            "PendingClientResults": true,
+                            "Slots": [
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICheckDiceGameChallengeState",
+                                      "Type": "CheckDiceGameChallengeState",
+                                      "ChallengeId": 1055,
+                                      "ChallengeState": "Failed"
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 31,
+                                  "Desc": "失败对白",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750112_ChildQuestTip_298_10031",
+                                  "EnterActions": [],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IPlayFlowQuestCondition",
+                                    "Type": "PlayFlow",
+                                    "Flow": {
+                                      "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                      "FlowId": 24,
+                                      "StateId": 3,
+                                      "FlowGuid": "1e9ef84aa77844c1bd2a62b9939ae236"
+                                    }
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                }
+                              },
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICheckDiceGameChallengeState",
+                                      "Type": "CheckDiceGameChallengeState",
+                                      "ChallengeId": 1055,
+                                      "ChallengeState": "Succeed"
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 32,
+                                  "Desc": "胜利对白",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750112_ChildQuestTip_298_10032",
+                                  "EnterActions": [],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IPlayFlowQuestCondition",
+                                    "Type": "PlayFlow",
+                                    "Flow": {
+                                      "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                      "FlowId": 24,
+                                      "StateId": 3,
+                                      "FlowGuid": "5c8ff2640342426ebbef374a293a3bbc"
+                                    }
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                }
+                              },
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareVarCondition",
+                                      "Var1": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue"
+                                        }
+                                      },
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 33,
+                                  "Desc": "无结果，跳过对白",
+                                  "Actions": []
+                                }
+                              }
+                            ],
+                            "NullMask": 8192
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "本次返回挑战组"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 1056
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IConditionSelectorBtNode",
+                            "Type": "ConditionSelector",
+                            "Id": 40,
+                            "Desc": "判断战后对白",
+                            "PendingClientResults": true,
+                            "Slots": [
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICheckDiceGameChallengeState",
+                                      "Type": "CheckDiceGameChallengeState",
+                                      "ChallengeId": 1056,
+                                      "ChallengeState": "Failed"
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 41,
+                                  "Desc": "失败对白",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750112_ChildQuestTip_298_10041",
+                                  "EnterActions": [],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IPlayFlowQuestCondition",
+                                    "Type": "PlayFlow",
+                                    "Flow": {
+                                      "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                      "FlowId": 24,
+                                      "StateId": 3,
+                                      "FlowGuid": "fed2c1fb99644653b8a858cb61fcca81"
+                                    }
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                }
+                              },
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICheckDiceGameChallengeState",
+                                      "Type": "CheckDiceGameChallengeState",
+                                      "ChallengeId": 1056,
+                                      "ChallengeState": "Succeed"
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 42,
+                                  "Desc": "胜利对白",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750112_ChildQuestTip_298_10042",
+                                  "EnterActions": [],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IPlayFlowQuestCondition",
+                                    "Type": "PlayFlow",
+                                    "Flow": {
+                                      "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                      "FlowId": 24,
+                                      "StateId": 3,
+                                      "FlowGuid": "b8ca870b31574f888dfb17ebd9221f49"
+                                    }
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                }
+                              },
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareVarCondition",
+                                      "Var1": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue"
+                                        }
+                                      },
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 43,
+                                  "Desc": "无结果，跳过对白",
+                                  "Actions": []
+                                }
+                              }
+                            ],
+                            "NullMask": 8192
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "本次返回挑战组"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 1057
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IConditionSelectorBtNode",
+                            "Type": "ConditionSelector",
+                            "Id": 50,
+                            "Desc": "判断战后对白",
+                            "PendingClientResults": true,
+                            "Slots": [
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICheckDiceGameChallengeState",
+                                      "Type": "CheckDiceGameChallengeState",
+                                      "ChallengeId": 1057,
+                                      "ChallengeState": "Failed"
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 51,
+                                  "Desc": "失败对白",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750112_ChildQuestTip_298_10051",
+                                  "EnterActions": [],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IPlayFlowQuestCondition",
+                                    "Type": "PlayFlow",
+                                    "Flow": {
+                                      "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                      "FlowId": 24,
+                                      "StateId": 3,
+                                      "FlowGuid": "16cd9e64f8d345a3b7c969ba6af79d86"
+                                    }
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                }
+                              },
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICheckDiceGameChallengeState",
+                                      "Type": "CheckDiceGameChallengeState",
+                                      "ChallengeId": 1057,
+                                      "ChallengeState": "Succeed"
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 52,
+                                  "Desc": "胜利对白",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750112_ChildQuestTip_298_10052",
+                                  "EnterActions": [],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IPlayFlowQuestCondition",
+                                    "Type": "PlayFlow",
+                                    "Flow": {
+                                      "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                      "FlowId": 24,
+                                      "StateId": 3,
+                                      "FlowGuid": "f776d5d5571d4f9bbd458b8d9ac920e1"
+                                    }
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                }
+                              },
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareVarCondition",
+                                      "Var1": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue"
+                                        }
+                                      },
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 53,
+                                  "Desc": "无结果，跳过对白",
+                                  "Actions": []
+                                }
+                              }
+                            ],
+                            "NullMask": 8192
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue"
+                                  }
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue"
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IActionBtNode",
+                            "Type": "Action",
+                            "Id": 60,
+                            "Desc": "无挑战组，跳过对白",
+                            "Actions": []
+                          }
+                        }
+                      ],
+                      "NullMask": 8192
+                    },
+                    {
+                      "$type": "IActionBtNode",
+                      "Type": "Action",
+                      "Id": 22,
+                      "Desc": "登记本次已处理",
+                      "Actions": [
+                        {
+                          "Name": "SetVar",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ISetVar",
+                              "VarLeft": {
+                                "$type": "IGlobalVarRef",
+                                "Type": "Int",
+                                "Source": "Global",
+                                "Keyword": "骰子_弗朗索瓦兹_已处理次数"
+                              },
+                              "VarRight": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "本次返回序号"
+                              }
+                            }
+                          },
+                          "ActionId": 8000111,
+                          "ActionGuid": "dc42dd9bd8274a3c803df0d70b280493",
+                          "NullMask": 2
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 10,
+              "Desc": "完成本轮，玩法刷新",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 7
+  }
+}

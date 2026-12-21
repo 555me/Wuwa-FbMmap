@@ -1,0 +1,204 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "29750013.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Type": "Test",
+    "Id": 29750013,
+    "DungeonId": 100,
+    "TidName": "Quest_29750013_QuestName_29_2",
+    "Key": "测试历战模式——新锁血副本",
+    "TidDesc": "Quest_29750013_QuestDesc_29_2",
+    "RewardId": 1001,
+    "RegionId": "RegionTest",
+    "DistributeType": "Passive",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "FinishActions": [
+      {
+        "Name": "CommonTip",
+        "Params": {
+          "Data0": {
+            "$type": "ICommonTip",
+            "TipOption": {
+              "$type": "ICommonTipMissionCompleteNew",
+              "Type": "MissionCompleteNew",
+              "QuestType": "Activity",
+              "TipTextKey": "QuestFinishCommonTips"
+            }
+          }
+        },
+        "ActionId": 3000005,
+        "ActionGuid": "368c0de4ceed4df89042163938e6eab5",
+        "Timeout": 10.0,
+        "NullMask": 10
+      }
+    ],
+    "HardBattleModeSetting": {
+      "CanOpenHardBattleMode": true,
+      "NullMask": 1
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 4,
+              "Desc": "",
+              "SaveConfig": {},
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 8,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 6,
+                      "Desc": "倒计时确认进入副本",
+                      "TidTip": "Quest_29750013_ChildQuestTip_316_2",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ITimerQuestCondition",
+                        "Type": "Timer",
+                        "Time": 5,
+                        "NullMask": 1
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 7,
+                      "Desc": "进入副本",
+                      "TidTip": "Quest_29750013_ChildQuestTip_316_3",
+                      "EnterActions": [
+                        {
+                          "Name": "TeleportDungeon",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ITeleportDungeon",
+                              "DungeonId": 824
+                            }
+                          },
+                          "ActionId": 3000011,
+                          "ActionGuid": "f1450db11b104b40b9bd27ed91d411c8",
+                          "NullMask": 2
+                        }
+                      ],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IFinishDungeonQuestCondition",
+                        "Type": "FinishDungeon",
+                        "Condition": {
+                          "$type": "IDungeonIdCondition",
+                          "Type": "DungeonId",
+                          "Count": 1,
+                          "IsExitDungeon": true,
+                          "DungeonId": 824,
+                          "NullMask": 1
+                        }
+                      },
+                      "NullMask": 1536
+                    }
+                  ]
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 5,
+                  "Desc": "",
+                  "FailedCondition": {
+                    "IsTransferFailure": true,
+                    "IsTeamDeathFailure": true,
+                    "SwitchHardBattleMode": true,
+                    "NullMask": 263
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "",
+              "TidTip": "Quest_29750013_ChildQuestTip_29_2",
+              "EnterActions": [
+                {
+                  "Name": "AddBuffToPlayer",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAddBuffToPlayer",
+                      "BuffIds": [
+                        611250007
+                      ]
+                    }
+                  },
+                  "ActionId": 3000007,
+                  "ActionGuid": "39d521ae0f4942ecb11c4544c4924326",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "NullMask": 7
+                },
+                "Range": 500
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 164064
+  }
+}

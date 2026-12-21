@@ -1,0 +1,546 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "21000006.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_21000018",
+      "e_100_21000020",
+      "e_100_21000045",
+      "e_100_21000046"
+    ],
+    "Reference": [
+      "e_100_21000019",
+      "e_100_21000018",
+      "e_100_21000020",
+      "e_100_21000045",
+      "e_100_21000046",
+      "e_100_21000047",
+      "e_100_21000024",
+      "e_100_21000023"
+    ],
+    "Id": 21000006,
+    "Key": "空泡电梯_样条版",
+    "Type": "LogicControl",
+    "TidName": "LevelPlay_21000006_LevelPlayName_21_1",
+    "LevelId": 100,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 21000019,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 16,
+              "Desc": "唤醒电梯组",
+              "Actions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        21000018,
+                        21000020,
+                        21000045,
+                        21000046
+                      ]
+                    }
+                  },
+                  "ActionId": 4000007,
+                  "ActionGuid": "984147245a014db98e0d294f18439b46",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IRepeaterBtNode",
+              "Type": "Repeater",
+              "Id": 4,
+              "Desc": "",
+              "Child": {
+                "$type": "ISequenceBtNode",
+                "Type": "Sequence",
+                "Id": 5,
+                "Desc": "",
+                "Children": [
+                  {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 6,
+                    "Desc": "监听电梯交互",
+                    "TidTip": "LevelPlay_21000006_ChildQuestTip_21_4",
+                    "EnterActions": [],
+                    "FinishActions": [],
+                    "Condition": {
+                      "$type": "IListenToEvent",
+                      "Type": "ListenToEvent",
+                      "EventType": {
+                        "$type": "ICommonEventEntityStateChange",
+                        "Type": "EntityStateChange",
+                        "EntityId": 21000045
+                      }
+                    },
+                    "HideUi": true,
+                    "NullMask": 3584
+                  },
+                  {
+                    "$type": "IActionBtNode",
+                    "Type": "Action",
+                    "Id": 24,
+                    "Desc": "将所有电梯改到运行状态",
+                    "Actions": [
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 21000018,
+                            "State": "关卡.Common.状态.激活"
+                          }
+                        },
+                        "ActionId": 4000013,
+                        "ActionGuid": "020bcece9237427195ac1da9e26de2e8",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 21000020,
+                            "State": "关卡.Common.状态.激活"
+                          }
+                        },
+                        "ActionId": 4000014,
+                        "ActionGuid": "c3c9d141d57a489489045aaa49ebf533",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 21000046,
+                            "State": "关卡.Common.状态.激活"
+                          }
+                        },
+                        "ActionId": 4000015,
+                        "ActionGuid": "6f5af9a085c741cf921058b8391d1d27",
+                        "NullMask": 2
+                      }
+                    ]
+                  },
+                  {
+                    "$type": "IConditionSelectorBtNode",
+                    "Type": "ConditionSelector",
+                    "Id": 7,
+                    "Desc": "根据电梯组状态决定如何运动",
+                    "PendingClientResults": true,
+                    "Slots": [
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 21000045,
+                              "State": "关卡.Common.状态.激活"
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 8,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IParallelSelectBtNode",
+                              "Type": "ParallelSelect",
+                              "Id": 9,
+                              "Desc": "",
+                              "Children": [
+                                {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 12,
+                                  "Desc": "电梯1运行",
+                                  "Actions": [
+                                    {
+                                      "Name": "NewMoveWithSpline",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "INewMoveWithSpline",
+                                          "MoveTarget": {
+                                            "$type": "ISceneItemNewSplineMoveTarget",
+                                            "Type": "SceneItem",
+                                            "EntityId": 21000018
+                                          },
+                                          "SplineEntityId": 21000047
+                                        }
+                                      },
+                                      "ActionId": 4000001,
+                                      "ActionGuid": "48ade9a96a2d4efdb4552bc1cd23e260",
+                                      "NullMask": 2
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 13,
+                                  "Desc": "电梯2运行",
+                                  "Actions": [
+                                    {
+                                      "Name": "NewMoveWithSpline",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "INewMoveWithSpline",
+                                          "MoveTarget": {
+                                            "$type": "ISceneItemNewSplineMoveTarget",
+                                            "Type": "SceneItem",
+                                            "EntityId": 21000020
+                                          },
+                                          "SplineEntityId": 21000024
+                                        }
+                                      },
+                                      "ActionId": 4000002,
+                                      "ActionGuid": "c6a422284b6a4cb2b8ae881b1a2030cb",
+                                      "NullMask": 2
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 18,
+                                  "Desc": "电梯3运行",
+                                  "Actions": [
+                                    {
+                                      "Name": "NewMoveWithSpline",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "INewMoveWithSpline",
+                                          "MoveTarget": {
+                                            "$type": "ISceneItemNewSplineMoveTarget",
+                                            "Type": "SceneItem",
+                                            "EntityId": 21000046
+                                          },
+                                          "SplineEntityId": 21000023
+                                        }
+                                      },
+                                      "ActionId": 4000008,
+                                      "ActionGuid": "62d1d9720e5f44989f1a00105c9956b5",
+                                      "NullMask": 2
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 21000045,
+                              "State": "关卡.Common.状态.完成"
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 10,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IParallelSelectBtNode",
+                              "Type": "ParallelSelect",
+                              "Id": 11,
+                              "Desc": "",
+                              "Children": [
+                                {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 14,
+                                  "Desc": "电梯1运行",
+                                  "Actions": [
+                                    {
+                                      "Name": "NewMoveWithSpline",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "INewMoveWithSpline",
+                                          "MoveTarget": {
+                                            "$type": "ISceneItemNewSplineMoveTarget",
+                                            "Type": "SceneItem",
+                                            "EntityId": 21000018
+                                          },
+                                          "SplineEntityId": 21000023
+                                        }
+                                      },
+                                      "ActionId": 4000003,
+                                      "ActionGuid": "8c8c81e61a54454abaeb08508fc8d759",
+                                      "NullMask": 2
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 15,
+                                  "Desc": "电梯2运行",
+                                  "Actions": [
+                                    {
+                                      "Name": "NewMoveWithSpline",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "INewMoveWithSpline",
+                                          "MoveTarget": {
+                                            "$type": "ISceneItemNewSplineMoveTarget",
+                                            "Type": "SceneItem",
+                                            "EntityId": 21000020
+                                          },
+                                          "SplineEntityId": 21000047
+                                        }
+                                      },
+                                      "ActionId": 4000004,
+                                      "ActionGuid": "4325078e219449d4bd71b877f13d4e2f",
+                                      "NullMask": 2
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 19,
+                                  "Desc": "电梯3运行",
+                                  "Actions": [
+                                    {
+                                      "Name": "NewMoveWithSpline",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "INewMoveWithSpline",
+                                          "MoveTarget": {
+                                            "$type": "ISceneItemNewSplineMoveTarget",
+                                            "Type": "SceneItem",
+                                            "EntityId": 21000046
+                                          },
+                                          "SplineEntityId": 21000024
+                                        }
+                                      },
+                                      "ActionId": 4000009,
+                                      "ActionGuid": "12d31a6f21e447589ca377a6e093e5fa",
+                                      "NullMask": 2
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 21000045,
+                              "State": "关卡.Common.状态.常态"
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 17,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IParallelSelectBtNode",
+                              "Type": "ParallelSelect",
+                              "Id": 23,
+                              "Desc": "",
+                              "Children": [
+                                {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 20,
+                                  "Desc": "电梯1运行",
+                                  "Actions": [
+                                    {
+                                      "Name": "NewMoveWithSpline",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "INewMoveWithSpline",
+                                          "MoveTarget": {
+                                            "$type": "ISceneItemNewSplineMoveTarget",
+                                            "Type": "SceneItem",
+                                            "EntityId": 21000018
+                                          },
+                                          "SplineEntityId": 21000024
+                                        }
+                                      },
+                                      "ActionId": 4000010,
+                                      "ActionGuid": "f98f6aa89fe04373aae4887143b1a19c",
+                                      "NullMask": 2
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 21,
+                                  "Desc": "电梯2运行",
+                                  "Actions": [
+                                    {
+                                      "Name": "NewMoveWithSpline",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "INewMoveWithSpline",
+                                          "MoveTarget": {
+                                            "$type": "ISceneItemNewSplineMoveTarget",
+                                            "Type": "SceneItem",
+                                            "EntityId": 21000020
+                                          },
+                                          "SplineEntityId": 21000023
+                                        }
+                                      },
+                                      "ActionId": 4000011,
+                                      "ActionGuid": "cb5ce07dda1342af99a79773cf9f25e1",
+                                      "NullMask": 2
+                                    }
+                                  ]
+                                },
+                                {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 22,
+                                  "Desc": "电梯3运行",
+                                  "Actions": [
+                                    {
+                                      "Name": "NewMoveWithSpline",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "INewMoveWithSpline",
+                                          "MoveTarget": {
+                                            "$type": "ISceneItemNewSplineMoveTarget",
+                                            "Type": "SceneItem",
+                                            "EntityId": 21000046
+                                          },
+                                          "SplineEntityId": 21000047
+                                        }
+                                      },
+                                      "ActionId": 4000012,
+                                      "ActionGuid": "1b0c4ba50eca4413ac97c1b61b89a14f",
+                                      "NullMask": 2
+                                    }
+                                  ]
+                                }
+                              ],
+                              "Count": "Any"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "NullMask": 8192
+                  },
+                  {
+                    "$type": "IActionBtNode",
+                    "Type": "Action",
+                    "Id": 2,
+                    "Desc": "恢复电梯交互状态",
+                    "Actions": [
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 21000018,
+                            "State": "关卡.Common.状态.常态"
+                          }
+                        },
+                        "ActionId": 4000005,
+                        "ActionGuid": "a72021e77f974024b0d6839fc52637bc",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 21000020,
+                            "State": "关卡.Common.状态.常态"
+                          }
+                        },
+                        "ActionId": 4000006,
+                        "ActionGuid": "e6768a520093464bb8d277cd06ed0282",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 21000046,
+                            "State": "关卡.Common.状态.常态"
+                          }
+                        },
+                        "ActionId": 4000016,
+                        "ActionGuid": "f95fdbda8d054389ba6db72520b1544c",
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1027
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "301750016.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_8_301750392"
+    ],
+    "Reference": [
+      "e_8_301750390",
+      "e_8_301750392",
+      "e_8_301750393",
+      "e_8_301750389"
+    ],
+    "Id": 301750016,
+    "Key": "鸭子泳圈前段",
+    "Type": "Riddle",
+    "TidName": "LevelPlay_301750016_LevelPlayName_301_1",
+    "LevelId": 8,
+    "OnlineType": "Hang",
+    "InternalDest": "",
+    "LevelPlayEntityId": 301750390,
+    "EnterRadius": 99000,
+    "LeaveRadius": 100000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 3000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 17,
+              "Desc": "开启地图标记",
+              "TidTip": "LevelPlay_301750016_ChildQuestTip_301_10",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "ToggleMapMarkState",
+                  "Async": true,
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IShowMapMark",
+                      "MarkId": 4050904
+                    }
+                  },
+                  "ActionId": 4000335,
+                  "ActionGuid": "2f7765a0758f4d3e996d57542598b559",
+                  "NullMask": 3
+                },
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        301750392
+                      ]
+                    }
+                  },
+                  "ActionId": 4001023,
+                  "ActionGuid": "7cf11cf168fd4720a75d5f6f559da96a",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "X": 1277170.0,
+                  "Y": -498795.0,
+                  "Z": 33150.0,
+                  "NullMask": 7
+                },
+                "Range": 20000
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 16,
+              "Desc": "图文引导",
+              "TidTip": "LevelPlay_301750016_ChildQuestTip_301_9",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "GuideTrigger",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ICompleteGuide",
+                      "Conditions": [],
+                      "GuideId": 34418,
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 4000031,
+                  "ActionGuid": "1479937125484a4bb561af1335ba9058",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "X": 1277170.0,
+                  "Y": -498795.0,
+                  "Z": 33150.0,
+                  "NullMask": 7
+                },
+                "Range": 1500
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 2,
+              "Desc": "寻找泳圈：互动即结束，30秒未找到则出高亮提示",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 3,
+                  "Desc": "玩家互动，状态记录进入状态3",
+                  "TidTip": "LevelPlay_301750016_ChildQuestTip_301_3",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "Condition": {
+                    "$type": "ICheckEntityStateQuestCondition",
+                    "Type": "CheckEntityState",
+                    "Conditions": [
+                      {
+                        "EntityId": 301750393,
+                        "State": "关卡.时间回放.状态3"
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IAlwaysFalseBtNode",
+                  "Type": "AlwaysFalse",
+                  "Id": 4,
+                  "Desc": "可选分支：只负责高亮提示，不参与完成计数",
+                  "Child": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 5,
+                    "Desc": "",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 6,
+                        "Desc": "等待20秒（无UI计时器）",
+                        "HideTip": true,
+                        "TidTip": "LevelPlay_301750016_ChildQuestTip_301_6",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "Condition": {
+                          "$type": "ITimerQuestCondition",
+                          "Type": "Timer",
+                          "Time": 20,
+                          "TimerType": "WaitTime",
+                          "NullMask": 1
+                        },
+                        "NullMask": 1552
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 7,
+                        "Desc": "切到状态2：高亮提示",
+                        "Actions": [
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 301750393,
+                                "State": "关卡.时间回放.状态2"
+                              }
+                            },
+                            "ActionId": 4000012,
+                            "NullMask": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 8,
+              "Desc": "泳圈播到D，外门打开",
+              "TidTip": "LevelPlay_301750016_ChildQuestTip_301_8",
+              "EnterActions": [
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 3.0
+                    }
+                  },
+                  "ActionId": 4000042,
+                  "ActionGuid": "3b67fad0d0de4502b5fc125ca1375a87",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "CameraLookAt",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ICameraLookAt",
+                      "Pos": {
+                        "X": 1277155.0,
+                        "Y": -497031.0,
+                        "Z": 33820.8984375,
+                        "NullMask": 7
+                      },
+                      "FadeInTime": 3.0,
+                      "StayTime": 1.0,
+                      "FadeOutTime": 1.0,
+                      "LockCamera": true,
+                      "IsLockCameraPos": true,
+                      "NullMask": 10
+                    }
+                  },
+                  "ActionId": 4000120,
+                  "ActionGuid": "7458bb055df54b669c6da66491c7c3c1",
+                  "Timeout": 5.0,
+                  "NullMask": 10
+                }
+              ],
+              "FinishActions": [],
+              "Condition": {
+                "$type": "ICheckEntityStateQuestCondition",
+                "Type": "CheckEntityState",
+                "Conditions": [
+                  {
+                    "EntityId": 301750389,
+                    "State": "关卡.Common.状态.激活"
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 9,
+              "Desc": "",
+              "FinishActions": [
+                {
+                  "Name": "DestroyEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IDestroyEntity",
+                      "EntityIds": [
+                        301750392
+                      ],
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 4001024,
+                  "ActionGuid": "72b2deab62f14e3ba32c884d65554513",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1027
+  }
+}

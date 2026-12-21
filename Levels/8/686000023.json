@@ -1,0 +1,371 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "686000023.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_8_686000023",
+      "l_8_686750044"
+    ],
+    "Name": "TsEntity_玩法_3_5_吃金币玩法爆炸果6",
+    "BlueprintType": "branch3.5_686_Gameplay_PetriDish_Trigger2",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {
+              "MainType": "MatchGear",
+              "NullMask": 1
+            },
+            "ScanFunction": {
+              "ScanId": 103
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer2",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "失败态",
+            "State": "关卡.Common.状态.失败",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.激活",
+                "Action": [
+                  {
+                    "Name": "DestroySelf",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IDestroySelf"
+                      }
+                    }
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              },
+              {
+                "State": "关卡.Common.状态.完成",
+                "Action": [
+                  {
+                    "Name": "DestroySelf",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IDestroySelf"
+                      }
+                    }
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              },
+              {
+                "State": "关卡.Common.状态.失败",
+                "Action": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.常态"
+                      }
+                    }
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              },
+              {
+                "State": "关卡.Common.状态.常态",
+                "Action": [
+                  {
+                    "Name": "SetTeleControl",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "ISetTeleControl",
+                        "Config": {
+                          "$type": "IOpenGravity",
+                          "EntityId": 686000023
+                        }
+                      }
+                    }
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "BlueprintPath": "InteractedBox",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/3_5/ContextualGameplay/TPrefab_SM_Pro_Eatingboom.TPrefab_SM_Pro_Eatingboom",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1152559349
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State2"
+                },
+                {
+                  "LevelTag": 1298716444,
+                  "SceneInteractionState": "State3"
+                },
+                {
+                  "LevelTag": -1704709390
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Match": {
+              "OnlyPlayer": true,
+              "NullMask": 2
+            },
+            "MaxTriggerTimes": 1,
+            "Actions": [
+              {
+                "Name": "ChangeSelfEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeSelfEntityState",
+                    "EntityState": "关卡.Common.状态.激活"
+                  }
+                }
+              },
+              {
+                "Name": "FireBullet",
+                "Async": true,
+                "Params": {
+                  "Data0": {
+                    "$type": "IFireBullet",
+                    "Type": {
+                      "$type": "IFireBulletTrackTarget",
+                      "BulletId": 200300004,
+                      "Launcher": {
+                        "$type": "ISelfEntity",
+                        "Type": "Self"
+                      },
+                      "Target": {
+                        "$type": "IPlayerEntity",
+                        "Type": "Player"
+                      }
+                    }
+                  }
+                },
+                "NullMask": 1
+              },
+              {
+                "Name": "CalculateVar",
+                "Params": {
+                  "Data0": {
+                    "$type": "ICalculateVar",
+                    "Var1": {
+                      "$type": "IOtherVarRef",
+                      "Type": "Int",
+                      "Source": "Other",
+                      "RefType": "LevelPlay",
+                      "RefId": 686750044,
+                      "Name": "俯视角接金币"
+                    },
+                    "Op": "Sub",
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue",
+                        "Value": 2
+                      }
+                    },
+                    "Result": {
+                      "$type": "IOtherVarRef",
+                      "Type": "Int",
+                      "Source": "Other",
+                      "RefType": "LevelPlay",
+                      "RefId": 686750044,
+                      "Name": "俯视角接金币"
+                    }
+                  }
+                }
+              }
+            ],
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "ISphereTriggerShape",
+              "Type": "Sphere",
+              "Center": {
+                "NullMask": 7
+              },
+              "Radius": 150
+            }
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {
+              "Actions": [
+                {
+                  "Name": "ChangeSelfEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeSelfEntityState",
+                      "EntityState": "关卡.Common.状态.常态"
+                    }
+                  }
+                }
+              ],
+              "NullMask": 2
+            },
+            "DestroyStageConfig": {
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "DestructibleItem",
+          "Value": {
+            "$type": "IDestructibleItem",
+            "Disabled": true,
+            "Durability": 100,
+            "DurabilityStateConfig": {
+              "DurabilityStates": [
+                {
+                  "State": "物体.物体阶段.完全破坏"
+                }
+              ],
+              "NullMask": 1
+            },
+            "HitPoint": {},
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "FightInteractComponent",
+          "Value": {
+            "$type": "IFightInteractComponent",
+            "Disabled": true,
+            "LockRange": -1,
+            "LockOffset": {
+              "Z": 100.0,
+              "NullMask": 7
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "TeleControl2",
+          "Value": {
+            "$type": "ITeleControl2",
+            "BaseCfg": {
+              "CommonConfig": "/Game/Aki/Data/TeleControl/DA_GravityOnly_ChiZhaDan.DA_GravityOnly_ChiZhaDan",
+              "InitialGravity": true,
+              "NullMask": 2
+            },
+            "BulletCfg": {
+              "CreateConditions": [
+                {
+                  "$type": "IOnOpenGravityCollisionCondition",
+                  "Type": "OpenGravityCollision",
+                  "BulletId": 631000201
+                }
+              ]
+            },
+            "DestroyCfg": {
+              "Conditions": [
+                {
+                  "$type": "ICreateBulletDestroyCondition",
+                  "Type": "CreateBullet"
+                }
+              ],
+              "StopPhysicAfterDestroyed": true,
+              "NullMask": 1
+            },
+            "ThrowCfg": {
+              "MotionConfig": {
+                "$type": "IThrowMotionFreeFall",
+                "Type": "FreeFall"
+              }
+            }
+          }
+        },
+        {
+          "Key": "ResetSelfPosComponent",
+          "Value": {
+            "$type": "IResetSelfPosComponent",
+            "ResetRadius": 3000.0
+          }
+        },
+        {
+          "Key": "HitComponent",
+          "Value": {
+            "$type": "IHitComponent"
+          }
+        },
+        {
+          "Key": "TargetGearComponent",
+          "Value": {
+            "$type": "ITargetGearComponent",
+            "Disabled": true,
+            "Type": "激活态",
+            "CycleStates": [],
+            "HitLogicType": {
+              "$type": "IHitLogicChangeNextState"
+            },
+            "HitCd": 1.0,
+            "NullMask": 5
+          }
+        }
+      ]
+    },
+    "Id": 686000023,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -744850.0,
+        "Y": -17220.0,
+        "Z": -34860.0,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "AreaId": 44038,
+    "NullMask": 2058
+  }
+}

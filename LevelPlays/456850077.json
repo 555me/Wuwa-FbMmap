@@ -1,0 +1,318 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "456850077.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "f_246850009_1"
+    ],
+    "Id": 456850077,
+    "Key": "弹珠4-3",
+    "Type": "Dungeon",
+    "BindSystems": [
+      "Flipper"
+    ],
+    "TidName": "LevelPlay_456850077_LevelPlayName_456_2",
+    "LevelId": 9801,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "剩余复活次数",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "启用玩法系统",
+          "EnableSystem": {
+            "$type": "IFlipperSystemConfig",
+            "Type": "Flipper",
+            "Vars": []
+          },
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "Loading后出黑幕，可以弹引导",
+              "TidTip": "LevelPlay_456850077_ChildQuestTip_456_2",
+              "EnterActions": [
+                {
+                  "Name": "FadeInScreen",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFadeInScreen",
+                      "Ease": {
+                        "Type": "InOutCubic"
+                      },
+                      "ScreenType": "Black",
+                      "NullMask": 2
+                    }
+                  },
+                  "ActionId": 4000057,
+                  "ActionGuid": "ff223ea00f75469ea041602aa8f6804d",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "FadeOutScreen",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFadeOutScreen",
+                      "Ease": {
+                        "Type": "InOutCubic",
+                        "Duration": 0.5
+                      }
+                    }
+                  },
+                  "ActionId": 4000058,
+                  "ActionGuid": "b693e6ee2e84402089b04cd7338e38ce",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckFinishLoading",
+                      "Type": "CheckFinishLoading",
+                      "CheckTarget": {}
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 3,
+              "Desc": "main",
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 4,
+                  "Desc": "主流程Part",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 5,
+                      "Desc": "战斗阶段",
+                      "TidTip": "LevelPlay_456850077_ChildQuestTip_456_3",
+                      "EnterActions": [
+                        {
+                          "Name": "PostAkEvent",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IPostAkEvent",
+                              "EventConfig": {
+                                "$type": "IPostAkEventGlobal",
+                                "AkEvent": "/Game/Aki/WwiseAudio/Events/play_dungeon_huodong_danzhu_boss.play_dungeon_huodong_danzhu_boss"
+                              }
+                            }
+                          },
+                          "ActionId": 4000213,
+                          "ActionGuid": "0d4a8e4a1f6f4400a0e24ad7b27afe4d",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "GuideTrigger",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICompleteGuide",
+                              "Conditions": [],
+                              "GuideId": 36095,
+                              "NullMask": 1
+                            }
+                          },
+                          "ActionId": 4000150,
+                          "ActionGuid": "833173d2bffd45bc9d6c3a1c287539bb",
+                          "NullMask": 2
+                        }
+                      ],
+                      "FinishActions": [
+                        {
+                          "Name": "PostAkEvent",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IPostAkEvent",
+                              "EventConfig": {
+                                "$type": "IPostAkEventGlobal",
+                                "AkEvent": "/Game/Aki/WwiseAudio/Events/stop_dungeon_huodong_danzhu_boss.stop_dungeon_huodong_danzhu_boss"
+                              }
+                            }
+                          },
+                          "ActionId": 4000221,
+                          "ActionGuid": "8f4a0cedc2c44b75ae52a6b462cefd44",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "PlayFlow",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IPlayFlow",
+                              "FlowListName": "剧情_弹珠8",
+                              "FlowId": 1,
+                              "StateId": 1
+                            }
+                          },
+                          "ActionId": 4000138,
+                          "ActionGuid": "49b9d3ee7a3c447abb6438fa3fe1af20",
+                          "NullMask": 3
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IFinishFlipperCondition",
+                        "Type": "FinishFlipper",
+                        "Step": {}
+                      },
+                      "NullMask": 1536
+                    }
+                  ]
+                },
+                {
+                  "$type": "IAlwaysFalseBtNode",
+                  "Type": "AlwaysFalse",
+                  "Id": 6,
+                  "Desc": "定制Part",
+                  "Child": {
+                    "$type": "IParallelSelectBtNode",
+                    "Type": "ParallelSelect",
+                    "Id": 7,
+                    "Desc": "并行检测",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 8,
+                        "Desc": "引导1占位",
+                        "TidTip": "LevelPlay_456850077_ChildQuestTip_456_4",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICheckConditionGroupQuestCondition",
+                          "Type": "CheckConditionGroup",
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue"
+                                  }
+                                },
+                                "Compare": "Ne",
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "NullMask": 1536
+                      }
+                    ],
+                    "Count": "Any"
+                  }
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 9,
+              "Desc": "成功结算",
+              "FinishActions": [
+                {
+                  "Name": "FinishDungeon",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFinishDungeon",
+                      "IsSuccess": true
+                    }
+                  },
+                  "ActionId": 4000059,
+                  "ActionGuid": "5160daa9d6f740f0bb5701635f83d452",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SettlementDungeon",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISettlementDungeon"
+                    }
+                  },
+                  "ActionId": 4000060,
+                  "ActionGuid": "800c658158ef4559a0da2ceffd10c2f4",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 18
+  }
+}

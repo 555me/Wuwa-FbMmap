@@ -1,0 +1,201 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "172750778.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_8_172750780"
+    ],
+    "Name": "TsEntity_特殊_客户端触发器第一段路_开浮游炮",
+    "BlueprintType": "Gameplay129_1_2",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_93100b05c2f7173887d9de1f89eb522dbe517fbe1c2f51ed972ccf479a7b8ce0",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Large",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "IActorCollisionTriggerShape",
+              "Type": "ActorCollision",
+              "ActorRef": {
+                "PathName": "/Game/Aki/Map/AkiWorld/WP_MengZhou.WP_MengZhou:PersistentLevel.KuroSplineCylinderTriggerActor_UAID_A0AD9F82AFAC78E902_1237215666"
+              }
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchDynamic",
+                "Type": "DynamicEntityMatch",
+                "MatchEntity": [
+                  {
+                    "Category": {
+                      "VehicleType": "Motorcycle",
+                      "NullMask": 32768
+                    }
+                  }
+                ]
+              }
+            },
+            "OnTriggerEnter": {
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICheckVehicleCondition",
+                    "Type": "CheckVehicleCondition",
+                    "Condition": {
+                      "$type": "ICheckIsPlayerUsingVehicle",
+                      "Type": "PlayerInVehicle",
+                      "CheckType": true,
+                      "OnlinePlayerConditionTargetOption": {
+                        "$type": "IOnlinePlayerConditionTargetParticipator",
+                        "Type": "Participator"
+                      }
+                    }
+                  }
+                ]
+              },
+              "Actions": [
+                {
+                  "Name": "VehicleMoveWithPathLine",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleMoveWithPathLine",
+                      "TargetVehicle": {
+                        "$type": "ITriggeredVehicle",
+                        "Type": "Triggered"
+                      },
+                      "SplineEntityId": 172750780,
+                      "ControlType": {
+                        "$type": "IVehicleEnterPathMove",
+                        "ControlParams": {
+                          "ForwardSpeed": 2500.0,
+                          "ForwardAcceleration": 2000.0
+                        },
+                        "Pattern": {
+                          "$type": "IMotorcycleTrack",
+                          "Type": "MotorcycleTrack",
+                          "MaxOffsetDistance": 600.0,
+                          "IsOneWay": true,
+                          "DynamicGravity": true,
+                          "GravitySwitchAngularVelocity": 225.0,
+                          "ForwardAngleLimit": 45.0,
+                          "InputCorrectionCurve": "/Game/Aki/Data/Fight/Curves/CV_MotorcycleInputCorrectionCurve.CV_MotorcycleInputCorrectionCurve",
+                          "AccelerationCorrectionCurve": "",
+                          "AutomaticDrive": {
+                            "StandbyTime": 0.20000000298023224
+                          },
+                          "NullMask": 27
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 2,
+                  "NullMask": 2
+                }
+              ]
+            },
+            "OnTriggerExit": {
+              "Actions": [
+                {
+                  "Name": "AdjustPlayerCameraGravity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAdjustPlayerCameraGravity",
+                      "LerpTime": 1.0
+                    }
+                  },
+                  "ActionId": 1,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "VehicleMoveWithPathLine",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleMoveWithPathLine",
+                      "TargetVehicle": {
+                        "$type": "ITriggeredVehicle",
+                        "Type": "Triggered"
+                      },
+                      "SplineEntityId": 172750780,
+                      "ControlType": {
+                        "$type": "IVehicleExitPathMove",
+                        "Type": "ExitPathMoving",
+                        "Pattern": {
+                          "$type": "ICloseMotorcycleTrackMove",
+                          "Type": "MotorcycleTrack"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 3,
+                  "NullMask": 2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Id": 172750778,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -734707.75,
+        "Y": -87834.609375,
+        "Z": -22657.5390625,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "AreaId": 44017,
+    "NullMask": 2058
+  }
+}

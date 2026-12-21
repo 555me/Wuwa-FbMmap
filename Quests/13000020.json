@@ -1,0 +1,155 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "13000020.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_100_13000070"
+    ],
+    "Reference": [
+      "e_100_13000070"
+    ],
+    "Type": "Test",
+    "Id": 13000020,
+    "DungeonId": 100,
+    "TidName": "Quest_13000020_QuestName_13_1",
+    "Key": "捕鱼交付界面",
+    "TidDesc": "Quest_13000020_QuestDesc_13_1",
+    "RegionId": "RegionTest",
+    "DistributeType": "Passive",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "Value1",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          },
+          "Access": "Public"
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 5,
+              "Desc": "",
+              "TidTip": "Quest_13000020_ChildQuestTip_13_3",
+              "EnterActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        13000070
+                      ]
+                    }
+                  },
+                  "ActionId": 3000006,
+                  "ActionGuid": "b364a1258cdc45b7b636209351da8ad5",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": [
+                    {
+                      "X": -40010.0,
+                      "Y": 16010.0,
+                      "Z": 20.0,
+                      "NullMask": 7
+                    }
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "X": -40010.0,
+                  "Y": 16010.0,
+                  "Z": 20.0,
+                  "NullMask": 7
+                },
+                "Range": 500
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "监听界面返回值",
+              "TidTip": "Quest_13000020_ChildQuestTip_13_2",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "Log",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ILog",
+                      "Level": "Info",
+                      "Content": "捕鱼交付完成"
+                    }
+                  },
+                  "ActionId": 3000004,
+                  "ActionGuid": "6b4d6f9677e1483f8da06658a9cb9b38",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ICompareVarConditionInChildQuest",
+                "Type": "CompareVar",
+                "Conditions": [
+                  {
+                    "Var1": {
+                      "$type": "ISelfVarRef",
+                      "Type": "Int",
+                      "Source": "Self",
+                      "Name": "Value1"
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue",
+                        "Value": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32867
+  }
+}

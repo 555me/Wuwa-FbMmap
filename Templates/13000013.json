@@ -1,0 +1,274 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Templates",
+  "rootType": "Entity.IEntityTemplate",
+  "source": "13000013.bytes",
+  "data": {
+    "ObjType": "EntityTemplate",
+    "Name": "TsEntity_玩法_动态捕鱼点",
+    "BlueprintType": "branch2.1_Gameplay_Dynamic_FishingPoint",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_15a503d2e6912a1179a66b9ef616b89f4fbcb4313a05374c787174f059a60c02",
+            "IsShowNameOnHead": true,
+            "Category": {
+              "MainType": "FishingMechanism",
+              "FishingMechanismType": "DynamicFishingPoint",
+              "NullMask": 65537
+            },
+            "HeadInfo": 53,
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "HeadStateViewConfig": {
+              "ZOffset": 350
+            },
+            "EntityPropertyId": 2,
+            "NullMask": 6
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "激活态",
+            "State": "关卡.Common.状态.常态",
+            "LockConfig": {
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/2_1_Prefab/TPrefab_SM_Pro_Instance_buyu_M.TPrefab_SM_Pro_Instance_buyu_M",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1152559349
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State2"
+                },
+                {
+                  "LevelTag": 1298716444,
+                  "SceneInteractionState": "State3"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 200.0,
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "OpenSimpleGameplay",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IOpenSimpleGameplay",
+                          "GameplayConfig": {
+                            "$type": "IFishingRoulette",
+                            "Type": "FishingRoulette"
+                          }
+                        }
+                      },
+                      "ActionId": 1000001,
+                      "ActionGuid": "33cafe5d8f094d9eb5b8c7d149697a0b",
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "TidContent": "Entity_72bba192c5e581c6e259b54b8655a8c01486d9757591c62542848c8145d89b1a",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckVehicleCondition",
+                      "Type": "CheckVehicleCondition",
+                      "Condition": {
+                        "$type": "ICheckIsPlayerUsingVehicle",
+                        "Type": "PlayerInVehicle",
+                        "VehicleType": "FishingBoat",
+                        "CheckType": true,
+                        "NullMask": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "InteractAdditionalInfo": {}
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Vars": [
+              {
+                "Name": "变异",
+                "Value": {
+                  "$type": "BooleanValue"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckFishingPointHasFish",
+                      "Type": "CheckFishingPointHasFish",
+                      "HasFish": true
+                    },
+                    {
+                      "$type": "ICheckVehicleCondition",
+                      "Type": "CheckVehicleCondition",
+                      "Condition": {
+                        "$type": "ICheckIsPlayerUsingVehicle",
+                        "Type": "PlayerInVehicle",
+                        "VehicleType": "FishingBoat",
+                        "CheckType": true,
+                        "NullMask": 1
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.常态"
+                      }
+                    },
+                    "ActionId": 1000002,
+                    "ActionGuid": "ec51773f00664bd48c7f506f487a3de4",
+                    "NullMask": 2
+                  }
+                ]
+              },
+              {
+                "Condition": {
+                  "Type": "Any",
+                  "Conditions": [
+                    {
+                      "$type": "ICheckFishingPointHasFish",
+                      "Type": "CheckFishingPointHasFish"
+                    },
+                    {
+                      "$type": "ICheckVehicleCondition",
+                      "Type": "CheckVehicleCondition",
+                      "Condition": {
+                        "$type": "ICheckIsPlayerUsingVehicle",
+                        "Type": "PlayerInVehicle",
+                        "VehicleType": "FishingBoat",
+                        "NullMask": 1
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.激活"
+                      }
+                    },
+                    "ActionId": 1000003,
+                    "ActionGuid": "81e9b959fffe4a729e8c18d8afa0d549",
+                    "NullMask": 2
+                  }
+                ]
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Source": "Self",
+                        "Name": "变异"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Value": {
+                          "$type": "BooleanValue",
+                          "Value": true
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.完成"
+                      }
+                    },
+                    "ActionId": 1000004,
+                    "ActionGuid": "7d83ca2025d74ff4bccac5042e4ebc75",
+                    "NullMask": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Listeners": []
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {}
+          }
+        }
+      ]
+    },
+    "Id": 13000013,
+    "BpPath": "/Game/Aki/UniverseEditor/Entity/Gameplay/2_1/玩法_动态捕鱼点.玩法_动态捕鱼点",
+    "EntityType": "InteractiveConditionListener",
+    "WorldEditorTemplateConfig": {
+      "Icon": "/Game/Aki/UniverseEditor/WorldEditor/Texture/Icon/T_IconMap_Mark_07_UI.T_IconMap_Mark_07_UI",
+      "MainType": "玩法",
+      "SubType": "动态捕鱼点",
+      "Tags": ""
+    },
+    "NullMask": 8
+  }
+}

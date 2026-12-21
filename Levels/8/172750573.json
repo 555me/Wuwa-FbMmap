@@ -1,0 +1,534 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "172750573.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_8_172750573"
+    ],
+    "Name": "TsEntity_3_5_摩托轨道_3",
+    "BlueprintType": "branch3.5_MotorPathLine",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "AoiZRadius": "Layer1",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "NotAllowHidedByTargetRange": true,
+            "IsForceDestroy": true,
+            "NullMask": 131232
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "IActorCollisionTriggerShape",
+              "Type": "ActorCollision",
+              "ActorRef": {
+                "PathName": "/Game/Aki/Map/AkiWorld/WP_MengZhou.WP_MengZhou:PersistentLevel.KuroSplineCylinderTriggerActor_UAID_A0AD9F82AFAC84E402_1363963950"
+              }
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchDynamic",
+                "Type": "DynamicEntityMatch",
+                "MatchEntity": [
+                  {
+                    "Category": {
+                      "VehicleType": "Motorcycle",
+                      "NullMask": 32768
+                    }
+                  }
+                ]
+              }
+            },
+            "OnTriggerEnter": {
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICheckVehicleCondition",
+                    "Type": "CheckVehicleCondition",
+                    "Condition": {
+                      "$type": "ICheckIsPlayerUsingVehicle",
+                      "Type": "PlayerInVehicle",
+                      "CheckType": true,
+                      "OnlinePlayerConditionTargetOption": {
+                        "$type": "IOnlinePlayerConditionTargetHost"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "ICompareEntitySelfStateCondition",
+                    "Type": "CompareEntitySelfState",
+                    "State": "关卡.Common.状态.激活"
+                  },
+                  {
+                    "$type": "ICheckPlayerIsInMotorcycleCruise",
+                    "Type": "CheckPlayerIsInMotorcycleCruise"
+                  }
+                ]
+              },
+              "Actions": [
+                {
+                  "Name": "VehicleMoveWithPathLine",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleMoveWithPathLine",
+                      "TargetVehicle": {
+                        "$type": "ITriggeredVehicle",
+                        "Type": "Triggered"
+                      },
+                      "SplineEntityId": 172750573,
+                      "ControlType": {
+                        "$type": "IVehicleEnterPathMove",
+                        "ControlParams": {
+                          "ForwardAcceleration": 2000.0
+                        },
+                        "Pattern": {
+                          "$type": "IMotorcycleTrack",
+                          "Type": "MotorcycleTrack",
+                          "MaxOffsetDistance": 1500.0,
+                          "DynamicGravity": true,
+                          "DisableAutoForward": true,
+                          "ForwardAngleLimit": 60.0,
+                          "InputCorrectionCurve": "/Game/Aki/Data/Fight/Curves/CV_MotorcycleInputCorrectionCurve.CV_MotorcycleInputCorrectionCurve",
+                          "AccelerationCorrectionCurve": "",
+                          "NullMask": 73
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "OnTriggerExit": {
+              "Actions": [
+                {
+                  "Name": "VehicleMoveWithPathLine",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleMoveWithPathLine",
+                      "TargetVehicle": {
+                        "$type": "ITriggeredVehicle",
+                        "Type": "Triggered"
+                      },
+                      "SplineEntityId": 172750573,
+                      "ControlType": {
+                        "$type": "IVehicleExitPathMove",
+                        "Type": "ExitPathMoving"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Disabled": true,
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckVehicleCondition",
+                      "Type": "CheckVehicleCondition",
+                      "Condition": {
+                        "$type": "ICheckIsPlayerUsingVehicle",
+                        "Type": "PlayerInVehicle",
+                        "VehicleType": "Motorcycle",
+                        "CheckType": true,
+                        "NullMask": 1
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.常态"
+                      }
+                    },
+                    "ActionId": 1000004,
+                    "ActionGuid": "af3b6b3292e041d8af25ee476a805279",
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckVehicleCondition",
+                      "Type": "CheckVehicleCondition",
+                      "Condition": {
+                        "$type": "ICheckIsPlayerUsingVehicle",
+                        "Type": "PlayerInVehicle",
+                        "VehicleType": "Motorcycle",
+                        "NullMask": 1
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.激活"
+                      }
+                    },
+                    "ActionId": 1000005,
+                    "ActionGuid": "3d3cc7c3a8ed4264890869612b90a35d",
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              }
+            ],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "完成态",
+            "State": "关卡.Common.状态.常态",
+            "LockConfig": {
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "SceneActorRefComponent",
+          "Value": {
+            "$type": "ISceneActorRefComponent",
+            "ActorRefGroups": [
+              {
+                "EntityState": "关卡.Common.状态.常态",
+                "Actions": [
+                  {
+                    "Name": "PlayLevelSequence",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IPlayLevelSequence",
+                        "LevelSequencePath": "/Game/Aki/Sequence/Level/3_5/motuo/dtl/DTLgc2.DTLgc2",
+                        "Mark": "A",
+                        "PlayMode": "shortestPath",
+                        "NullMask": 4
+                      }
+                    },
+                    "ActionId": 3,
+                    "NullMask": 2
+                  }
+                ]
+              },
+              {
+                "EntityState": "关卡.Common.状态.激活",
+                "Actions": [
+                  {
+                    "Name": "PlayLevelSequence",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IPlayLevelSequence",
+                        "LevelSequencePath": "/Game/Aki/Sequence/Level/3_5/motuo/dtl/DTLgc2.DTLgc2",
+                        "Mark": "B"
+                      }
+                    },
+                    "ActionId": 4,
+                    "NullMask": 2
+                  }
+                ]
+              },
+              {
+                "EntityState": "关卡.Common.状态.完成",
+                "Actions": [
+                  {
+                    "Name": "PlayLevelSequence",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IPlayLevelSequence",
+                        "LevelSequencePath": "/Game/Aki/Sequence/Level/3_5/motuo/dtl/DTLgc2.DTLgc2",
+                        "Mark": "C"
+                      }
+                    },
+                    "ActionId": 5,
+                    "NullMask": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Match": {
+              "OnlyPlayer": true,
+              "NullMask": 2
+            },
+            "Actions": [],
+            "ExitConfig": {
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICompareEntitySelfStateCondition",
+                    "Type": "CompareEntitySelfState",
+                    "State": "关卡.Common.状态.激活"
+                  }
+                ]
+              },
+              "Actions": [
+                {
+                  "Name": "ChangeSelfEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeSelfEntityState",
+                      "EntityState": "关卡.Common.状态.完成"
+                    }
+                  },
+                  "ActionId": 9,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 1.0
+                    }
+                  },
+                  "ActionId": 10,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ChangeSelfEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeSelfEntityState",
+                      "EntityState": "关卡.Common.状态.常态"
+                    }
+                  },
+                  "ActionId": 11,
+                  "NullMask": 2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Disabled": true,
+            "Listeners": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "SplineComponent",
+          "Value": {
+            "$type": "ISplineComponent",
+            "Option": {
+              "$type": "ICommonSpline",
+              "Points": [
+                {
+                  "Position": {
+                    "X": 6399.97021484375,
+                    "NullMask": 7
+                  },
+                  "ArriveTangent": {
+                    "X": -6399.974609375,
+                    "Y": -0.00036800000816583633,
+                    "NullMask": 7
+                  },
+                  "LeaveTangent": {
+                    "X": -6399.974609375,
+                    "Y": -0.00036800000816583633,
+                    "NullMask": 7
+                  },
+                  "LineType": "Curve"
+                },
+                {
+                  "Position": {
+                    "NullMask": 7
+                  },
+                  "ArriveTangent": {
+                    "X": -538.599853515625,
+                    "NullMask": 7
+                  },
+                  "LeaveTangent": {
+                    "X": -538.599853515625,
+                    "NullMask": 7
+                  },
+                  "LineType": "CurveCustomTangent"
+                },
+                {
+                  "Position": {
+                    "X": -3153.610107421875,
+                    "Z": 799.8400268554688,
+                    "NullMask": 7
+                  },
+                  "ArriveTangent": {
+                    "X": -6306.59619140625,
+                    "Y": -86.54459381103516,
+                    "Z": 2164.6845703125,
+                    "NullMask": 7
+                  },
+                  "LeaveTangent": {
+                    "X": -6306.59619140625,
+                    "Y": -86.54459381103516,
+                    "Z": 2164.6845703125,
+                    "NullMask": 7
+                  },
+                  "LineType": "Curve"
+                },
+                {
+                  "Position": {
+                    "X": -12613.1904296875,
+                    "Y": -173.08999633789062,
+                    "Z": 4329.3701171875,
+                    "NullMask": 7
+                  },
+                  "ArriveTangent": {
+                    "X": -6779.265625,
+                    "Y": -97.53532409667969,
+                    "Z": 2439.01953125,
+                    "NullMask": 7
+                  },
+                  "LeaveTangent": {
+                    "X": -6779.265625,
+                    "Y": -97.53532409667969,
+                    "Z": 2439.01953125,
+                    "NullMask": 7
+                  },
+                  "LineType": "Curve",
+                  "Rotation": {
+                    "X": 0.15000000596046448,
+                    "Y": -9.960000038146973,
+                    "Z": -0.009999999776482582,
+                    "NullMask": 7
+                  }
+                },
+                {
+                  "Position": {
+                    "X": -16712.140625,
+                    "Y": -195.07000732421875,
+                    "Z": 5677.8798828125,
+                    "NullMask": 7
+                  },
+                  "ArriveTangent": {
+                    "X": -1229.0787353515625,
+                    "Y": 19.089460372924805,
+                    "Z": 263.15606689453125,
+                    "NullMask": 7
+                  },
+                  "LeaveTangent": {
+                    "X": -1229.0787353515625,
+                    "Y": 19.089460372924805,
+                    "Z": 263.15606689453125,
+                    "NullMask": 7
+                  },
+                  "LineType": "CurveCustomTangent",
+                  "Rotation": {
+                    "X": -0.009999999776482582,
+                    "Y": -3.130000114440918,
+                    "NullMask": 7
+                  }
+                },
+                {
+                  "Position": {
+                    "X": -22969.580078125,
+                    "Y": -97.87999725341797,
+                    "Z": 7017.64990234375,
+                    "NullMask": 7
+                  },
+                  "ArriveTangent": {
+                    "X": -6257.4453125,
+                    "Y": 97.19100952148438,
+                    "Z": 1339.771484375,
+                    "NullMask": 7
+                  },
+                  "LeaveTangent": {
+                    "X": -6257.4453125,
+                    "Y": 97.19100952148438,
+                    "Z": 1339.771484375,
+                    "NullMask": 7
+                  },
+                  "LineType": "Curve",
+                  "Rotation": {}
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Id": 172750573,
+    "Transform": {
+      "Pos": {
+        "X": -785339.25,
+        "Y": -17984.689453125,
+        "Z": -34040.37890625,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": 1.0,
+        "NullMask": 4
+      },
+      "Scale": {}
+    },
+    "IsScaleEnabled": true,
+    "AreaId": 44002,
+    "NullMask": 3074
+  }
+}

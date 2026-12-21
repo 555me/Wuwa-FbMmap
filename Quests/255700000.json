@@ -1,0 +1,406 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "255700000.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_8_255700001",
+      "e_8_255700000",
+      "q_181000000",
+      "f_255700000_1"
+    ],
+    "WeakReference": [
+      "q_181000000"
+    ],
+    "Type": "Activity",
+    "Id": 255700000,
+    "DungeonId": 8,
+    "TidName": "Quest_255700000_QuestName_255_1",
+    "Key": "3.8角色爬塔引导任务",
+    "TidDesc": "Quest_255700000_QuestDesc_255_1",
+    "RewardId": 44001,
+    "RegionId": "Region28",
+    "DistributeType": "Activity",
+    "ProvideType": {},
+    "ActiveActions": [],
+    "FinishActions": [
+      {
+        "Name": "CommonTip",
+        "Params": {
+          "Data0": {
+            "$type": "ICommonTip",
+            "TipOption": {
+              "$type": "ICommonTipMissionCompleteNew",
+              "Type": "MissionCompleteNew",
+              "QuestType": "Activity",
+              "TipTextKey": "QuestFinishCommonTips"
+            }
+          }
+        },
+        "ActionId": 3000001,
+        "ActionGuid": "7361b10d33c740e9b5a0e147c0f2760e",
+        "Timeout": 10.0,
+        "NullMask": 10
+      }
+    ],
+    "ActivityId": 112000001,
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 5,
+              "Desc": "白猫短信",
+              "TidTip": "Quest_255700000_ChildQuestTip_255_3",
+              "EnterActions": [
+                {
+                  "Name": "PhoneSystemInteract",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPhoneSystemInteract",
+                      "InteractType": {
+                        "$type": "ISendPhoneMessage",
+                        "PhoneRecordActionConfig": {
+                          "PhoneMessageId": 38009,
+                          "NullMask": 1
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 3000002,
+                  "ActionGuid": "30ea56acd25946559ba90932a21b570e",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IReadPhoneMessageQuestCondition",
+                "Type": "ReadPhoneMessage",
+                "PhoneMessageId": 38009,
+                "ProgressType": {},
+                "NullMask": 1
+              },
+              "TrackCustomBoard": {
+                "TrackPhoneMessageBoard": {
+                  "PhoneMessageId": 38009,
+                  "NullMask": 1
+                }
+              },
+              "NullMask": 5648
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 4,
+              "Desc": "初次见面对话",
+              "PendingClientResults": true,
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "IQuestStateEqualCondition",
+                        "Type": "CompareQuestState",
+                        "QuestId": 181000000,
+                        "State": "Finish"
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 7,
+                    "Desc": "完成主线",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 8,
+                        "Desc": "",
+                        "RewardId": 44001,
+                        "TidTip": "Quest_255700000_ChildQuestTip_255_8",
+                        "EnterActions": [
+                          {
+                            "Name": "UnlockTeleportTrigger",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IUnlockTeleportTrigger",
+                                "TeleportId": 3840001
+                              }
+                            },
+                            "ActionId": 3000003,
+                            "Disabled": true,
+                            "ActionGuid": "4fe73943a1544e94a2ca1abc17f98614",
+                            "NullMask": 6
+                          },
+                          {
+                            "Name": "ToggleMapMarkState",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IShowMapMark",
+                                "MarkId": 3840001,
+                                "NullMask": 1
+                              }
+                            },
+                            "ActionId": 3000004,
+                            "ActionGuid": "107be33a3dd7433d8c4b75911bef220b",
+                            "NullMask": 2
+                          }
+                        ],
+                        "FinishActions": [
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 255700000,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 3000005,
+                            "ActionGuid": "d5cf99ea6e5e412da567b945cb28ab38",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 2.0
+                              }
+                            },
+                            "ActionId": 3000006,
+                            "ActionGuid": "39bc0365366449ceb209813faec8dfef",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "OpenSystemBoard",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IOpenSystemBoard",
+                                "SystemType": "ActivitySubInterface",
+                                "BoardId": 112000001
+                              }
+                            },
+                            "ActionId": 3000007,
+                            "ActionGuid": "b44ff9e8f5f74714a40d67bf694c3402",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackEntities",
+                            "Type": "Entities",
+                            "EntityIds": [
+                              255700001
+                            ]
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IDoInteractQuestCondition",
+                          "AddOptions": [
+                            {
+                              "Option": {
+                                "Guid": "6cb415f0da0d473ea195b2de728a9477",
+                                "Type": {
+                                  "$type": "IInteractFlow",
+                                  "Flow": {
+                                    "FlowListName": "剧情_角色爬塔台本",
+                                    "FlowId": 1,
+                                    "StateId": 4
+                                  }
+                                },
+                                "OptionLockTypeList": [
+                                  "OnMotor"
+                                ],
+                                "NullMask": 20
+                              },
+                              "EntityId": 255700001
+                            }
+                          ]
+                        },
+                        "NullMask": 1540
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "IQuestStateEqualCondition",
+                        "Type": "CompareQuestState",
+                        "QuestId": 181000000,
+                        "State": "Finish",
+                        "Compare": "Ne"
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 9,
+                    "Desc": "没完成主线",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 10,
+                        "Desc": "",
+                        "RewardId": 44001,
+                        "TidTip": "Quest_255700000_ChildQuestTip_255_9",
+                        "EnterActions": [
+                          {
+                            "Name": "UnlockTeleportTrigger",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IUnlockTeleportTrigger",
+                                "TeleportId": 3840001
+                              }
+                            },
+                            "ActionId": 3000013,
+                            "Disabled": true,
+                            "ActionGuid": "9ea368d8464e470e853ad5d49af59833",
+                            "NullMask": 6
+                          },
+                          {
+                            "Name": "ToggleMapMarkState",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IShowMapMark",
+                                "MarkId": 3840001,
+                                "NullMask": 1
+                              }
+                            },
+                            "ActionId": 3000014,
+                            "ActionGuid": "ea29eac033c648a094dfd2443111124a",
+                            "NullMask": 2
+                          }
+                        ],
+                        "FinishActions": [
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 255700000,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 3000015,
+                            "ActionGuid": "33ce791044e54bd392366b8d098dc777",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 2.0
+                              }
+                            },
+                            "ActionId": 3000016,
+                            "ActionGuid": "da607158651b4487bd7eef8443bdfb2d",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "OpenSystemBoard",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IOpenSystemBoard",
+                                "SystemType": "ActivitySubInterface",
+                                "BoardId": 112000001
+                              }
+                            },
+                            "ActionId": 3000017,
+                            "ActionGuid": "45ebeae582b942bc9f7c33da42f41643",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackEntities",
+                            "Type": "Entities",
+                            "EntityIds": [
+                              255700001
+                            ]
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IDoInteractQuestCondition",
+                          "AddOptions": [
+                            {
+                              "Option": {
+                                "Guid": "1833a1e60dbe409dbec0e38a5dbea4fb",
+                                "Type": {
+                                  "$type": "IInteractFlow",
+                                  "Flow": {
+                                    "FlowListName": "剧情_角色爬塔台本",
+                                    "FlowId": 1,
+                                    "StateId": 2
+                                  }
+                                },
+                                "OptionLockTypeList": [
+                                  "OnMotor"
+                                ],
+                                "NullMask": 20
+                              },
+                              "EntityId": 255700001
+                            }
+                          ]
+                        },
+                        "NullMask": 1540
+                      }
+                    ]
+                  }
+                }
+              ],
+              "NullMask": 8192
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [
+                {
+                  "Name": "UnlockTeleportTrigger",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IUnlockTeleportTrigger",
+                      "TeleportId": 3840001
+                    }
+                  },
+                  "ActionId": 3000010,
+                  "ActionGuid": "62809f8808474b2ba4077ea9219f0173",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 2261222
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "226701530.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_906_226701532"
+    ],
+    "Name": "TsEntity_特殊_客户端触发器",
+    "BlueprintType": "Gameplay129_1_2",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_93100b05c2f7173887d9de1f89eb522dbe517fbe1c2f51ed972ccf479a7b8ce0",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer7",
+            "PackId": 9616,
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "X": 131.0,
+                "Z": 77.0,
+                "NullMask": 5
+              },
+              "Size": {
+                "X": 100.0,
+                "Y": 650.0,
+                "Z": 475.0,
+                "NullMask": 7
+              }
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchPlayer",
+                "MatchRoleOption": [
+                  {
+                    "$type": "IMatchPlayerRole"
+                  }
+                ]
+              }
+            },
+            "OnTriggerEnter": {
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICheckVehicleCondition",
+                    "Type": "CheckVehicleCondition",
+                    "Condition": {
+                      "$type": "ICheckVehicleSpeedCondition",
+                      "Type": "CheckVehicleSpeed",
+                      "CompareType": "Gt",
+                      "Speed": 17.0
+                    }
+                  },
+                  {
+                    "$type": "ICheckPlayerEnterClientTriggerDir",
+                    "Type": "CheckPlayerEnterClientTriggerDir",
+                    "TargetType": "DrivingVehicle",
+                    "DirConfigs": [
+                      {
+                        "$type": "ICheckEnterTriggerDirTypeForwardAngle",
+                        "AngleRange": {
+                          "HorizontalAngle": 60.0,
+                          "VerticalAngle": 60.0
+                        }
+                      },
+                      {
+                        "$type": "ICheckEnterTriggerDirTypeVelocityDirAngle",
+                        "Type": "VelocityDirAngle",
+                        "AngleRange": {
+                          "HorizontalAngle": 60.0,
+                          "VerticalAngle": 60.0
+                        }
+                      }
+                    ],
+                    "NullMask": 1
+                  }
+                ]
+              },
+              "Actions": [
+                {
+                  "Name": "ExecClientBattleAction",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "IExecClientBattleAction",
+                      "ClientBattleOption": {
+                        "$type": "ITriggerMotorSkill",
+                        "Type": "TriggerMotorSkill",
+                        "MotorSkillId": 100010021
+                      }
+                    }
+                  },
+                  "ActionId": 1,
+                  "NullMask": 3
+                },
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 226701532,
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  },
+                  "ActionId": 2,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "PlayEffect2",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IPlayCommonEffect",
+                      "Path": "/Game/Aki/Effect/EffectGroup/BigWorld/LHL/DA_Fx_Group_Sl2_LHL_Tiaotai_Burst_01.DA_Fx_Group_Sl2_LHL_Tiaotai_Burst_01",
+                      "Pos2": {
+                        "$type": "IEffectPlayerPos2",
+                        "Offset": {
+                          "NullMask": 7
+                        },
+                        "AttachSocket": "Bip001"
+                      }
+                    }
+                  },
+                  "ActionId": 3,
+                  "NullMask": 2
+                }
+              ]
+            },
+            "OnTriggerExit": {
+              "Actions": [
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 226701532,
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  },
+                  "ActionId": 4,
+                  "NullMask": 2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Id": 226701530,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -118444.3671875,
+        "Y": -587020.8125,
+        "Z": 36229.0,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": -169.0,
+        "NullMask": 4
+      },
+      "Scale": {}
+    },
+    "AreaId": 36108,
+    "NullMask": 2058
+  }
+}

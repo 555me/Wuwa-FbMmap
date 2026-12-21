@@ -1,0 +1,231 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "939000151.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "f_939700000_21",
+      "q_939000000"
+    ],
+    "WeakReference": [
+      "q_939000000"
+    ],
+    "Name": "TsEntity_日灵采集单位4",
+    "BlueprintType": "branch3.0_13_Gameplay_RiLing_01",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_3fe3a9d5ff5031b4a1a9f594cb565c8f7ef7186527690676d3e3ef2f40304c71",
+            "IsShowNameOnHead": true,
+            "Category": {
+              "NullMask": 1
+            },
+            "ScanFunction": {
+              "ScanId": 319
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 1,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131106
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "INpcModel",
+              "Type": "Npc",
+              "BlueprintPath": "/Game/Aki/Character/NPC/AlienNPC/Level_A/SA1Riling/BP_SA1Riling.BP_SA1Riling_C",
+              "NpcModel": {
+                "$type": "IMeshNpcModel",
+                "Mesh": "/Game/Aki/Character/NPC/AlienNPC/Level_A/SA1Riling/Model/SA1Riling.SA1Riling"
+              },
+              "Abp": "/Game/Aki/Character/NPC/AlienNPC/Level_A/SA1Riling/ABP_MN_SA1Riling.ABP_MN_SA1Riling_C"
+            },
+            "HalfHeight": 50,
+            "NullMask": 3
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 200.0,
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "PlayFlow",
+                      "Async": true,
+                      "Params": {
+                        "Data0": {
+                          "$type": "IPlayFlow",
+                          "FlowListName": "剧情_3_0_一级POI_浮光林",
+                          "FlowId": 21,
+                          "StateId": 1
+                        }
+                      },
+                      "NullMask": 1
+                    },
+                    {
+                      "Name": "CalculateVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ICalculateVar",
+                          "Var1": {
+                            "$type": "IGlobalVarRef",
+                            "Type": "Int",
+                            "Source": "Global",
+                            "Keyword": "日灵POI收集数量"
+                          },
+                          "Op": "Add",
+                          "Var2": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue",
+                              "Value": 1
+                            }
+                          },
+                          "Result": {
+                            "$type": "IGlobalVarRef",
+                            "Type": "Int",
+                            "Source": "Global",
+                            "Keyword": "日灵POI收集数量"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "Name": "CollectSunSpirit",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ICollectSunSpirit"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckChildQuestFinished",
+                      "Type": "CheckChildQuestFinished",
+                      "QuestId": 939000000,
+                      "ChildQuestId": 7,
+                      "NullMask": 1
+                    }
+                  ]
+                },
+                "OptionLockTypeList": [
+                  "OnMotor"
+                ],
+                "NullMask": 16
+              }
+            ],
+            "NullMask": 128
+          }
+        },
+        {
+          "Key": "SunSpiritCollectComponent",
+          "Value": {
+            "$type": "ISunSpiritCollectComponent",
+            "AreaId": 36106,
+            "PlayerBattleConfig": {}
+          }
+        },
+        {
+          "Key": "NpcPerformComponent",
+          "Value": {
+            "$type": "INpcPerformComponent",
+            "IsStare": true,
+            "NpcPerformState": {
+              "InitState": {
+                "Type": "幽灵态",
+                "State": "常态"
+              },
+              "Configs": [
+                {
+                  "State": "常态",
+                  "MaterialDa": "/Game/Aki/Effect/MaterialController/Common/SA1Riling/DA_Fx_Riling_FGLPOI_Yi.DA_Fx_Riling_FGLPOI_Yi"
+                }
+              ]
+            },
+            "DeathInteract": {
+              "Montage": {
+                "MontageId": 700795,
+                "IsAbp": true,
+                "NullMask": 1
+              }
+            }
+          }
+        },
+        {
+          "Key": "LevelAiComponent",
+          "Value": {
+            "$type": "ILevelAIComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "BubbleComponent",
+          "Value": {
+            "$type": "IBubbleComponent",
+            "NpcIds": [],
+            "EnterRange": 500.0,
+            "LeaveRange": 1500.0,
+            "Flows": []
+          }
+        },
+        {
+          "Key": "EntityVisibleComponent",
+          "Value": {
+            "$type": "IEntityVisibleComponent",
+            "VisibleConditions": [],
+            "CustomVisibleRange": 12000,
+            "NullMask": 14
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 939000151,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -377682.9375,
+        "Y": -662416.4375,
+        "Z": 5247.669921875,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": -106.0,
+        "NullMask": 4
+      },
+      "Scale": {}
+    },
+    "AreaId": 36121,
+    "NullMask": 2062
+  }
+}

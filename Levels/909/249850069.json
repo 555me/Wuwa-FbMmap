@@ -1,0 +1,416 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "249850069.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_909_249850068"
+    ],
+    "Name": "TsEntity_3_3_解冻雕像_雕像镜像6",
+    "BlueprintType": "branch3.3_17_Gameplay_3_7",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_9c7217c97bebc98d5341d80b4b304a0cbd4d359d471b5f8cb40f4bd915b08e34",
+            "Category": {},
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer6",
+            "EntityPropertyId": 2,
+            "EntityUpdateStrategy": "High",
+            "IsForceDestroy": true,
+            "NullMask": 139296
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "封锁态",
+            "State": "关卡.Common.状态.封锁",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.常态",
+                "Action": [
+                  {
+                    "Name": "Log",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ILog",
+                        "Level": "Info",
+                        "Content": "The statue has been deactivated"
+                      }
+                    },
+                    "Timeout": 2.0,
+                    "NullMask": 8
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              },
+              {
+                "State": "关卡.Common.状态.激活",
+                "Action": [
+                  {
+                    "Name": "Log",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ILog",
+                        "Level": "Info",
+                        "Content": "The statue has been thawed!"
+                      }
+                    },
+                    "Timeout": 2.0,
+                    "NullMask": 8
+                  }
+                ],
+                "DelayChangeState": {
+                  "Time": 1.0,
+                  "NewState": "关卡.Common.状态.解锁"
+                },
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              },
+              {
+                "State": "关卡.Common.状态.解锁",
+                "Action": [
+                  {
+                    "Name": "Log",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ILog",
+                        "Level": "Info",
+                        "Content": "The statue has been completed"
+                      }
+                    },
+                    "Timeout": 2.0,
+                    "NullMask": 8
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/3_3/OrientationUnlockStatue/TPrefab_3_3_OrientationUnlockStatue_Reflection.TPrefab_3_3_OrientationUnlockStatue_Reflection",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1984184746
+                },
+                {
+                  "LevelTag": -1152559349,
+                  "SceneInteractionState": "State2"
+                },
+                {
+                  "LevelTag": 1298716444,
+                  "SceneInteractionState": "State3"
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State4"
+                },
+                {
+                  "LevelTag": -374576888,
+                  "SceneInteractionState": "State5"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "Disabled": true,
+            "CreateStageConfig": {
+              "PerformDuration": 1.0,
+              "NullMask": 1
+            },
+            "DestroyStageConfig": {
+              "PerformDuration": 1.0,
+              "NullMask": 1
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ProceduralVisualComponent",
+          "Value": {
+            "$type": "IProceduralVisualComponent",
+            "Configs": [
+              {
+                "$type": "IProceduralVisualLookAt",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.封锁",
+                      "Compare": "Ne"
+                    }
+                  ]
+                },
+                "Target": {
+                  "$type": "ILookAtTargetPlayer",
+                  "Type": "Player"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.常态"
+                    },
+                    {
+                      "$type": "ICheckEntitySelfDirection",
+                      "Type": "CheckEntitySelfDirection",
+                      "Direction": {
+                        "Z": -105.0,
+                        "NullMask": 7
+                      },
+                      "Tolerance": 20.0
+                    }
+                  ]
+                },
+                "Actions": [],
+                "SendSelfEvent": "EventKeyA"
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.激活"
+                    },
+                    {
+                      "$type": "ICheckEntitySelfDirection",
+                      "Type": "CheckEntitySelfDirection",
+                      "Direction": {
+                        "Z": 75.0,
+                        "NullMask": 7
+                      },
+                      "Tolerance": 157.0
+                    }
+                  ]
+                },
+                "Actions": [],
+                "SendSelfEvent": "EventKeyB"
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.解锁"
+                    },
+                    {
+                      "$type": "ICheckEntitySelfDirection",
+                      "Type": "CheckEntitySelfDirection",
+                      "Direction": {
+                        "Z": 75.0,
+                        "NullMask": 7
+                      },
+                      "Tolerance": 157.0
+                    }
+                  ]
+                },
+                "Actions": [],
+                "SendSelfEvent": "EventKeyC"
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "EventKeyA",
+                      "ResetAfterConditionMet": true,
+                      "NullMask": 1
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.激活"
+                      }
+                    }
+                  },
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 249850068,
+                        "State": "关卡.Common.状态.激活"
+                      }
+                    }
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "EventKeyB",
+                      "ResetAfterConditionMet": true,
+                      "NullMask": 1
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.常态"
+                      }
+                    }
+                  },
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 249850068,
+                        "State": "关卡.Common.状态.常态"
+                      }
+                    }
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "EventKeyC",
+                      "ResetAfterConditionMet": true,
+                      "NullMask": 1
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.解锁"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.常态"
+                      }
+                    }
+                  },
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 249850068,
+                        "State": "关卡.Common.状态.常态"
+                      }
+                    }
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              }
+            ]
+          }
+        },
+        {
+          "Key": "RotatorComponent2",
+          "Value": {
+            "$type": "IRotatorComponent2",
+            "Config": []
+          }
+        },
+        {
+          "Key": "SceneItemMovementComponent",
+          "Value": {
+            "$type": "ISceneItemMovementComponent"
+          }
+        }
+      ]
+    },
+    "Id": 249850069,
+    "Transform": {
+      "Pos": {
+        "X": 27782.220703125,
+        "Y": -80708.6328125,
+        "Z": 155.0,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": 85.0,
+        "NullMask": 4
+      },
+      "Scale": {}
+    },
+    "IsScaleEnabled": true,
+    "AreaId": 42015,
+    "NullMask": 3082
+  }
+}

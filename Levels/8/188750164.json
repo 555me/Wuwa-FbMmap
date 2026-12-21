@@ -1,0 +1,317 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "188750164.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_8_188750174",
+      "e_8_188750173"
+    ],
+    "Name": "TsEntity_机关宅邸_拖动玩法控制19",
+    "BlueprintType": "branch3.5_41_Gameplay_3_5/JiGuanZhaiDi2",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_fbde516a099d4edcdc182a0fead1dcf23ae646b79b853233929817bb28354ebe",
+            "Category": {
+              "MainType": "MatchGear",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "完成态",
+            "State": "关卡.Common.状态.常态",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.激活",
+                "DelayChangeState": {
+                  "Time": 0.10000000149011612,
+                  "NewState": "关卡.Common.状态.完成"
+                },
+                "PendingConditionAvailable": true,
+                "NullMask": 2
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Disabled": true,
+            "Range": 200.0,
+            "Options": [],
+            "NotInterruptPlotModeLevelD": true,
+            "NullMask": 4097
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "DragActorPlayComponent",
+          "Value": {
+            "$type": "IDragActorPlayComponent",
+            "Configs": [
+              {
+                "DraggableActor": {
+                  "PathName": "/Game/Aki/Map/Level/WP/3_5_JGZD/WP_3_5_JGZD.WP_3_5_JGZD:PersistentLevel.BP_DragActorWithBox_C_UAID_60CF84862C5365E102_1677070900"
+                },
+                "DragAkEvent": "/Game/Aki/WwiseAudio/Events/play_sfx_gp_transport_move.play_sfx_gp_transport_move",
+                "EffectSplineEntityId": 188750174,
+                "SplineEntityId": 188750173,
+                "Sequence": "/Game/Aki/Sequence/Level/3_5/JGZD_ZMM/guangying_01/Ls_tuodonghuli_03.Ls_tuodonghuli_03",
+                "MaxPlaySpeed": 800.0,
+                "KeyPoints": [
+                  {
+                    "Position": {
+                      "X": -644743.9375,
+                      "Y": -32367.6796875,
+                      "Z": -379660.71875,
+                      "NullMask": 7
+                    },
+                    "Radius": 80.0,
+                    "IsSnapping": true,
+                    "ReleaseSendSelfEvent": "EventKeyA",
+                    "ReleaseClientActions": [
+                      {
+                        "Name": "ChangeSelfEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeSelfEntityState",
+                            "EntityState": "关卡.Common.状态.激活"
+                          }
+                        },
+                        "ActionId": 1,
+                        "NullMask": 2
+                      }
+                    ],
+                    "NullMask": 5
+                  }
+                ],
+                "IgnoreRotation": true,
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Source": "Self",
+                        "Name": "actor到位"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Value": {
+                          "$type": "BooleanValue"
+                        }
+                      }
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.完成"
+                    }
+                  ]
+                },
+                "DragHintType": "FourWay",
+                "NullMask": 57
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "EventKeyA",
+                      "ResetAfterConditionMet": true,
+                      "NullMask": 1
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "SetVar",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ISetVar",
+                        "VarLeft": {
+                          "$type": "ISelfVarRef",
+                          "Source": "Self",
+                          "Name": "actor到位"
+                        },
+                        "VarRight": {
+                          "$type": "IConstVarRef",
+                          "Value": {
+                            "$type": "BooleanValue",
+                            "Value": true
+                          }
+                        }
+                      }
+                    },
+                    "ActionId": 2,
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              }
+            ]
+          }
+        },
+        {
+          "Key": "SceneActorRefComponent",
+          "Value": {
+            "$type": "ISceneActorRefComponent",
+            "ActorRefGroups": [
+              {
+                "EntityState": "关卡.Common.状态.常态",
+                "Actions": [
+                  {
+                    "Name": "EnableActor",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IEnableActor",
+                        "Targets": [
+                          {
+                            "PathName": "/Game/Aki/Map/Level/WP/3_5_JGZD/WP_3_5_JGZD.WP_3_5_JGZD:PersistentLevel.StaticMeshActor_UAID_60CF84862C530DE102_1310841420"
+                          },
+                          {
+                            "PathName": "/Game/Aki/Map/Level/WP/3_5_JGZD/WP_3_5_JGZD.WP_3_5_JGZD:PersistentLevel.StaticMeshActor_UAID_60CF84862C530EE102_1991543600"
+                          },
+                          {
+                            "PathName": "/Game/Aki/Map/Level/WP/3_5_JGZD/WP_3_5_JGZD.WP_3_5_JGZD:PersistentLevel.StaticMeshActor_UAID_60CF84862C530DE102_1310867421"
+                          },
+                          {
+                            "PathName": "/Game/Aki/Map/Level/WP/3_5_JGZD/WP_3_5_JGZD.WP_3_5_JGZD:PersistentLevel.StaticMeshActor_UAID_60CF84862C530EE102_1780751599"
+                          },
+                          {
+                            "PathName": "/Game/Aki/Map/Level/WP/3_5_JGZD/WP_3_5_JGZD.WP_3_5_JGZD:PersistentLevel.StaticMeshActor_UAID_60CF84862C5340DE02_1133767337"
+                          },
+                          {
+                            "PathName": "/Game/Aki/Map/Level/WP/3_5_JGZD/WP_3_5_JGZD.WP_3_5_JGZD:PersistentLevel.StaticMeshActor_UAID_60CF84862C530EE102_1648114598"
+                          }
+                        ]
+                      }
+                    },
+                    "ActionId": 4,
+                    "NullMask": 2
+                  }
+                ]
+              },
+              {
+                "EntityState": "关卡.Common.状态.完成",
+                "Actions": [
+                  {
+                    "Name": "EnableActor",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IEnableActor",
+                        "Targets": [
+                          {
+                            "PathName": "/Game/Aki/Map/Level/WP/3_5_JGZD/WP_3_5_JGZD.WP_3_5_JGZD:PersistentLevel.StaticMeshActor_UAID_60CF84862C530DE102_1310841420"
+                          },
+                          {
+                            "PathName": "/Game/Aki/Map/Level/WP/3_5_JGZD/WP_3_5_JGZD.WP_3_5_JGZD:PersistentLevel.StaticMeshActor_UAID_60CF84862C530EE102_1991543600"
+                          },
+                          {
+                            "PathName": "/Game/Aki/Map/Level/WP/3_5_JGZD/WP_3_5_JGZD.WP_3_5_JGZD:PersistentLevel.StaticMeshActor_UAID_60CF84862C530DE102_1310867421"
+                          },
+                          {
+                            "PathName": "/Game/Aki/Map/Level/WP/3_5_JGZD/WP_3_5_JGZD.WP_3_5_JGZD:PersistentLevel.StaticMeshActor_UAID_60CF84862C530EE102_1780751599"
+                          },
+                          {
+                            "PathName": "/Game/Aki/Map/Level/WP/3_5_JGZD/WP_3_5_JGZD.WP_3_5_JGZD:PersistentLevel.StaticMeshActor_UAID_60CF84862C5340DE02_1133767337"
+                          },
+                          {
+                            "PathName": "/Game/Aki/Map/Level/WP/3_5_JGZD/WP_3_5_JGZD.WP_3_5_JGZD:PersistentLevel.StaticMeshActor_UAID_60CF84862C530EE102_1648114598"
+                          }
+                        ],
+                        "Enable": true
+                      }
+                    },
+                    "ActionId": 3,
+                    "NullMask": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Vars": [
+              {
+                "Name": "actor到位",
+                "Value": {
+                  "$type": "BooleanValue"
+                },
+                "Access": "Public"
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Listeners": []
+          }
+        }
+      ]
+    },
+    "Id": 188750164,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -644861.625,
+        "Y": -32597.900390625,
+        "Z": -379718.75,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "IsScaleEnabled": true,
+    "AreaId": 44063,
+    "NullMask": 3082
+  }
+}

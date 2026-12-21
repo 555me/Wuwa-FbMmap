@@ -1,0 +1,268 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "102000064.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Children": [
+      "e_6001_102000113",
+      "e_6001_102000114",
+      "e_6001_102000112",
+      "e_6001_102000022",
+      "e_6001_102000115",
+      "e_6001_102000024",
+      "e_6001_102000025"
+    ],
+    "Reference": [
+      "e_6001_102000113",
+      "e_6001_102000114",
+      "e_6001_102000112",
+      "e_6001_102000022",
+      "e_6001_102000115",
+      "e_6001_102000024",
+      "e_6001_102000025",
+      "e_6001_102000228",
+      "e_6001_102000201"
+    ],
+    "Name": "TsEntity_特殊_机关组",
+    "BlueprintType": "Gameplay100",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_c6f9d7c8c6588b0dc471d465045437b40b75bbebadc46ebd7906fc7eb8e2513a",
+            "Category": {
+              "MainType": "MatchGroup",
+              "NullMask": 1
+            },
+            "ScanFunction": {
+              "ScanId": 103
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 2
+          }
+        },
+        {
+          "Key": "EntityGroupComponent",
+          "Value": {
+            "$type": "IEntityGroupComponent",
+            "EntityIds": [
+              102000113,
+              102000114,
+              102000112,
+              102000022,
+              102000115,
+              102000024,
+              102000025
+            ],
+            "StateTriggers": [],
+            "FinishState": {
+              "IsSilenceEntities": true,
+              "GroupCondition": {
+                "Conditions": [
+                  {
+                    "EntityId": 102000113,
+                    "State": "关卡.打击机关.状态1"
+                  },
+                  {
+                    "EntityId": 102000114,
+                    "State": "关卡.打击机关.状态2"
+                  },
+                  {
+                    "EntityId": 102000112,
+                    "State": "关卡.打击机关.状态1"
+                  },
+                  {
+                    "EntityId": 102000022,
+                    "State": "关卡.打击机关.状态1"
+                  },
+                  {
+                    "EntityId": 102000115,
+                    "State": "关卡.打击机关.状态2"
+                  },
+                  {
+                    "EntityId": 102000024,
+                    "State": "关卡.打击机关.状态1"
+                  },
+                  {
+                    "EntityId": 102000025,
+                    "State": "关卡.打击机关.状态2"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "Key": "ResetEntitiesPosComponent",
+          "Value": {
+            "$type": "IResetEntitiesPosComponent",
+            "Disabled": true,
+            "Range": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "NullMask": 7
+              },
+              "Size": {
+                "X": 1000.0,
+                "Y": 1000.0,
+                "Z": 500.0,
+                "NullMask": 7
+              }
+            },
+            "EntityIds": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "打击机关组",
+            "State": "关卡.Common.状态.激活",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.完成",
+                "Action": [
+                  {
+                    "Name": "SetPlayerOperationRestriction",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IDisableModulePlayerOperation",
+                        "Type": "DisableModule",
+                        "MoveOption": {
+                          "$type": "IDisableMoveOperation",
+                          "Type": "Disable"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Name": "Wait",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IWait",
+                        "Time": 0.5
+                      }
+                    }
+                  },
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 102000228,
+                        "State": "关卡.Common.状态.激活"
+                      }
+                    }
+                  },
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 102000201,
+                        "State": "关卡.Common.状态.激活"
+                      }
+                    }
+                  },
+                  {
+                    "Name": "Wait",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IWait",
+                        "Time": 1.0
+                      }
+                    }
+                  },
+                  {
+                    "Name": "SetPlayerOperationRestriction",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IEnableAllPlayerOperation"
+                      }
+                    }
+                  }
+                ],
+                "NullMask": 1
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {
+              "Actions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        102000113,
+                        102000114,
+                        102000112,
+                        102000022,
+                        102000115,
+                        102000024,
+                        102000025
+                      ]
+                    }
+                  }
+                }
+              ],
+              "NullMask": 2
+            },
+            "DestroyStageConfig": {}
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 102000064,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -12973.23046875,
+        "Y": -10385.5703125,
+        "Z": 1762.489990234375,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "NullMask": 11
+  }
+}

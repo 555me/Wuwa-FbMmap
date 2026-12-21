@@ -1,0 +1,663 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "150750054.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_8_150751050",
+      "e_8_331750049"
+    ],
+    "Reference": [
+      "e_8_150751049",
+      "e_8_331750057",
+      "e_8_150751050",
+      "e_8_331750049",
+      "e_8_331750013",
+      "e_8_150751051",
+      "q_160000000"
+    ],
+    "WeakReference": [
+      "q_160000000"
+    ],
+    "Id": 150750054,
+    "Key": "杂色消除玩法8",
+    "Type": "Riddle",
+    "TidName": "LevelPlay_150750054_LevelPlayName_150_2",
+    "LevelId": 8,
+    "InternalDest": "",
+    "LevelPlayEntityId": 150751049,
+    "EnterRadius": 24000,
+    "LeaveRadius": 25000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 15000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 160000000
+        }
+      ],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "ExploratoryConfig": {
+      "AddType": 115,
+      "AreaId": 4001007,
+      "NullMask": 1
+    },
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "消除核心",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {
+            "EnterActions": [],
+            "NullMask": 8
+          },
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 2,
+              "Desc": "唤醒杂色中心",
+              "Actions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        150751050,
+                        331750049
+                      ]
+                    }
+                  },
+                  "ActionId": 4000120,
+                  "ActionGuid": "8f59e848fd6f478ab9042a3971669f51",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 17,
+              "Desc": "判定进入玩法区",
+              "TidTip": "LevelPlay_150750054_ChildQuestTip_150_2",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "UnlockTeleportTrigger",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IUnlockTeleportTrigger",
+                      "TeleportId": 4050508
+                    }
+                  },
+                  "ActionId": 4000220,
+                  "ActionGuid": "81c94f6017404ca986ccd355f9272dc1",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackEntities",
+                  "Type": "Entities",
+                  "EntityIds": [
+                    150751050
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "ICheckEntityStateQuestCondition",
+                "Type": "CheckEntityState",
+                "Conditions": [
+                  {
+                    "EntityId": 331750013,
+                    "State": "关卡.Common.状态.激活"
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 18,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 19,
+                  "Desc": "",
+                  "FailedCondition": {
+                    "IsTransferFailure": true,
+                    "IsTeamDeathFailure": true,
+                    "RangeLimiting": {
+                      "Point": {
+                        "X": 1149743.0,
+                        "Y": -346632.6875,
+                        "Z": -19964.287109375,
+                        "NullMask": 7
+                      },
+                      "Range": 12100
+                    },
+                    "NullMask": 6
+                  },
+                  "FinishActions": [
+                    {
+                      "Name": "RemoveBuffFromPlayer",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IRemoveBuffFromPlayer",
+                          "BuffIds": [
+                            640050013
+                          ]
+                        }
+                      },
+                      "ActionId": 4000121,
+                      "ActionGuid": "238a7100b3cb4839af11398b3d9edb02",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "ToggleHighlightExploreUi",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IHideHighlightExploreSkillIcon",
+                          "Type": "Hide"
+                        }
+                      },
+                      "ActionId": 4002286,
+                      "ActionGuid": "e0b2e3fb086b4d07affeb3a8ab4b2a16",
+                      "NullMask": 2
+                    }
+                  ],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 20,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 14,
+                      "Desc": "开启频率显形",
+                      "TidTip": "LevelPlay_150750054_ChildQuestTip_150_3",
+                      "EnterActions": [
+                        {
+                          "Name": "ToggleHighlightExploreUi",
+                          "Params": {
+                            "UnionIndex": 1,
+                            "Data1": {
+                              "$type": "IToggleAndHighlightItem",
+                              "Type": "ToggleAndHighlightItem",
+                              "HighlightType": "CommonYellow",
+                              "ItemId": 71700001,
+                              "SkillType": 3001,
+                              "NullMask": 7
+                            }
+                          },
+                          "ActionId": 4000122,
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "AddBuffToPlayer",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IAddBuffToPlayer",
+                              "BuffIds": [
+                                640050013
+                              ]
+                            }
+                          },
+                          "ActionId": 4000123,
+                          "ActionGuid": "fdf18ed5608d489aa9364df3d7c5fbc2",
+                          "NullMask": 2
+                        }
+                      ],
+                      "FinishActions": [
+                        {
+                          "Name": "ToggleHighlightExploreUi",
+                          "Params": {
+                            "UnionIndex": 1,
+                            "Data1": {
+                              "$type": "IHideHighlightExploreSkillIcon",
+                              "Type": "Hide"
+                            }
+                          },
+                          "ActionId": 4000124,
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "DestroyEntity",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IDestroyEntity",
+                              "EntityIds": [
+                                331750049
+                              ]
+                            }
+                          },
+                          "ActionId": 4000227,
+                          "ActionGuid": "84ce0c1ab82746fea2019eef5df73046",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "GuideTrigger",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICompleteGuide",
+                              "GuideId": 34426
+                            }
+                          },
+                          "ActionId": 4000180,
+                          "ActionGuid": "8bbb6e5f6b2941d8b73641ec60239469",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackEntities",
+                          "Type": "Entities",
+                          "EntityIds": [
+                            150751050
+                          ]
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IUseSkillQuestCondition",
+                        "Type": "UseSkill",
+                        "Check": {
+                          "$type": "IUseSkillCheckBySkillId",
+                          "Type": "CheckSkillId",
+                          "SkillId": 800048
+                        }
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IParallelSelectBtNode",
+                      "Type": "ParallelSelect",
+                      "Id": 5,
+                      "Desc": "",
+                      "Children": [
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 16,
+                          "Desc": "杂色消除",
+                          "TidTip": "LevelPlay_150750054_ChildQuestTip_150_4",
+                          "EnterActions": [],
+                          "FinishActions": [],
+                          "TrackTarget": {
+                            "TrackType": {
+                              "$type": "ITrackEntities",
+                              "Type": "Entities",
+                              "EntityIds": [
+                                150751050
+                              ]
+                            }
+                          },
+                          "Condition": {
+                            "$type": "ICheckEntityStateQuestCondition",
+                            "Type": "CheckEntityState",
+                            "Conditions": [
+                              {
+                                "EntityId": 150751050,
+                                "State": "关卡.Common.状态.完成"
+                              }
+                            ]
+                          },
+                          "NullMask": 1536
+                        },
+                        {
+                          "$type": "IQuestFailedBtNode",
+                          "Type": "QuestFailed",
+                          "Id": 6,
+                          "Desc": "",
+                          "FailedCondition": {
+                            "Timer": {
+                              "Time": 200,
+                              "NullMask": 1
+                            },
+                            "CanGiveUp": true,
+                            "RangeLimiting": {
+                              "Point": {
+                                "X": 1149743.0,
+                                "Y": -346632.6875,
+                                "Z": -19964.287109375,
+                                "NullMask": 7
+                              },
+                              "Range": 12000
+                            },
+                            "NullMask": 1
+                          },
+                          "FinishActions": [
+                            {
+                              "Name": "CommonTip",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ICommonTip",
+                                  "TipOption": {
+                                    "$type": "ICommonTipGeneralFloatingTip",
+                                    "Type": "GeneralFloatingTip",
+                                    "TidMainText": "LevelPlay_150750054_GeneralFloatingTipMainText_150_2"
+                                  }
+                                }
+                              },
+                              "ActionId": 4000125,
+                              "ActionGuid": "7702c60d9fa144f289c3d46dbd30decc",
+                              "Timeout": 10.0,
+                              "NullMask": 10
+                            },
+                            {
+                              "Name": "RemoveBuffFromPlayer",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IRemoveBuffFromPlayer",
+                                  "BuffIds": [
+                                    640050013
+                                  ]
+                                }
+                              },
+                              "ActionId": 4000144,
+                              "ActionGuid": "a0a6225c49f64f1a83c2d5250b36225d",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "ToggleHighlightExploreUi",
+                              "Params": {
+                                "UnionIndex": 1,
+                                "Data1": {
+                                  "$type": "IHideHighlightExploreSkillIcon",
+                                  "Type": "Hide"
+                                }
+                              },
+                              "ActionId": 4002287,
+                              "ActionGuid": "a9b46cb11eb54438be84ee0ba234844c",
+                              "NullMask": 2
+                            }
+                          ],
+                          "NullMask": 16
+                        }
+                      ],
+                      "Count": "Any"
+                    }
+                  ]
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 3,
+              "Desc": "通关展示与打开宝箱",
+              "Children": [
+                {
+                  "$type": "IActionBtNode",
+                  "Type": "Action",
+                  "Id": 21,
+                  "Desc": "通关展示、显示并解锁宝箱",
+                  "Actions": [
+                    {
+                      "Name": "DestroyEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IDestroyEntity",
+                          "EntityIds": [
+                            331750049,
+                            150751050
+                          ]
+                        }
+                      },
+                      "ActionId": 4000177,
+                      "ActionGuid": "d013647949fd4df08645603e209aa3f9",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "RemoveBuffFromPlayer",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IRemoveBuffFromPlayer",
+                          "BuffIds": [
+                            640050013
+                          ]
+                        }
+                      },
+                      "ActionId": 4000126,
+                      "ActionGuid": "1dc4819871e647fdab12237a794a31b9",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "CommonTip",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ICommonTip",
+                          "TipOption": {
+                            "$type": "ICommonTipReachChallenge",
+                            "Type": "ReachChallenge",
+                            "TidMainText": "LevelPlay_150750054_ReachChallengeMainText_150_1"
+                          }
+                        }
+                      },
+                      "ActionId": 4000127,
+                      "ActionGuid": "a993c34ab5f54f24821bd84d18f60ba3",
+                      "Timeout": 10.0,
+                      "NullMask": 10
+                    },
+                    {
+                      "Name": "Wait",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IWait",
+                          "Time": 2.0
+                        }
+                      },
+                      "ActionId": 4000128,
+                      "ActionGuid": "42fc70b561a14e7c8420a56b54df29f9",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "AdjustPlayerCamera",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAdjustPlayerCamera",
+                          "Option": {
+                            "$type": "IAdjustFixedCamera",
+                            "Type": "Fixed",
+                            "Priority": 100,
+                            "FadeOutTime": 1.0,
+                            "Offset": {
+                              "NullMask": 7
+                            },
+                            "Fov": 90.0,
+                            "CenterPos": {
+                              "X": 1152768.75,
+                              "Y": -348652.6875,
+                              "Z": -20742.720703125,
+                              "NullMask": 7
+                            },
+                            "CenterRot": {
+                              "Y": -5.800000190734863,
+                              "Z": 78.80000305175781,
+                              "NullMask": 6
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 4000129,
+                      "ActionGuid": "6c0da7114372415f856eacfaf5b4e16a",
+                      "NullMask": 10
+                    },
+                    {
+                      "Name": "SetPlayerOperationRestriction",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IDisableAllPlayerOperation",
+                          "Type": "DisableAll",
+                          "NullMask": 1
+                        }
+                      },
+                      "ActionId": 4000130,
+                      "ActionGuid": "19a4cbc97f8141ee914f4e3e63c92b60",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "Wait",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IWait",
+                          "Time": 1.5
+                        }
+                      },
+                      "ActionId": 4000131,
+                      "ActionGuid": "a1e39421b325489ba7b2232a56c4ee01",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "ChangeEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeEntityStateDirectly",
+                          "EntityId": 150751051,
+                          "State": "关卡.Common.状态.常态"
+                        }
+                      },
+                      "ActionId": 4000132,
+                      "ActionGuid": "242de92b0fbf44278ccf4f541402dbe2",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetEntityVisible",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetEntityVisible",
+                          "EntityIds": [
+                            331750057
+                          ],
+                          "Visible": true
+                        }
+                      },
+                      "ActionId": 4002041,
+                      "ActionGuid": "8cc34a40244d43cd9c6a540622d82e4e",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "UnlockEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IUnlockEntity",
+                          "EntityIds": [
+                            331750057
+                          ]
+                        }
+                      },
+                      "ActionId": 4002042,
+                      "ActionGuid": "281b0f42f1b743d6aee6799c315cf9d4",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "Wait",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IWait",
+                          "Time": 2.0
+                        }
+                      },
+                      "ActionId": 4000135,
+                      "ActionGuid": "c4a2cd877b0844b3abd45027142730e5",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "RestorePlayerCameraAdjustment",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IRestorePlayerCameraAdjustment"
+                        }
+                      },
+                      "ActionId": 4000163,
+                      "ActionGuid": "0529cfc6434e467895c043469324c5ee",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "Wait",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IWait",
+                          "Time": 1.0
+                        }
+                      },
+                      "ActionId": 4000178,
+                      "ActionGuid": "df2294a40fc942979e0f7d5bda664eed",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetPlayerOperationRestriction",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IEnableAllPlayerOperation"
+                        }
+                      },
+                      "ActionId": 4000136,
+                      "ActionGuid": "8717ead32ee7437eaa4def109b37da80",
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                {
+                  "$type": "IQuestSucceedBtNode",
+                  "Type": "QuestSucceed",
+                  "Id": 23,
+                  "Desc": "开启宝箱后完成玩法",
+                  "FinishActions": [],
+                  "NullMask": 4
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "RewardConfig": {
+      "TreasureBoxIds": [
+        331750057
+      ],
+      "NullMask": 2
+    },
+    "NullMask": 1031
+  }
+}

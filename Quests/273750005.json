@@ -1,0 +1,267 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "273750005.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "q_273750000",
+      "f_273750000_17"
+    ],
+    "WeakReference": [
+      "q_273750000"
+    ],
+    "Type": "Hidden",
+    "Id": 273750005,
+    "DungeonId": 8,
+    "TidName": "Quest_273750005_QuestName_273_1",
+    "Key": "普通收集离开范围后触发",
+    "TidDesc": "Quest_273750005_QuestDesc_273_1",
+    "RegionId": "Region29",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 2,
+              "Desc": "监听+结束判定",
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 8,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IRepeaterBtNode",
+                      "Type": "Repeater",
+                      "Id": 3,
+                      "Desc": "每次普通收集",
+                      "Child": {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 4,
+                        "Desc": "",
+                        "TidTip": "Quest_273750005_ChildQuestTip_273_1",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "SetVar",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetVar",
+                                "VarLeft": {
+                                  "$type": "IGlobalVarRef",
+                                  "Source": "Global",
+                                  "Keyword": "songplaying"
+                                },
+                                "VarRight": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue"
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 3000020,
+                            "ActionGuid": "70c2ffed233241048c4f110501578c06",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "PlayFlow",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IPlayFlow",
+                                "FlowListName": "剧情_4_0_支线_未尽之曲",
+                                "FlowId": 17,
+                                "StateId": 1
+                              }
+                            },
+                            "ActionId": 3000021,
+                            "ActionGuid": "dde80b3d4a1f4b9e883fb547a77a90db",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICheckConditionGroupQuestCondition",
+                          "Type": "CheckConditionGroup",
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "IGlobalVarRef",
+                                  "Source": "Global",
+                                  "Keyword": "songplaying"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue",
+                                    "Value": true
+                                  }
+                                }
+                              },
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "IGlobalVarRef",
+                                  "Source": "Global",
+                                  "Keyword": "songplotend"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue",
+                                    "Value": true
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "NullMask": 1536
+                      }
+                    }
+                  ]
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 9,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 5,
+                      "Desc": "全部收集完",
+                      "TidTip": "Quest_273750005_ChildQuestTip_273_2",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "IGlobalVarRef",
+                                "Type": "Int",
+                                "Source": "Global",
+                                "Keyword": "songcollect"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 6
+                                }
+                              }
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "IGlobalVarRef",
+                                "Source": "Global",
+                                "Keyword": "songplaying"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1536
+                    }
+                  ]
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 10,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 7,
+                      "Desc": "主体已完成",
+                      "TidTip": "Quest_273750005_ChildQuestTip_273_3",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "IQuestStateEqualCondition",
+                              "Type": "CompareQuestState",
+                              "QuestId": 273750000,
+                              "State": "Finish"
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1536
+                    }
+                  ]
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 6,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32870
+  }
+}

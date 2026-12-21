@@ -1,0 +1,316 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "277750000.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_8_277750004",
+      "e_8_277750005",
+      "e_8_277750006",
+      "e_8_277750007"
+    ],
+    "Reference": [
+      "e_8_277750003",
+      "e_8_277750004",
+      "e_8_277750005",
+      "e_8_277750006",
+      "e_8_277750007"
+    ],
+    "Id": 277750000,
+    "Key": "拼凑涂鸦001",
+    "Type": "Quest",
+    "TidName": "LevelPlay_277750000_LevelPlayName_277_1",
+    "LevelId": 8,
+    "InternalDest": "",
+    "LevelPlayEntityId": 277750003,
+    "EnterRadius": 24000,
+    "LeaveRadius": 25000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {
+      "ActiveType": "Action"
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "拼凑涂鸦示例",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "玩法主流程",
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 6,
+              "Desc": "1. 唤醒涂鸦与交互点",
+              "Actions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        277750004,
+                        277750005,
+                        277750006,
+                        277750007
+                      ]
+                    }
+                  },
+                  "ActionId": 4000001,
+                  "ActionGuid": "b7e8f35a50c142938c7641f90d061582",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 11,
+              "Desc": "2. 扫描显形（失败重试）",
+              "SaveConfig": {
+                "InitConditionActions": [
+                  {
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ISaveConfigEnterMethod",
+                          "Type": "SaveConfigEnterMethod",
+                          "EnterMethod": "FailureRollBack"
+                        }
+                      ]
+                    },
+                    "Action": [
+                      {
+                        "Name": "ToggleHighlightExploreUi",
+                        "Params": {
+                          "UnionIndex": 1,
+                          "Data1": {
+                            "$type": "IHideHighlightExploreSkillIcon",
+                            "Type": "Hide"
+                          }
+                        },
+                        "ActionId": 4000002,
+                        "ActionGuid": "d6002474929e44d7ae8af57b8a9302f9",
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                ],
+                "NullMask": 16
+              },
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 4,
+                  "Desc": "进入区域，提示扫描（此阶段现被移入任务编辑器当中）",
+                  "TidTip": "LevelPlay_277750000_ChildQuestTip_277_1",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IReachAreaQuestCondition",
+                    "Type": "ReachArea",
+                    "Pos": {
+                      "X": 1217112.0,
+                      "Y": -309081.90625,
+                      "Z": -58113.19921875,
+                      "NullMask": 7
+                    },
+                    "Range": 2000
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 8,
+                  "Desc": "等待扫描或判定失败",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 10,
+                      "Desc": "使用扫描，涂鸦显形",
+                      "TidTip": "LevelPlay_277750000_ChildQuestTip_277_2",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "ChangeEntityState",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IChangeEntityStateBatchDirectly",
+                              "Type": "BatchDirectly",
+                              "EntityIds": [
+                                277750004,
+                                277750005,
+                                277750007
+                              ],
+                              "State": "关卡.Common.状态.激活"
+                            }
+                          },
+                          "ActionId": 4000007,
+                          "ActionGuid": "c4b579cd8e5a45828d31971f5f7d0d0c",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IUseSkillQuestCondition",
+                        "Type": "UseSkill",
+                        "Check": {
+                          "$type": "IUseSkillCheckBySkillId",
+                          "Type": "CheckSkillId",
+                          "SkillId": 210004
+                        }
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IQuestFailedBtNode",
+                      "Type": "QuestFailed",
+                      "Id": 9,
+                      "Desc": "离区、传送或团灭则失败",
+                      "FailedCondition": {
+                        "IsTransferFailure": true,
+                        "IsTeamDeathFailure": true,
+                        "RangeLimiting": {
+                          "Point": {
+                            "X": 1216852.0,
+                            "Y": -308321.9375,
+                            "Z": -57473.1796875,
+                            "NullMask": 7
+                          },
+                          "Range": 5500
+                        },
+                        "NullMask": 6
+                      },
+                      "FinishActions": [],
+                      "NullMask": 16
+                    }
+                  ],
+                  "Count": "Any"
+                }
+              ]
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "3. 等待T确认（交互点激活）",
+              "TidTip": "LevelPlay_277750000_ChildQuestTip_277_3",
+              "EnterActions": [],
+              "FinishActions": [],
+              "Condition": {
+                "$type": "ICheckEntityStateQuestCondition",
+                "Type": "CheckEntityState",
+                "Conditions": [
+                  {
+                    "EntityId": 277750006,
+                    "State": "关卡.Common.状态.激活"
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 7,
+              "Desc": "4. 吸收演出并恢复操作",
+              "Actions": [
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDisableModulePlayerOperation",
+                      "Type": "DisableModule",
+                      "MoveOption": {
+                        "$type": "IDisableMoveOperation",
+                        "Type": "Disable"
+                      },
+                      "SkillOption": {
+                        "$type": "IDisableSkillOperation",
+                        "Type": "Disable",
+                        "NullMask": 1
+                      },
+                      "CameraOption": {
+                        "$type": "IDisableCameraOperation",
+                        "Type": "Disable"
+                      },
+                      "UiOption": {
+                        "$type": "IEnableSectionalUi",
+                        "Type": "EnableSectionalUi",
+                        "ShowScreenEffect": true,
+                        "ShowOther": true,
+                        "NullMask": 4112
+                      },
+                      "SceneInteractionOption": {
+                        "$type": "IDisableSceneInteractionOperation",
+                        "Type": "Disable"
+                      }
+                    }
+                  },
+                  "ActionId": 4000010,
+                  "ActionGuid": "6b80eebd12fc4831a18ae52489e20003",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "AddBuffToPlayer",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAddBuffToPlayer",
+                      "BuffIds": [
+                        640051003
+                      ]
+                    }
+                  },
+                  "ActionId": 4000008,
+                  "ActionGuid": "bac68f39bd04479886ec885ceaf871d4",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "5. 玩法成功",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1027
+  }
+}

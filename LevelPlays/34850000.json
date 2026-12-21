@@ -1,0 +1,1606 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "34850000.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Id": 34850000,
+    "Key": "声骸对战玩法副本行为树（废弃）",
+    "Type": "Dungeon",
+    "BindSystems": [
+      "Bvb"
+    ],
+    "TidName": "LevelPlay_34850000_LevelPlayName_34_1",
+    "LevelId": 9500,
+    "InternalDest": "",
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "下一回合",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "战中对话随机数",
+          "Type": "Float",
+          "Value": {
+            "$type": "FloatValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "播放开场表演，播放完毕后开始对局",
+              "TidTip": "LevelPlay_34850000_ChildQuestTip_34_20",
+              "FinishActions": [
+                {
+                  "Name": "AddBuffToPlayer",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAddBuffToPlayer",
+                      "BuffIds": [
+                        638200001
+                      ]
+                    }
+                  },
+                  "ActionId": 4000105,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDisableModulePlayerOperation",
+                      "Type": "DisableModule",
+                      "MoveOption": {
+                        "$type": "IDisableMoveOperation",
+                        "Type": "Disable",
+                        "Forward": true,
+                        "Back": true,
+                        "Left": true,
+                        "Right": true
+                      },
+                      "SkillOption": {
+                        "$type": "IDisableSkillOperation",
+                        "Type": "Disable",
+                        "NullMask": 1
+                      },
+                      "CameraOption": {
+                        "$type": "IEnableCameraOperation"
+                      },
+                      "UiOption": {
+                        "$type": "IEnableUiOperation"
+                      },
+                      "SceneInteractionOption": {
+                        "$type": "IDisableSceneInteractionOperation",
+                        "Type": "Disable"
+                      }
+                    }
+                  },
+                  "ActionId": 4000106,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "BvbPlayDialog",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IBvbPlayDialog"
+                    }
+                  },
+                  "ActionId": 4000111,
+                  "ActionGuid": "03fa4cfa6920494aa6a11512264eede9",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 5.0
+                    }
+                  },
+                  "ActionId": 4000138,
+                  "ActionGuid": "371524c4e96b411f81eeccaaefb69482",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Type": "Any",
+                  "Conditions": [
+                    {
+                      "$type": "ICheckSystemEventBvb",
+                      "Type": "CheckBVBEvent",
+                      "EventName": "WaitForGameBegin"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISystemVarRef",
+                        "Type": "Int",
+                        "Source": "System",
+                        "Var": {
+                          "$type": "IBvbDungeonStage",
+                          "Type": "BvbDungeonStage"
+                        }
+                      },
+                      "Compare": "Ge",
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 2
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1024
+            },
+            {
+              "$type": "IRepeaterBtNode",
+              "Type": "Repeater",
+              "Id": 5,
+              "Desc": "",
+              "Child": {
+                "$type": "ISequenceBtNode",
+                "Type": "Sequence",
+                "Id": 6,
+                "Desc": "",
+                "Children": [
+                  {
+                    "$type": "IActionBtNode",
+                    "Type": "Action",
+                    "Id": 14,
+                    "Desc": "开始新回合",
+                    "Actions": [
+                      {
+                        "Name": "BvbPlayDialog",
+                        "Params": {
+                          "UnionIndex": 1,
+                          "Data1": {
+                            "$type": "IBvbPlayDialog",
+                            "DialogType": "NewTurnBegin"
+                          }
+                        },
+                        "ActionId": 4000108,
+                        "ActionGuid": "5c3cec5d413241c58db3358407d1ad7d",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "BvbSendSystemEvent",
+                        "Params": {
+                          "UnionIndex": 1,
+                          "Data1": {
+                            "$type": "IBvbSendSystemEvent",
+                            "EventData": {
+                              "$type": "IBvbStartRoundData",
+                              "Type": "StartRound"
+                            }
+                          }
+                        },
+                        "ActionId": 4000006,
+                        "ActionGuid": "98ed0d27a5774605b2bb7ec3dcf6e12f",
+                        "NullMask": 2
+                      }
+                    ]
+                  },
+                  {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 7,
+                    "Desc": "打牌阶段",
+                    "Children": [
+                      {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 17,
+                        "Desc": "判断是否是首回合",
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISystemVarRef",
+                                    "Type": "Int",
+                                    "Source": "System",
+                                    "Var": {
+                                      "$type": "IBvbCurRound",
+                                      "Type": "BvbCurRound"
+                                    }
+                                  },
+                                  "Compare": "Le",
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Type": "Int",
+                                    "Value": {
+                                      "$type": "IntValue",
+                                      "Value": 1
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "ISequenceBtNode",
+                              "Type": "Sequence",
+                              "Id": 18,
+                              "Desc": "首回合发完牌判断玩家完成选牌",
+                              "Children": [
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 19,
+                                  "Desc": "",
+                                  "TidTip": "LevelPlay_34850000_ChildQuestTip_34_17",
+                                  "Condition": {
+                                    "$type": "ICheckConditionGroupQuestCondition",
+                                    "Type": "CheckConditionGroup",
+                                    "Condition": {
+                                      "Type": "Any",
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICheckSystemEventBvb",
+                                          "Type": "CheckBVBEvent",
+                                          "EventName": "SelectCardsEnd"
+                                        },
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "ISystemVarRef",
+                                            "Type": "Int",
+                                            "Source": "System",
+                                            "Var": {
+                                              "$type": "IBvbDungeonStage",
+                                              "Type": "BvbDungeonStage"
+                                            }
+                                          },
+                                          "Compare": "Ge",
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Type": "Int",
+                                            "Value": {
+                                              "$type": "IntValue",
+                                              "Value": 4
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISystemVarRef",
+                                    "Type": "Int",
+                                    "Source": "System",
+                                    "Var": {
+                                      "$type": "IBvbCurRound",
+                                      "Type": "BvbCurRound"
+                                    }
+                                  },
+                                  "Compare": "Gt",
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Type": "Int",
+                                    "Value": {
+                                      "$type": "IntValue",
+                                      "Value": 1
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "IConditionSelectorBtNode",
+                              "Type": "ConditionSelector",
+                              "Id": 41,
+                              "Desc": "非首回合随机战中对话",
+                              "Slots": [
+                                {
+                                  "Condition": {
+                                    "Conditions": [
+                                      {
+                                        "$type": "ICompareVarCondition",
+                                        "Var1": {
+                                          "$type": "ISystemVarRef",
+                                          "Type": "Float",
+                                          "Source": "System",
+                                          "Var": {
+                                            "$type": "IBvbNpcHp",
+                                            "Type": "BvbNpcHp"
+                                          }
+                                        },
+                                        "Compare": "Le",
+                                        "Var2": {
+                                          "$type": "IConstVarRef",
+                                          "Type": "Float",
+                                          "Value": {
+                                            "$type": "FloatValue",
+                                            "Value": 0.30000001192092896
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "Node": {
+                                    "$type": "ISequenceBtNode",
+                                    "Type": "Sequence",
+                                    "Id": 50,
+                                    "Desc": "自身血量低于x%时",
+                                    "Children": [
+                                      {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 51,
+                                        "Desc": "",
+                                        "Actions": [
+                                          {
+                                            "Name": "RandomVar",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IRandomVar",
+                                                "LeftVar": {
+                                                  "$type": "IConstVarRef",
+                                                  "Type": "Float",
+                                                  "Value": {
+                                                    "$type": "FloatValue"
+                                                  }
+                                                },
+                                                "RightVar": {
+                                                  "$type": "IConstVarRef",
+                                                  "Type": "Float",
+                                                  "Value": {
+                                                    "$type": "FloatValue",
+                                                    "Value": 1.0
+                                                  }
+                                                },
+                                                "Result": {
+                                                  "$type": "ISelfVarRef",
+                                                  "Type": "Float",
+                                                  "Source": "Self",
+                                                  "Name": "战中对话随机数"
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 4000134,
+                                            "ActionGuid": "a00a4553d11b4beab9defaa753b7eaca",
+                                            "NullMask": 2
+                                          },
+                                          {
+                                            "Name": "Log",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "ILog",
+                                                "Level": "Info",
+                                                "Content": "Hello World"
+                                              }
+                                            },
+                                            "ActionId": 4000143,
+                                            "ActionGuid": "bf7a179960814d2a8ed8c82ecc7b4713",
+                                            "Timeout": 2.0,
+                                            "NullMask": 10
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "$type": "IConditionSelectorBtNode",
+                                        "Type": "ConditionSelector",
+                                        "Id": 52,
+                                        "Desc": "",
+                                        "Slots": [
+                                          {
+                                            "Condition": {
+                                              "Conditions": [
+                                                {
+                                                  "$type": "ICompareVarCondition",
+                                                  "Var1": {
+                                                    "$type": "ISelfVarRef",
+                                                    "Type": "Float",
+                                                    "Source": "Self",
+                                                    "Name": "战中对话随机数"
+                                                  },
+                                                  "Compare": "Ge",
+                                                  "Var2": {
+                                                    "$type": "IConstVarRef",
+                                                    "Type": "Float",
+                                                    "Value": {
+                                                      "$type": "FloatValue",
+                                                      "Value": 0.8999999761581421
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            "Node": {
+                                              "$type": "IActionBtNode",
+                                              "Type": "Action",
+                                              "Id": 53,
+                                              "Desc": "",
+                                              "Actions": [
+                                                {
+                                                  "Name": "BvbPlayDialog",
+                                                  "Params": {
+                                                    "UnionIndex": 1,
+                                                    "Data1": {
+                                                      "$type": "IBvbPlayDialog",
+                                                      "DialogType": "NewTurnBegin"
+                                                    }
+                                                  },
+                                                  "ActionId": 4000135,
+                                                  "ActionGuid": "dc429ffabc354880a9552a6ec12090d5",
+                                                  "NullMask": 2
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "Condition": {
+                                    "Conditions": [
+                                      {
+                                        "$type": "ICompareVarCondition",
+                                        "Var1": {
+                                          "$type": "ISystemVarRef",
+                                          "Type": "Float",
+                                          "Source": "System",
+                                          "Var": {
+                                            "$type": "IBvbPlayerHp",
+                                            "Type": "BvbPlayerHp"
+                                          }
+                                        },
+                                        "Compare": "Le",
+                                        "Var2": {
+                                          "$type": "IConstVarRef",
+                                          "Type": "Float",
+                                          "Value": {
+                                            "$type": "FloatValue",
+                                            "Value": 0.30000001192092896
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "Node": {
+                                    "$type": "ISequenceBtNode",
+                                    "Type": "Sequence",
+                                    "Id": 46,
+                                    "Desc": "对手血量低于x%时",
+                                    "Children": [
+                                      {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 47,
+                                        "Desc": "",
+                                        "Actions": [
+                                          {
+                                            "Name": "RandomVar",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IRandomVar",
+                                                "LeftVar": {
+                                                  "$type": "IConstVarRef",
+                                                  "Type": "Float",
+                                                  "Value": {
+                                                    "$type": "FloatValue"
+                                                  }
+                                                },
+                                                "RightVar": {
+                                                  "$type": "IConstVarRef",
+                                                  "Type": "Float",
+                                                  "Value": {
+                                                    "$type": "FloatValue",
+                                                    "Value": 1.0
+                                                  }
+                                                },
+                                                "Result": {
+                                                  "$type": "ISelfVarRef",
+                                                  "Type": "Float",
+                                                  "Source": "Self",
+                                                  "Name": "战中对话随机数"
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 4000136,
+                                            "ActionGuid": "319398cdc6cd4aa19781d8432863a528",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "$type": "IConditionSelectorBtNode",
+                                        "Type": "ConditionSelector",
+                                        "Id": 48,
+                                        "Desc": "",
+                                        "Slots": [
+                                          {
+                                            "Condition": {
+                                              "Conditions": [
+                                                {
+                                                  "$type": "ICompareVarCondition",
+                                                  "Var1": {
+                                                    "$type": "ISelfVarRef",
+                                                    "Type": "Float",
+                                                    "Source": "Self",
+                                                    "Name": "战中对话随机数"
+                                                  },
+                                                  "Compare": "Ge",
+                                                  "Var2": {
+                                                    "$type": "IConstVarRef",
+                                                    "Type": "Float",
+                                                    "Value": {
+                                                      "$type": "FloatValue",
+                                                      "Value": 0.8999999761581421
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            "Node": {
+                                              "$type": "IActionBtNode",
+                                              "Type": "Action",
+                                              "Id": 49,
+                                              "Desc": "",
+                                              "Actions": [
+                                                {
+                                                  "Name": "BvbPlayDialog",
+                                                  "Params": {
+                                                    "UnionIndex": 1,
+                                                    "Data1": {
+                                                      "$type": "IBvbPlayDialog",
+                                                      "DialogType": "NewTurnBegin"
+                                                    }
+                                                  },
+                                                  "ActionId": 4000137,
+                                                  "ActionGuid": "c25bffb406894c5f87aa2032302665d5",
+                                                  "NullMask": 2
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "Condition": {
+                                    "Conditions": []
+                                  },
+                                  "Node": {
+                                    "$type": "ISequenceBtNode",
+                                    "Type": "Sequence",
+                                    "Id": 45,
+                                    "Desc": "直接触发",
+                                    "Children": [
+                                      {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 42,
+                                        "Desc": "",
+                                        "Actions": [
+                                          {
+                                            "Name": "RandomVar",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IRandomVar",
+                                                "LeftVar": {
+                                                  "$type": "IConstVarRef",
+                                                  "Type": "Float",
+                                                  "Value": {
+                                                    "$type": "FloatValue"
+                                                  }
+                                                },
+                                                "RightVar": {
+                                                  "$type": "IConstVarRef",
+                                                  "Type": "Float",
+                                                  "Value": {
+                                                    "$type": "FloatValue",
+                                                    "Value": 1.0
+                                                  }
+                                                },
+                                                "Result": {
+                                                  "$type": "ISelfVarRef",
+                                                  "Type": "Float",
+                                                  "Source": "Self",
+                                                  "Name": "战中对话随机数"
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 4000132,
+                                            "ActionGuid": "76c3d3fe5b2546e8892e6778f34b56eb",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "$type": "IConditionSelectorBtNode",
+                                        "Type": "ConditionSelector",
+                                        "Id": 43,
+                                        "Desc": "",
+                                        "Slots": [
+                                          {
+                                            "Condition": {
+                                              "Conditions": [
+                                                {
+                                                  "$type": "ICompareVarCondition",
+                                                  "Var1": {
+                                                    "$type": "ISelfVarRef",
+                                                    "Type": "Float",
+                                                    "Source": "Self",
+                                                    "Name": "战中对话随机数"
+                                                  },
+                                                  "Compare": "Ge",
+                                                  "Var2": {
+                                                    "$type": "IConstVarRef",
+                                                    "Type": "Float",
+                                                    "Value": {
+                                                      "$type": "FloatValue",
+                                                      "Value": 0.8999999761581421
+                                                    }
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            "Node": {
+                                              "$type": "IActionBtNode",
+                                              "Type": "Action",
+                                              "Id": 44,
+                                              "Desc": "",
+                                              "Actions": [
+                                                {
+                                                  "Name": "BvbPlayDialog",
+                                                  "Params": {
+                                                    "UnionIndex": 1,
+                                                    "Data1": {
+                                                      "$type": "IBvbPlayDialog",
+                                                      "DialogType": "NewTurnBegin"
+                                                    }
+                                                  },
+                                                  "ActionId": 4000133,
+                                                  "ActionGuid": "cb869ae1d28046259611ab680f66550c",
+                                                  "NullMask": 2
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 10,
+                        "Desc": "检测玩家开始出牌",
+                        "TidTip": "LevelPlay_34850000_ChildQuestTip_34_11",
+                        "EnterActions": [
+                          {
+                            "Name": "BvbSendSystemEvent",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IBvbSendSystemEvent",
+                                "EventData": {
+                                  "$type": "IBvbStartAiData",
+                                  "Type": "StartAI"
+                                }
+                              }
+                            },
+                            "ActionId": 4000003,
+                            "ActionGuid": "6143752eef5249238dd0a2ef79c4a713",
+                            "NullMask": 2
+                          }
+                        ],
+                        "Condition": {
+                          "$type": "ICheckConditionGroupQuestCondition",
+                          "Type": "CheckConditionGroup",
+                          "Condition": {
+                            "Type": "Any",
+                            "Conditions": [
+                              {
+                                "$type": "ICheckSystemEventBvb",
+                                "Type": "CheckBVBEvent",
+                                "EventName": "PlayerTurnStart"
+                              },
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISystemVarRef",
+                                  "Type": "Int",
+                                  "Source": "System",
+                                  "Var": {
+                                    "$type": "IBvbDungeonStage",
+                                    "Type": "BvbDungeonStage"
+                                  }
+                                },
+                                "Compare": "Ge",
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 6
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "NullMask": 512
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 11,
+                        "Desc": "检测玩家结束出牌",
+                        "TidTip": "LevelPlay_34850000_ChildQuestTip_34_12",
+                        "Condition": {
+                          "$type": "ICheckConditionGroupQuestCondition",
+                          "Type": "CheckConditionGroup",
+                          "Condition": {
+                            "Type": "Any",
+                            "Conditions": [
+                              {
+                                "$type": "ICheckSystemEventBvb",
+                                "Type": "CheckBVBEvent",
+                                "EventName": "PlayerTurnEnd"
+                              },
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISystemVarRef",
+                                  "Type": "Int",
+                                  "Source": "System",
+                                  "Var": {
+                                    "$type": "IBvbDungeonStage",
+                                    "Type": "BvbDungeonStage"
+                                  }
+                                },
+                                "Compare": "Ge",
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 8
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "$type": "IParallelSelectBtNode",
+                    "Type": "ParallelSelect",
+                    "Id": 8,
+                    "Desc": "声骸对战阶段",
+                    "Children": [
+                      {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 40,
+                        "Desc": "检测玩家对战胜利",
+                        "Children": [
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 12,
+                            "Desc": "",
+                            "TidTip": "LevelPlay_34850000_ChildQuestTip_34_13",
+                            "FinishActions": [
+                              {
+                                "Name": "CommonTip",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ICommonTip",
+                                    "TipOption": {
+                                      "$type": "ICommonTipGeneralFloatingTip",
+                                      "Type": "GeneralFloatingTip",
+                                      "TidMainText": "LevelPlay_34850000_GeneralFloatingTipMainText_34_3"
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000004,
+                                "ActionGuid": "9d09cdacf06a4cdcbc82c50b5631d7e0",
+                                "Timeout": 10.0,
+                                "NullMask": 10
+                              }
+                            ],
+                            "Condition": {
+                              "$type": "ICheckConditionGroupQuestCondition",
+                              "Type": "CheckConditionGroup",
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICompareVarCondition",
+                                    "Var1": {
+                                      "$type": "ISystemVarRef",
+                                      "Type": "Int",
+                                      "Source": "System",
+                                      "Var": {
+                                        "$type": "IBvbDungeonStage",
+                                        "Type": "BvbDungeonStage"
+                                      }
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Type": "Int",
+                                      "Value": {
+                                        "$type": "IntValue",
+                                        "Value": 9
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "NullMask": 1024
+                          },
+                          {
+                            "$type": "ISequenceBtNode",
+                            "Type": "Sequence",
+                            "Id": 36,
+                            "Desc": "随机战中对话",
+                            "Children": [
+                              {
+                                "$type": "IActionBtNode",
+                                "Type": "Action",
+                                "Id": 37,
+                                "Desc": "",
+                                "Actions": [
+                                  {
+                                    "Name": "RandomVar",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IRandomVar",
+                                        "LeftVar": {
+                                          "$type": "IConstVarRef",
+                                          "Type": "Float",
+                                          "Value": {
+                                            "$type": "FloatValue"
+                                          }
+                                        },
+                                        "RightVar": {
+                                          "$type": "IConstVarRef",
+                                          "Type": "Float",
+                                          "Value": {
+                                            "$type": "FloatValue",
+                                            "Value": 1.0
+                                          }
+                                        },
+                                        "Result": {
+                                          "$type": "ISelfVarRef",
+                                          "Type": "Float",
+                                          "Source": "Self",
+                                          "Name": "战中对话随机数"
+                                        }
+                                      }
+                                    },
+                                    "ActionId": 4000112,
+                                    "ActionGuid": "099467aedd1e4a57beb94ad6dc7b7d50",
+                                    "NullMask": 2
+                                  }
+                                ]
+                              },
+                              {
+                                "$type": "IConditionSelectorBtNode",
+                                "Type": "ConditionSelector",
+                                "Id": 38,
+                                "Desc": "",
+                                "Slots": [
+                                  {
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Float",
+                                            "Source": "Self",
+                                            "Name": "战中对话随机数"
+                                          },
+                                          "Compare": "Ge",
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Type": "Float",
+                                            "Value": {
+                                              "$type": "FloatValue",
+                                              "Value": 0.8999999761581421
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "Node": {
+                                      "$type": "IActionBtNode",
+                                      "Type": "Action",
+                                      "Id": 39,
+                                      "Desc": "",
+                                      "Actions": [
+                                        {
+                                          "Name": "BvbPlayDialog",
+                                          "Params": {
+                                            "UnionIndex": 1,
+                                            "Data1": {
+                                              "$type": "IBvbPlayDialog",
+                                              "DialogType": "PlayerBattleWin"
+                                            }
+                                          },
+                                          "ActionId": 4000129,
+                                          "ActionGuid": "54bc512f6a6b452994ca55d3bbe5f29b",
+                                          "NullMask": 2
+                                        },
+                                        {
+                                          "Name": "Wait",
+                                          "Params": {
+                                            "Data0": {
+                                              "$type": "IWait",
+                                              "Time": 5.0
+                                            }
+                                          },
+                                          "ActionId": 4000139,
+                                          "ActionGuid": "3b453b562bd346a4a92d024ef72b2174",
+                                          "NullMask": 2
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 13,
+                        "Desc": "检测AI声骸对战胜利",
+                        "TidTip": "LevelPlay_34850000_ChildQuestTip_34_14",
+                        "EnterActions": [
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 5.0
+                              }
+                            },
+                            "ActionId": 4000142,
+                            "ActionGuid": "73a64ba5ea0a4398aa1e16c76db0172b",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "BvbPlayDialog",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IBvbPlayDialog",
+                                "DialogType": "PlayerBattleWin"
+                              }
+                            },
+                            "ActionId": 4000109,
+                            "ActionGuid": "4ffbf02957604503a5129c73b92404cb",
+                            "NullMask": 2
+                          }
+                        ],
+                        "FinishActions": [
+                          {
+                            "Name": "CommonTip",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ICommonTip",
+                                "TipOption": {
+                                  "$type": "ICommonTipGeneralFloatingTip",
+                                  "Type": "GeneralFloatingTip",
+                                  "TidMainText": "LevelPlay_34850000_GeneralFloatingTipMainText_34_2"
+                                }
+                              }
+                            },
+                            "ActionId": 4000005,
+                            "ActionGuid": "3d855731bc074d9c8ad20e8a06a7064d",
+                            "Timeout": 10.0,
+                            "NullMask": 10
+                          }
+                        ],
+                        "Condition": {
+                          "$type": "ICheckConditionGroupQuestCondition",
+                          "Type": "CheckConditionGroup",
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISystemVarRef",
+                                  "Type": "Int",
+                                  "Source": "System",
+                                  "Var": {
+                                    "$type": "IBvbDungeonStage",
+                                    "Type": "BvbDungeonStage"
+                                  }
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 10
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IAlwaysFalseBtNode",
+                        "Type": "AlwaysFalse",
+                        "Id": 25,
+                        "Desc": "",
+                        "Child": {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 26,
+                          "Desc": "对战开始30s后添加烧血Buff",
+                          "TidTip": "LevelPlay_34850000_ChildQuestTip_34_19",
+                          "FinishActions": [
+                            {
+                              "Name": "BvbSendSystemEvent",
+                              "Params": {
+                                "UnionIndex": 1,
+                                "Data1": {
+                                  "$type": "IBvbSendSystemEvent",
+                                  "EventData": {
+                                    "$type": "IBvbBurnBuffTimeUpData",
+                                    "Type": "BurnBuffTimeUp"
+                                  }
+                                }
+                              },
+                              "ActionId": 4000001,
+                              "ActionGuid": "b3f57437ebc64743a1c5fa9d7e76114c",
+                              "NullMask": 2
+                            }
+                          ],
+                          "Condition": {
+                            "$type": "ITimerQuestCondition",
+                            "Type": "Timer",
+                            "Time": 43,
+                            "NullMask": 1
+                          },
+                          "NullMask": 1024
+                        }
+                      },
+                      {
+                        "$type": "IAlwaysFalseBtNode",
+                        "Type": "AlwaysFalse",
+                        "Id": 28,
+                        "Desc": "",
+                        "Child": {
+                          "$type": "IActionBtNode",
+                          "Type": "Action",
+                          "Id": 27,
+                          "Desc": "",
+                          "Actions": [
+                            {
+                              "Name": "BvbSendSystemEvent",
+                              "Params": {
+                                "UnionIndex": 1,
+                                "Data1": {
+                                  "$type": "IBvbSendSystemEvent",
+                                  "EventData": {
+                                    "$type": "IBvbStartBattleData",
+                                    "Type": "StartBattle"
+                                  }
+                                }
+                              },
+                              "ActionId": 4000002,
+                              "ActionGuid": "40de265007b04075ab66ad8331986527",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "CommonTip2",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ICommonTip2",
+                                  "TipOption": {
+                                    "CountDownNum": 3,
+                                    "TidCountDownTxt": "LevelPlay_34850000__34_1",
+                                    "IsBlockPlayer": true,
+                                    "NullMask": 2
+                                  }
+                                }
+                              },
+                              "ActionId": 4000014,
+                              "Disabled": true,
+                              "ActionGuid": "e306b3b7c8a34a87bcd68a98ca8eea71",
+                              "Timeout": 3.0,
+                              "NullMask": 14
+                            },
+                            {
+                              "Name": "Wait",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IWait",
+                                  "Time": 3.0
+                                }
+                              },
+                              "ActionId": 4000059,
+                              "ActionGuid": "b8cbd85cef574b82b018e1788a7dc2d0",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "BvbSendSystemEvent",
+                              "Params": {
+                                "UnionIndex": 1,
+                                "Data1": {
+                                  "$type": "IBvbSendSystemEvent",
+                                  "EventData": {
+                                    "$type": "IBvbEnableHatredData",
+                                    "Type": "EnableHatred"
+                                  }
+                                }
+                              },
+                              "ActionId": 4000015,
+                              "ActionGuid": "3e18eae410c44f4fb2676b14d2080422",
+                              "NullMask": 2
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "Count": "Any"
+                  },
+                  {
+                    "$type": "IActionBtNode",
+                    "Type": "Action",
+                    "Id": 29,
+                    "Desc": "",
+                    "Actions": [
+                      {
+                        "Name": "CalculateVar",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ICalculateVar",
+                            "Var1": {
+                              "$type": "ISystemVarRef",
+                              "Type": "Int",
+                              "Source": "System",
+                              "Var": {
+                                "$type": "IBvbCurRound",
+                                "Type": "BvbCurRound"
+                              }
+                            },
+                            "Op": "Add",
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 1
+                              }
+                            },
+                            "Result": {
+                              "$type": "ISelfVarRef",
+                              "Type": "Int",
+                              "Source": "Self",
+                              "Name": "下一回合"
+                            }
+                          }
+                        },
+                        "ActionId": 4000007,
+                        "ActionGuid": "6571dc2b72f3434abb307badfab7201c",
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              "ExitCondition": {
+                "Type": "Any",
+                "Conditions": [
+                  {
+                    "$type": "ICompareVarCondition",
+                    "Var1": {
+                      "$type": "ISystemVarRef",
+                      "Type": "Int",
+                      "Source": "System",
+                      "Var": {
+                        "$type": "IBvbPlayerHp",
+                        "Type": "BvbPlayerHp"
+                      }
+                    },
+                    "Compare": "Le",
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Float",
+                      "Value": {
+                        "$type": "FloatValue"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "ICompareVarCondition",
+                    "Var1": {
+                      "$type": "ISystemVarRef",
+                      "Type": "Int",
+                      "Source": "System",
+                      "Var": {
+                        "$type": "IBvbNpcHp",
+                        "Type": "BvbNpcHp"
+                      }
+                    },
+                    "Compare": "Le",
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Float",
+                      "Value": {
+                        "$type": "FloatValue"
+                      }
+                    }
+                  },
+                  {
+                    "$type": "ICompareVarCondition",
+                    "Var1": {
+                      "$type": "ISelfVarRef",
+                      "Type": "Int",
+                      "Source": "Self",
+                      "Name": "下一回合"
+                    },
+                    "Compare": "Ge",
+                    "Var2": {
+                      "$type": "ISystemVarRef",
+                      "Type": "Int",
+                      "Source": "System",
+                      "Var": {
+                        "$type": "IBvbMaxRound",
+                        "Type": "BvbMaxRound"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 9,
+              "Desc": "结算阶段",
+              "Slots": [
+                {
+                  "Condition": {
+                    "Type": "Any",
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISystemVarRef",
+                          "Type": "Int",
+                          "Source": "System",
+                          "Var": {
+                            "$type": "IBvbNpcHp",
+                            "Type": "BvbNpcHp"
+                          }
+                        },
+                        "Compare": "Le",
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Float",
+                          "Value": {
+                            "$type": "FloatValue"
+                          }
+                        }
+                      },
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISystemVarRef",
+                          "Type": "Int",
+                          "Source": "System",
+                          "Var": {
+                            "$type": "IBvbPlayerHp",
+                            "Type": "BvbPlayerHp"
+                          }
+                        },
+                        "Compare": "Ge",
+                        "Var2": {
+                          "$type": "ISystemVarRef",
+                          "Type": "Int",
+                          "Source": "System",
+                          "Var": {
+                            "$type": "IBvbNpcHp",
+                            "Type": "BvbNpcHp"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 15,
+                    "Desc": "玩家胜利",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 16,
+                        "Desc": "",
+                        "Actions": [
+                          {
+                            "Name": "CommonTip",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ICommonTip",
+                                "TipOption": {
+                                  "$type": "ICommonTipGeneralFloatingTip",
+                                  "Type": "GeneralFloatingTip",
+                                  "TidMainText": "LevelPlay_34850000_GeneralFloatingTipMainText_34_5"
+                                }
+                              }
+                            },
+                            "ActionId": 4000008,
+                            "ActionGuid": "d54d8199fc3043a3915e97bcdba4caca",
+                            "Timeout": 10.0,
+                            "NullMask": 10
+                          },
+                          {
+                            "Name": "BvbPlayDialog",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IBvbPlayDialog",
+                                "DialogType": "PlayerWin"
+                              }
+                            },
+                            "ActionId": 4000130,
+                            "ActionGuid": "2400c49060d144d1ac3b6c9f2966b3b3",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 5.0
+                              }
+                            },
+                            "ActionId": 4000140,
+                            "ActionGuid": "fe0f586e42bf4cb3b12ce5abfe29de0f",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "FinishDungeon",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFinishDungeon",
+                                "IsSuccess": true
+                              }
+                            },
+                            "ActionId": 4000010,
+                            "ActionGuid": "be748bdd9c0c403da3b08139505028e3",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SettlementDungeon",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISettlementDungeon"
+                              }
+                            },
+                            "ActionId": 4000009,
+                            "ActionGuid": "d9fdaadae7224326b6b43723fca48f32",
+                            "NullMask": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Type": "Any",
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISystemVarRef",
+                          "Type": "Int",
+                          "Source": "System",
+                          "Var": {
+                            "$type": "IBvbPlayerHp",
+                            "Type": "BvbPlayerHp"
+                          }
+                        },
+                        "Compare": "Le",
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Float",
+                          "Value": {
+                            "$type": "FloatValue"
+                          }
+                        }
+                      },
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISystemVarRef",
+                          "Type": "Int",
+                          "Source": "System",
+                          "Var": {
+                            "$type": "IBvbPlayerHp",
+                            "Type": "BvbPlayerHp"
+                          }
+                        },
+                        "Compare": "Lt",
+                        "Var2": {
+                          "$type": "ISystemVarRef",
+                          "Type": "Int",
+                          "Source": "System",
+                          "Var": {
+                            "$type": "IBvbNpcHp",
+                            "Type": "BvbNpcHp"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 20,
+                    "Desc": "玩家失败",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 23,
+                        "Desc": "",
+                        "Actions": [
+                          {
+                            "Name": "CommonTip",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ICommonTip",
+                                "TipOption": {
+                                  "$type": "ICommonTipGeneralFloatingTip",
+                                  "Type": "GeneralFloatingTip",
+                                  "TidMainText": "LevelPlay_34850000_GeneralFloatingTipMainText_34_6"
+                                }
+                              }
+                            },
+                            "ActionId": 4000011,
+                            "ActionGuid": "622d8d4280b04f8fbe0f3302bb27ab39",
+                            "Timeout": 10.0,
+                            "NullMask": 10
+                          },
+                          {
+                            "Name": "BvbPlayDialog",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IBvbPlayDialog",
+                                "DialogType": "PlayerLose"
+                              }
+                            },
+                            "ActionId": 4000131,
+                            "ActionGuid": "2ca837fe3d11453f910802d9fbdc15fd",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 5.0
+                              }
+                            },
+                            "ActionId": 4000141,
+                            "ActionGuid": "bee763ee516c48d697af3e3fe54e2ff0",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "FinishDungeon",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFinishDungeon"
+                              }
+                            },
+                            "ActionId": 4000013,
+                            "ActionGuid": "4556032815674ab08909afd797b23a9b",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SettlementDungeon",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISettlementDungeon"
+                              }
+                            },
+                            "ActionId": 4000012,
+                            "ActionGuid": "74917e76d72044a0b7a6b584aaeba93a",
+                            "NullMask": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 16
+  }
+}

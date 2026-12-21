@@ -1,0 +1,564 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "2000034.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_2000405",
+      "e_100_2000404"
+    ],
+    "Reference": [
+      "e_100_2000376",
+      "e_100_2000398",
+      "e_100_2000405",
+      "e_100_2000404"
+    ],
+    "Id": 2000034,
+    "Key": "肉鸽特殊事件-追逐",
+    "Type": "Challenge",
+    "TidName": "LevelPlay_2000034_LevelPlayName_0_2",
+    "LevelId": 100,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 2000376,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "result",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {},
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 13,
+              "Desc": "开启玩法",
+              "TidTip": "LevelPlay_2000034_ChildQuestTip_0_7",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        2000405,
+                        2000404
+                      ]
+                    }
+                  },
+                  "ActionId": 4000015,
+                  "ActionGuid": "4f839e00365f42f693601716c573862c",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IDoInteractQuestCondition",
+                "AddOptions": [
+                  {
+                    "Option": {
+                      "Guid": "1a5ea97f25504f42a7c25fd7a69810a4",
+                      "Type": {
+                        "$type": "IInteractActions",
+                        "Type": "Actions",
+                        "Actions": []
+                      },
+                      "TidContent": "LevelPlay_2000034_InteractContent_0_4",
+                      "NullMask": 4
+                    },
+                    "EntityId": 2000398
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 5,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 2,
+                  "Desc": "交互捉猫，捉到后结果加1",
+                  "TidTip": "LevelPlay_2000034_ChildQuestTip_0_8",
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IDoInteractQuestCondition",
+                    "AddOptions": [
+                      {
+                        "Option": {
+                          "Guid": "ba2e24c7658649b59f9f7451b769dabf",
+                          "Type": {
+                            "$type": "IInteractActions",
+                            "Type": "Actions",
+                            "Actions": [
+                              {
+                                "Name": "CalculateVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ICalculateVar",
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "result"
+                                    },
+                                    "Op": "Add",
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Type": "Int",
+                                      "Value": {
+                                        "$type": "IntValue",
+                                        "Value": 1
+                                      }
+                                    },
+                                    "Result": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "result"
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000016,
+                                "ActionGuid": "86fad2e0f1d14841939f8bdd7f769c92",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "DestroyEntity",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IDestroyEntity",
+                                    "EntityIds": [
+                                      2000405
+                                    ]
+                                  }
+                                },
+                                "ActionId": 4000017,
+                                "ActionGuid": "0894869884c946d389389b3c33bcb11e",
+                                "NullMask": 2
+                              }
+                            ]
+                          },
+                          "TidContent": "LevelPlay_2000034_InteractContent_0_5",
+                          "NullMask": 4
+                        },
+                        "EntityId": 2000405
+                      },
+                      {
+                        "Option": {
+                          "Guid": "7b586c52608c4e1f87677faff7c38f91",
+                          "Type": {
+                            "$type": "IInteractActions",
+                            "Type": "Actions",
+                            "Actions": [
+                              {
+                                "Name": "CalculateVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ICalculateVar",
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "result"
+                                    },
+                                    "Op": "Add",
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Type": "Int",
+                                      "Value": {
+                                        "$type": "IntValue",
+                                        "Value": 1
+                                      }
+                                    },
+                                    "Result": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "result"
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000018,
+                                "ActionGuid": "d0d2be4c6b7f4e188ac26108c1054659",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "DestroyEntity",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IDestroyEntity",
+                                    "EntityIds": [
+                                      2000404
+                                    ]
+                                  }
+                                },
+                                "ActionId": 4000019,
+                                "ActionGuid": "1c7544a483624aa1a9d24558480bcfad",
+                                "NullMask": 2
+                              }
+                            ]
+                          },
+                          "TidContent": "LevelPlay_2000034_InteractContent_0_6",
+                          "NullMask": 4
+                        },
+                        "EntityId": 2000404
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 4,
+                  "Desc": "计时器",
+                  "TidTip": "LevelPlay_2000034_ChildQuestTip_0_9",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ITimerQuestCondition",
+                    "Type": "Timer",
+                    "Time": 40,
+                    "NullMask": 1
+                  },
+                  "NullMask": 1536
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 14,
+              "Desc": "",
+              "TidTip": "LevelPlay_2000034_ChildQuestTip_0_10",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "DestroyEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IDestroyEntity",
+                      "EntityIds": [
+                        2000405,
+                        2000404
+                      ]
+                    }
+                  },
+                  "ActionId": 4000022,
+                  "ActionGuid": "6224636cc5154c53a3a78fdc1f125108",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICompareVarConditionInChildQuest",
+                "Type": "CompareVar",
+                "Conditions": [
+                  {
+                    "Var1": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    }
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 7,
+              "Desc": "根据结果做分支",
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "result"
+                        },
+                        "Compare": "Ge",
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 2
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 8,
+                    "Desc": "成功",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 9,
+                        "Desc": "",
+                        "TidTip": "LevelPlay_2000034_ChildQuestTip_0_11",
+                        "EnterActions": [
+                          {
+                            "Name": "Log",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ILog",
+                                "Level": "Info",
+                                "Content": "成功"
+                              }
+                            },
+                            "ActionId": 4000023,
+                            "ActionGuid": "4ced4bce6858436da64ee392d5e9667e",
+                            "NullMask": 2
+                          }
+                        ],
+                        "FinishActions": [
+                          {
+                            "Name": "CommonTip",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ICommonTip",
+                                "TipOption": {
+                                  "$type": "ICommonTipReachChallenge",
+                                  "Type": "ReachChallenge",
+                                  "TidMainText": "LevelPlay_2000034_ReachChallengeMainText_0_2"
+                                }
+                              }
+                            },
+                            "ActionId": 4000024,
+                            "ActionGuid": "844ac4d3263a460aa71a9f62dd4c8485",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "NullMask": 1536
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "result"
+                        },
+                        "Compare": "Lt",
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 2
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 10,
+                    "Desc": "不成功",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 11,
+                        "Desc": "",
+                        "TidTip": "LevelPlay_2000034_ChildQuestTip_0_12",
+                        "EnterActions": [
+                          {
+                            "Name": "Log",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ILog",
+                                "Level": "Info",
+                                "Content": "不成功"
+                              }
+                            },
+                            "ActionId": 4000025,
+                            "ActionGuid": "b7bba41b62614c5180108c8f6e4009f3",
+                            "NullMask": 2
+                          }
+                        ],
+                        "FinishActions": [
+                          {
+                            "Name": "CommonTip",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ICommonTip",
+                                "TipOption": {
+                                  "$type": "ICommonTipChallengeFail",
+                                  "Type": "ChallengeFail",
+                                  "TidMainText": "LevelPlay_2000034_ChallengeFailMainText_0_2"
+                                }
+                              }
+                            },
+                            "ActionId": 4000026,
+                            "ActionGuid": "2b35227329b3436cb95b5b7bcefe0054",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "NullMask": 1536
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "IQuestFailedBtNode",
+              "Type": "QuestFailed",
+              "Id": 3,
+              "Desc": "触发回退",
+              "AutoFailed": true,
+              "NullMask": 8
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 3
+  }
+}

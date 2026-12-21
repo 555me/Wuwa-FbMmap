@@ -1,0 +1,243 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "200800001.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_8_200800055",
+      "e_8_200800057"
+    ],
+    "Reference": [
+      "e_8_200800055",
+      "e_8_200800057",
+      "q_200800000",
+      "q_200800002",
+      "f_200800000_1"
+    ],
+    "WeakReference": [
+      "q_200800000",
+      "q_200800002"
+    ],
+    "Type": "Hidden",
+    "Id": 200800001,
+    "DungeonId": 8,
+    "TidName": "Quest_200800001_QuestName_200_2",
+    "Key": "联机道馆-唤醒NPC和实体",
+    "TidDesc": "Quest_200800001_QuestDesc_200_2",
+    "RegionId": "Region28",
+    "DistributeType": "Activity",
+    "ProvideType": {},
+    "ActiveActions": [],
+    "ActivityId": 101900004,
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "唤醒NPC白猫及传送点",
+              "TidTip": "Quest_200800001_ChildQuestTip_200_2",
+              "EnterActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        200800055,
+                        200800057
+                      ]
+                    }
+                  },
+                  "ActionId": 3000005,
+                  "ActionGuid": "4604e778692f48a3a21392a36784a6a3",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 200800000,
+                      "State": "Finish"
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "改变白猫对话",
+              "TidTip": "Quest_200800001_ChildQuestTip_200_3",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "AddFlowInteractOption",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAddFlowInteractOption",
+                      "Option": {
+                        "Guid": "e4f5fb1531ac4d0a97a6c48cb1648dec",
+                        "Type": {
+                          "$type": "IInteractFlow",
+                          "Flow": {
+                            "FlowListName": "剧情_3.6联机道馆",
+                            "FlowId": 1,
+                            "StateId": 4
+                          }
+                        },
+                        "OptionLockTypeList": [
+                          "OnMotor"
+                        ],
+                        "NullMask": 20
+                      },
+                      "EntityId": 200800055
+                    }
+                  },
+                  "ActionId": 3000008,
+                  "ActionGuid": "efd048f33e434111a1f783a129481a11",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 200800002
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 78,
+              "Desc": "移除白猫",
+              "FixProcessor": {
+                "FixActions": [
+                  {
+                    "Timing": "OnProgress",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "IQuestStateEqualCondition",
+                          "Type": "CompareQuestState",
+                          "QuestId": 200800002,
+                          "State": "Progress"
+                        }
+                      ]
+                    },
+                    "ThenActions": [
+                      {
+                        "Name": "RemoveFlowInteractOption",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IRemoveFlowInteractOption",
+                            "Flow": {
+                              "FlowListName": "剧情_3.6联机道馆",
+                              "FlowId": 1
+                            },
+                            "EntityId": 200800055
+                          }
+                        },
+                        "ActionId": 3000014,
+                        "ActionGuid": "7f33525ab6524b64b801a707845a3cd0",
+                        "NullMask": 2
+                      }
+                    ],
+                    "CheckPeriod": 10.0,
+                    "NullMask": 2
+                  }
+                ]
+              },
+              "TidTip": "Quest_200800001_ChildQuestTip_256_1",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "DestroyEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IDestroyEntity",
+                      "EntityIds": [
+                        200800055
+                      ]
+                    }
+                  },
+                  "ActionId": 3000011,
+                  "ActionGuid": "1fb440306b1a47979d6ebc5fae4b7c65",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 200800002,
+                      "State": "Finish"
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 2130023
+  }
+}

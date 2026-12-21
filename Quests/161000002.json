@@ -1,0 +1,285 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "161000002.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_8_161000032",
+      "q_161000001",
+      "f_161000000_14"
+    ],
+    "WeakReference": [
+      "q_161000001"
+    ],
+    "Type": "Branch",
+    "Id": 161000002,
+    "DungeonId": 8,
+    "TidName": "Quest_161000002_QuestName_161_1",
+    "Key": "布偶小队历险记3",
+    "TidDesc": "Quest_161000002_QuestDesc_161_1",
+    "RewardId": 42196,
+    "RegionId": "Region18",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 161000001
+        }
+      ],
+      "NullMask": 2
+    },
+    "FinishActions": [
+      {
+        "Name": "CommonTip",
+        "Params": {
+          "Data0": {
+            "$type": "ICommonTip",
+            "TipOption": {
+              "$type": "ICommonTipMissionCompleteNew",
+              "Type": "MissionCompleteNew",
+              "TipTextKey": "QuestFinishCommonTips"
+            }
+          }
+        },
+        "ActionId": 3000068,
+        "ActionGuid": "10b487fcdeee49809759e1650a6c5c12",
+        "Timeout": 10.0,
+        "NullMask": 10
+      }
+    ],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "前往目标地点",
+              "RewardId": 42196,
+              "TidTip": "Quest_161000002_ChildQuestTip_161_1",
+              "EnterActions": [
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 161000032,
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  },
+                  "ActionId": 3000016,
+                  "ActionGuid": "db7a1b4d0de946c694e5ce1814e915a2",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "PlayFlow",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IPlayFlow",
+                      "FlowListName": "剧情_2_2_支线_布偶小队历险记",
+                      "FlowId": 14,
+                      "StateId": 1
+                    }
+                  },
+                  "ActionId": 3000017,
+                  "ActionGuid": "1a47cbc53d494519bd9b09bd13969a40",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "GetItem",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IGetItem",
+                      "Items": [
+                        {
+                          "ItemId": 70050063,
+                          "Count": 1
+                        }
+                      ]
+                    }
+                  },
+                  "ActionId": 3000013,
+                  "Disabled": true,
+                  "ActionGuid": "ee10651ace3b4762b836d62a4db5c7d2",
+                  "NullMask": 6
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": [
+                    {
+                      "X": 867741.125,
+                      "Y": 649403.625,
+                      "Z": -3214.39990234375,
+                      "NullMask": 7
+                    }
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "X": 867741.125,
+                  "Y": 649403.625,
+                  "Z": -3214.449951171875,
+                  "NullMask": 7
+                },
+                "Range": 1500
+              },
+              "NullMask": 1540
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "成就检测",
+              "FixProcessor": {
+                "FixActions": [
+                  {
+                    "Timing": "OnStartAction",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICheckPlayerGender",
+                          "Type": "CheckPlayerGender"
+                        },
+                        {
+                          "$type": "ICheckItems",
+                          "Type": "CheckItems",
+                          "Compare": "Lt",
+                          "Items": [
+                            {
+                              "ItemId": 70050066,
+                              "Count": 1
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "ThenActions": [
+                      {
+                        "Name": "GetItem",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IGetItem",
+                            "Items": [
+                              {
+                                "ItemId": 70050066,
+                                "Count": 1
+                              }
+                            ]
+                          }
+                        },
+                        "ActionId": 3000060,
+                        "ActionGuid": "a6a29d29514649bf8016b1591834d8c9",
+                        "NullMask": 2
+                      }
+                    ]
+                  },
+                  {
+                    "Timing": "OnStartAction",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICheckPlayerGender",
+                          "Type": "CheckPlayerGender",
+                          "Gender": "F"
+                        },
+                        {
+                          "$type": "ICheckItems",
+                          "Type": "CheckItems",
+                          "Compare": "Lt",
+                          "Items": [
+                            {
+                              "ItemId": 70050063,
+                              "Count": 1
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "ThenActions": [
+                      {
+                        "Name": "GetItem",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IGetItem",
+                            "Items": [
+                              {
+                                "ItemId": 70050063,
+                                "Count": 1
+                              }
+                            ]
+                          }
+                        },
+                        "ActionId": 3000061,
+                        "ActionGuid": "8ca237330b2445b3accd0ac027e9ccd1",
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                ]
+              },
+              "TidTip": "Quest_161000002_ChildQuestTip_166_1",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICompareVarConditionInChildQuest",
+                "Type": "CompareVar",
+                "Conditions": [
+                  {
+                    "Var1": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    }
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 131302
+  }
+}

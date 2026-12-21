@@ -1,0 +1,283 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "684751065.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Name": "玩法_3_1_量子风场钩锁",
+    "BlueprintType": "branch3.1_13_Gameplay14",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {
+              "MainType": "Play",
+              "ExploratoryDegree": 34,
+              "NullMask": 33
+            },
+            "ScanFunction": {
+              "ScanId": 108
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "CustomAoiZRadius": {
+              "Up": 35000,
+              "NullMask": 1
+            },
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131200
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {
+              "PerformDuration": 1.0,
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "封锁态",
+            "State": "关卡.Common.状态.常态",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.激活",
+                "PendingConditionAvailable": true,
+                "ConditionAction": [
+                  {
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICheckVehicleCondition",
+                          "Type": "CheckVehicleCondition",
+                          "Condition": {
+                            "$type": "ICheckIsPlayerUsingVehicle",
+                            "Type": "PlayerInVehicle",
+                            "CheckType": true,
+                            "OnlinePlayerConditionTargetOption": {
+                              "$type": "IOnlinePlayerConditionTargetParticipator",
+                              "Type": "Participator"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "Action": [
+                      {
+                        "Name": "AddBuffToPlayer",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IAddBuffToPlayer",
+                            "BuffIds": [
+                              640025027
+                            ],
+                            "PersistOnDestroyBuffIds": [],
+                            "NullMask": 1
+                          }
+                        },
+                        "ActionId": 1,
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                ],
+                "NullMask": 6
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/3_1/TPrefab_3_1_Quantum_WindJumpHook.TPrefab_3_1_Quantum_WindJumpHook",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -821437887
+                },
+                {
+                  "LevelTag": -1156116864,
+                  "SceneInteractionState": "State2"
+                },
+                {
+                  "LevelTag": -43463105,
+                  "SceneInteractionState": "State3"
+                },
+                {
+                  "LevelTag": -1278190765,
+                  "SceneInteractionState": "State4"
+                }
+              ],
+              "EffectStateList": [],
+              "NullMask": 1
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "HookLockPoint",
+          "Value": {
+            "$type": "IHookLockPoint",
+            "Range": {
+              "Center": {
+                "NullMask": 7
+              },
+              "Radius": 8000
+            },
+            "InheritSpeed": true,
+            "NormalEffect": "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_Hook_Maodian.DA_Fx_Group_Hook_Maodian",
+            "IsClimb": true,
+            "HookInteractConfig": {
+              "$type": "IFixedPointHook",
+              "HookActions": [
+                {
+                  "Name": "ChangeSelfEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeSelfEntityState",
+                      "EntityState": "关卡.Common.状态.激活"
+                    }
+                  },
+                  "ActionId": 2,
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "ChangeSelfEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeSelfEntityState",
+                      "EntityState": "关卡.Common.状态.常态"
+                    }
+                  },
+                  "ActionId": 3,
+                  "NullMask": 2
+                }
+              ],
+              "ClientHookActionConfig": {
+                "FinishActions": [
+                  {
+                    "Name": "VehicleSetSpeedImmediately",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IVehicleSetSpeedImmediately",
+                        "SetSpeedConfig": {
+                          "$type": "ISetHorizontalVerticalSpeedImmediately",
+                          "Type": "HorizontalVerticalSpeed",
+                          "HorizontalSpeed": {
+                            "$type": "IProcessedValueConstraint",
+                            "Type": "Constraint",
+                            "Value": {
+                              "$type": "IConstraintValueMax"
+                            }
+                          },
+                          "VerticalSpeed": {
+                            "$type": "IProcessedValueConstant"
+                          }
+                        }
+                      }
+                    },
+                    "ActionId": 4,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "LeisureInteract",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ILeisureInteract",
+                        "Option": {
+                          "$type": "IGlide",
+                          "Type": "Glide"
+                        }
+                      }
+                    },
+                    "ActionId": 5,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "LeisureInteract",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ILeisureInteract",
+                        "Option": {
+                          "$type": "IMotorBounce",
+                          "Type": "MotorBounce",
+                          "Height": 15000,
+                          "Time": 0.699999988079071,
+                          "MotionCurve": "/Game/Aki/Data/Fight/Curves/CV_Bounce_Motion.CV_Bounce_Motion",
+                          "NullMask": 1
+                        }
+                      }
+                    },
+                    "ActionId": 6,
+                    "NullMask": 2
+                  }
+                ],
+                "NullMask": 4
+              },
+              "NullMask": 5
+            },
+            "MotorHookConfig": {
+              "Radius": 10500.0,
+              "NonInteractiveInnerRadius": 500.0,
+              "MotorHookAcceleration": {
+                "MaxSpeed": 6000,
+                "SpeedSampleCurve": "/Game/Aki/Data/Fight/Curves/C_MotorHookSpeedSample.C_MotorHookSpeedSample"
+              },
+              "ScreenDetectType": {
+                "$type": "IHookLockScreenDetectTypeFullScreen",
+                "Type": "FullScreen"
+              },
+              "NullMask": 3
+            },
+            "NullMask": 32
+          }
+        },
+        {
+          "Key": "SceneItemAttributeComponent",
+          "Value": {
+            "$type": "ISceneItemAttributeComponent",
+            "Disabled": true,
+            "AttributeType": "槲生半岛充能石碑",
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 684751065,
+    "InSleep": true,
+    "IsHidden": true,
+    "Transform": {
+      "Pos": {
+        "X": -25906.390625,
+        "Y": -767632.25,
+        "Z": -15820.1103515625,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "AreaId": 41011,
+    "NullMask": 2072
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "13700034.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_100_13000127"
+    ],
+    "Name": "TsEntity_死眼触发区2",
+    "BlueprintType": "branch3.0_135_Gameplay129_1_7",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_93100b05c2f7173887d9de1f89eb522dbe517fbe1c2f51ed972ccf479a7b8ce0",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "NullMask": 7
+              },
+              "Size": {
+                "X": 150.0,
+                "Y": 600.0,
+                "Z": 500.0,
+                "NullMask": 7
+              },
+              "Rotator": {}
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/3_0/Common/TPrefab_DeadEyeTrigger.TPrefab_DeadEyeTrigger",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1152559349
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State2"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchPlayer",
+                "MatchRoleOption": [
+                  {
+                    "$type": "IMatchPlayerRole"
+                  }
+                ]
+              }
+            },
+            "OnTriggerEnter": {
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICheckVehicleCondition",
+                    "Type": "CheckVehicleCondition",
+                    "Condition": {
+                      "$type": "ICheckIsPlayerUsingVehicle",
+                      "Type": "PlayerInVehicle",
+                      "CheckType": true
+                    }
+                  },
+                  {
+                    "$type": "ICheckPlayerEnterClientTriggerDir",
+                    "Type": "CheckPlayerEnterClientTriggerDir",
+                    "TargetType": "DrivingVehicle",
+                    "DirConfigs": [
+                      {
+                        "$type": "ICheckEnterTriggerDirTypeForwardAngle",
+                        "AngleRange": {
+                          "HorizontalAngle": 60.0,
+                          "VerticalAngle": 60.0
+                        }
+                      }
+                    ],
+                    "NullMask": 1
+                  }
+                ]
+              },
+              "Actions": [
+                {
+                  "Name": "TriggerDeadeyeMode",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "ITriggerDeadeyeMode",
+                      "FollowShooterConfig": {
+                        "DeadeyeShooterDa": "/Game/Aki/Data/Fight/FollowShooter/DeadEye/DA_DeadEyeCommon.DA_DeadEyeCommon"
+                      },
+                      "FocusOnTags": [
+                        1172215447
+                      ],
+                      "FocusRadius": 6000.0,
+                      "TimeScale": 0.019999999552965164,
+                      "EnergyConfig": {
+                        "MaxEnergy": 8,
+                        "TimeConsumption": 1
+                      },
+                      "DefaultLookAt": {
+                        "LookAtPointId": 13000127,
+                        "TransitionTime": 0.5
+                      },
+                      "EffectConfig": {
+                        "FilterEffect": "/Game/Aki/Effect/EffectGroup/Common/Screen/DA_Fx_Group_Screen_Tiaotai_01.DA_Fx_Group_Screen_Tiaotai_01",
+                        "TargetIdleMaterialDa": "/Game/Aki/Effect/MaterialController/Common/DA_Fx_SiYanTiaoTaiTest_Blue.DA_Fx_SiYanTiaoTaiTest_Blue",
+                        "TargetLockedMaterialDa": "/Game/Aki/Effect/MaterialController/Common/DA_Fx_SiYanTiaoTaiTest_Green.DA_Fx_SiYanTiaoTaiTest_Green"
+                      },
+                      "FinishSendSelfEvent": "EventKeyA",
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 1000001,
+                  "NullMask": 2
+                }
+              ]
+            },
+            "OnTriggerExit": {
+              "Actions": []
+            }
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "激活态",
+            "State": "关卡.Common.状态.常态",
+            "LockConfig": {
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {}
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "EventKeyA",
+                      "ResetAfterConditionMet": true,
+                      "NullMask": 1
+                    }
+                  ]
+                },
+                "Actions": [],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              }
+            ]
+          }
+        },
+        {
+          "Key": "AttachTargetComponent",
+          "Value": {
+            "$type": "IAttachTargetComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 13700034,
+    "Transform": {
+      "Pos": {
+        "X": -119223.0,
+        "Y": -112694.0,
+        "Z": 1957.0,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "NullMask": 2
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "17750003.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_17750048",
+      "e_100_17750060",
+      "e_100_17750050",
+      "e_100_17750051",
+      "e_100_17750052"
+    ],
+    "Reference": [
+      "e_100_17750047",
+      "e_100_17750048",
+      "e_100_17750060",
+      "e_100_17750050",
+      "e_100_17750051",
+      "e_100_17750052",
+      "e_100_17750049",
+      "f_17750000_1"
+    ],
+    "Id": 17750003,
+    "Key": "D级NPC窃听_模板",
+    "Type": "Quest",
+    "TidName": "LevelPlay_17750003_LevelPlayName_17_1",
+    "LevelId": 100,
+    "InternalDest": "",
+    "LevelPlayEntityId": 17750047,
+    "EnterRadius": 6000,
+    "LeaveRadius": 7000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "ICompletedRefresh",
+      "Type": "Completed"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "开始D级窃听流程",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "先准备实体，再等待玩家靠近并完成窃听",
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 2,
+              "Desc": "唤醒用于记录交互状态和检测范围的实体",
+              "Actions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        17750048,
+                        17750060,
+                        17750050,
+                        17750051,
+                        17750052
+                      ]
+                    }
+                  },
+                  "ActionId": 4000001,
+                  "ActionGuid": "ef5d7096d2824815b8a5651a87ee40ea",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 12,
+              "Desc": "失败后从这里重试，复位交互状态并清除屏幕特效",
+              "SaveConfig": {
+                "EnterActions": [
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 17750048,
+                        "State": "关卡.Common.状态.常态"
+                      }
+                    },
+                    "ActionId": 4000002,
+                    "ActionGuid": "a6372eea5dcd455fa923f0356789896c",
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "RemoveBuffFromPlayer",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IRemoveBuffFromPlayer",
+                        "BuffIds": [
+                          640051001,
+                          640051002
+                        ]
+                      }
+                    },
+                    "ActionId": 4000010,
+                    "ActionGuid": "87ff2646f3604af4b54629416f529a10",
+                    "NullMask": 2
+                  }
+                ],
+                "NullMask": 8
+              },
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 13,
+                  "Desc": "等待玩家进入提示范围",
+                  "TidTip": "LevelPlay_17750003_ChildQuestTip_17_5",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IReachAreaQuestCondition",
+                    "Type": "ReachArea",
+                    "Pos": {
+                      "NullMask": 7
+                    },
+                    "Range": 500,
+                    "RangeEntities": [
+                      17750050
+                    ],
+                    "NullMask": 4
+                  },
+                  "HideUi": true,
+                  "NullMask": 3584
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 4,
+                  "Desc": "启用窃听交互，期间屏蔽普通交互并检查离开条件",
+                  "SpecialGamePlayConfig": {
+                    "$type": "IEavesdropGamePlayConfig",
+                    "Type": "Eavesdrop",
+                    "EavesdropEntityId": 17750049,
+                    "HintRangeEntityId": 17750050,
+                    "ListenableRangeEntityId": 17750051,
+                    "TooCloseRangeEntityId": 17750052,
+                    "HintTag": 2030710334,
+                    "ListenableTag": -1397253068,
+                    "ListenedTag": 928212068,
+                    "EavesdroppingTag": 1952595585,
+                    "NullMask": 1
+                  },
+                  "Children": [
+                    {
+                      "$type": "ISequenceBtNode",
+                      "Type": "Sequence",
+                      "Id": 14,
+                      "Desc": "等待玩家主动窃听，再播放对话",
+                      "Children": [
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 5,
+                          "Desc": "等待玩家发起窃听，状态实体变为激活后继续",
+                          "TidTip": "LevelPlay_17750003_ChildQuestTip_17_1",
+                          "EnterActions": [],
+                          "FinishActions": [],
+                          "TrackTarget": {
+                            "TrackType": {
+                              "$type": "ITrackLocations",
+                              "Locations": []
+                            }
+                          },
+                          "Condition": {
+                            "$type": "ICheckEntityStateQuestCondition",
+                            "Type": "CheckEntityState",
+                            "Conditions": [
+                              {
+                                "EntityId": 17750048,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            ]
+                          },
+                          "HideUi": true,
+                          "NullMask": 3584
+                        },
+                        {
+                          "$type": "IParallelSelectBtNode",
+                          "Type": "ParallelSelect",
+                          "Id": 6,
+                          "Desc": "一边播放对话，一边检查玩家是否太近或走远",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 7,
+                              "Desc": "播放窃听对话并显示屏幕特效，正常结束后清除特效",
+                              "HideTip": true,
+                              "TidTip": "LevelPlay_17750003_ChildQuestTip_17_2",
+                              "EnterActions": [
+                                {
+                                  "Name": "AddBuffToPlayer",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IAddBuffToPlayer",
+                                      "BuffIds": [
+                                        640051001,
+                                        640051002
+                                      ]
+                                    }
+                                  },
+                                  "ActionId": 4000005,
+                                  "ActionGuid": "30cd412194174ba492bc645abd77e901",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "FinishActions": [
+                                {
+                                  "Name": "RemoveBuffFromPlayer",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IRemoveBuffFromPlayer",
+                                      "BuffIds": [
+                                        640051001,
+                                        640051002
+                                      ]
+                                    }
+                                  },
+                                  "ActionId": 4000008,
+                                  "ActionGuid": "37cd8fbca0294fca9e437ad9715a1572",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackEntities",
+                                  "Type": "Entities",
+                                  "EntityIds": [
+                                    17750049
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IPlayFlowQuestCondition",
+                                "Type": "PlayFlow",
+                                "Flow": {
+                                  "FlowListName": "剧情_QZH_TEST_4.0",
+                                  "FlowId": 1,
+                                  "StateId": 1
+                                }
+                              },
+                              "CustomTrackUiPrefabId": 750001,
+                              "NullMask": 22032
+                            },
+                            {
+                              "$type": "ISequenceBtNode",
+                              "Type": "Sequence",
+                              "Id": 8,
+                              "Desc": "玩家靠得太近时，停止窃听并播放打断对话",
+                              "Children": [
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 9,
+                                  "Desc": "等待玩家进入过近范围",
+                                  "TidTip": "LevelPlay_17750003_ChildQuestTip_17_3",
+                                  "EnterActions": [],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IReachAreaQuestCondition",
+                                    "Type": "ReachArea",
+                                    "Pos": {
+                                      "X": -14856.66015625,
+                                      "Y": -227.80999755859375,
+                                      "NullMask": 7
+                                    },
+                                    "Range": 500,
+                                    "RangeEntities": [
+                                      17750052
+                                    ],
+                                    "NullMask": 4
+                                  },
+                                  "HideUi": true,
+                                  "NullMask": 3584
+                                },
+                                {
+                                  "$type": "IQuestFailedBtNode",
+                                  "Type": "QuestFailed",
+                                  "Id": 10,
+                                  "Desc": "窃听失败，清除屏幕特效并播放打断对话，然后重试",
+                                  "AutoFailed": true,
+                                  "FinishActions": [
+                                    {
+                                      "Name": "RemoveBuffFromPlayer",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IRemoveBuffFromPlayer",
+                                          "BuffIds": [
+                                            640051001,
+                                            640051002
+                                          ]
+                                        }
+                                      },
+                                      "ActionId": 4000011,
+                                      "ActionGuid": "5e408835c2594f21afcceea19ac7c557",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "PlayFlow",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IPlayFlow",
+                                          "FlowListName": "剧情_QZH_TEST_4.0",
+                                          "FlowId": 1,
+                                          "StateId": 2
+                                        }
+                                      },
+                                      "ActionId": 4000004,
+                                      "ActionGuid": "c0f92b354a2149018e7c521b25818dc2",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "NullMask": 24
+                                }
+                              ]
+                            },
+                            {
+                              "$type": "IQuestFailedBtNode",
+                              "Type": "QuestFailed",
+                              "Id": 11,
+                              "Desc": "播放期间离开提示范围即失败",
+                              "FailedCondition": {
+                                "RangeLimiting": {
+                                  "Point": {
+                                    "X": -14856.66015625,
+                                    "Y": -227.80999755859375,
+                                    "NullMask": 7
+                                  },
+                                  "Range": 10000,
+                                  "RangeEntities": [
+                                    17750050
+                                  ],
+                                  "NullMask": 16
+                                }
+                              },
+                              "FinishActions": [],
+                              "NullMask": 16
+                            }
+                          ],
+                          "Count": "Any"
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "IQuestFailedBtNode",
+                      "Type": "QuestFailed",
+                      "Id": 15,
+                      "Desc": "离开退出范围（略大于提示范围，防止抖动）、传送或全队死亡时失败",
+                      "FailedCondition": {
+                        "IsTransferFailure": true,
+                        "IsTeamDeathFailure": true,
+                        "RangeLimiting": {
+                          "Point": {
+                            "NullMask": 7
+                          },
+                          "Range": 10000,
+                          "RangeEntities": [
+                            17750060
+                          ],
+                          "NullMask": 16
+                        },
+                        "NullMask": 6
+                      },
+                      "FinishActions": [],
+                      "NullMask": 16
+                    }
+                  ],
+                  "Count": "Any"
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "窃听完成，结束本次玩法",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1027
+  }
+}

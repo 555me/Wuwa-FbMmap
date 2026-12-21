@@ -1,0 +1,487 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "17700006.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_906_17700001",
+      "l_906_17700002"
+    ],
+    "Name": "TsEntity_玩法_打地鼠_可打击地鼠5",
+    "BlueprintType": "branch3.0_17_Gameplay_3_0/Mole1",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_362625b26058eb774026ad1cd12e2932a77c2aadb7082bc85ec15bb9a277cebf",
+            "Category": {
+              "MainType": "MatchGear",
+              "NullMask": 1
+            },
+            "ScanFunction": {
+              "ScanId": 103
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 2,
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "状态型打击机关",
+            "State": "关卡.打击机关.状态4",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.打击机关.状态2",
+                "DelayChangeState": {
+                  "Time": 5.0,
+                  "NewState": "关卡.打击机关.状态7",
+                  "DelayInterval": {
+                    "VarMin": {
+                      "$type": "IOtherVarRef",
+                      "Type": "Float",
+                      "Source": "Other",
+                      "RefType": "LevelPlay",
+                      "RefId": 17700002,
+                      "Name": "地鼠露头时长区间下限"
+                    },
+                    "VarMax": {
+                      "$type": "IOtherVarRef",
+                      "Type": "Float",
+                      "Source": "Other",
+                      "RefType": "LevelPlay",
+                      "RefId": 17700002,
+                      "Name": "地鼠露头时长区间上限"
+                    }
+                  }
+                },
+                "PendingConditionAvailable": true,
+                "NullMask": 2
+              },
+              {
+                "State": "关卡.打击机关.状态5",
+                "Action": [
+                  {
+                    "Name": "CalculateVar",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ICalculateVar",
+                        "Var1": {
+                          "$type": "IOtherVarRef",
+                          "Type": "Int",
+                          "Source": "Other",
+                          "RefId": 17700001,
+                          "Name": "地鼠累计击打次数"
+                        },
+                        "Op": "Add",
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 1
+                          }
+                        },
+                        "Result": {
+                          "$type": "IOtherVarRef",
+                          "Type": "Int",
+                          "Source": "Other",
+                          "RefId": 17700001,
+                          "Name": "地鼠累计击打次数"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Name": "Wait",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IWait",
+                        "Time": 0.800000011920929
+                      }
+                    }
+                  },
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.打击机关.状态7"
+                      }
+                    }
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              },
+              {
+                "State": "关卡.打击机关.状态7",
+                "Action": [
+                  {
+                    "Name": "CalculateVar",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ICalculateVar",
+                        "Var1": {
+                          "$type": "IOtherVarRef",
+                          "Type": "Int",
+                          "Source": "Other",
+                          "RefId": 17700001,
+                          "Name": "当前地鼠出现数量"
+                        },
+                        "Op": "Sub",
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 1
+                          }
+                        },
+                        "Result": {
+                          "$type": "IOtherVarRef",
+                          "Type": "Int",
+                          "Source": "Other",
+                          "RefId": 17700001,
+                          "Name": "当前地鼠出现数量"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "DelayChangeState": {
+                  "Time": 1.0,
+                  "NewState": "关卡.打击机关.状态4",
+                  "DelayInterval": {
+                    "VarMin": {
+                      "$type": "IConstVarRef",
+                      "Type": "Float",
+                      "Value": {
+                        "$type": "FloatValue",
+                        "Value": 1.0
+                      }
+                    },
+                    "VarMax": {
+                      "$type": "IConstVarRef",
+                      "Type": "Float",
+                      "Value": {
+                        "$type": "FloatValue",
+                        "Value": 4.0
+                      }
+                    }
+                  }
+                },
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              },
+              {
+                "State": "关卡.打击机关.初始状态",
+                "DelayChangeState": {
+                  "Time": 1.0,
+                  "NewState": "关卡.打击机关.状态6",
+                  "DelayInterval": {
+                    "VarMin": {
+                      "$type": "IConstVarRef",
+                      "Type": "Float",
+                      "Value": {
+                        "$type": "FloatValue",
+                        "Value": 1.0
+                      }
+                    },
+                    "VarMax": {
+                      "$type": "IConstVarRef",
+                      "Type": "Float",
+                      "Value": {
+                        "$type": "FloatValue",
+                        "Value": 4.0
+                      }
+                    }
+                  }
+                },
+                "PendingConditionAvailable": true,
+                "NullMask": 2
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "TargetGearComponent",
+          "Value": {
+            "$type": "ITargetGearComponent",
+            "Type": "状态型打击机关",
+            "CycleStates": [
+              "关卡.打击机关.状态2"
+            ],
+            "HitLogicType": {
+              "$type": "IHitLogicChangeTargetState",
+              "Type": "ChangeTargetState",
+              "TargetBulletHitConfigs": [
+                {
+                  "Conditions": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareEntitySelfStateCondition",
+                        "Type": "CompareEntitySelfState",
+                        "State": "关卡.打击机关.状态2"
+                      }
+                    ]
+                  },
+                  "State": "关卡.打击机关.状态5",
+                  "HitBullets": {
+                    "$type": "IHitBulletTypePlayerAttack",
+                    "Type": "PlayerAttack"
+                  }
+                }
+              ],
+              "OtherBulletsHitConfig": []
+            },
+            "HitCd": 2.0,
+            "NullMask": 4
+          }
+        },
+        {
+          "Key": "FightInteractComponent",
+          "Value": {
+            "$type": "IFightInteractComponent",
+            "LockRange": 200,
+            "LockOffset": {
+              "Z": 100.0,
+              "NullMask": 7
+            },
+            "LockControl": {
+              "EnableCondition": {
+                "Conditions": [
+                  {
+                    "$type": "ICompareEntitySelfStateCondition",
+                    "Type": "CompareEntitySelfState",
+                    "State": "关卡.打击机关.状态2"
+                  }
+                ]
+              },
+              "DisableCondition": {
+                "Type": "Any",
+                "Conditions": [
+                  {
+                    "$type": "ICompareEntitySelfStateCondition",
+                    "Type": "CompareEntitySelfState",
+                    "State": "关卡.打击机关.状态1"
+                  },
+                  {
+                    "$type": "ICompareEntitySelfStateCondition",
+                    "Type": "CompareEntitySelfState",
+                    "State": "关卡.打击机关.状态5"
+                  },
+                  {
+                    "$type": "ICompareEntitySelfStateCondition",
+                    "Type": "CompareEntitySelfState",
+                    "State": "关卡.Common.状态.完成"
+                  },
+                  {
+                    "$type": "ICompareEntitySelfStateCondition",
+                    "Type": "CompareEntitySelfState",
+                    "State": "关卡.打击机关.状态3"
+                  },
+                  {
+                    "$type": "ICompareEntitySelfStateCondition",
+                    "Type": "CompareEntitySelfState",
+                    "State": "关卡.打击机关.状态4"
+                  },
+                  {
+                    "$type": "ICompareEntitySelfStateCondition",
+                    "Type": "CompareEntitySelfState",
+                    "State": "关卡.打击机关.状态6"
+                  },
+                  {
+                    "$type": "ICompareEntitySelfStateCondition",
+                    "Type": "CompareEntitySelfState",
+                    "State": "关卡.打击机关.状态7"
+                  },
+                  {
+                    "$type": "ICompareEntitySelfStateCondition",
+                    "Type": "CompareEntitySelfState",
+                    "State": "关卡.打击机关.初始状态"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {}
+          }
+        },
+        {
+          "Key": "SceneItemMovementComponent",
+          "Value": {
+            "$type": "ISceneItemMovementComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "AttachTargetComponent",
+          "Value": {
+            "$type": "IAttachTargetComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/3_0/WhackMole/TPrefab_Mole.TPrefab_Mole",
+              "PrefabStateList": [
+                {
+                  "LevelTag": 984890273
+                },
+                {
+                  "LevelTag": 934557416,
+                  "SceneInteractionState": "State2"
+                },
+                {
+                  "LevelTag": 951335035,
+                  "SceneInteractionState": "State3"
+                },
+                {
+                  "LevelTag": 1035223130,
+                  "SceneInteractionState": "State4"
+                },
+                {
+                  "LevelTag": 1052000749,
+                  "SceneInteractionState": "State5"
+                },
+                {
+                  "LevelTag": 1001667892,
+                  "SceneInteractionState": "State6"
+                },
+                {
+                  "LevelTag": 1018445511,
+                  "SceneInteractionState": "State7"
+                },
+                {
+                  "LevelTag": -641804438,
+                  "SceneInteractionState": "State7"
+                }
+              ],
+              "EffectStateList": [],
+              "NullMask": 1
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Vars": [
+              {
+                "Name": "自身受击次数",
+                "Type": "Int",
+                "Value": {
+                  "$type": "IntValue"
+                },
+                "Access": "Public"
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "IOtherVarRef",
+                        "Type": "Int",
+                        "Source": "Other",
+                        "RefId": 17700001,
+                        "Name": "当前地鼠出现数量"
+                      },
+                      "Compare": "Lt",
+                      "Var2": {
+                        "$type": "IOtherVarRef",
+                        "Type": "Int",
+                        "Source": "Other",
+                        "RefType": "LevelPlay",
+                        "RefId": 17700002,
+                        "Name": "最多同时出现的旅鼠数量"
+                      }
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.打击机关.状态4"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.打击机关.初始状态"
+                      }
+                    }
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              }
+            ]
+          }
+        },
+        {
+          "Key": "SceneActorRefComponent",
+          "Value": {
+            "$type": "ISceneActorRefComponent",
+            "Disabled": true,
+            "ActorRefGroups": [],
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 17700006,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": 58370.37890625,
+        "Y": -411680.59375,
+        "Z": 32997.390625,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": -160.0,
+        "NullMask": 4
+      },
+      "Scale": {}
+    },
+    "AreaId": 36111,
+    "NullMask": 2058
+  }
+}

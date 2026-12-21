@@ -1,0 +1,197 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "34750007.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "q_122000011"
+    ],
+    "WeakReference": [
+      "q_122000011"
+    ],
+    "Type": "Hidden",
+    "Id": 34750007,
+    "DungeonId": 8,
+    "TidName": "Quest_34750007_QuestName_34_1",
+    "Key": "线上修复专用任务",
+    "TidDesc": "Quest_34750007_QuestDesc_34_1",
+    "RegionId": "Region6",
+    "DistributeType": "System",
+    "ProvideType": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "分支2_2_修复流程添加地图标记",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 4,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 2,
+                  "Desc": "卡住任务",
+                  "TidTip": "Quest_34750007_ChildQuestTip_34_1",
+                  "Condition": {
+                    "$type": "ICompareVarConditionInChildQuest",
+                    "Type": "CompareVar",
+                    "Conditions": [
+                      {
+                        "Var1": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue"
+                          }
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 1
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "IAlwaysFalseBtNode",
+                  "Type": "AlwaysFalse",
+                  "Id": 5,
+                  "Desc": "",
+                  "Child": {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 6,
+                    "Desc": "",
+                    "FixProcessor": {
+                      "FixActions": [
+                        {
+                          "Timing": "OnProgress",
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "IQuestStateEqualCondition",
+                                "Type": "CompareQuestState",
+                                "QuestId": 122000011,
+                                "State": "Finish"
+                              }
+                            ]
+                          },
+                          "ThenActions": [
+                            {
+                              "Name": "SetVar",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ISetVar",
+                                  "VarLeft": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "分支2_2_修复流程添加地图标记"
+                                  },
+                                  "VarRight": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              },
+                              "ActionId": 3000002,
+                              "ActionGuid": "de143e7faf234a1eba9e74eeed4befb6",
+                              "NullMask": 2
+                            }
+                          ],
+                          "Period": true,
+                          "NullMask": 1
+                        }
+                      ]
+                    },
+                    "TidTip": "Quest_34750007_ChildQuestTip_34_3",
+                    "FinishActions": [
+                      {
+                        "Name": "ToggleMapMarkState",
+                        "Params": {
+                          "UnionIndex": 1,
+                          "Data1": {
+                            "$type": "IShowMapMark",
+                            "MarkId": 311014
+                          }
+                        },
+                        "ActionId": 3000003,
+                        "ActionGuid": "d3428abe2aec4de49ffdf9e31b5dbc0c",
+                        "NullMask": 2
+                      },
+                      {
+                        "Name": "ToggleMapMarkState",
+                        "Params": {
+                          "UnionIndex": 1,
+                          "Data1": {
+                            "$type": "IShowMapMark",
+                            "MarkId": 201358
+                          }
+                        },
+                        "ActionId": 3000001,
+                        "ActionGuid": "d1f74ea932244b0db76475440c922e92",
+                        "NullMask": 2
+                      }
+                    ],
+                    "Condition": {
+                      "$type": "ICompareVarConditionInChildQuest",
+                      "Type": "CompareVar",
+                      "Conditions": [
+                        {
+                          "Var1": {
+                            "$type": "ISelfVarRef",
+                            "Source": "Self",
+                            "Name": "分支2_2_修复流程添加地图标记"
+                          },
+                          "Var2": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "NullMask": 1024
+                  }
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": ""
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 6
+  }
+}

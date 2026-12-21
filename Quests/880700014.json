@@ -1,0 +1,253 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "880700014.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_8_880700450"
+    ],
+    "Reference": [
+      "e_8_880700450",
+      "q_165000001",
+      "f_165700001_2"
+    ],
+    "WeakReference": [
+      "q_165000001"
+    ],
+    "Type": "Hidden",
+    "Id": 880700014,
+    "DungeonId": 8,
+    "TidName": "Quest_880700014_QuestName_880_1",
+    "Key": "水手的遗产",
+    "TidDesc": "Quest_880700014_QuestDesc_880_1",
+    "RegionId": "Region21",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 165000001
+        }
+      ],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "检测玩家身上的宝图碎片数量达到4张",
+              "TidTip": "Quest_880700014_ChildQuestTip_880_1",
+              "FinishActions": [
+                {
+                  "Name": "DestroyQuestItem",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IDestroyQuestItem",
+                      "ItemId": 70010077,
+                      "IsAll": true
+                    }
+                  },
+                  "ActionId": 3000019,
+                  "ActionGuid": "68766326457045e5a6bcbe36a5462c86",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "GetItem",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IGetItem",
+                      "Items": [
+                        {
+                          "ItemId": 70010086,
+                          "Count": 1
+                        }
+                      ],
+                      "UiType": "SpecialQuestItem",
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 3000016,
+                  "ActionGuid": "18e3a59e2b014ba68073be27c4e043cd",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckItems",
+                      "Type": "CheckItems",
+                      "Items": [
+                        {
+                          "ItemId": 70010077,
+                          "Count": 4
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1024
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "自动组合成为完整的宝图",
+              "TidTip": "Quest_880700014_ChildQuestTip_880_2",
+              "FinishActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        880700450
+                      ]
+                    }
+                  },
+                  "ActionId": 3000021,
+                  "ActionGuid": "67386a04677e4d48bc750925abdad5a2",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "FocusOnMapMark",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IFocusOnMapMarkAction",
+                      "MapMarkType": {
+                        "$type": "IFocusOnCustomMapMark",
+                        "MarkId": 160025
+                      }
+                    }
+                  },
+                  "ActionId": 3000017,
+                  "ActionGuid": "610b1b14db4146e6acc37217aad1eb74",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckItems",
+                      "Type": "CheckItems",
+                      "Items": [
+                        {
+                          "ItemId": 70010086
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1024
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 5,
+              "Desc": "关闭界面后自动弹出旁白和提示",
+              "TidTip": "Quest_880700014_ChildQuestTip_880_3",
+              "FinishActions": [
+                {
+                  "Name": "DestroyEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IDestroyEntity",
+                      "EntityIds": [
+                        880700450
+                      ]
+                    }
+                  },
+                  "ActionId": 3000022,
+                  "ActionGuid": "6b693da674ce4110a7156964152d368d",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "PlayFlow",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IPlayFlow",
+                      "FlowListName": "剧情_V2.1航海活动支线_水手的遗藏",
+                      "FlowId": 2,
+                      "StateId": 1
+                    }
+                  },
+                  "ActionId": 3000018,
+                  "ActionGuid": "1667cfe65dfd4eb389d2687b55eb9c9b",
+                  "NullMask": 3
+                },
+                {
+                  "Name": "AcceptFishingEntrust",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAcceptFishingEntrust",
+                      "EntrustId": 13005
+                    }
+                  },
+                  "ActionId": 3000023,
+                  "ActionGuid": "0099e174d5cc410592a73fe9819d7329",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "CommonTip",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ICommonTip",
+                      "TipOption": {
+                        "$type": "ICommonTipTriggerDelegation",
+                        "Type": "TriggerDelegation",
+                        "TidMainText": "Quest_880700014_TriggerDelegationMainText_880_1",
+                        "TidSubText": "Quest_880700014_TriggerDelegationSubText_880_1"
+                      }
+                    }
+                  },
+                  "ActionId": 3000020,
+                  "ActionGuid": "e40397c9332d49b49f529dccc2a02344",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "IShowUiCondition",
+                "Type": "ShowUi",
+                "UiType": {
+                  "$type": "IShowUiAll"
+                }
+              },
+              "NullMask": 1024
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32871
+  }
+}

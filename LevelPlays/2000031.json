@@ -1,0 +1,438 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "2000031.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_2000356",
+      "e_100_2000358",
+      "e_100_2000357"
+    ],
+    "Reference": [
+      "e_100_2000355",
+      "e_100_2000356",
+      "e_100_2000358",
+      "e_100_2000357"
+    ],
+    "Id": 2000031,
+    "Key": "计时器绑定变量",
+    "Type": "MonsterTreasure",
+    "TidName": "LevelPlay_2000031_LevelPlayName_0_2",
+    "LevelId": 100,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 2000355,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "Timer1",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "Timer2",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 16,
+              "Desc": "计时器1",
+              "Statistics": {
+                "StatisticsConfig": [
+                  {
+                    "$type": "IQuestStaticTimer",
+                    "Type": "Timer",
+                    "Var": {
+                      "$type": "ISelfVarRef",
+                      "Type": "Int",
+                      "Source": "Self",
+                      "Name": "Timer1"
+                    }
+                  }
+                ]
+              },
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 9,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 2,
+                      "Desc": "杀怪",
+                      "TidTip": "LevelPlay_2000031_ChildQuestTip_0_6",
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IKillChildQuestCondition",
+                        "Type": "Kill",
+                        "ExistTargets": [],
+                        "TargetsToAwake": [
+                          2000356
+                        ]
+                      }
+                    },
+                    {
+                      "$type": "IConditionSelectorBtNode",
+                      "Type": "ConditionSelector",
+                      "Id": 4,
+                      "Desc": "根据剩余时间触发分支",
+                      "Slots": [
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "Timer1"
+                                },
+                                "Compare": "Le",
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 30
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "ISequenceBtNode",
+                            "Type": "Sequence",
+                            "Id": 5,
+                            "Desc": "剩余时间<=30秒",
+                            "Children": [
+                              {
+                                "$type": "IChildQuestBtNode",
+                                "Type": "ChildQuest",
+                                "Id": 6,
+                                "Desc": "",
+                                "TidTip": "LevelPlay_2000031_ChildQuestTip_0_7",
+                                "EnterActions": [],
+                                "FinishActions": [],
+                                "TrackTarget": {
+                                  "TrackType": {
+                                    "$type": "ITrackLocations",
+                                    "Locations": []
+                                  }
+                                },
+                                "Condition": {
+                                  "$type": "IKillChildQuestCondition",
+                                  "Type": "Kill",
+                                  "ExistTargets": [],
+                                  "TargetsToAwake": [
+                                    2000358
+                                  ]
+                                },
+                                "NullMask": 1536
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "Timer1"
+                                },
+                                "Compare": "Gt",
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 30
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "ISequenceBtNode",
+                            "Type": "Sequence",
+                            "Id": 7,
+                            "Desc": "剩余时间>30秒",
+                            "Children": [
+                              {
+                                "$type": "IChildQuestBtNode",
+                                "Type": "ChildQuest",
+                                "Id": 8,
+                                "Desc": "",
+                                "TidTip": "LevelPlay_2000031_ChildQuestTip_0_8",
+                                "EnterActions": [],
+                                "FinishActions": [],
+                                "TrackTarget": {
+                                  "TrackType": {
+                                    "$type": "ITrackLocations",
+                                    "Locations": []
+                                  }
+                                },
+                                "Condition": {
+                                  "$type": "IKillChildQuestCondition",
+                                  "Type": "Kill",
+                                  "ExistTargets": [],
+                                  "TargetsToAwake": [
+                                    2000357
+                                  ]
+                                },
+                                "NullMask": 1536
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 3,
+                  "Desc": "",
+                  "FailedCondition": {
+                    "Timer": {
+                      "Time": 40,
+                      "NullMask": 1
+                    },
+                    "IsTransferFailure": true,
+                    "IsTeamDeathFailure": true,
+                    "NullMask": 7
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 12,
+              "Desc": "计时器2",
+              "Statistics": {
+                "StatisticsConfig": [
+                  {
+                    "$type": "IQuestStaticTimer",
+                    "Type": "Timer",
+                    "Var": {
+                      "$type": "ISelfVarRef",
+                      "Type": "Int",
+                      "Source": "Self",
+                      "Name": "Timer2"
+                    }
+                  }
+                ]
+              },
+              "Children": [
+                {
+                  "$type": "IConditionSelectorBtNode",
+                  "Type": "ConditionSelector",
+                  "Id": 13,
+                  "Desc": "根据计时器1结果，选择分支",
+                  "Slots": [
+                    {
+                      "Condition": {
+                        "Conditions": [
+                          {
+                            "$type": "ICompareVarCondition",
+                            "Var1": {
+                              "$type": "ISelfVarRef",
+                              "Type": "Int",
+                              "Source": "Self",
+                              "Name": "Timer1"
+                            },
+                            "Compare": "Le",
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 20
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "Node": {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 17,
+                        "Desc": "计时器1剩余时间<=20秒",
+                        "Children": [
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 18,
+                            "Desc": "",
+                            "TidTip": "LevelPlay_2000031_ChildQuestTip_0_9",
+                            "EnterActions": [],
+                            "FinishActions": [],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IReachAreaQuestCondition",
+                              "Type": "ReachArea",
+                              "Pos": {
+                                "NullMask": 7
+                              },
+                              "Range": 800
+                            },
+                            "NullMask": 1536
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "Condition": {
+                        "Conditions": [
+                          {
+                            "$type": "ICompareVarCondition",
+                            "Var1": {
+                              "$type": "ISelfVarRef",
+                              "Type": "Int",
+                              "Source": "Self",
+                              "Name": "Timer1"
+                            },
+                            "Compare": "Gt",
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 20
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "Node": {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 19,
+                        "Desc": "计时器1剩余时间>20秒",
+                        "Children": [
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 20,
+                            "Desc": "",
+                            "TidTip": "LevelPlay_2000031_ChildQuestTip_0_10",
+                            "EnterActions": [],
+                            "FinishActions": [],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IReachAreaQuestCondition",
+                              "Type": "ReachArea",
+                              "Pos": {
+                                "NullMask": 7
+                              },
+                              "Range": 800
+                            },
+                            "NullMask": 1536
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 15,
+                  "Desc": "",
+                  "FailedCondition": {
+                    "Timer": {
+                      "Time": 40,
+                      "TimerType": "PublicTime",
+                      "NullMask": 1
+                    },
+                    "IsTransferFailure": true,
+                    "IsTeamDeathFailure": true,
+                    "NullMask": 7
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 21,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 3
+  }
+}

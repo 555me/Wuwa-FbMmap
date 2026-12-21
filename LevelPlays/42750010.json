@@ -1,0 +1,207 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "42750010.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_42750086"
+    ],
+    "Reference": [
+      "e_100_42750085",
+      "e_100_42750086"
+    ],
+    "Id": 42750010,
+    "Key": "3.5检测主控角色GameplayTag",
+    "Type": "Riddle",
+    "TidName": "LevelPlay_42750010_LevelPlayName_42_1",
+    "LevelId": 100,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 42750085,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "",
+              "TidTip": "LevelPlay_42750010_ChildQuestTip_42_1",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "X": 151013.40625,
+                  "Y": -102985.203125,
+                  "Z": 15.0,
+                  "NullMask": 7
+                },
+                "Range": 900
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 4,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 5,
+                  "Desc": "主控角色闪避Tag",
+                  "TidTip": "LevelPlay_42750010_ChildQuestTip_42_4",
+                  "EnterActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "AwakeEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAwakeEntity",
+                          "EntityIds": [
+                            42750086
+                          ]
+                        }
+                      },
+                      "ActionId": 4000001,
+                      "ActionGuid": "dcc20a49b57b4145b7830ac48ed8ea21",
+                      "NullMask": 2
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IDetectCombatState2Condition",
+                    "Type": "DetectCombatState2",
+                    "Conditions": [
+                      {
+                        "State": "角色.Common.技能通用标识.闪避",
+                        "NullMask": 4
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 6,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 7,
+                      "Desc": "角色+指定实体 一起测",
+                      "TidTip": "LevelPlay_42750010_ChildQuestTip_42_6",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IDetectCombatState2Condition",
+                        "Type": "DetectCombatState2",
+                        "Conditions": [
+                          {
+                            "State": "角色.Common.技能通用标识.闪避",
+                            "NullMask": 4
+                          },
+                          {
+                            "EntityId": 42750086,
+                            "State": "怪物.MP1TaguanghuMd00501.踏空行走",
+                            "NullMask": 1
+                          }
+                        ]
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 8,
+                      "Desc": "",
+                      "TidTip": "LevelPlay_42750010_ChildQuestTip_42_7",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IKillChildQuestCondition",
+                        "Type": "Kill",
+                        "ExistTargets": [
+                          42750086
+                        ],
+                        "TargetsToAwake": []
+                      },
+                      "NullMask": 1536
+                    }
+                  ],
+                  "Count": "Any"
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1027
+  }
+}

@@ -1,0 +1,570 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "208750005.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "e_8900_208750009",
+      "e_8900_208750044",
+      "e_8900_230750005",
+      "e_8900_230750039",
+      "e_8900_208750062",
+      "q_162750008"
+    ],
+    "WeakReference": [
+      "q_162750008"
+    ],
+    "Id": 208750005,
+    "Key": "机关画册-与秋千交互",
+    "Type": "Quest",
+    "TidName": "LevelPlay_208750005_LevelPlayName_208_2",
+    "LevelId": 8900,
+    "InternalDest": "",
+    "LevelPlayEntityId": 208750009,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [
+        {
+          "$type": "IPreChildQuestCondtion",
+          "Type": "PreChildQuest",
+          "PreChildQuest": {
+            "QuestId": 162750008,
+            "ChildQuestId": 4
+          }
+        }
+      ],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {},
+          "Children": [
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 2,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 12,
+                  "Desc": "检测隐藏任务是否已完成与氛围值是否满足",
+                  "TidTip": "LevelPlay_208750005_ChildQuestTip_208_4",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ICheckConditionGroupQuestCondition",
+                    "Type": "CheckConditionGroup",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICheckEntitiesExist",
+                          "Type": "CheckEntitesExist",
+                          "EntityIds": [
+                            208750044
+                          ]
+                        },
+                        {
+                          "$type": "ICheckSystemStateCondition",
+                          "Type": "CheckSystemState",
+                          "Config": {
+                            "$type": "ICheckSpringFestivalAtmosphereLevel",
+                            "Type": "SpringFestivalAtmosphereLevel",
+                            "AtmosphereLevel": 7
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "HideUi": true,
+                  "NullMask": 3584
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 3,
+                  "Desc": "",
+                  "TidTip": "LevelPlay_208750005_ChildQuestTip_208_2",
+                  "EnterActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "FadeInScreen",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IFadeInScreen",
+                          "Ease": {
+                            "Type": "InOutCubic",
+                            "Duration": 0.5
+                          },
+                          "ScreenType": "Black",
+                          "NullMask": 2
+                        }
+                      },
+                      "ActionId": 4000074,
+                      "ActionGuid": "3204ef2e0d1246b591c87f32100e727d",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "AddTrialCharacter",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAddTrialCharacter",
+                          "CharacterId": 5001001,
+                          "CharacterGroup": [],
+                          "CharacterGroupNew": [
+                            {
+                              "CharacterId": 100604
+                            }
+                          ],
+                          "AutoChange": true,
+                          "CreateTempTeam": true,
+                          "IsRemoveTips": true,
+                          "NullMask": 270
+                        }
+                      },
+                      "ActionId": 4000075,
+                      "ActionGuid": "524cdb2584de4a4b9647637d8d2a08bf",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetPlayerOperationRestriction",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IDisableModulePlayerOperation",
+                          "Type": "DisableModule",
+                          "MoveOption": {
+                            "$type": "IDisableMoveOperation",
+                            "Type": "Disable",
+                            "Forward": true,
+                            "Back": true,
+                            "Left": true,
+                            "Right": true,
+                            "ForbidSprint": true,
+                            "NullMask": 4
+                          },
+                          "SkillOption": {
+                            "$type": "IDisableSectionalSkillOperation",
+                            "Type": "DisableSection",
+                            "DisplayMode": "Disable",
+                            "DisableBattleSkill": {
+                              "IsDisableCharacterSkill": true,
+                              "NullMask": 2
+                            },
+                            "NullMask": 1
+                          },
+                          "CameraOption": {
+                            "$type": "IEnableCameraOperation"
+                          },
+                          "UiOption": {
+                            "$type": "IEnableSectionalUi",
+                            "Type": "EnableSectionalUi",
+                            "ShowMiniMap": true,
+                            "ShowQuestTrack": true,
+                            "ShowEsc": true,
+                            "ShowSystem": true,
+                            "ShowScreenEffect": true,
+                            "ShowOther": true,
+                            "ShowPositionOfficial": true,
+                            "NullMask": 20511
+                          },
+                          "SceneInteractionOption": {
+                            "$type": "IEnableSceneInteractionOperation"
+                          }
+                        }
+                      },
+                      "ActionId": 4000033,
+                      "ActionGuid": "8018c2d8a2c74e3d9e0586b1c3394193",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "FadeOutScreen",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IFadeOutScreen",
+                          "Ease": {
+                            "Type": "InOutCubic",
+                            "Duration": 0.5
+                          }
+                        }
+                      },
+                      "ActionId": 4000079,
+                      "ActionGuid": "3d2f052244b14dafaa6d91b24f5ae137",
+                      "NullMask": 2
+                    }
+                  ],
+                  "Condition": {
+                    "$type": "IReachAreaQuestCondition",
+                    "Type": "ReachArea",
+                    "Pos": {
+                      "X": -7880.0,
+                      "Y": -8520.0,
+                      "Z": -1390.0,
+                      "NullMask": 7
+                    },
+                    "Range": 600
+                  },
+                  "HideUi": true,
+                  "NullMask": 3584
+                }
+              ]
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 4,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 5,
+                  "Desc": "",
+                  "UIConfig": {
+                    "MainTitle": {
+                      "TidTitle": "LevelPlay_208750005_QuestScheduleMainTitle_208_1",
+                      "QuestScheduleType": {
+                        "$type": "IQuestScheduleNone"
+                      }
+                    },
+                    "SubTitles": [
+                      {
+                        "TidTitle": "LevelPlay_208750005_QuestScheduleSubTitle_208_1",
+                        "QuestScheduleType": {
+                          "$type": "IQuestScheduleNone"
+                        }
+                      }
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 6,
+                      "Desc": "与蓝色秋千交互",
+                      "TidTip": "LevelPlay_208750005_ChildQuestTip_208_3",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": [
+                            {
+                              "X": -7836.0,
+                              "Y": -8543.0,
+                              "Z": -1392.0,
+                              "NullMask": 7
+                            }
+                          ]
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IDoInteractQuestCondition",
+                        "AddOptions": [
+                          {
+                            "Option": {
+                              "Guid": "04935cc2a4c04ee793c323cb5e4eb10a",
+                              "Type": {
+                                "$type": "IInteractActions",
+                                "Type": "Actions",
+                                "Actions": [
+                                  {
+                                    "Name": "LeisureInteract",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "ILeisureInteract",
+                                        "Option": {
+                                          "$type": "ISwing",
+                                          "Type": "Swing",
+                                          "SwingDa": "/Game/Aki/Data/Level/Swing/DA_DefaultRoleSwingConfig.DA_DefaultRoleSwingConfig",
+                                          "EntityId": 230750005
+                                        }
+                                      }
+                                    },
+                                    "ActionId": 4000008,
+                                    "NullMask": 2
+                                  }
+                                ]
+                              },
+                              "TidContent": "LevelPlay_208750005_InteractContent_208_1",
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICompareEntityStateCondition",
+                                    "Type": "CompareEntityState",
+                                    "EntityId": 230750005,
+                                    "State": "关卡.Common.状态.常态"
+                                  },
+                                  {
+                                    "$type": "ICheckPlayerStateRestrictionCondition",
+                                    "Type": "CheckPlayerStateRestriction",
+                                    "RestrictionId": 2
+                                  },
+                                  {
+                                    "$type": "ICheckSystemStateCondition",
+                                    "Type": "CheckSystemState",
+                                    "Config": {
+                                      "$type": "ICheckSpringFestivalAtmosphereLevel",
+                                      "Type": "SpringFestivalAtmosphereLevel",
+                                      "AtmosphereLevel": 6
+                                    }
+                                  }
+                                ]
+                              },
+                              "NullMask": 6
+                            },
+                            "EntityId": 230750005
+                          }
+                        ]
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 13,
+                      "Desc": "与绿色秋千交互",
+                      "TidTip": "LevelPlay_208750005_ChildQuestTip_208_5",
+                      "EnterActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": [
+                            {
+                              "X": -7966.0,
+                              "Y": -8507.0,
+                              "Z": -1396.0,
+                              "NullMask": 7
+                            }
+                          ]
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IDoInteractQuestCondition",
+                        "AddOptions": [
+                          {
+                            "Option": {
+                              "Guid": "95e0389b642b4a0c9ebb1b29adee08dc",
+                              "Type": {
+                                "$type": "IInteractActions",
+                                "Type": "Actions",
+                                "Actions": [
+                                  {
+                                    "Name": "LeisureInteract",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "ILeisureInteract",
+                                        "Option": {
+                                          "$type": "ISwing",
+                                          "Type": "Swing",
+                                          "SwingDa": "/Game/Aki/Data/Level/Swing/DA_DefaultRoleSwingConfig.DA_DefaultRoleSwingConfig",
+                                          "EntityId": 230750039
+                                        }
+                                      }
+                                    },
+                                    "ActionId": 4000108,
+                                    "ActionGuid": "b807173e61c34e40af9cbe61368edd23",
+                                    "NullMask": 2
+                                  }
+                                ]
+                              },
+                              "TidContent": "LevelPlay_208750005_InteractContent_208_5",
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICompareEntityStateCondition",
+                                    "Type": "CompareEntityState",
+                                    "EntityId": 230750039,
+                                    "State": "关卡.Common.状态.常态"
+                                  },
+                                  {
+                                    "$type": "ICheckPlayerStateRestrictionCondition",
+                                    "Type": "CheckPlayerStateRestriction",
+                                    "RestrictionId": 2
+                                  },
+                                  {
+                                    "$type": "ICheckSystemStateCondition",
+                                    "Type": "CheckSystemState",
+                                    "Config": {
+                                      "$type": "ICheckSpringFestivalAtmosphereLevel",
+                                      "Type": "SpringFestivalAtmosphereLevel",
+                                      "AtmosphereLevel": 6
+                                    }
+                                  }
+                                ]
+                              },
+                              "NullMask": 6
+                            },
+                            "EntityId": 230750039
+                          }
+                        ]
+                      },
+                      "NullMask": 512
+                    },
+                    {
+                      "$type": "IQuestFailedBtNode",
+                      "Type": "QuestFailed",
+                      "Id": 10,
+                      "Desc": "",
+                      "FailedCondition": {
+                        "RangeLimiting": {
+                          "Point": {
+                            "X": -7880.0,
+                            "Y": -8520.0,
+                            "Z": -1390.0,
+                            "NullMask": 7
+                          },
+                          "Range": 600,
+                          "RequiresSecondConfirmation": true,
+                          "NullMask": 8
+                        }
+                      },
+                      "FinishActions": [
+                        {
+                          "Name": "RemoveTrialCharacter",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IRemoveTrialCharacter",
+                              "CharacterId": 5001001,
+                              "CharacterGroup": [
+                                100604
+                              ],
+                              "IsRemoveTips": true,
+                              "NullMask": 1
+                            }
+                          },
+                          "ActionId": 4000071,
+                          "ActionGuid": "26d45d565d444bdd86997684b6fec557",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "SetPlayerOperationRestriction",
+                          "Params": {
+                            "UnionIndex": 1,
+                            "Data1": {
+                              "$type": "IEnableAllPlayerOperation"
+                            }
+                          },
+                          "ActionId": 4000084,
+                          "ActionGuid": "c7b792c72f424025b9d061a6e55c51ae",
+                          "NullMask": 2
+                        }
+                      ],
+                      "NullMask": 16
+                    }
+                  ],
+                  "Count": "Any"
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 14,
+                  "Desc": "",
+                  "TidTip": "LevelPlay_208750005_ChildQuestTip_208_6",
+                  "EnterActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "RemoveTrialCharacter",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IRemoveTrialCharacter",
+                          "CharacterId": 5001001,
+                          "CharacterGroup": [
+                            100604
+                          ],
+                          "IsRemoveTips": true,
+                          "NullMask": 1
+                        }
+                      },
+                      "ActionId": 4000082,
+                      "ActionGuid": "3ebcbd46b451455b8607e24a3e6b20d1",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetPlayerOperationRestriction",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IEnableAllPlayerOperation"
+                        }
+                      },
+                      "ActionId": 4000085,
+                      "ActionGuid": "bd8cf2d2520c454cac1d7fd0d75775bf",
+                      "NullMask": 2
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ICheckConditionGroupQuestCondition",
+                    "Type": "CheckConditionGroup",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICheckInRangeCondition",
+                          "Type": "CheckInRange",
+                          "RangeEntities": [
+                            208750062
+                          ],
+                          "OnlinePlayerConditionTargetOption": {
+                            "$type": "IOnlinePlayerConditionTargetHost"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "HideUi": true,
+                  "NullMask": 3584
+                },
+                {
+                  "$type": "IQuestSucceedBtNode",
+                  "Type": "QuestSucceed",
+                  "Id": 11,
+                  "Desc": "",
+                  "FinishActions": [],
+                  "NullMask": 4
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1030
+  }
+}

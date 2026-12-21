@@ -1,0 +1,233 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "255700002.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_8_255700001",
+      "e_8_255700002",
+      "e_8_255700000"
+    ],
+    "Reference": [
+      "e_8_255700001",
+      "e_8_255700002",
+      "e_8_255700000",
+      "q_255700000",
+      "q_200800002",
+      "q_255700001",
+      "f_200800000_1"
+    ],
+    "WeakReference": [
+      "q_255700000",
+      "q_200800002",
+      "q_255700001"
+    ],
+    "Type": "Hidden",
+    "Id": 255700002,
+    "DungeonId": 8,
+    "TidName": "Quest_255700002_QuestName_255_2",
+    "Key": "角色爬塔-唤醒NPC和实体",
+    "TidDesc": "Quest_255700002_QuestDesc_255_2",
+    "RegionId": "Region28",
+    "DistributeType": "Activity",
+    "ProvideType": {},
+    "ActiveActions": [],
+    "ActivityId": 112000001,
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "唤醒NPC白猫及传送点",
+              "TidTip": "Quest_255700002_ChildQuestTip_255_2",
+              "EnterActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        255700001,
+                        255700002,
+                        255700000
+                      ]
+                    }
+                  },
+                  "ActionId": 3000009,
+                  "ActionGuid": "19f16b7e67964b82b23f17ccfcd5254a",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 255700000,
+                      "State": "Finish"
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 78,
+              "Desc": "移除白猫",
+              "FixProcessor": {
+                "FixActions": [
+                  {
+                    "Timing": "OnProgress",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "IQuestStateEqualCondition",
+                          "Type": "CompareQuestState",
+                          "QuestId": 200800002,
+                          "State": "Progress"
+                        }
+                      ]
+                    },
+                    "ThenActions": [
+                      {
+                        "Name": "RemoveFlowInteractOption",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IRemoveFlowInteractOption",
+                            "Flow": {
+                              "FlowListName": "剧情_3.6联机道馆",
+                              "FlowId": 1
+                            },
+                            "EntityId": 255700001
+                          }
+                        },
+                        "ActionId": 3000011,
+                        "ActionGuid": "446397a92c894cc38c8e17909ec16779",
+                        "NullMask": 2
+                      }
+                    ],
+                    "CheckPeriod": 10.0,
+                    "NullMask": 2
+                  }
+                ]
+              },
+              "TidTip": "Quest_255700002_ChildQuestTip_255_4",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "DestroyEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IDestroyEntity",
+                      "EntityIds": [
+                        255700001
+                      ]
+                    }
+                  },
+                  "ActionId": 3000012,
+                  "ActionGuid": "52bca53685f34262b901c65a3912164a",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 255700001,
+                      "State": "Finish"
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 79,
+              "Desc": "卡住任务，等活动结束后系统销毁任务一并回收门",
+              "TidTip": "Quest_255700002_ChildQuestTip_255_5",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 1
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 2130023
+  }
+}

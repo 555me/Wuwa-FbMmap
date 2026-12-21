@@ -1,0 +1,866 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "255750008.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_2103_255750006",
+      "e_2103_255750007",
+      "e_2103_255750008",
+      "e_2103_255750004",
+      "e_2103_255750005"
+    ],
+    "Reference": [
+      "e_2103_255750007",
+      "e_2103_255750009",
+      "e_2103_255750006",
+      "e_2103_255750008",
+      "e_2103_255750004",
+      "e_2103_255750010",
+      "e_2103_255750005"
+    ],
+    "Id": 255750008,
+    "Key": "领主复刷教皇芬莱克副本",
+    "Type": "Dungeon",
+    "TidName": "LevelPlay_255750008_LevelPlayName_255_2",
+    "LevelId": 2103,
+    "InternalDest": "",
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "是否检测出圈",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "IsIgnoreOnRollBack": true,
+          "NullMask": 1
+        },
+        {
+          "Name": "是否检测冲进教皇圈",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "IsIgnoreOnRollBack": true,
+          "NullMask": 1
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {
+            "EnterActions": [
+              {
+                "Name": "DestroyEntity",
+                "Params": {
+                  "Data0": {
+                    "$type": "IDestroyEntity",
+                    "EntityIds": [
+                      255750007
+                    ]
+                  }
+                },
+                "ActionId": 4000008,
+                "ActionGuid": "c4f32f4d43d54c378e817097d6740943",
+                "NullMask": 2
+              },
+              {
+                "Name": "SetVar",
+                "Params": {
+                  "Data0": {
+                    "$type": "ISetVar",
+                    "VarLeft": {
+                      "$type": "ISelfVarRef",
+                      "Source": "Self",
+                      "Name": "是否检测出圈"
+                    },
+                    "VarRight": {
+                      "$type": "IConstVarRef",
+                      "Value": {
+                        "$type": "BooleanValue"
+                      }
+                    }
+                  }
+                },
+                "ActionId": 4000009,
+                "ActionGuid": "cd9bf71afd7c4474970dd358afa0e630",
+                "NullMask": 2
+              },
+              {
+                "Name": "SetVar",
+                "Params": {
+                  "Data0": {
+                    "$type": "ISetVar",
+                    "VarLeft": {
+                      "$type": "ISelfVarRef",
+                      "Source": "Self",
+                      "Name": "是否检测冲进教皇圈"
+                    },
+                    "VarRight": {
+                      "$type": "IConstVarRef",
+                      "Value": {
+                        "$type": "BooleanValue"
+                      }
+                    }
+                  }
+                },
+                "ActionId": 4000010,
+                "ActionGuid": "e105f3e480a346a6999a2b3f5bd04394",
+                "NullMask": 2
+              },
+              {
+                "Name": "ChangeEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeEntityStateDirectly",
+                    "EntityId": 255750009,
+                    "State": "关卡.Common.状态.常态"
+                  }
+                },
+                "ActionId": 4000011,
+                "ActionGuid": "bbf66b94795e4452b0c1a46067bdbe79",
+                "NullMask": 2
+              }
+            ],
+            "NullMask": 8
+          },
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 7,
+              "Desc": "击败教皇",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 8,
+                  "Desc": "击败教皇",
+                  "TidTip": "LevelPlay_255750008_ChildQuestTip_255_4",
+                  "EnterActions": [
+                    {
+                      "Name": "AwakeEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAwakeEntity",
+                          "EntityIds": [
+                            255750007,
+                            255750008
+                          ]
+                        }
+                      },
+                      "ActionId": 4000012,
+                      "ActionGuid": "7283660530704c62a5d85eea13ecbbfd",
+                      "NullMask": 2
+                    }
+                  ],
+                  "FinishActions": [
+                    {
+                      "Name": "PlayDynamicSettlement",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IPlayDynamicSettlement",
+                          "DynamicSettlementConfig": {
+                            "$type": "IBattleSettlement"
+                          }
+                        }
+                      },
+                      "ActionId": 4000017,
+                      "ActionGuid": "f6f0816edd1749179531d458bb300e8f",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "AwakeEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAwakeEntity",
+                          "EntityIds": [
+                            255750004
+                          ]
+                        }
+                      },
+                      "ActionId": 4000018,
+                      "ActionGuid": "c122fd31fa944461ac674f6af8eec703",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "FinishDungeon",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IFinishDungeon",
+                          "IsSuccess": true
+                        }
+                      },
+                      "ActionId": 4000019,
+                      "ActionGuid": "d7ca62f1b46648f89c89a218ab42ffc9",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "ChangeEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeEntityStateDirectly",
+                          "EntityId": 255750008,
+                          "State": "关卡.Common.状态.常态"
+                        }
+                      },
+                      "ActionId": 4000020,
+                      "ActionGuid": "4323540cd6284bf7acaf2cb7fc3f93dd",
+                      "NullMask": 2
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IKillChildQuestCondition",
+                    "Type": "Kill",
+                    "ExistTargets": [],
+                    "TargetsToAwake": [
+                      255750006
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 9,
+                  "Desc": "",
+                  "FailedCondition": {
+                    "IsTeamDeathFailure": true,
+                    "NullMask": 4
+                  },
+                  "FinishActions": [
+                    {
+                      "Name": "FinishDungeon",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IFinishDungeon"
+                        }
+                      },
+                      "ActionId": 4000029,
+                      "ActionGuid": "dc6f1573777b4fc1896f749f8f509784",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SettlementDungeon",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISettlementDungeon"
+                        }
+                      },
+                      "ActionId": 4000030,
+                      "ActionGuid": "544dbfb0d4d74d7ca28c25de16a7f62b",
+                      "NullMask": 2
+                    }
+                  ],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 43,
+                  "Desc": "监听战斗信号",
+                  "Children": [
+                    {
+                      "$type": "IRepeaterBtNode",
+                      "Type": "Repeater",
+                      "Id": 65,
+                      "Desc": "",
+                      "Child": {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 66,
+                        "Desc": "",
+                        "Children": [
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 97,
+                            "Desc": "检测冲进教皇圈为开",
+                            "TidTip": "LevelPlay_255750008_ChildQuestTip_255_5",
+                            "EnterActions": [],
+                            "FinishActions": [],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "ICompareVarConditionInChildQuest",
+                              "Type": "CompareVar",
+                              "Conditions": [
+                                {
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "是否检测冲进教皇圈"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "NullMask": 1536
+                          },
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 67,
+                            "Desc": "传送通信2",
+                            "TidTip": "LevelPlay_255750008_ChildQuestTip_255_6",
+                            "EnterActions": [],
+                            "FinishActions": [
+                              {
+                                "Name": "SetVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetVar",
+                                    "VarLeft": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "是否检测冲进教皇圈"
+                                    },
+                                    "VarRight": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue"
+                                      }
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000021,
+                                "ActionGuid": "cd3a0927548b44eaa9dac6aa855a301d",
+                                "NullMask": 2
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IWaitBattleCondition",
+                              "Type": "WaitBattleCondition",
+                              "Option": [
+                                {
+                                  "$type": "IBattleTagCondition",
+                                  "EntityId": 255750006,
+                                  "TagConfigId": 6
+                                }
+                              ]
+                            },
+                            "NullMask": 1536
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "$type": "IRepeaterBtNode",
+                      "Type": "Repeater",
+                      "Id": 71,
+                      "Desc": "",
+                      "Child": {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 72,
+                        "Desc": "",
+                        "Children": [
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 98,
+                            "Desc": "检测冲进教皇圈为关",
+                            "TidTip": "LevelPlay_255750008_ChildQuestTip_255_7",
+                            "EnterActions": [],
+                            "FinishActions": [],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "ICompareVarConditionInChildQuest",
+                              "Type": "CompareVar",
+                              "Conditions": [
+                                {
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "是否检测冲进教皇圈"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "NullMask": 1536
+                          },
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 73,
+                            "Desc": "传送通信4",
+                            "TidTip": "LevelPlay_255750008_ChildQuestTip_255_8",
+                            "EnterActions": [],
+                            "FinishActions": [
+                              {
+                                "Name": "SetVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetVar",
+                                    "VarLeft": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "是否检测冲进教皇圈"
+                                    },
+                                    "VarRight": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue",
+                                        "Value": true
+                                      }
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000022,
+                                "ActionGuid": "abc5c4cb03204108b1ba508844327e29",
+                                "NullMask": 2
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IWaitBattleCondition",
+                              "Type": "WaitBattleCondition",
+                              "Option": [
+                                {
+                                  "$type": "IBattleTagCondition",
+                                  "EntityId": 255750006,
+                                  "TagConfigId": 900005
+                                }
+                              ]
+                            },
+                            "NullMask": 1536
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "$type": "IRepeaterBtNode",
+                      "Type": "Repeater",
+                      "Id": 47,
+                      "Desc": "",
+                      "Child": {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 48,
+                        "Desc": "",
+                        "Children": [
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 95,
+                            "Desc": "空气墙为关",
+                            "TidTip": "LevelPlay_255750008_ChildQuestTip_255_9",
+                            "EnterActions": [],
+                            "FinishActions": [],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "ICheckEntityStateQuestCondition",
+                              "Type": "CheckEntityState",
+                              "Conditions": [
+                                {
+                                  "EntityId": 255750008,
+                                  "State": "关卡.Common.状态.常态"
+                                }
+                              ]
+                            },
+                            "NullMask": 1536
+                          },
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 88,
+                            "Desc": "空气墙通信6",
+                            "TidTip": "LevelPlay_255750008_ChildQuestTip_255_10",
+                            "EnterActions": [],
+                            "FinishActions": [
+                              {
+                                "Name": "ChangeEntityState",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IChangeEntityStateDirectly",
+                                    "EntityId": 255750008,
+                                    "State": "关卡.Common.状态.激活"
+                                  }
+                                },
+                                "ActionId": 4000023,
+                                "ActionGuid": "9bc3306526054bc6aea27e39c1f2187d",
+                                "NullMask": 2
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IWaitBattleCondition",
+                              "Type": "WaitBattleCondition",
+                              "Option": [
+                                {
+                                  "$type": "IBattleTagCondition",
+                                  "EntityId": 255750006,
+                                  "TagConfigId": 900007
+                                }
+                              ]
+                            },
+                            "NullMask": 1536
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "$type": "IRepeaterBtNode",
+                      "Type": "Repeater",
+                      "Id": 53,
+                      "Desc": "",
+                      "Child": {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 54,
+                        "Desc": "",
+                        "Children": [
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 96,
+                            "Desc": "空气墙为开",
+                            "TidTip": "LevelPlay_255750008_ChildQuestTip_255_11",
+                            "EnterActions": [],
+                            "FinishActions": [],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "ICheckEntityStateQuestCondition",
+                              "Type": "CheckEntityState",
+                              "Conditions": [
+                                {
+                                  "EntityId": 255750008,
+                                  "State": "关卡.Common.状态.激活"
+                                }
+                              ]
+                            },
+                            "NullMask": 1536
+                          },
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 89,
+                            "Desc": "空气墙通信7",
+                            "TidTip": "LevelPlay_255750008_ChildQuestTip_255_12",
+                            "EnterActions": [],
+                            "FinishActions": [
+                              {
+                                "Name": "ChangeEntityState",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IChangeEntityStateDirectly",
+                                    "EntityId": 255750008,
+                                    "State": "关卡.Common.状态.常态"
+                                  }
+                                },
+                                "ActionId": 4000024,
+                                "ActionGuid": "f11f9cf9c0fd43ddb3be4a2f57887b84",
+                                "NullMask": 2
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IWaitBattleCondition",
+                              "Type": "WaitBattleCondition",
+                              "Option": [
+                                {
+                                  "$type": "IBattleTagCondition",
+                                  "EntityId": 255750006,
+                                  "TagConfigId": 900008
+                                }
+                              ]
+                            },
+                            "NullMask": 1536
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "$type": "IRepeaterBtNode",
+                      "Type": "Repeater",
+                      "Id": 93,
+                      "Desc": "",
+                      "Child": {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 94,
+                        "Desc": "",
+                        "Children": [
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 99,
+                            "Desc": "旁白通信-死亡",
+                            "TidTip": "LevelPlay_255750008_ChildQuestTip_255_13",
+                            "EnterActions": [],
+                            "FinishActions": [],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IWaitBattleCondition",
+                              "Type": "WaitBattleCondition",
+                              "Option": [
+                                {
+                                  "$type": "IBattleTagCondition",
+                                  "EntityId": 255750006,
+                                  "TagConfigId": 700020
+                                }
+                              ]
+                            },
+                            "NullMask": 1536
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "$type": "IRepeaterBtNode",
+                      "Type": "Repeater",
+                      "Id": 90,
+                      "Desc": "传送",
+                      "Child": {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 91,
+                        "Desc": "",
+                        "Children": [
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 86,
+                            "Desc": "玩家在教皇圈内 触发传送",
+                            "TidTip": "LevelPlay_255750008_ChildQuestTip_255_14",
+                            "EnterActions": [],
+                            "FinishActions": [
+                              {
+                                "Name": "ChangeEntityState",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IChangeEntityStateDirectly",
+                                    "EntityId": 255750009,
+                                    "State": "关卡.Common.状态.激活"
+                                  }
+                                },
+                                "ActionId": 4000025,
+                                "ActionGuid": "e6bbb0e888cc469aabd0f0a375b3d4e4",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "Wait",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IWait",
+                                    "Time": 1.0
+                                  }
+                                },
+                                "ActionId": 4000026,
+                                "ActionGuid": "d29d49da9ce54b3db9a700db0107f070",
+                                "NullMask": 2
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "ICheckConditionGroupQuestCondition",
+                              "Type": "CheckConditionGroup",
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICheckInRangeCondition",
+                                    "Type": "CheckInRange",
+                                    "RangeEntities": [
+                                      255750010
+                                    ],
+                                    "InRange": true
+                                  },
+                                  {
+                                    "$type": "ICompareVarCondition",
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "是否检测冲进教皇圈"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue",
+                                        "Value": true
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "$type": "ICompareEntityStateCondition",
+                                    "Type": "CompareEntityState",
+                                    "EntityId": 255750009,
+                                    "State": "关卡.Common.状态.常态"
+                                  }
+                                ]
+                              }
+                            },
+                            "NullMask": 1536
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 12,
+              "Desc": "",
+              "TidTip": "LevelPlay_255750008_ChildQuestTip_255_15",
+              "EnterActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        255750005
+                      ]
+                    }
+                  },
+                  "ActionId": 4000027,
+                  "ActionGuid": "4b9b506e3dfd40bca3ea6c100f05463e",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      },
+                      "Compare": "Ne",
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 3
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "140900169.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_8_140900170"
+    ],
+    "Name": "TsEntity_玩法_射击靶底座_无模型",
+    "BlueprintType": "TsEntity_玩法_控物_射击靶底座_无模型",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {
+              "MainType": "MatchGear",
+              "NullMask": 1
+            },
+            "ScanFunction": {
+              "ScanId": 104
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer2",
+            "EntityPropertyId": 2
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 400.0,
+            "DoIntactType": "Auto",
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "ChangeSelfEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeSelfEntityState",
+                          "EntityState": "关卡.Common.状态.激活"
+                        }
+                      }
+                    },
+                    {
+                      "Name": "CameraLookAt",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ICameraLookAt",
+                          "Pos": {
+                            "X": 817377.0,
+                            "Y": 491258.0,
+                            "Z": 2575.0,
+                            "NullMask": 7
+                          },
+                          "FadeInTime": 1.0,
+                          "StayTime": 2.0,
+                          "FadeOutTime": 1.0,
+                          "NullMask": 2
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  ]
+                }
+              }
+            ],
+            "TidContent": "Entity_4301af0a7bcbe18b182dc7dd71d680e47e6547eea5719ee88b5811a1c48c09e0"
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "射击靶组",
+            "State": "关卡.Common.状态.常态",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.激活",
+                "Action": [
+                  {
+                    "Name": "CalculateVar",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ICalculateVar",
+                        "Var1": {
+                          "$type": "IOtherVarRef",
+                          "Type": "Int",
+                          "Source": "Other",
+                          "RefId": 140900170,
+                          "Name": "State"
+                        },
+                        "Op": "Add",
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 1
+                          }
+                        },
+                        "Result": {
+                          "$type": "IOtherVarRef",
+                          "Type": "Int",
+                          "Source": "Other",
+                          "RefId": 140900170,
+                          "Name": "State"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "NullMask": 1
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "TargetGearGroupComponent",
+          "Value": {
+            "$type": "ITargetGearGroupComponent",
+            "Disabled": true,
+            "Type": "射击靶",
+            "GroupConfigs": [
+              {
+                "Entitys": [],
+                "SuccessCondition": {
+                  "$type": "ISuccessConditionSameSpecificState",
+                  "State": "关卡.射击靶.完成射击"
+                },
+                "FailureConditions": []
+              }
+            ],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "ISphereTriggerShape",
+              "Type": "Sphere",
+              "Center": {
+                "NullMask": 7
+              },
+              "Radius": 800
+            }
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Match": {
+              "OnlyPlayer": true,
+              "NullMask": 2
+            },
+            "Condition": {
+              "Conditions": [
+                {
+                  "$type": "ICompareEntitySelfStateCondition",
+                  "Type": "CompareEntitySelfState",
+                  "State": "关卡.Common.状态.完成",
+                  "Compare": "Ne"
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Name": "ToggleHighlightExploreUi",
+                "Params": {
+                  "UnionIndex": 1,
+                  "Data1": {
+                    "$type": "IShowHighlightExploreSkillIcon",
+                    "SkillType": 1013,
+                    "Duration": 180.0,
+                    "IsSwitchBack": true,
+                    "NullMask": 2
+                  }
+                },
+                "ActionId": 1000004,
+                "ActionGuid": "dd1cd2f24590490da7e96549a0da8ed1",
+                "NullMask": 2
+              }
+            ],
+            "ExitConfig": {
+              "ExtraRange": 300,
+              "ExitByNotEnterCondition": true,
+              "Actions": [
+                {
+                  "Name": "ToggleHighlightExploreUi",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IHideHighlightExploreSkillIcon",
+                      "Type": "Hide"
+                    }
+                  },
+                  "ActionId": 1000005,
+                  "ActionGuid": "3397e5f2d3fd4b2ca8080946151514c1",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 9
+            }
+          }
+        }
+      ]
+    },
+    "Id": 140900169,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": 813675.0,
+        "Y": 494118.0,
+        "Z": 1775.0,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "AreaId": 1801,
+    "NullMask": 2058
+  }
+}

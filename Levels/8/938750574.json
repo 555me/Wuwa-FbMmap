@@ -1,0 +1,329 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "938750574.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Name": "TsEntity_特殊_样条Volume范围触发器-机甲禁飞区5",
+    "BlueprintType": "branch3.0_13_Gameplay129_1_5",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "NotAllowHidedByTargetRange": true,
+            "IsForceDestroy": true,
+            "NullMask": 131232
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "IVolumeTriggerShape",
+              "Type": "Volume",
+              "VolumeKey": "938750574"
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "Disabled": true,
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchPlayer",
+                "MatchRoleOption": [
+                  {
+                    "$type": "IMatchPlayerRole"
+                  }
+                ]
+              }
+            },
+            "OnTriggerEnter": {
+              "Actions": []
+            },
+            "OnTriggerExit": {
+              "Actions": []
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckMechState",
+                      "Type": "CheckMechState",
+                      "Condition": {
+                        "$type": "ICheckPlayerInMech",
+                        "IsInMech": true
+                      }
+                    },
+                    {
+                      "$type": "IHasBuff",
+                      "Type": "HasBuff",
+                      "BuffId": 640050004,
+                      "OnlinePlayerConditionTargetOption": {
+                        "$type": "IOnlinePlayerConditionTargetHost"
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.常态"
+                      }
+                    }
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckMechState",
+                      "Type": "CheckMechState",
+                      "Condition": {
+                        "$type": "ICheckPlayerInMech"
+                      }
+                    },
+                    {
+                      "$type": "IHasBuff",
+                      "Type": "HasBuff",
+                      "BuffId": 640050004,
+                      "OnlinePlayerConditionTargetOption": {
+                        "$type": "IOnlinePlayerConditionTargetHost"
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.激活"
+                      }
+                    }
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              }
+            ]
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "失败态",
+            "State": "关卡.Common.状态.常态",
+            "LockConfig": {
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "SceneActorRefComponent",
+          "Value": {
+            "$type": "ISceneActorRefComponent",
+            "Disabled": true,
+            "ActorRefGroups": [
+              {
+                "EntityState": "关卡.Common.状态.常态",
+                "Actions": [
+                  {
+                    "Name": "ToggleAirWall",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IToggleAirWall",
+                        "Option": {
+                          "$type": "IOpenAirWall",
+                          "VectorArrayAirWallEffectData": "/Game/Aki/Effect/EffectGroup/Scenes/Airwall/DA_Fx_Group_Airwall_VectorArrayWall.DA_Fx_Group_Airwall_VectorArrayWall",
+                          "AirWallEffectThickness": 100.0,
+                          "CollisionPreset": "PlayerOverlap",
+                          "NullMask": 8
+                        },
+                        "ActorRefs": []
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "EntityState": "关卡.Common.状态.激活",
+                "Actions": [
+                  {
+                    "Name": "ToggleAirWall",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IToggleAirWall",
+                        "Option": {
+                          "$type": "ICloseAirWall",
+                          "Type": "Close"
+                        },
+                        "ActorRefs": []
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Match": {
+              "OnlyPlayer": true,
+              "NullMask": 2
+            },
+            "Actions": [
+              {
+                "Name": "AddBuffToTriggeredEntity",
+                "Params": {
+                  "Data0": {
+                    "$type": "IAddBuffToTriggeredEntity",
+                    "BuffIds": [
+                      640050004
+                    ]
+                  }
+                }
+              }
+            ],
+            "ExitConfig": {
+              "Actions": [
+                {
+                  "Name": "RemoveBuffToTriggeredEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IRemoveBuffToTriggeredEntity",
+                      "BuffIds": [
+                        640050004
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "MatchRoleOption": [
+              {
+                "$type": "IMatchPlayerRole"
+              }
+            ],
+            "NullMask": 8
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Disabled": true,
+            "Listeners": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "SplineComponent",
+          "Value": {
+            "$type": "ISplineComponent",
+            "Disabled": true,
+            "Option": {
+              "$type": "IRangeSpline",
+              "Type": "Range",
+              "Height": 1000.0,
+              "Points": [
+                {
+                  "Position": {
+                    "NullMask": 7
+                  },
+                  "ArriveTangent": {
+                    "X": 100.0,
+                    "NullMask": 7
+                  },
+                  "LeaveTangent": {
+                    "X": 100.0,
+                    "NullMask": 7
+                  }
+                },
+                {
+                  "Position": {
+                    "X": 100.0,
+                    "NullMask": 7
+                  },
+                  "ArriveTangent": {
+                    "NullMask": 7
+                  },
+                  "LeaveTangent": {
+                    "NullMask": 7
+                  }
+                }
+              ]
+            },
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 938750574,
+    "Transform": {
+      "Pos": {
+        "X": 1216050.5,
+        "Y": -305179.0,
+        "Z": -53279.58984375,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": -8.0,
+        "NullMask": 4
+      },
+      "Scale": {}
+    },
+    "IsScaleEnabled": true,
+    "AreaId": 4001414,
+    "NullMask": 3072
+  }
+}

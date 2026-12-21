@@ -1,0 +1,232 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "259750001.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_8_259750032",
+      "e_8_259750034"
+    ],
+    "Reference": [
+      "e_8_259750033",
+      "e_8_259750032",
+      "e_8_259750034",
+      "f_938750004_2"
+    ],
+    "Id": 259750001,
+    "Key": "娃娃机回溯玩法",
+    "Type": "Quest",
+    "TidName": "LevelPlay_259750001_LevelPlayName_259_1",
+    "LevelId": 8,
+    "InternalDest": "",
+    "LevelPlayEntityId": 259750033,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {
+      "ActiveType": "Action"
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "玩法开始",
+              "TidTip": "LevelPlay_259750001_ChildQuestTip_259_1",
+              "EnterActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        259750032
+                      ]
+                    }
+                  },
+                  "ActionId": 4000001,
+                  "ActionGuid": "40a3fa8f1390400b842e6189e1bceea2",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 259750032,
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  },
+                  "ActionId": 4000006,
+                  "ActionGuid": "e6659b6304b4440d8c7c522da2aa3077",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        259750034
+                      ]
+                    }
+                  },
+                  "ActionId": 4000002,
+                  "ActionGuid": "b61edaf32e6e4a6d972e0f476922045a",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackEntities",
+                  "Type": "Entities",
+                  "EntityIds": [
+                    259750032
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "ICheckEntityStateQuestCondition",
+                "Type": "CheckEntityState",
+                "Conditions": [
+                  {
+                    "EntityId": 259750032,
+                    "State": "关卡.Common.状态.完成"
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "检测SE播C",
+              "TidTip": "LevelPlay_259750001_ChildQuestTip_259_2",
+              "EnterActions": [
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 259750034,
+                      "State": "关卡.LevelSeq标记.标记C"
+                    }
+                  },
+                  "ActionId": 4000005,
+                  "ActionGuid": "bcc7fddee4a74ec690d922b749bebe7f",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "PlayFlow",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "IPlayFlow",
+                      "FlowListName": "剧情_3_5_支线_娃娃机",
+                      "FlowId": 2,
+                      "StateId": 1,
+                      "FlowGuid": "5a1f3d862bb54a489987700a69e189cc"
+                    }
+                  },
+                  "ActionId": 4000003,
+                  "ActionGuid": "663ed6fc76b6481db2f18ffaedfa4ae1",
+                  "NullMask": 3
+                },
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 259750034,
+                      "State": "关卡.LevelSeq标记.标记D"
+                    }
+                  },
+                  "ActionId": 4000004,
+                  "ActionGuid": "25ebe1c2c5554774945d219a6bbb9955",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "IWaitUntilLevelSequenceReachMark",
+                "Type": "WaitUntilLevelSequenceReachMark",
+                "EntityId": 259750034,
+                "Mark": "C"
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 6,
+              "Desc": "检测SE播完",
+              "TidTip": "LevelPlay_259750001_ChildQuestTip_259_6",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "PlayFlow",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "IPlayFlow",
+                      "FlowListName": "剧情_3_5_支线_娃娃机",
+                      "FlowId": 2,
+                      "StateId": 2
+                    }
+                  },
+                  "ActionId": 4000007,
+                  "ActionGuid": "6e28e0a8aee94bbb9ab6c3614f9b6807",
+                  "NullMask": 3
+                }
+              ],
+              "Condition": {
+                "$type": "IWaitUntilLevelSequenceReachMark",
+                "Type": "WaitUntilLevelSequenceReachMark",
+                "EntityId": 259750034,
+                "Mark": "D"
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1027
+  }
+}

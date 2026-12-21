@@ -1,0 +1,562 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "42750006.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_100_42750135",
+      "e_900_136750708",
+      "f_31000156_1"
+    ],
+    "Type": "Test",
+    "Id": 42750006,
+    "DungeonId": 100,
+    "TidName": "Quest_42750006_QuestName_42_2",
+    "Key": "封闭流程模板使用方式2",
+    "TidDesc": "Quest_42750006_QuestDesc_42_2",
+    "IsAutoTrack": true,
+    "IsAutoCoverCurTrack": true,
+    "RewardId": 1001,
+    "RegionId": "RegionTest",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "AddInteractOption": {
+      "Option": {
+        "Guid": "aaed6f4a3ef0478eb1578f287c214747",
+        "Type": {
+          "$type": "IInteractFlow",
+          "Flow": {
+            "FlowListName": "剧情_Default",
+            "FlowId": 1,
+            "StateId": 1,
+            "FlowGuid": "171fad4420a34234937a87c030c670d5"
+          }
+        },
+        "TidContent": "Quest_42750006_InteractContent_42_1",
+        "OptionLockTypeList": [
+          "OnMotor"
+        ],
+        "NullMask": 20
+      },
+      "EntityId": 42750135
+    },
+    "ActiveActions": [],
+    "FinishActions": [
+      {
+        "Name": "CommonTip",
+        "Params": {
+          "Data0": {
+            "$type": "ICommonTip",
+            "TipOption": {
+              "$type": "ICommonTipMissionCompleteNew",
+              "Type": "MissionCompleteNew",
+              "TipTextKey": "QuestFinishCommonTips"
+            }
+          }
+        },
+        "ActionId": 3000008,
+        "ActionGuid": "239faadfd71e4c8f9703829f27d6e773",
+        "Timeout": 10.0,
+        "NullMask": 10
+      }
+    ],
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "存档点4节点再次进入",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "IsIgnoreOnRollBack": true,
+          "NullMask": 1
+        },
+        {
+          "Name": "测试用离开封闭流程",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "",
+              "TidTip": "Quest_42750006_ChildQuestTip_42_2",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "TeleportDungeon",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ITeleportDungeon",
+                      "DungeonId": 900
+                    }
+                  },
+                  "ActionId": 3000009,
+                  "ActionGuid": "baae913636d74b128177d05c8ea3280d",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": [
+                    {
+                      "X": 185630.0,
+                      "Y": 27010.0,
+                      "Z": 20.0,
+                      "NullMask": 7
+                    }
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "X": 185630.0,
+                  "Y": 27010.0,
+                  "Z": 20.0,
+                  "NullMask": 7
+                },
+                "Range": 500
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 4,
+              "Desc": "",
+              "DungeonId": 900,
+              "DisableOnline": true,
+              "SaveConfig": {},
+              "OccupationConfig": {
+                "Occupations": [
+                  "ClosedSegmentMap900"
+                ],
+                "TidDesc": "Quest_42750006_OccupyDesc_42_1"
+              },
+              "DisableSwitchOccupation": true,
+              "DisableFocusMode": true,
+              "Children": [
+                {
+                  "$type": "IConditionSelectorBtNode",
+                  "Type": "ConditionSelector",
+                  "Id": 5,
+                  "Desc": "模板根节点",
+                  "PendingClientResults": true,
+                  "Slots": [
+                    {
+                      "Condition": {
+                        "Conditions": [
+                          {
+                            "$type": "ICompareVarCondition",
+                            "Var1": {
+                              "$type": "ISelfVarRef",
+                              "Source": "Self",
+                              "Name": "存档点4节点再次进入"
+                            },
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "Node": {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 7,
+                        "Desc": "首次进入时",
+                        "Children": [
+                          {
+                            "$type": "IActionBtNode",
+                            "Type": "Action",
+                            "Id": 8,
+                            "Desc": "修改变量",
+                            "Actions": [
+                              {
+                                "Name": "SetVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetVar",
+                                    "VarLeft": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "存档点4节点再次进入"
+                                    },
+                                    "VarRight": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue",
+                                        "Value": true
+                                      }
+                                    }
+                                  }
+                                },
+                                "ActionId": 3000010,
+                                "ActionGuid": "fd0cb42914ec4b8192f3d20de118d0e2",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "FadeInScreen",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IFadeInScreen",
+                                    "Ease": {
+                                      "Type": "InOutCubic",
+                                      "Duration": 1.0
+                                    },
+                                    "ScreenType": "Black",
+                                    "NullMask": 2
+                                  }
+                                },
+                                "ActionId": 3000023,
+                                "ActionGuid": "f4c07d60ced349b4818db7f836594e32",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "AddTrialCharacter",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IAddTrialCharacter",
+                                    "UseUpdateTrialCharacterLogic": true,
+                                    "CharacterId": 5001001,
+                                    "CharacterGroup": [],
+                                    "CharacterGroupNew": [
+                                      {
+                                        "CharacterId": 15137004
+                                      }
+                                    ],
+                                    "AutoChange": true,
+                                    "CreateTempTeam": true,
+                                    "ActiveRange": {
+                                      "CheckPoint": {
+                                        "X": -58067.0,
+                                        "Y": 43714.0,
+                                        "Z": 515.0,
+                                        "NullMask": 7
+                                      },
+                                      "CheckEnterRange": 10000,
+                                      "CheckLeaveRange": 12000
+                                    },
+                                    "IsRemoveTips": true,
+                                    "NullMask": 335
+                                  }
+                                },
+                                "ActionId": 3000024,
+                                "ActionGuid": "e66ba55f101e4808a32781a6e7962b39",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetPlayerPos",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetPlayerPos",
+                                    "TelePortConfig": {
+                                      "$type": "IFixedPos",
+                                      "TargetPos": {
+                                        "X": -58067.0,
+                                        "Y": 43714.0,
+                                        "Z": 515.0,
+                                        "NullMask": 15
+                                      }
+                                    },
+                                    "DisableAutoFadeInScreen": true,
+                                    "NullMask": 1
+                                  }
+                                },
+                                "ActionId": 3000025,
+                                "ActionGuid": "67437905b47549d6980b01840860a28c",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "FadeOutScreen",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IFadeOutScreen",
+                                    "Ease": {
+                                      "Type": "InOutCubic",
+                                      "Duration": 1.0
+                                    }
+                                  }
+                                },
+                                "ActionId": 3000026,
+                                "ActionGuid": "5012ff80e62b4956b32a92d2cd01e063",
+                                "NullMask": 2
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "Condition": {
+                        "Conditions": [
+                          {
+                            "$type": "ICompareVarCondition",
+                            "Var1": {
+                              "$type": "ISelfVarRef",
+                              "Source": "Self",
+                              "Name": "存档点4节点再次进入"
+                            },
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Value": {
+                                "$type": "BooleanValue",
+                                "Value": true
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "Node": {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 9,
+                        "Desc": "再次进入时",
+                        "Children": [
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 10,
+                            "Desc": "再次进入并到达目标区域后，再执行封闭流程开始行为",
+                            "TidTip": "Quest_42750006_ChildQuestTip_42_3",
+                            "ShowTipBeforeEnterActions": true,
+                            "EnterActions": [],
+                            "FinishActions": [
+                              {
+                                "Name": "FadeInScreen",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IFadeInScreen",
+                                    "Ease": {
+                                      "Type": "InOutCubic",
+                                      "Duration": 1.0
+                                    },
+                                    "ScreenType": "Black",
+                                    "NullMask": 2
+                                  }
+                                },
+                                "ActionId": 3000011,
+                                "ActionGuid": "cba6817caf934608a910bd49e0c4fe09",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "AddTrialCharacter",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IAddTrialCharacter",
+                                    "UseUpdateTrialCharacterLogic": true,
+                                    "CharacterId": 5001001,
+                                    "CharacterGroup": [],
+                                    "CharacterGroupNew": [
+                                      {
+                                        "CharacterId": 15137004
+                                      }
+                                    ],
+                                    "AutoChange": true,
+                                    "CreateTempTeam": true,
+                                    "ActiveRange": {
+                                      "CheckPoint": {
+                                        "X": -58067.0,
+                                        "Y": 43714.0,
+                                        "Z": 515.0,
+                                        "NullMask": 7
+                                      },
+                                      "CheckEnterRange": 10000,
+                                      "CheckLeaveRange": 12000
+                                    },
+                                    "IsRemoveTips": true,
+                                    "NullMask": 335
+                                  }
+                                },
+                                "ActionId": 3000012,
+                                "ActionGuid": "ccade53158644d01a17374bce2df2e04",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetPlayerPos",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetPlayerPos",
+                                    "TelePortConfig": {
+                                      "$type": "IFixedPos",
+                                      "TargetPos": {
+                                        "X": -58067.0,
+                                        "Y": 43714.0,
+                                        "Z": 515.0,
+                                        "NullMask": 15
+                                      }
+                                    },
+                                    "DisableAutoFadeInScreen": true,
+                                    "NullMask": 1
+                                  }
+                                },
+                                "ActionId": 3000013,
+                                "ActionGuid": "72b19ceeda7a4d68bf4c8831b0c678a9",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "FadeOutScreen",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IFadeOutScreen",
+                                    "Ease": {
+                                      "Type": "InOutCubic",
+                                      "Duration": 1.0
+                                    }
+                                  }
+                                },
+                                "ActionId": 3000014,
+                                "ActionGuid": "6ee202f84291413d89f7584df3865e36",
+                                "NullMask": 2
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": [
+                                  {
+                                    "X": -58067.0,
+                                    "Y": 43714.0,
+                                    "Z": 515.0,
+                                    "NullMask": 7
+                                  }
+                                ]
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IReachAreaQuestCondition",
+                              "Type": "ReachArea",
+                              "Pos": {
+                                "X": -58067.0,
+                                "Y": 43714.0,
+                                "Z": 515.0,
+                                "NullMask": 7
+                              },
+                              "Range": 1500
+                            },
+                            "NullMask": 1568
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "NullMask": 8192
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 6,
+                  "Desc": "正式流程Part",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 11,
+                      "Desc": "",
+                      "TidTip": "Quest_42750006_ChildQuestTip_42_5",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISelfVarRef",
+                                "Source": "Self",
+                                "Name": "测试用离开封闭流程"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue",
+                                  "Value": true
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IQuestFailedBtNode",
+                      "Type": "QuestFailed",
+                      "Id": 12,
+                      "Desc": "",
+                      "FailedCondition": {
+                        "IsTransferFailure": true,
+                        "IsTeamDeathFailure": true,
+                        "RangeLimiting": {
+                          "Point": {
+                            "X": -58067.0,
+                            "Y": 43714.0,
+                            "Z": 515.0,
+                            "NullMask": 7
+                          },
+                          "Range": 2000,
+                          "RequiresSecondConfirmation": true,
+                          "OnlyFailOnceOutsideDungeon": true,
+                          "NullMask": 136
+                        },
+                        "FailedTeleport": {
+                          "Position": {
+                            "NullMask": 15
+                          },
+                          "PositionEntityId": 136750708,
+                          "ConfirmId": 76,
+                          "NullMask": 1
+                        },
+                        "NullMask": 7
+                      },
+                      "FinishActions": [],
+                      "NullMask": 16
+                    }
+                  ],
+                  "Count": "Any"
+                }
+              ],
+              "NullMask": 556
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 166114
+  }
+}

@@ -1,0 +1,523 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "131000047.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_1001_131000173",
+      "e_1001_131900037",
+      "e_1001_131900034",
+      "e_1001_131000108",
+      "e_1001_131000165",
+      "e_1001_131900122",
+      "e_1001_131900031",
+      "f_131000003_6",
+      "f_131000003_7",
+      "f_131000003_9",
+      "f_131000003_8"
+    ],
+    "Name": "TsEntity_121_长离线_小长离2",
+    "BlueprintType": "NPC-小长离",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "IsShowNameOnHead": true,
+            "Category": {
+              "NullMask": 1024
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne",
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 200.0,
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "ChangeEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeEntityStateDirectly",
+                          "EntityId": 131000173,
+                          "State": "关卡.Common.状态.激活"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "TidContent": "Entity_12559112fef4c2e9efa54cb9c816928f90a630d0d737f2df9da102ddfa330e25",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131000173,
+                      "State": "关卡.Common.状态.常态"
+                    },
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131900037,
+                      "State": "关卡.Common.状态.完成"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Key": "AiComponent",
+          "Value": {
+            "$type": "IAiComponent"
+          }
+        },
+        {
+          "Key": "LevelAiComponent",
+          "Value": {
+            "$type": "ILevelAIComponent",
+            "Disabled": true,
+            "States": [
+              {
+                "StateId": 5,
+                "StateName": "走到门口",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131900037,
+                      "State": "关卡.Common.状态.激活"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "路线进度"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Behaviour": {
+                  "$type": "ILevelAIBehaviourSpline",
+                  "SplineEntityId": 131900041,
+                  "NullMask": 1
+                }
+              },
+              {
+                "StateId": 1,
+                "StateName": "踩外面的机关",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131000173,
+                      "State": "关卡.Common.状态.激活"
+                    },
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131900034,
+                      "State": "关卡.Common.状态.常态"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "路线进度"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 1
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Behaviour": {
+                  "$type": "ILevelAIBehaviourSpline",
+                  "SplineEntityId": 131000174,
+                  "NullMask": 1
+                }
+              },
+              {
+                "StateId": 2,
+                "StateName": "走进去",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131000173,
+                      "State": "关卡.Common.状态.完成"
+                    },
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131900034,
+                      "State": "关卡.Common.状态.常态"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "路线进度"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 2
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Behaviour": {
+                  "$type": "ILevelAIBehaviourSpline",
+                  "SplineEntityId": 131000175,
+                  "NullMask": 1
+                }
+              },
+              {
+                "StateId": 4,
+                "StateName": "踩里面的机关",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131900034,
+                      "State": "关卡.Common.状态.激活"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "路线进度"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 3
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Behaviour": {
+                  "$type": "ILevelAIBehaviourSpline",
+                  "SplineEntityId": 131900033,
+                  "NullMask": 1
+                }
+              },
+              {
+                "StateId": 6,
+                "StateName": "保底逻辑",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131000173,
+                      "State": "关卡.Common.状态.完成"
+                    },
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131900034,
+                      "State": "关卡.Common.状态.常态"
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "路线进度"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 1
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Behaviour": {
+                  "$type": "IInteractBehaviourActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "路线进度"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue",
+                              "Value": 2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "NullMask": 3
+          }
+        },
+        {
+          "Key": "NpcPerformComponent",
+          "Value": {
+            "$type": "INpcPerformComponent",
+            "IsStare": true
+          }
+        },
+        {
+          "Key": "EntityVisibleComponent",
+          "Value": {
+            "$type": "IEntityVisibleComponent",
+            "Disabled": true,
+            "UseFadeEffect": true,
+            "UseCutEffect": true,
+            "UseHolographicEffect": true,
+            "VisibleConditions": [],
+            "NullMask": 7
+          }
+        },
+        {
+          "Key": "BubbleComponent",
+          "Value": {
+            "$type": "IBubbleComponent",
+            "NpcIds": [],
+            "EnterRange": 1500.0,
+            "LeaveRange": 2000.0,
+            "Flows": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131900037,
+                      "State": "关卡.Common.状态.完成"
+                    },
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131000173,
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  ]
+                },
+                "Flow": {
+                  "FlowIndex": {
+                    "FlowListName": "剧情_1_1_角色_长离线_副本",
+                    "FlowId": 6,
+                    "StateId": 1,
+                    "NullMask": 1
+                  },
+                  "WaitTime": 2
+                }
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131000173,
+                      "State": "关卡.Common.状态.激活"
+                    },
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131900034,
+                      "State": "关卡.Common.状态.常态"
+                    },
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131000108,
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  ]
+                },
+                "Flow": {
+                  "FlowIndex": {
+                    "FlowListName": "剧情_1_1_角色_长离线_副本",
+                    "FlowId": 7,
+                    "StateId": 1,
+                    "NullMask": 1
+                  },
+                  "WaitTime": 2
+                }
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131000165,
+                      "State": "关卡.Common.状态.激活"
+                    },
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131900122,
+                      "Compare": "Ne",
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  ]
+                },
+                "Flow": {
+                  "FlowIndex": {
+                    "FlowListName": "剧情_1_1_角色_长离线_副本",
+                    "FlowId": 9,
+                    "StateId": 1,
+                    "NullMask": 1
+                  },
+                  "WaitTime": 2
+                }
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131900122,
+                      "State": "关卡.Common.状态.激活"
+                    },
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 131900031,
+                      "Compare": "Ne",
+                      "State": "关卡.Common.状态.完成"
+                    }
+                  ]
+                },
+                "Flow": {
+                  "FlowIndex": {
+                    "FlowListName": "剧情_1_1_角色_长离线_副本",
+                    "FlowId": 8,
+                    "StateId": 1,
+                    "NullMask": 1
+                  },
+                  "WaitTime": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Vars": [
+              {
+                "Name": "路线进度",
+                "Type": "Int",
+                "Value": {
+                  "$type": "IntValue"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 4121001
+            },
+            "HalfHeight": 62,
+            "NullMask": 3
+          }
+        },
+        {
+          "Key": "SceneRadioEmitComponent",
+          "Value": {
+            "$type": "ISceneRadioEmitComponent",
+            "Disabled": true,
+            "EmitterId": "",
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 131000047,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -19366.509765625,
+        "Y": -4844.41015625,
+        "Z": -63.779998779296875,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": 179.86000061035156,
+        "NullMask": 4
+      },
+      "Scale": {}
+    },
+    "NullMask": 10
+  }
+}

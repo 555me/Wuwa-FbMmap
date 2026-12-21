@@ -1,0 +1,290 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "260850484.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_912_260850484",
+      "e_912_260850481"
+    ],
+    "Name": "TsEntity_玩法_3_7_变狐狸门_空气墙（门外）",
+    "BlueprintType": "branch3.7_21_Gameplay_3_7/Gameplay2",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {},
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer2",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne",
+            "IsOnlineStandalone": true,
+            "IsForceDestroy": true,
+            "NullMask": 133152
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/3_7/Gameplay/TPrefab_3_7_FoxDoor_AirWall.TPrefab_3_7_FoxDoor_AirWall",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1152559349
+                }
+              ],
+              "EffectStateList": []
+            }
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "激活态",
+            "State": "关卡.Common.状态.常态",
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "PrefabPerformanceType": "变狐狸门空气墙"
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckEntityPrefabPerformanceType",
+                      "Type": "CheckEntityPrefabPerformanceType",
+                      "EntityId": 260850484,
+                      "PerformanceTag": "关卡.Common.表现.变狐狸门空气墙.开"
+                    }
+                  ]
+                },
+                "Actions": [],
+                "SendSelfEvent": "EventKeyA",
+                "OnlyTriggerWhenConditionBecomesTrue": true,
+                "NullMask": 1
+              }
+            ]
+          }
+        },
+        {
+          "Key": "SceneItemAttributeComponent",
+          "Value": {
+            "$type": "ISceneItemAttributeComponent",
+            "Disabled": true,
+            "AttributeType": "副本入口",
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Vars": [
+              {
+                "Name": "空气墙开关",
+                "Value": {
+                  "$type": "BooleanValue"
+                },
+                "Access": "Public"
+              }
+            ]
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "Y": 150.0,
+                "Z": 400.0,
+                "NullMask": 7
+              },
+              "Size": {
+                "X": 200.0,
+                "Y": 200.0,
+                "Z": 400.0,
+                "NullMask": 7
+              }
+            }
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchPlayer",
+                "MatchRoleOption": [
+                  {
+                    "$type": "IMatchPhantomRole",
+                    "Type": "Phantom",
+                    "Id": 5037001
+                  }
+                ]
+              }
+            },
+            "OnTriggerEnter": {
+              "Actions": [
+                {
+                  "Name": "ChangeEntityPrefabPerformance",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IChangeTargetEntityPrefabPerformance",
+                      "EntityId": 260850484,
+                      "PerformanceTag": "关卡.Common.表现.变狐狸门空气墙.开"
+                    }
+                  },
+                  "ActionId": 1,
+                  "NullMask": 2
+                }
+              ]
+            },
+            "OnTriggerExit": {
+              "Actions": []
+            }
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Source": "Self",
+                        "Name": "空气墙开关"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Value": {
+                          "$type": "BooleanValue"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeEntityPrefabPerformance",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "IChangeTargetEntityPrefabPerformance",
+                        "EntityId": 260850484,
+                        "PerformanceTag": "关卡.Common.表现.变狐狸门空气墙.关"
+                      }
+                    },
+                    "ActionId": 2,
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "EventKeyA",
+                      "ResetAfterConditionMet": true,
+                      "NullMask": 1
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "SetVar",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ISetVar",
+                        "VarLeft": {
+                          "$type": "ISelfVarRef",
+                          "Source": "Self",
+                          "Name": "空气墙开关"
+                        },
+                        "VarRight": {
+                          "$type": "IConstVarRef",
+                          "Value": {
+                            "$type": "BooleanValue",
+                            "Value": true
+                          }
+                        }
+                      }
+                    },
+                    "ActionId": 3,
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateDirectly",
+                        "EntityId": 260850481,
+                        "State": "关卡.Common.状态.常态"
+                      }
+                    },
+                    "ActionId": 4,
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ExtraRangeComponent",
+          "Value": {
+            "$type": "IExtraRangeComponent",
+            "Disabled": true,
+            "ExtraRangeConfigs": [],
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 260850484,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": 379417.0,
+        "Y": 167179.953125,
+        "Z": 2487.0,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": 90.0,
+        "NullMask": 4
+      },
+      "Scale": {}
+    },
+    "AreaId": 46027,
+    "NullMask": 2058
+  }
+}

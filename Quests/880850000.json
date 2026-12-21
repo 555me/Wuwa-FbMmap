@@ -1,0 +1,251 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "880850000.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_8_134750104",
+      "e_8_880850005",
+      "e_8_880850004",
+      "q_145000004",
+      "q_114000026"
+    ],
+    "WeakReference": [
+      "q_145000004",
+      "q_114000026"
+    ],
+    "Type": "Hidden",
+    "Id": 880850000,
+    "DungeonId": 8,
+    "TidName": "Quest_880850000_QuestName_880_1",
+    "Key": "直通车用解锁传送点",
+    "TidDesc": "Quest_880850000_QuestDesc_880_1",
+    "RegionId": "Region11",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "FocusModeSetting": {
+      "CanAcceptInFocusMode": true,
+      "NullMask": 5
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 4,
+              "Desc": "判断1.3主线是否完成",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 8,
+                  "Desc": "若已完成1.3任务指定节点立刻开启小传送点防止显示BUG",
+                  "TidTip": "Quest_880850000_ChildQuestTip_880_4",
+                  "EnterActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "ChangeEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeEntityStateDirectly",
+                          "EntityId": 134750104,
+                          "State": "关卡.Common.状态.激活"
+                        }
+                      },
+                      "ActionId": 3000064,
+                      "ActionGuid": "c120861cbc5141e68d0f1c507ccff11b",
+                      "NullMask": 2
+                    }
+                  ],
+                  "Condition": {
+                    "$type": "ICheckConditionGroupQuestCondition",
+                    "Type": "CheckConditionGroup",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICheckChildQuestFinished",
+                          "Type": "CheckChildQuestFinished",
+                          "QuestId": 145000004,
+                          "ChildQuestId": 31,
+                          "NullMask": 1
+                        }
+                      ]
+                    }
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 7,
+                  "Desc": "若没完成1.3任务指定节点",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 5,
+                      "Desc": "2.8上线且2.0序幕完开启小传送点并打开空气墙",
+                      "TidTip": "Quest_880850000_ChildQuestTip_880_3",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "ChangeEntityState",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IChangeEntityStateDirectly",
+                              "EntityId": 880850005,
+                              "State": "关卡.Common.状态.激活"
+                            }
+                          },
+                          "ActionId": 3000057,
+                          "ActionGuid": "f34336bf0196491d862c1ee68ff05f4f",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "ChangeEntityState",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IChangeEntityStateDirectly",
+                              "EntityId": 880850004,
+                              "State": "关卡.Common.状态.激活"
+                            }
+                          },
+                          "ActionId": 3000063,
+                          "ActionGuid": "799182c4e1dd4cae8d86049ef911130f",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "ChangeEntityState",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IChangeEntityStateDirectly",
+                              "EntityId": 134750104,
+                              "State": "关卡.Common.状态.激活"
+                            }
+                          },
+                          "ActionId": 3000065,
+                          "ActionGuid": "84348bebe5a6467f87a441da942e5449",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICheckChildQuestFinished",
+                              "Type": "CheckChildQuestFinished",
+                              "QuestId": 145000004,
+                              "ChildQuestId": 31,
+                              "Compare": "Ne",
+                              "NullMask": 1
+                            },
+                            {
+                              "$type": "IQuestStateEqualCondition",
+                              "Type": "CompareQuestState",
+                              "QuestId": 114000026,
+                              "State": "Finish"
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 6,
+                      "Desc": "（之后）等待1.3开图后关闭空气墙",
+                      "TidTip": "Quest_880850000_ChildQuestTip_880_2",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "ChangeEntityState",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IChangeEntityStateDirectly",
+                              "EntityId": 880850005,
+                              "State": "关卡.Common.状态.常态"
+                            }
+                          },
+                          "ActionId": 3000032,
+                          "ActionGuid": "b8081160d0b349448fb0e7bacaaf42c4",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "ChangeEntityState",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IChangeEntityStateDirectly",
+                              "EntityId": 880850004,
+                              "State": "关卡.Common.状态.常态"
+                            }
+                          },
+                          "ActionId": 3000042,
+                          "ActionGuid": "ab2691d38d8d40c58bec72019fc2cd1c",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICheckChildQuestFinished",
+                              "Type": "CheckChildQuestFinished",
+                              "QuestId": 145000004,
+                              "ChildQuestId": 31,
+                              "NullMask": 1
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1536
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32870
+  }
+}

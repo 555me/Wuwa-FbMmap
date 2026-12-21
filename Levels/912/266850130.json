@@ -1,0 +1,226 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "266850130.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Name": "TsEntity_3_7_木匣_增生区异常核心",
+    "BlueprintType": "branch3.7_17_Gameplay_3_7/WoodenBox8",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {
+              "MainType": "SceneObj",
+              "NullMask": 1
+            },
+            "Camp": "Monster",
+            "AoiLayer": "Layer5",
+            "PackId": 1602,
+            "HeadStateViewConfig": {
+              "HeadStateViewType": "Durability",
+              "ZOffset": 100,
+              "ForwardOffset": 100
+            },
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "DestructibleItem",
+          "Value": {
+            "$type": "IDestructibleItem",
+            "HitBullet": {
+              "$type": "IHitBulletTypePlayerAttack",
+              "Type": "PlayerAttack"
+            },
+            "DurabilityId": 700020001,
+            "Durability": 300,
+            "DurabilityStateConfig": {
+              "NonDestructable": true,
+              "DurabilityStates": [
+                {
+                  "State": "物体.物体阶段.严重破损"
+                }
+              ],
+              "NullMask": 1
+            },
+            "HitPoint": {}
+          }
+        },
+        {
+          "Key": "FightInteractComponent",
+          "Value": {
+            "$type": "IFightInteractComponent",
+            "LockRange": 350,
+            "LockOffset": {
+              "NullMask": 7
+            }
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {
+              "PerformDuration": 1.0,
+              "Actions": [],
+              "NullMask": 5
+            }
+          }
+        },
+        {
+          "Key": "RefreshComponent",
+          "Value": {
+            "$type": "IRefreshComponent",
+            "Disabled": true,
+            "RefreshRule": {
+              "$type": "IFixedDateTimeRefreshRule",
+              "Type": "FixedDateTime",
+              "Hours": 4
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "物体阶段",
+            "State": "物体.物体阶段.完整",
+            "StateChangeBehaviors": [
+              {
+                "State": "物体.物体阶段.严重破损",
+                "Action": [
+                  {
+                    "Name": "TriggerCameraShake",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "ITriggerCameraShake",
+                        "CameraShakeConfig": {
+                          "$type": "IConstantCameraShake"
+                        },
+                        "CameraShakeBp": "/Game/Aki/Data/Camera/Level/CS_HitFinishShake.CS_HitFinishShake"
+                      }
+                    },
+                    "ActionId": 1000003,
+                    "ActionGuid": "4b7f69e3ed12491780d3654f4f0133a3",
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "Wait",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IWait",
+                        "Time": 2.0
+                      }
+                    },
+                    "ActionId": 1000001,
+                    "ActionGuid": "2865db61052f4351b3421b38170c2244",
+                    "NullMask": 2
+                  },
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "物体.物体阶段.完全破坏"
+                      }
+                    },
+                    "ActionId": 1000002,
+                    "ActionGuid": "53ac029f4d8946e2a1f3d91c7331b3b5",
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              }
+            ],
+            "LockConfig": {
+              "IsInitLock": true,
+              "NullMask": 1
+            },
+            "CycleStates": [],
+            "NullMask": 18
+          }
+        },
+        {
+          "Key": "AttachTargetComponent",
+          "Value": {
+            "$type": "IAttachTargetComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/3_7/WoodBoxPrefab/TPrefab_WoodenBox_AnomalyCore.TPrefab_WoodenBox_AnomalyCore",
+              "PrefabStateList": [
+                {
+                  "LevelTag": 573535163
+                },
+                {
+                  "LevelTag": -572430084,
+                  "SceneInteractionState": "State2"
+                },
+                {
+                  "LevelTag": 1897095482,
+                  "SceneInteractionState": "State3"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "ICylinderTriggerShape",
+              "Type": "Cylinder",
+              "Center": {},
+              "Radius": 800,
+              "Height": 600
+            }
+          }
+        },
+        {
+          "Key": "SceneBulletComponent",
+          "Value": {
+            "$type": "ISceneBulletComponent",
+            "BulletGroups": []
+          }
+        }
+      ]
+    },
+    "Id": 266850130,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -53324.94140625,
+        "Y": 50178.30859375,
+        "Z": 13892.66015625,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "IsScaleEnabled": true,
+    "AreaId": 46002,
+    "NullMask": 3080
+  }
+}

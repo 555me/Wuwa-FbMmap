@@ -1,0 +1,171 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "176700000.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "e_8_176700002",
+      "e_8_176700000"
+    ],
+    "Id": 176700000,
+    "Key": "转播声骸刷新",
+    "Type": "Quest",
+    "TidName": "LevelPlay_176700000_LevelPlayName_176_1",
+    "LevelId": 8,
+    "InternalDest": "",
+    "LevelPlayEntityId": 176700002,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "ICompletedRefresh",
+      "Type": "Completed"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "检测是否完成",
+              "TidTip": "LevelPlay_176700000_ChildQuestTip_176_1",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "FadeOutScreen",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFadeOutScreen",
+                      "Ease": {
+                        "Type": "InOutCubic",
+                        "Duration": 1.0
+                      }
+                    }
+                  },
+                  "ActionId": 4000002,
+                  "ActionGuid": "d54d897ba22647a28aefdd9383126b4c",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICompareVarConditionInChildQuest",
+                "Type": "CompareVar",
+                "Conditions": [
+                  {
+                    "Var1": {
+                      "$type": "IOtherVarRef",
+                      "Type": "Int",
+                      "Source": "Other",
+                      "RefId": 176700000,
+                      "Name": "转播声骸"
+                    },
+                    "Compare": "Ne",
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    }
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "重置变量",
+              "TidTip": "LevelPlay_176700000_ChildQuestTip_176_2",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "IOtherVarRef",
+                        "Type": "Int",
+                        "Source": "Other",
+                        "RefId": 176700000,
+                        "Name": "转播声骸"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 4000001,
+                  "ActionGuid": "c95f17cb6e2347e6a0b23d0911af010b",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IScheduleTimeCondition",
+                "Type": "ScheduleTime",
+                "StartTime": {
+                  "Hour": 6,
+                  "Minute": 1
+                },
+                "EndTime": {
+                  "Hour": 17,
+                  "Minute": 59
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 2
+  }
+}

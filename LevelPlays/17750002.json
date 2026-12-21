@@ -1,0 +1,459 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "17750002.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_17750035",
+      "e_100_17750036",
+      "e_100_17750061"
+    ],
+    "Reference": [
+      "e_100_17750038",
+      "e_100_17750035",
+      "e_100_17750036",
+      "e_100_17750061"
+    ],
+    "Id": 17750002,
+    "Key": "拼凑涂鸦",
+    "Type": "Quest",
+    "TidName": "LevelPlay_17750005_LevelPlayName_17_2",
+    "LevelId": 100,
+    "InternalDest": "",
+    "LevelPlayEntityId": 17750038,
+    "EnterRadius": 24000,
+    "LeaveRadius": 25000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "拼凑涂鸦示例",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "玩法主流程",
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 6,
+              "Desc": "1. 唤醒涂鸦与交互点",
+              "Actions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        17750035,
+                        17750036,
+                        17750061
+                      ]
+                    }
+                  },
+                  "ActionId": 4000009,
+                  "ActionGuid": "16b8d33743b247ed8084eb903fb55dd7",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 11,
+              "Desc": "2. 扫描显形（失败重试）",
+              "SaveConfig": {
+                "InitConditionActions": [
+                  {
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ISaveConfigEnterMethod",
+                          "Type": "SaveConfigEnterMethod",
+                          "EnterMethod": "FailureRollBack"
+                        }
+                      ]
+                    },
+                    "Action": [
+                      {
+                        "Name": "ToggleHighlightExploreUi",
+                        "Params": {
+                          "UnionIndex": 1,
+                          "Data1": {
+                            "$type": "IHideHighlightExploreSkillIcon",
+                            "Type": "Hide"
+                          }
+                        },
+                        "ActionId": 4000011,
+                        "ActionGuid": "7a7a10957b714759bf3dc575d065c9b4",
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                ],
+                "NullMask": 16
+              },
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 4,
+                  "Desc": "进入区域，提示扫描",
+                  "TidTip": "LevelPlay_17750005_ChildQuestTip_17_3",
+                  "EnterActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "ToggleHighlightExploreUi",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IShowHighlightExploreSkillIcon",
+                          "HighlightType": "CommonYellow",
+                          "SkillType": 1004,
+                          "Duration": 60.0,
+                          "NullMask": 1
+                        }
+                      },
+                      "ActionId": 4000008,
+                      "ActionGuid": "5525f3709494467eaae1d0f40d07bd3b",
+                      "NullMask": 2
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IReachAreaQuestCondition",
+                    "Type": "ReachArea",
+                    "Pos": {
+                      "X": 1216490.5,
+                      "Y": -308555.6875,
+                      "Z": -58085.6015625,
+                      "NullMask": 7
+                    },
+                    "Range": 1500
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 8,
+                  "Desc": "等待扫描或判定失败",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 10,
+                      "Desc": "使用扫描，涂鸦显形",
+                      "TidTip": "LevelPlay_17750005_ChildQuestTip_17_4",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "ChangeEntityState",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IChangeEntityStateBatchDirectly",
+                              "Type": "BatchDirectly",
+                              "EntityIds": [
+                                17750035,
+                                17750036
+                              ],
+                              "State": "关卡.Common.状态.激活"
+                            }
+                          },
+                          "ActionId": 4000010,
+                          "ActionGuid": "cd9c29b0033548c08c7792e91e1a1dd7",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "PlayEffect2",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IPlayCommonEffect",
+                              "Path": "/Game/Aki/Effect/EffectGroup/Common/Fight/DA_Fx_Group_Circle_Hit01.DA_Fx_Group_Circle_Hit01",
+                              "Pos2": {
+                                "$type": "IAbsolutePos2",
+                                "Type": "Absolute",
+                                "Pos": {
+                                  "X": 171120.0,
+                                  "Y": 61650.0,
+                                  "Z": 230.0,
+                                  "NullMask": 7
+                                }
+                              },
+                              "PlayEffectEnd": true,
+                              "NullMask": 2
+                            }
+                          },
+                          "ActionId": 4000014,
+                          "ActionGuid": "f2a05ab66fa742d2a38507c76f4b5ea2",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "PlayEffect2",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IPlayCommonEffect",
+                              "Path": "/Game/Aki/Effect/EffectGroup/Common/Fight/DA_Fx_Group_Circle_Hit01.DA_Fx_Group_Circle_Hit01",
+                              "Pos2": {
+                                "$type": "IAbsolutePos2",
+                                "Type": "Absolute",
+                                "Pos": {
+                                  "X": 171120.0,
+                                  "Y": 62220.0,
+                                  "Z": 230.0,
+                                  "NullMask": 7
+                                }
+                              },
+                              "PlayEffectEnd": true,
+                              "NullMask": 2
+                            }
+                          },
+                          "ActionId": 4000015,
+                          "ActionGuid": "7b97e504c5094431a529920cd7b67f20",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IUseSkillQuestCondition",
+                        "Type": "UseSkill",
+                        "Check": {
+                          "$type": "IUseSkillCheckBySkillId",
+                          "Type": "CheckSkillId",
+                          "SkillId": 210004
+                        }
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IQuestFailedBtNode",
+                      "Type": "QuestFailed",
+                      "Id": 9,
+                      "Desc": "离区、传送或团灭则失败",
+                      "FailedCondition": {
+                        "IsTransferFailure": true,
+                        "IsTeamDeathFailure": true,
+                        "RangeLimiting": {
+                          "Point": {
+                            "X": 165932.125,
+                            "Y": 62493.5390625,
+                            "Z": 15.0,
+                            "NullMask": 7
+                          },
+                          "Range": 1200
+                        },
+                        "NullMask": 6
+                      },
+                      "FinishActions": [],
+                      "NullMask": 16
+                    }
+                  ],
+                  "Count": "Any"
+                }
+              ]
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "3. 等待T确认（交互点激活）",
+              "TidTip": "LevelPlay_17750005_ChildQuestTip_17_5",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckEntityStateQuestCondition",
+                "Type": "CheckEntityState",
+                "Conditions": [
+                  {
+                    "EntityId": 17750061,
+                    "State": "关卡.Common.状态.激活"
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 7,
+              "Desc": "4. 吸收演出并恢复操作",
+              "Actions": [
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDisableAllPlayerOperation",
+                      "Type": "DisableAll",
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 4000012,
+                  "ActionGuid": "62ec2e5adde040a29f6e0d8305f2eaab",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "AdjustPlayerCamera",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAdjustPlayerCamera",
+                      "Option": {
+                        "$type": "IAdjustFixedCamera",
+                        "Type": "Fixed",
+                        "Priority": 100,
+                        "FadeInTime": 1.0,
+                        "FadeOutTime": 1.0,
+                        "Offset": {
+                          "NullMask": 7
+                        },
+                        "Fov": 90.0,
+                        "CenterPos": {
+                          "X": 166090.640625,
+                          "Y": 62751.96875,
+                          "Z": 226.75999450683594,
+                          "NullMask": 7
+                        },
+                        "CenterRot": {
+                          "Y": 1.340000033378601,
+                          "Z": -86.19999694824219,
+                          "NullMask": 6
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 4000016,
+                  "ActionGuid": "2ae37720f6784819bed4db375bfc52dc",
+                  "Timeout": 1.0,
+                  "NullMask": 10
+                },
+                {
+                  "Name": "PlayEffect2",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IPlayScreenEffect",
+                      "Type": "ScreenEffect",
+                      "Path": "/Game/Aki/Effect/DataAsset/ScreenDA/SD_Fight/Bigworld/DA_FX_Rebecca_Matrix_Screen.DA_FX_Rebecca_Matrix_Screen"
+                    }
+                  },
+                  "ActionId": 4000017,
+                  "ActionGuid": "5ed61cc76e6b4e6ab4ba305be5e3e486",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 3.0
+                    }
+                  },
+                  "ActionId": 4000018,
+                  "ActionGuid": "6ac76ddea1e043abaf8f58c82493d9e6",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "StopUiScreenEffect",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IStopUiScreenEffect",
+                      "EffectDaPath": "/Game/Aki/Effect/DataAsset/ScreenDA/SD_Fight/Bigworld/DA_FX_Rebecca_Matrix_Screen.DA_FX_Rebecca_Matrix_Screen"
+                    }
+                  },
+                  "ActionId": 4000019,
+                  "ActionGuid": "9f15c0020c5b4adfbedeef21398542a1",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "RestorePlayerCameraAdjustment",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IRestorePlayerCameraAdjustment"
+                    }
+                  },
+                  "ActionId": 4000020,
+                  "ActionGuid": "db2cb2625c4c4350b539d1e05c64a7fe",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IEnableAllPlayerOperation"
+                    }
+                  },
+                  "ActionId": 4000013,
+                  "ActionGuid": "1f776a452aac46cc8f0cdc50ec767912",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "5. 玩法成功",
+              "FinishActions": [
+                {
+                  "Name": "CommonTip",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ICommonTip",
+                      "TipOption": {
+                        "$type": "ICommonTipChallengeSuccess",
+                        "Type": "ChallengeSuccess",
+                        "TidMainText": "LevelPlay_17750002_ChallengeSuccessMainText_17_2"
+                      }
+                    }
+                  },
+                  "ActionId": 4000007,
+                  "ActionGuid": "2aabd1e0423b4440bf1a1eb442308fce",
+                  "Timeout": 10.0,
+                  "NullMask": 10
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1027
+  }
+}

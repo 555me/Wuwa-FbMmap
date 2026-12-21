@@ -1,0 +1,320 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "14000004.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_37_14000209",
+      "e_37_14000129",
+      "e_37_14000130",
+      "e_37_14000131"
+    ],
+    "Reference": [
+      "e_37_14000211",
+      "e_37_14000210",
+      "e_37_14000208",
+      "e_37_14000209",
+      "e_37_14000129",
+      "e_37_14000130",
+      "e_37_14000131"
+    ],
+    "Type": "Test",
+    "Id": 14000004,
+    "DungeonId": 37,
+    "TidName": "Quest_14000004_QuestName_0_2",
+    "Key": "限时任务测试任务回退",
+    "TidDesc": "Quest_14000004_QuestDesc_0_2",
+    "RegionId": "Region1",
+    "DistributeType": "Passive",
+    "ProvideType": {},
+    "ActiveActions": [],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {
+            "PosRollbackCfg": {
+              "RangeEntityId": 14000211,
+              "PositionEntityId": 14000210,
+              "NullMask": 1
+            },
+            "EnterActions": [
+              {
+                "Name": "ChangeEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeEntityStateDirectly",
+                    "EntityId": 14000208,
+                    "State": "关卡.Common.状态.常态"
+                  }
+                },
+                "ActionId": 3000001,
+                "ActionGuid": "caf9b33b3e8a48a2a933851d6baed94e",
+                "NullMask": 2
+              }
+            ],
+            "NullMask": 8
+          },
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "",
+              "TidTip": "Quest_14000004_ChildQuestTip_0_5",
+              "EnterActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        14000209
+                      ]
+                    }
+                  },
+                  "ActionId": 3000002,
+                  "ActionGuid": "4bdcd64e346f45c5ad67e9a8204f9552",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Log",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ILog",
+                      "Level": "Info",
+                      "Content": "限时挑战测试任务回退：接取任务"
+                    }
+                  },
+                  "ActionId": 3000007,
+                  "ActionGuid": "796da7a556a44e069d9986de130d420b",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "DestroyEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IDestroyEntity",
+                      "EntityIds": [
+                        14000209
+                      ]
+                    }
+                  },
+                  "ActionId": 3000003,
+                  "ActionGuid": "9dd3d97ab0d24a4baee7db9f1cdf35a1",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Log",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ILog",
+                      "Level": "Info",
+                      "Content": "限时挑战测试任务回退：开始任务"
+                    }
+                  },
+                  "ActionId": 3000006,
+                  "ActionGuid": "d2e4c3ccc8054bfcbfa72710553e416c",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 14000208,
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  },
+                  "ActionId": 3000004,
+                  "ActionGuid": "45c0e0c1538743398062ccf59b3462e6",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckEntityStateQuestCondition",
+                "Type": "CheckEntityState",
+                "Conditions": [
+                  {
+                    "EntityId": 14000209,
+                    "State": "关卡.Common.状态.激活"
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 4,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 5,
+                  "Desc": "",
+                  "FailedCondition": {
+                    "Timer": {
+                      "Time": 30,
+                      "NullMask": 1
+                    },
+                    "IsTransferFailure": true,
+                    "IsTeamDeathFailure": true,
+                    "NullMask": 7
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 6,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 8,
+                      "Desc": "",
+                      "TidTip": "Quest_14000004_ChildQuestTip_0_6",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "Log",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ILog",
+                              "Level": "Info",
+                              "Content": "限时挑战测试任务回退：节点1"
+                            }
+                          },
+                          "ActionId": 3000005,
+                          "ActionGuid": "6714288491dc404b923334c5ec85dc1e",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IKillChildQuestCondition",
+                        "Type": "Kill",
+                        "ExistTargets": [],
+                        "TargetsToAwake": [
+                          14000129
+                        ]
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 9,
+                      "Desc": "",
+                      "TidTip": "Quest_14000004_ChildQuestTip_0_7",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "Log",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ILog",
+                              "Level": "Info",
+                              "Content": "限时挑战测试任务回退：节点2"
+                            }
+                          },
+                          "ActionId": 3000008,
+                          "ActionGuid": "d3254b26534f4d4d90f9220054301c76",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IKillChildQuestCondition",
+                        "Type": "Kill",
+                        "ExistTargets": [],
+                        "TargetsToAwake": [
+                          14000130
+                        ]
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 10,
+                      "Desc": "",
+                      "TidTip": "Quest_14000004_ChildQuestTip_0_8",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "Log",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ILog",
+                              "Level": "Info",
+                              "Content": "限时挑战测试任务回退：节点3"
+                            }
+                          },
+                          "ActionId": 3000009,
+                          "ActionGuid": "8b4f72b14ecb4f3f9309d5d75e10d8af",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IKillChildQuestCondition",
+                        "Type": "Kill",
+                        "ExistTargets": [],
+                        "TargetsToAwake": [
+                          14000131
+                        ]
+                      },
+                      "NullMask": 1536
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": ""
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32931
+  }
+}

@@ -1,0 +1,1310 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "206750008.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Id": 206750008,
+    "Key": "3.1箭箭剑-正式关卡-无尽关",
+    "Type": "Dungeon",
+    "BindSystems": [
+      "MotorFight"
+    ],
+    "TidName": "LevelPlay_206750008_LevelPlayName_206_1",
+    "LevelId": 400001,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "摩托战斗关卡进度",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "场景子关卡",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "打开藏品三选一界面计数",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "刷出精英怪计数",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "刷出boss计数",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "启用玩法系统",
+          "EnableSystem": {
+            "$type": "IMotorFightSystemConfig",
+            "Type": "MotorFight",
+            "Vars": [
+              {},
+              {
+                "VarType": "SubLevel"
+              },
+              {
+                "VarType": "OpenCollectionSelectViewCount"
+              },
+              {
+                "VarType": "SpawnEliteCount"
+              },
+              {
+                "VarType": "SpawnBossCount"
+              }
+            ]
+          },
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "loading后进黑幕初始化",
+              "TidTip": "LevelPlay_206750008_ChildQuestTip_206_2",
+              "EnterActions": [
+                {
+                  "Name": "FadeInScreen",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFadeInScreen",
+                      "Ease": {
+                        "Type": "InOutCubic"
+                      },
+                      "ScreenType": "Black",
+                      "NullMask": 2
+                    }
+                  },
+                  "ActionId": 4000229,
+                  "ActionGuid": "21a0c17e66d44d5caac105eb5dc263b7",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDisableModulePlayerOperation",
+                      "Type": "DisableModule",
+                      "MoveOption": {
+                        "$type": "IDisableMoveOperation",
+                        "Type": "Disable"
+                      },
+                      "SkillOption": {
+                        "$type": "IDisableSectionalSkillOperation",
+                        "Type": "DisableSection",
+                        "DisplayMode": "Disable",
+                        "DisableBattleSkill": {
+                          "IsDisableCharacterSectionalSkill": {
+                            "DisableShowClimb": true,
+                            "DisableAttack": true,
+                            "DisableDodge": true,
+                            "DisableSkill1": true,
+                            "DisableUltimateSkill": true,
+                            "DisableSwitchRole1": true,
+                            "DisableSwitchRole2": true,
+                            "DisableSwitchRole3": true,
+                            "DisableLock": true,
+                            "DisableAim": true,
+                            "NullMask": 4030
+                          }
+                        },
+                        "NullMask": 1
+                      },
+                      "CameraOption": {
+                        "$type": "IEnableCameraOperation"
+                      },
+                      "UiOption": {
+                        "$type": "IEnableSectionalUi",
+                        "Type": "EnableSectionalUi",
+                        "ShowQuestTrack": true,
+                        "ShowScreenEffect": true,
+                        "ShowOther": true,
+                        "NullMask": 20511
+                      },
+                      "SceneInteractionOption": {
+                        "$type": "IDisableSceneInteractionOperation",
+                        "Type": "Disable"
+                      }
+                    }
+                  },
+                  "ActionId": 4000359,
+                  "ActionGuid": "fd620331cad64165aa60f6ac84037d8c",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckFinishLoading",
+                      "Type": "CheckFinishLoading",
+                      "CheckTarget": {}
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 10,
+              "Desc": "初始化完毕，倒计时开始，设进度=1",
+              "TidTip": "LevelPlay_206750008_ChildQuestTip_42_1",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "VehicleEnter",
+                  "Async": true,
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleEnter",
+                      "EnteringTarget": {
+                        "$type": "IVehicleEnteringPlayerTarget"
+                      },
+                      "VehicleTarget": {
+                        "$type": "IAppointedVehicle",
+                        "Type": "Appointed"
+                      }
+                    }
+                  },
+                  "ActionId": 4000274,
+                  "ActionGuid": "5fd0ccb16540433995a0138ade7d3a6b",
+                  "NullMask": 3
+                },
+                {
+                  "Name": "AdjustPlayerCamera",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAdjustPlayerCamera",
+                      "Option": {
+                        "$type": "IAdjustAxisLockCamera",
+                        "Type": "AxisLock",
+                        "Priority": 100,
+                        "FadeInTime": 0.5,
+                        "FadeOutTime": 0.5,
+                        "ArmLength": 750.0,
+                        "MinumArmLength": 750.0,
+                        "MaxiumArmLength": 750.0,
+                        "Offset": {
+                          "NullMask": 7
+                        },
+                        "Fov": 85.0,
+                        "IsDisableResetFocus": true,
+                        "AxisRotate": {
+                          "Y": -25.0,
+                          "NullMask": 2
+                        },
+                        "NullMask": 16
+                      }
+                    }
+                  },
+                  "ActionId": 4000275,
+                  "ActionGuid": "9b2baa2993cb464b8eb8f6ef9a2accdf",
+                  "Timeout": 0.5,
+                  "NullMask": 10
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 1.0
+                    }
+                  },
+                  "ActionId": 4000276,
+                  "ActionGuid": "b75a8123502c4cb7971bb59c3d3a5d33",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "FadeOutScreen",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFadeOutScreen",
+                      "Ease": {
+                        "Type": "InOutCubic",
+                        "Duration": 0.5
+                      }
+                    }
+                  },
+                  "ActionId": 4000277,
+                  "ActionGuid": "64c9e49bd9384aaaa590a8a0d938044c",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "CommonTip2",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ICommonTip2",
+                      "TipOption": {
+                        "CountDownNum": 3,
+                        "TidCountDownTxt": "LevelPlay_206750008__42_1",
+                        "UiStyle": "MotorFight",
+                        "IsBlockPlayer": true,
+                        "NullMask": 3
+                      }
+                    }
+                  },
+                  "ActionId": 4000279,
+                  "ActionGuid": "13a344d7121049c8ae3845a61580437b",
+                  "Timeout": 3.0,
+                  "NullMask": 10
+                },
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDisableModulePlayerOperation",
+                      "Type": "DisableModule",
+                      "MoveOption": {
+                        "$type": "IEnableMoveOperation"
+                      },
+                      "SkillOption": {
+                        "$type": "IDisableSectionalSkillOperation",
+                        "Type": "DisableSection",
+                        "DisplayMode": "Disable",
+                        "DisableBattleSkill": {
+                          "IsDisableCharacterSectionalSkill": {
+                            "DisableShowClimb": true,
+                            "DisableAttack": true,
+                            "DisableDodge": true,
+                            "DisableSkill1": true,
+                            "DisableUltimateSkill": true,
+                            "DisableSwitchRole1": true,
+                            "DisableSwitchRole2": true,
+                            "DisableSwitchRole3": true,
+                            "DisableLock": true,
+                            "DisableAim": true,
+                            "NullMask": 4030
+                          }
+                        },
+                        "NullMask": 1
+                      },
+                      "CameraOption": {
+                        "$type": "IEnableCameraOperation"
+                      },
+                      "UiOption": {
+                        "$type": "IEnableSectionalUi",
+                        "Type": "EnableSectionalUi",
+                        "ShowQuestTrack": true,
+                        "ShowEsc": true,
+                        "ShowScreenEffect": true,
+                        "ShowOther": true,
+                        "NullMask": 20511
+                      },
+                      "SceneInteractionOption": {
+                        "$type": "IDisableSceneInteractionOperation",
+                        "Type": "Disable"
+                      }
+                    }
+                  },
+                  "ActionId": 4000280,
+                  "ActionGuid": "7218b0c2aa894d37bd28b7196d1021be",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "摩托战斗关卡进度"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 1
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 4000281,
+                  "ActionGuid": "336570053b0f48b1a6f672e74696776b",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 30,
+              "Desc": "无尽关引导",
+              "Actions": [
+                {
+                  "Name": "GuideTrigger",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ICompleteGuide",
+                      "Conditions": [],
+                      "GuideId": 36059,
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 4000370,
+                  "ActionGuid": "8b22469996a24634b25995aafafd684e",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 11,
+              "Desc": "Main",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 12,
+                  "Desc": "进度==2则通关结算",
+                  "TidTip": "LevelPlay_206750008_ChildQuestTip_206_3",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ICheckConditionGroupQuestCondition",
+                    "Type": "CheckConditionGroup",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICompareVarCondition",
+                          "Var1": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "摩托战斗关卡进度"
+                          },
+                          "Var2": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue",
+                              "Value": 2
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IRepeaterBtNode",
+                  "Type": "Repeater",
+                  "Id": 60,
+                  "Desc": "",
+                  "Child": {
+                    "$type": "IConditionSelectorBtNode",
+                    "Type": "ConditionSelector",
+                    "Id": 61,
+                    "Desc": "",
+                    "PendingClientResults": true,
+                    "Slots": [
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "场景子关卡"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 1
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "IParallelSelectBtNode",
+                          "Type": "ParallelSelect",
+                          "Id": 62,
+                          "Desc": "变量为1",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 63,
+                              "Desc": "切为2：卸载1加载2",
+                              "TidTip": "LevelPlay_206750008_ChildQuestTip_902_20",
+                              "EnterActions": [],
+                              "FinishActions": [
+                                {
+                                  "Name": "PlayEffect2",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IPlayCommonEffect",
+                                      "Path": "/Game/Aki/Effect/EffectGroup/Scenes/3_1/3_1Moto/DA_Fx_Group_SC2_Moto_Jian01.DA_Fx_Group_SC2_Moto_Jian01",
+                                      "Pos2": {
+                                        "$type": "IAbsolutePos2",
+                                        "Type": "Absolute",
+                                        "Pos": {}
+                                      },
+                                      "DestroyTime": 4.5,
+                                      "NullMask": 1
+                                    }
+                                  },
+                                  "ActionId": 4000026,
+                                  "ActionGuid": "d82449cd5683424982e1d22ce6d4f3da",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SwitchSubLevels",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISwitchSubLevelsDirectly",
+                                      "LoadLevels": [],
+                                      "UnloadLevels": [
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/Instance_3_1_MoTuoGame_01",
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/MoTuoGame_Light/Instance_3_1_MoTuoGame_01_Light"
+                                      ]
+                                    }
+                                  },
+                                  "ActionId": 4000027,
+                                  "ActionGuid": "f2e982d848ce45168b986b879b7bd07a",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "Wait",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IWait",
+                                      "Time": 3.0
+                                    }
+                                  },
+                                  "ActionId": 4000028,
+                                  "ActionGuid": "c7b1d6772319435f860ebb239e604667",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SwitchSubLevels",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISwitchSubLevelsDirectly",
+                                      "LoadLevels": [
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/Instance_3_1_MoTuoGame_02",
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/MoTuoGame_Light/Instance_3_1_MoTuoGame_02_Light"
+                                      ],
+                                      "UnloadLevels": []
+                                    }
+                                  },
+                                  "ActionId": 4000029,
+                                  "ActionGuid": "04da98b272f5452fb3463eb0f493e195",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICompareVarConditionInChildQuest",
+                                "Type": "CompareVar",
+                                "Conditions": [
+                                  {
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "场景子关卡"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Type": "Int",
+                                      "Value": {
+                                        "$type": "IntValue",
+                                        "Value": 2
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "NullMask": 1536
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 64,
+                              "Desc": "切为3：卸载1加载3",
+                              "TidTip": "LevelPlay_206750008_ChildQuestTip_902_21",
+                              "EnterActions": [],
+                              "FinishActions": [
+                                {
+                                  "Name": "PlayEffect2",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IPlayCommonEffect",
+                                      "Path": "/Game/Aki/Effect/EffectGroup/Scenes/3_1/3_1Moto/DA_Fx_Group_SC2_Moto_Jian01.DA_Fx_Group_SC2_Moto_Jian01",
+                                      "Pos2": {
+                                        "$type": "IAbsolutePos2",
+                                        "Type": "Absolute",
+                                        "Pos": {}
+                                      },
+                                      "DestroyTime": 4.5,
+                                      "NullMask": 1
+                                    }
+                                  },
+                                  "ActionId": 4000030,
+                                  "ActionGuid": "96196bb08b1a4f4c801df882e32308e9",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SwitchSubLevels",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISwitchSubLevelsDirectly",
+                                      "LoadLevels": [],
+                                      "UnloadLevels": [
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/Instance_3_1_MoTuoGame_01",
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/MoTuoGame_Light/Instance_3_1_MoTuoGame_01_Light"
+                                      ]
+                                    }
+                                  },
+                                  "ActionId": 4000031,
+                                  "ActionGuid": "2d1a241205b74ad5b06ec18d8eda5f40",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "Wait",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IWait",
+                                      "Time": 3.0
+                                    }
+                                  },
+                                  "ActionId": 4000032,
+                                  "ActionGuid": "bf373f78c8814ff28d7bb57d740bb576",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SwitchSubLevels",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISwitchSubLevelsDirectly",
+                                      "LoadLevels": [
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/Instance_3_1_MoTuoGame_03",
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/MoTuoGame_Light/Instance_3_1_MoTuoGame_03_Light"
+                                      ],
+                                      "UnloadLevels": []
+                                    }
+                                  },
+                                  "ActionId": 4000033,
+                                  "ActionGuid": "1c5475f7c3834dbbaf37cbd747e60e55",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICompareVarConditionInChildQuest",
+                                "Type": "CompareVar",
+                                "Conditions": [
+                                  {
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "场景子关卡"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Type": "Int",
+                                      "Value": {
+                                        "$type": "IntValue",
+                                        "Value": 3
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "NullMask": 1536
+                            }
+                          ],
+                          "Count": "Any"
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "场景子关卡"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 2
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "IParallelSelectBtNode",
+                          "Type": "ParallelSelect",
+                          "Id": 65,
+                          "Desc": "变量为2",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 66,
+                              "Desc": "切为1：卸载2加载1",
+                              "TidTip": "LevelPlay_206750008_ChildQuestTip_902_22",
+                              "EnterActions": [],
+                              "FinishActions": [
+                                {
+                                  "Name": "PlayEffect2",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IPlayCommonEffect",
+                                      "Path": "/Game/Aki/Effect/EffectGroup/Scenes/3_1/3_1Moto/DA_Fx_Group_SC2_Moto_Jian01.DA_Fx_Group_SC2_Moto_Jian01",
+                                      "Pos2": {
+                                        "$type": "IAbsolutePos2",
+                                        "Type": "Absolute",
+                                        "Pos": {}
+                                      },
+                                      "DestroyTime": 4.5,
+                                      "NullMask": 1
+                                    }
+                                  },
+                                  "ActionId": 4000034,
+                                  "ActionGuid": "f896116d3e424e369cb81fef5c348829",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SwitchSubLevels",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISwitchSubLevelsDirectly",
+                                      "LoadLevels": [],
+                                      "UnloadLevels": [
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/Instance_3_1_MoTuoGame_02",
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/MoTuoGame_Light/Instance_3_1_MoTuoGame_02_Light"
+                                      ]
+                                    }
+                                  },
+                                  "ActionId": 4000035,
+                                  "ActionGuid": "75da554f87b544cc9d25c00ccf9bb71a",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "Wait",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IWait",
+                                      "Time": 3.0
+                                    }
+                                  },
+                                  "ActionId": 4000036,
+                                  "ActionGuid": "c3446a0f12814e5e96e05852b72572c8",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SwitchSubLevels",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISwitchSubLevelsDirectly",
+                                      "LoadLevels": [
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/Instance_3_1_MoTuoGame_01",
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/MoTuoGame_Light/Instance_3_1_MoTuoGame_01_Light"
+                                      ],
+                                      "UnloadLevels": []
+                                    }
+                                  },
+                                  "ActionId": 4000037,
+                                  "ActionGuid": "88f2c1197b2a4f84b7c41bb81efd3df8",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICompareVarConditionInChildQuest",
+                                "Type": "CompareVar",
+                                "Conditions": [
+                                  {
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "场景子关卡"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Type": "Int",
+                                      "Value": {
+                                        "$type": "IntValue",
+                                        "Value": 1
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "NullMask": 1536
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 67,
+                              "Desc": "切为3：卸载2加载3",
+                              "TidTip": "LevelPlay_206750008_ChildQuestTip_902_23",
+                              "EnterActions": [],
+                              "FinishActions": [
+                                {
+                                  "Name": "PlayEffect2",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IPlayCommonEffect",
+                                      "Path": "/Game/Aki/Effect/EffectGroup/Scenes/3_1/3_1Moto/DA_Fx_Group_SC2_Moto_Jian01.DA_Fx_Group_SC2_Moto_Jian01",
+                                      "Pos2": {
+                                        "$type": "IAbsolutePos2",
+                                        "Type": "Absolute",
+                                        "Pos": {}
+                                      },
+                                      "DestroyTime": 4.5,
+                                      "NullMask": 1
+                                    }
+                                  },
+                                  "ActionId": 4000038,
+                                  "ActionGuid": "258aae079a714352ba97dc04e313ceb6",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SwitchSubLevels",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISwitchSubLevelsDirectly",
+                                      "LoadLevels": [],
+                                      "UnloadLevels": [
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/Instance_3_1_MoTuoGame_02",
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/MoTuoGame_Light/Instance_3_1_MoTuoGame_02_Light"
+                                      ]
+                                    }
+                                  },
+                                  "ActionId": 4000039,
+                                  "ActionGuid": "45f3d3733d77457cb49a80572ecd446e",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "Wait",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IWait",
+                                      "Time": 3.0
+                                    }
+                                  },
+                                  "ActionId": 4000040,
+                                  "ActionGuid": "fd77fb2ccac64f1490214caf989cdbac",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SwitchSubLevels",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISwitchSubLevelsDirectly",
+                                      "LoadLevels": [
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/Instance_3_1_MoTuoGame_03",
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/MoTuoGame_Light/Instance_3_1_MoTuoGame_03_Light"
+                                      ],
+                                      "UnloadLevels": []
+                                    }
+                                  },
+                                  "ActionId": 4000041,
+                                  "ActionGuid": "952948f388bc44648b09ff49c5dbef99",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICompareVarConditionInChildQuest",
+                                "Type": "CompareVar",
+                                "Conditions": [
+                                  {
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "场景子关卡"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Type": "Int",
+                                      "Value": {
+                                        "$type": "IntValue",
+                                        "Value": 3
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "NullMask": 1536
+                            }
+                          ],
+                          "Count": "Any"
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "场景子关卡"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 3
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "IParallelSelectBtNode",
+                          "Type": "ParallelSelect",
+                          "Id": 68,
+                          "Desc": "变量为3",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 69,
+                              "Desc": "切为1：卸载3加载1",
+                              "TidTip": "LevelPlay_206750008_ChildQuestTip_902_24",
+                              "EnterActions": [],
+                              "FinishActions": [
+                                {
+                                  "Name": "PlayEffect2",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IPlayCommonEffect",
+                                      "Path": "/Game/Aki/Effect/EffectGroup/Scenes/3_1/3_1Moto/DA_Fx_Group_SC2_Moto_Jian01.DA_Fx_Group_SC2_Moto_Jian01",
+                                      "Pos2": {
+                                        "$type": "IAbsolutePos2",
+                                        "Type": "Absolute",
+                                        "Pos": {}
+                                      },
+                                      "DestroyTime": 4.5,
+                                      "NullMask": 1
+                                    }
+                                  },
+                                  "ActionId": 4000046,
+                                  "ActionGuid": "b9aaf672f93d45799eaf06e2c8fa4d4a",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SwitchSubLevels",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISwitchSubLevelsDirectly",
+                                      "LoadLevels": [],
+                                      "UnloadLevels": [
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/Instance_3_1_MoTuoGame_03",
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/MoTuoGame_Light/Instance_3_1_MoTuoGame_03_Light"
+                                      ]
+                                    }
+                                  },
+                                  "ActionId": 4000047,
+                                  "ActionGuid": "9939d94ec59d4a3dbc651c9d9d598a65",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "Wait",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IWait",
+                                      "Time": 3.0
+                                    }
+                                  },
+                                  "ActionId": 4000048,
+                                  "ActionGuid": "9b4a2fdc760c48a288a4418b9d0ffa34",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SwitchSubLevels",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISwitchSubLevelsDirectly",
+                                      "LoadLevels": [
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/Instance_3_1_MoTuoGame_01",
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/MoTuoGame_Light/Instance_3_1_MoTuoGame_01_Light"
+                                      ],
+                                      "UnloadLevels": []
+                                    }
+                                  },
+                                  "ActionId": 4000049,
+                                  "ActionGuid": "566faee42c7542a49676af38880804be",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICompareVarConditionInChildQuest",
+                                "Type": "CompareVar",
+                                "Conditions": [
+                                  {
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "场景子关卡"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Type": "Int",
+                                      "Value": {
+                                        "$type": "IntValue",
+                                        "Value": 1
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "NullMask": 1536
+                            },
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 70,
+                              "Desc": "切为2：卸载3加载2",
+                              "TidTip": "LevelPlay_206750008_ChildQuestTip_902_25",
+                              "EnterActions": [],
+                              "FinishActions": [
+                                {
+                                  "Name": "PlayEffect2",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IPlayCommonEffect",
+                                      "Path": "/Game/Aki/Effect/EffectGroup/Scenes/3_1/3_1Moto/DA_Fx_Group_SC2_Moto_Jian01.DA_Fx_Group_SC2_Moto_Jian01",
+                                      "Pos2": {
+                                        "$type": "IAbsolutePos2",
+                                        "Type": "Absolute",
+                                        "Pos": {}
+                                      },
+                                      "DestroyTime": 4.5,
+                                      "NullMask": 1
+                                    }
+                                  },
+                                  "ActionId": 4000042,
+                                  "ActionGuid": "1d72c3b4019b40e98af310b9c1e3b5d7",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SwitchSubLevels",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISwitchSubLevelsDirectly",
+                                      "LoadLevels": [],
+                                      "UnloadLevels": [
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/Instance_3_1_MoTuoGame_03",
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/MoTuoGame_Light/Instance_3_1_MoTuoGame_03_Light"
+                                      ]
+                                    }
+                                  },
+                                  "ActionId": 4000043,
+                                  "ActionGuid": "82f68c92acd342c69e8fc069d9cb4037",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "Wait",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IWait",
+                                      "Time": 3.0
+                                    }
+                                  },
+                                  "ActionId": 4000044,
+                                  "ActionGuid": "10e01c158a0a42d9b169c0767ef47ab4",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SwitchSubLevels",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISwitchSubLevelsDirectly",
+                                      "LoadLevels": [
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/Instance_3_1_MoTuoGame_02",
+                                        "/Game/Aki/Map/Level/Huodong/3_1_MoTuoJian3/Art/MoTuoGame_Light/Instance_3_1_MoTuoGame_02_Light"
+                                      ],
+                                      "UnloadLevels": []
+                                    }
+                                  },
+                                  "ActionId": 4000045,
+                                  "ActionGuid": "1a904a25e5e14dacab1450788e6520bc",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICompareVarConditionInChildQuest",
+                                "Type": "CompareVar",
+                                "Conditions": [
+                                  {
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "场景子关卡"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Type": "Int",
+                                      "Value": {
+                                        "$type": "IntValue",
+                                        "Value": 2
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "NullMask": 1536
+                            }
+                          ],
+                          "Count": "Any"
+                        }
+                      }
+                    ],
+                    "NullMask": 8192
+                  }
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 29,
+              "Desc": "",
+              "FinishActions": [
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDisableAllPlayerOperation",
+                      "Type": "DisableAll",
+                      "DisplayMode": "HideUi",
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 4000345,
+                  "ActionGuid": "2e11007bff70436696992cd482ab8e61",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "FinishDungeon",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFinishDungeon",
+                      "IsSuccess": true
+                    }
+                  },
+                  "ActionId": 4000346,
+                  "ActionGuid": "27d9678814c741e292db8c945e7485ff",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 2.0
+                    }
+                  },
+                  "ActionId": 4000348,
+                  "ActionGuid": "31b623f5fa1946a5bf84f757ad5867df",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "AdjustPlayerCamera",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAdjustPlayerCamera",
+                      "Option": {
+                        "$type": "IAdjustAxisLockCamera",
+                        "Type": "AxisLock",
+                        "Priority": 100,
+                        "FadeInTime": 1.0,
+                        "FadeOutTime": 1.0,
+                        "ArmLength": 320.0,
+                        "MinumArmLength": 320.0,
+                        "MaxiumArmLength": 320.0,
+                        "Offset": {
+                          "Y": -5.0,
+                          "Z": -100.0,
+                          "NullMask": 6
+                        },
+                        "Fov": 60.0,
+                        "IsDisableResetFocus": true,
+                        "AxisRotate": {
+                          "Y": -20.0,
+                          "Z": 130.0,
+                          "NullMask": 6
+                        },
+                        "NullMask": 16
+                      }
+                    }
+                  },
+                  "ActionId": 4000349,
+                  "ActionGuid": "be5aac16a5d440bd8cc3d6be15eaceda",
+                  "Timeout": 1.0,
+                  "NullMask": 10
+                },
+                {
+                  "Name": "SettlementDungeon",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISettlementDungeon"
+                    }
+                  },
+                  "ActionId": 4000350,
+                  "ActionGuid": "ddc9a8fb296e44809bb96636df2d2f53",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1040
+  }
+}

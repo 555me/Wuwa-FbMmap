@@ -1,0 +1,370 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "923700085.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "l_906_923700000"
+    ],
+    "Name": "TsEntity_载具可破坏物_学院箱子11",
+    "BlueprintType": "branch3.0_693_Gameplay_3_0/Common8",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_0b7954e59b7e72265987958f6a061c14472d2290808cb545c69dac79a7813479",
+            "Category": {
+              "MainType": "SceneObj",
+              "DestructibleType": "Case",
+              "NullMask": 129
+            },
+            "ScanFunction": {
+              "ScanId": 106
+            },
+            "Camp": "Monster",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsOnlineStandalone": true,
+            "IsForceDestroy": true,
+            "NullMask": 133152
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Disabled": true,
+            "Range": 300.0,
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "ChangeSelfEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeSelfEntityState",
+                          "EntityState": "关卡.Common.状态.激活"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  ]
+                }
+              }
+            ],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/3_0/Common/TPrefab_VehicleDes_Xueyuan_01.TPrefab_VehicleDes_Xueyuan_01",
+              "PrefabStateList": [
+                {
+                  "LevelTag": 573535163
+                },
+                {
+                  "LevelTag": 1897095482,
+                  "SceneInteractionState": "State2"
+                },
+                {
+                  "LevelTag": -1278190765,
+                  "SceneInteractionState": "State3"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "CollectComponent",
+          "Value": {
+            "$type": "ICollectComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "ISphereTriggerShape",
+              "Type": "Sphere",
+              "Center": {
+                "Z": 40.0,
+                "NullMask": 4
+              },
+              "Radius": 150
+            }
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Match": {
+              "Categories": [
+                {
+                  "MainType": "Vehicle",
+                  "NullMask": 1
+                }
+              ],
+              "NullMask": 4
+            },
+            "Actions": [
+              {
+                "Name": "ChangeSelfEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeSelfEntityState",
+                    "EntityState": "物体.物体阶段.完全破坏"
+                  }
+                }
+              }
+            ],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "RefreshComponent",
+          "Value": {
+            "$type": "IRefreshComponent",
+            "Disabled": true,
+            "RefreshRule": {
+              "$type": "IFixedDateTimeRefreshRule",
+              "Type": "FixedDateTime",
+              "Hours": 4
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "RewardComponent",
+          "Value": {
+            "$type": "IRewardComponent",
+            "Disabled": true,
+            "RewardId": 1409,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {
+              "PerformDuration": 5.0,
+              "NullMask": 1
+            }
+          }
+        },
+        {
+          "Key": "InteractAudioComponent",
+          "Value": {
+            "$type": "IInteractAudioComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "物体阶段",
+            "State": "物体.物体阶段.完整",
+            "StateChangeBehaviors": [
+              {
+                "State": "物体.物体阶段.完全破坏",
+                "Action": [
+                  {
+                    "Name": "CalculateVar",
+                    "Params": {
+                      "Data0": {
+                        "$type": "ICalculateVar",
+                        "Var1": {
+                          "$type": "IOtherVarRef",
+                          "Type": "Int",
+                          "Source": "Other",
+                          "RefType": "LevelPlay",
+                          "RefId": 923700000,
+                          "Name": "打碎数量"
+                        },
+                        "Op": "Add",
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 1
+                          }
+                        },
+                        "Result": {
+                          "$type": "IOtherVarRef",
+                          "Type": "Int",
+                          "Source": "Other",
+                          "RefType": "LevelPlay",
+                          "RefId": 923700000,
+                          "Name": "打碎数量"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Name": "DestroySelf",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IDestroySelf"
+                      }
+                    }
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "NearbyTrackingComponent",
+          "Value": {
+            "$type": "INearbyTrackingComponent",
+            "Disabled": true,
+            "TrackingType": {
+              "$type": "ICompassTracking",
+              "Type": "Compass",
+              "ShowRange": 60,
+              "HideRange": 60
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "DestructibleItem",
+          "Value": {
+            "$type": "IDestructibleItem",
+            "Durability": 1,
+            "DurabilityStateConfig": {
+              "DurabilityStates": [
+                {
+                  "State": "物体.物体阶段.完全破坏"
+                }
+              ],
+              "NullMask": 1
+            },
+            "HitPoint": {}
+          }
+        },
+        {
+          "Key": "FightInteractComponent",
+          "Value": {
+            "$type": "IFightInteractComponent",
+            "LockRange": 350,
+            "LockOffset": {
+              "Z": 100.0,
+              "NullMask": 7
+            }
+          }
+        },
+        {
+          "Key": "HookLockPoint",
+          "Value": {
+            "$type": "IHookLockPoint",
+            "Disabled": true,
+            "Range": {
+              "Center": {
+                "NullMask": 7
+              },
+              "Radius": 3000
+            },
+            "InheritSpeed": true,
+            "NormalEffect": "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_Hook_Maodian.DA_Fx_Group_Hook_Maodian",
+            "HookEnableCondition": {
+              "Conditions": [
+                {
+                  "$type": "ICheckVehicleCondition",
+                  "Type": "CheckVehicleCondition",
+                  "Condition": {
+                    "$type": "ICheckIsPlayerUsingVehicle",
+                    "Type": "PlayerInVehicle",
+                    "VehicleType": "Motorcycle",
+                    "CheckType": true,
+                    "NullMask": 1
+                  }
+                }
+              ]
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchPlayer",
+                "MatchRoleOption": []
+              }
+            },
+            "OnTriggerEnter": {
+              "Actions": []
+            },
+            "OnTriggerExit": {
+              "Actions": []
+            }
+          }
+        },
+        {
+          "Key": "SceneItemMovementComponent",
+          "Value": {
+            "$type": "ISceneItemMovementComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 923700085,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -177563.5,
+        "Y": -472791.71875,
+        "Z": 34970.7890625,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": 22.299999237060547,
+        "NullMask": 4
+      },
+      "Scale": {}
+    },
+    "AreaId": 36107,
+    "NullMask": 2058
+  }
+}

@@ -1,0 +1,536 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "688750016.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_8_688750265",
+      "e_8_688750263",
+      "e_8_688750264",
+      "e_8_688750266"
+    ],
+    "Reference": [
+      "e_8_688750294",
+      "e_8_688750265",
+      "e_8_688750263",
+      "e_8_688750264",
+      "e_8_688750266",
+      "e_8_688750231"
+    ],
+    "Id": 688750016,
+    "Key": "2.6-藏宝点11-赤林台地南中层",
+    "Type": "Riddle",
+    "TidName": "LevelPlay_688750016_LevelPlayName_688_2",
+    "LevelId": 8,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 688750294,
+    "EnterRadius": 24000,
+    "LeaveRadius": 25000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 4500,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "ExploratoryConfig": {
+      "AddType": 21
+    },
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "打开宝箱数",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 2,
+              "Desc": "唤醒实体",
+              "Actions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        688750265,
+                        688750263,
+                        688750264,
+                        688750266
+                      ]
+                    }
+                  },
+                  "ActionId": 4000091,
+                  "ActionGuid": "aba606feb2e84e469664984996ad0209",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ToggleMapMarkState",
+                  "Async": true,
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IShowMapMark",
+                      "MarkId": 318014
+                    }
+                  },
+                  "ActionId": 4000093,
+                  "ActionGuid": "6cc96111fda441e68cd8db5de86d0600",
+                  "NullMask": 3
+                }
+              ]
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "到区域触发提示",
+              "TidTip": "LevelPlay_688750016_ChildQuestTip_688_2",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "CommonTip",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ICommonTip",
+                      "TipOption": {
+                        "$type": "ICommonTipChallengeCondition",
+                        "TidMainText": "LevelPlay_688750016_ChallengeConditionMainText_688_1",
+                        "TidSubText": "LevelPlay_688750016_ChallengeConditionSubText_688_1"
+                      }
+                    }
+                  },
+                  "ActionId": 4000094,
+                  "ActionGuid": "32d9c95cc23c4bb1ac575a1bba549541",
+                  "Timeout": 10.0,
+                  "NullMask": 10
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckInRangeCondition",
+                      "Type": "CheckInRange",
+                      "RangeEntities": [
+                        688750231
+                      ],
+                      "InRange": true
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 5,
+              "Desc": "",
+              "UIConfig": {
+                "MainTitle": {
+                  "TidTitle": "LevelPlay_688750016_QuestScheduleMainTitle_688_1",
+                  "QuestScheduleType": {
+                    "$type": "IQuestScheduleNone"
+                  }
+                },
+                "SubTitles": [
+                  {
+                    "TidTitle": "LevelPlay_688750016_QuestScheduleSubTitle_688_1",
+                    "QuestScheduleType": {
+                      "$type": "IQuestScheduleBtTreeVar",
+                      "Type": "Var",
+                      "Var": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "打开宝箱数"
+                      }
+                    }
+                  },
+                  {
+                    "TidTitle": "LevelPlay_688750016_QuestScheduleSubTitle_688_2",
+                    "QuestScheduleType": {
+                      "$type": "IQuestScheduleChildQuestCompleted",
+                      "Type": "ChildQuestCompleted",
+                      "ChildQuestId": 12,
+                      "ShowComplete": true,
+                      "NullMask": 2
+                    }
+                  }
+                ],
+                "TrackTarget": {
+                  "TrackType": {
+                    "$type": "ITrackLocations",
+                    "Locations": [
+                      {
+                        "X": 1186113.0,
+                        "Y": 1387173.625,
+                        "Z": 35458.078125,
+                        "NullMask": 7
+                      }
+                    ]
+                  },
+                  "Range": 5500.0,
+                  "ViewRange": 4500.0,
+                  "NullMask": 6
+                }
+              },
+              "Children": [
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 6,
+                  "Desc": "寻找宝箱主体",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 8,
+                      "Desc": "",
+                      "TidTip": "LevelPlay_688750016_ChildQuestTip_688_3",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "CalculateVar",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICalculateVar",
+                              "Var1": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "打开宝箱数"
+                              },
+                              "Op": "Add",
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 1
+                                }
+                              },
+                              "Result": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "打开宝箱数"
+                              }
+                            }
+                          },
+                          "ActionId": 4000095,
+                          "ActionGuid": "fcda682dbc0847208d8d9820c2ace91d",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICheckTreasureBeenClaimedCondition",
+                              "Type": "CheckTreasureBeenClaimed",
+                              "EntityId": 688750265
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 9,
+                      "Desc": "",
+                      "TidTip": "LevelPlay_688750016_ChildQuestTip_688_4",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "CalculateVar",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICalculateVar",
+                              "Var1": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "打开宝箱数"
+                              },
+                              "Op": "Add",
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 1
+                                }
+                              },
+                              "Result": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "打开宝箱数"
+                              }
+                            }
+                          },
+                          "ActionId": 4000096,
+                          "ActionGuid": "7ed4de57d32b44a0b37f0d273416cad6",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICheckTreasureBeenClaimedCondition",
+                              "Type": "CheckTreasureBeenClaimed",
+                              "EntityId": 688750263
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 10,
+                      "Desc": "",
+                      "TidTip": "LevelPlay_688750016_ChildQuestTip_688_5",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "CalculateVar",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICalculateVar",
+                              "Var1": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "打开宝箱数"
+                              },
+                              "Op": "Add",
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 1
+                                }
+                              },
+                              "Result": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "打开宝箱数"
+                              }
+                            }
+                          },
+                          "ActionId": 4000097,
+                          "ActionGuid": "9761689ba31444559236b510bee90fbd",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICheckTreasureBeenClaimedCondition",
+                              "Type": "CheckTreasureBeenClaimed",
+                              "EntityId": 688750264
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 7,
+                      "Desc": "",
+                      "TidTip": "LevelPlay_688750016_ChildQuestTip_688_6",
+                      "EnterActions": [],
+                      "FinishActions": [
+                        {
+                          "Name": "CalculateVar",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ICalculateVar",
+                              "Var1": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "打开宝箱数"
+                              },
+                              "Op": "Add",
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 1
+                                }
+                              },
+                              "Result": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "打开宝箱数"
+                              }
+                            }
+                          },
+                          "ActionId": 4000098,
+                          "ActionGuid": "f141e0b9543b41a383307a6f5a8d3dd8",
+                          "NullMask": 2
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICheckTreasureBeenClaimedCondition",
+                              "Type": "CheckTreasureBeenClaimed",
+                              "EntityId": 688750266
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1536
+                    }
+                  ]
+                },
+                {
+                  "$type": "IAlwaysFalseBtNode",
+                  "Type": "AlwaysFalse",
+                  "Id": 11,
+                  "Desc": "使用一次扫描",
+                  "Child": {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 12,
+                    "Desc": "",
+                    "TidTip": "LevelPlay_688750016_ChildQuestTip_688_7",
+                    "EnterActions": [],
+                    "FinishActions": [],
+                    "TrackTarget": {
+                      "TrackType": {
+                        "$type": "ITrackLocations",
+                        "Locations": []
+                      }
+                    },
+                    "Condition": {
+                      "$type": "IUseSkillQuestCondition",
+                      "Type": "UseSkill",
+                      "Check": {
+                        "$type": "IUseSkillCheckBySkillId",
+                        "Type": "CheckSkillId",
+                        "SkillId": 210004
+                      }
+                    },
+                    "NullMask": 1536
+                  }
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [
+                {
+                  "Name": "CommonTip",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ICommonTip",
+                      "TipOption": {
+                        "$type": "ICommonTipReachChallenge",
+                        "Type": "ReachChallenge",
+                        "TidMainText": "LevelPlay_688750016_ReachChallengeMainText_688_1"
+                      }
+                    }
+                  },
+                  "ActionId": 4000101,
+                  "ActionGuid": "84a306ab8ef347a7a70f29658cddf1f0",
+                  "Timeout": 10.0,
+                  "NullMask": 10
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 3
+  }
+}

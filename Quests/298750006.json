@@ -1,0 +1,392 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "298750006.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_8_298750452",
+      "e_8_284750061",
+      "e_8_284750010",
+      "e_8_284750079",
+      "q_263000000",
+      "q_298750001",
+      "f_165750006_91",
+      "f_165750006_89",
+      "f_165750006_90"
+    ],
+    "WeakReference": [
+      "q_263000000",
+      "q_298750001"
+    ],
+    "Type": "Hidden",
+    "Id": 298750006,
+    "DungeonId": 8,
+    "TidName": "Quest_298750006_QuestName_298_1",
+    "Key": "4.0骰子玩法_引导任务解锁",
+    "TidDesc": "Quest_298750006_QuestDesc_298_1",
+    "RegionId": "Region29",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [
+        {
+          "$type": "IPreChildQuestCondtion",
+          "Type": "PreChildQuest",
+          "PreChildQuest": {
+            "QuestId": 263000000,
+            "ChildQuestId": 164
+          }
+        }
+      ],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "FinishActions": [],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "引导解锁监听：保留水牛岩入口；正式引导节点11完成后结束本隐藏任务。",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "任一入口完成或正式引导节点11完成后，结束解锁监听。",
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 10,
+              "Desc": "水牛岩入口或正式引导节点11完成，任一分支完成即结束监听。",
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 7,
+                  "Desc": "确认区域内后等待离开，离开时A须未满足；仅记录条件B，A满足不得直接完成本任务；活动监听本任务完成",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 8,
+                      "Desc": "确认位于水牛岩区域",
+                      "TidTip": "Quest_298750006_ChildQuestTip_298_3",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICheckInRangeProperlyCondition",
+                              "Type": "CheckInRangeProperly",
+                              "RangeEntities": [
+                                298750452
+                              ],
+                              "InRange": true
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 9,
+                      "Desc": "等待离开水牛岩且尚未到旧伊甸（全部满足；范围同节点2；旧伊甸主线判定待替换）",
+                      "TidTip": "Quest_298750006_ChildQuestTip_298_4",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICheckInRangeProperlyCondition",
+                              "Type": "CheckInRangeProperly",
+                              "RangeEntities": [
+                                298750452
+                              ]
+                            },
+                            {
+                              "$type": "ICheckChildQuestFinished",
+                              "Type": "CheckChildQuestFinished",
+                              "QuestId": 263000000,
+                              "ChildQuestId": 96,
+                              "Compare": "Ne",
+                              "NullMask": 1
+                            }
+                          ]
+                        }
+                      },
+                      "NullMask": 1536
+                    }
+                  ]
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 11,
+                  "Desc": "NPC入口1",
+                  "TidTip": "Quest_298750006_ChildQuestTip_298_8",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IDoInteractQuestCondition",
+                    "AddOptions": [
+                      {
+                        "Option": {
+                          "Guid": "5bb1d00f86fe4aac95331dcc98ae4ba3",
+                          "Type": {
+                            "$type": "IInteractFlow",
+                            "Flow": {
+                              "FlowListName": "剧情_4_0_水牛岩_配音对话",
+                              "FlowId": 91,
+                              "StateId": 1
+                            }
+                          },
+                          "TidContent": "Quest_298750006_InteractContent_298_3",
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICheckChildQuestFinished",
+                                "Type": "CheckChildQuestFinished",
+                                "QuestId": 263000000,
+                                "ChildQuestId": 96,
+                                "Compare": "Ne",
+                                "NullMask": 1
+                              },
+                              {
+                                "$type": "IQuestStateEqualCondition",
+                                "Type": "CompareQuestState",
+                                "QuestId": 298750001,
+                                "State": "Progress",
+                                "Compare": "Ne"
+                              },
+                              {
+                                "$type": "IQuestStateEqualCondition",
+                                "Type": "CompareQuestState",
+                                "QuestId": 298750001,
+                                "State": "Finish",
+                                "Compare": "Ne"
+                              }
+                            ]
+                          },
+                          "OptionLockTypeList": [
+                            "OnMotor"
+                          ],
+                          "NullMask": 21
+                        },
+                        "EntityId": 284750061,
+                        "NullMask": 2
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 12,
+                  "Desc": "NPC入口2",
+                  "TidTip": "Quest_298750006_ChildQuestTip_298_9",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IDoInteractQuestCondition",
+                    "AddOptions": [
+                      {
+                        "Option": {
+                          "Guid": "f48651a182a74ceaa9279efe37ed7c0f",
+                          "Type": {
+                            "$type": "IInteractFlow",
+                            "Flow": {
+                              "FlowListName": "剧情_4_0_水牛岩_配音对话",
+                              "FlowId": 89,
+                              "StateId": 1
+                            }
+                          },
+                          "TidContent": "Quest_298750006_InteractContent_298_4",
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICheckChildQuestFinished",
+                                "Type": "CheckChildQuestFinished",
+                                "QuestId": 263000000,
+                                "ChildQuestId": 96,
+                                "Compare": "Ne",
+                                "NullMask": 1
+                              },
+                              {
+                                "$type": "IQuestStateEqualCondition",
+                                "Type": "CompareQuestState",
+                                "QuestId": 298750001,
+                                "State": "Progress",
+                                "Compare": "Ne"
+                              },
+                              {
+                                "$type": "IQuestStateEqualCondition",
+                                "Type": "CompareQuestState",
+                                "QuestId": 298750001,
+                                "State": "Finish",
+                                "Compare": "Ne"
+                              }
+                            ]
+                          },
+                          "OptionLockTypeList": [
+                            "OnMotor"
+                          ],
+                          "NullMask": 21
+                        },
+                        "EntityId": 284750010,
+                        "NullMask": 2
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 13,
+                  "Desc": "NPC入口3",
+                  "TidTip": "Quest_298750006_ChildQuestTip_298_10",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IDoInteractQuestCondition",
+                    "AddOptions": [
+                      {
+                        "Option": {
+                          "Guid": "42143465821340f1b07a2f2da55078bc",
+                          "Type": {
+                            "$type": "IInteractFlow",
+                            "Flow": {
+                              "FlowListName": "剧情_4_0_水牛岩_配音对话",
+                              "FlowId": 90,
+                              "StateId": 1
+                            }
+                          },
+                          "TidContent": "Quest_298750006_InteractContent_298_5",
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICheckChildQuestFinished",
+                                "Type": "CheckChildQuestFinished",
+                                "QuestId": 263000000,
+                                "ChildQuestId": 96,
+                                "Compare": "Ne",
+                                "NullMask": 1
+                              },
+                              {
+                                "$type": "IQuestStateEqualCondition",
+                                "Type": "CompareQuestState",
+                                "QuestId": 298750001,
+                                "State": "Progress",
+                                "Compare": "Ne"
+                              },
+                              {
+                                "$type": "IQuestStateEqualCondition",
+                                "Type": "CompareQuestState",
+                                "QuestId": 298750001,
+                                "State": "Finish",
+                                "Compare": "Ne"
+                              }
+                            ]
+                          },
+                          "OptionLockTypeList": [
+                            "OnMotor"
+                          ],
+                          "NullMask": 21
+                        },
+                        "EntityId": 284750079,
+                        "NullMask": 2
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 14,
+                  "Desc": "引导任务本体节点11完成后，结束解锁监听。",
+                  "HideTip": true,
+                  "TidTip": "Quest_298750006_ChildQuestTip_298_11",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ICheckConditionGroupQuestCondition",
+                    "Type": "CheckConditionGroup",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICheckChildQuestFinished",
+                          "Type": "CheckChildQuestFinished",
+                          "QuestId": 298750001,
+                          "ChildQuestId": 11,
+                          "NullMask": 1
+                        }
+                      ]
+                    }
+                  },
+                  "HideUi": true,
+                  "NullMask": 3600
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "结束引导解锁监听。",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 163942
+  }
+}

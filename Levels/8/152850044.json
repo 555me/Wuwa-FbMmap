@@ -1,0 +1,302 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "152850044.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_8_152850000"
+    ],
+    "Name": "TsEntity_特殊_条件监听_繁枝退赛前",
+    "BlueprintType": "Gameplay097",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_28751fbf1756e4c7980b006fa89e8f1730dfd704e40db5749b883456bee8a239",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne",
+            "NullMask": 32
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "Npc生态事件",
+            "State": "关卡.Npc生态事件.事件1",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Npc生态事件.事件2",
+                "Action": [
+                  {
+                    "Name": "Wait",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IWait",
+                        "Time": 60.0
+                      }
+                    },
+                    "Disabled": true,
+                    "NullMask": 4
+                  },
+                  {
+                    "Name": "ChangeEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeEntityStateLoop",
+                        "Type": "Loop",
+                        "EntityId": 152850000,
+                        "Circulation": "Next"
+                      }
+                    },
+                    "Disabled": true,
+                    "NullMask": 4
+                  }
+                ],
+                "DelayChangeState": {
+                  "Time": 120.0,
+                  "NewState": "关卡.Npc生态事件.事件1"
+                },
+                "ConditionAction": [
+                  {
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICheckEntityLockedCondition",
+                          "Type": "CheckEntityLocked",
+                          "Entities": [
+                            -10000
+                          ]
+                        }
+                      ]
+                    },
+                    "Action": [
+                      {
+                        "Name": "LockEntity",
+                        "Params": {
+                          "Data0": {
+                            "$type": "ILockEntity",
+                            "EntityIds": [
+                              -10000
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "Name": "Wait",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IWait",
+                            "Time": 60.0
+                          }
+                        }
+                      },
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateLoop",
+                            "Type": "Loop",
+                            "EntityId": 152850000,
+                            "Circulation": "Next"
+                          }
+                        }
+                      },
+                      {
+                        "Name": "UnlockEntity",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IUnlockEntity",
+                            "EntityIds": [
+                              -10000
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "NullMask": 5
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 200.0,
+            "Options": []
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareTimePeriod",
+                      "Type": "CompareTimePeriod"
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Npc生态事件.事件2",
+                      "Compare": "Ne"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Npc生态事件.事件2"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareTimePeriod",
+                      "Type": "CompareTimePeriod",
+                      "TimePeriod": "Night"
+                    },
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 152850000,
+                      "Compare": "Ne",
+                      "State": "关卡.Npc生态事件.事件1"
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Npc生态事件.事件2",
+                      "Compare": "Ne"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Npc生态事件.事件2"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareTimePeriod",
+                      "Type": "CompareTimePeriod",
+                      "TimePeriod": "Night"
+                    },
+                    {
+                      "$type": "ICompareEntityStateCondition",
+                      "Type": "CompareEntityState",
+                      "EntityId": 152850000,
+                      "State": "关卡.Npc生态事件.事件1"
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Npc生态事件.事件1",
+                      "Compare": "Ne"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Npc生态事件.事件1"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Listeners": []
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {}
+          }
+        }
+      ]
+    },
+    "Id": 152850044,
+    "Transform": {
+      "Pos": {
+        "X": 1255589.0,
+        "Y": 1175200.0,
+        "Z": 44762.0,
+        "NullMask": 7
+      },
+      "Rot": {},
+      "Scale": {}
+    },
+    "AreaId": 33104,
+    "NullMask": 2050
+  }
+}

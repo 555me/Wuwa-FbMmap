@@ -1,0 +1,274 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "147700155.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_905_147700153"
+    ],
+    "Name": "TsEntity_特殊_关卡QTE触发器16",
+    "BlueprintType": "branch2.0_Gameplay129_1_3",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "NullMask": 7
+              },
+              "Size": {
+                "X": 400.0,
+                "Y": 400.0,
+                "Z": 400.0,
+                "NullMask": 7
+              }
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchPlayer",
+                "MatchRoleOption": [
+                  {
+                    "$type": "IMatchPlayerRole"
+                  }
+                ]
+              }
+            },
+            "OnTriggerEnter": {
+              "Actions": [
+                {
+                  "Name": "OpenQte",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IOpenQteAction",
+                      "Config": {
+                        "$type": "IOpenLevelQte",
+                        "Type": "LevelQte",
+                        "LevelQteEntity": {
+                          "$type": "ISelfEntity",
+                          "Type": "Self"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "OnTriggerExit": {
+              "Actions": []
+            }
+          }
+        },
+        {
+          "Key": "LevelQteComponent",
+          "Value": {
+            "$type": "ILevelQteComponent",
+            "QteConfig": {
+              "QteId": 900001,
+              "SuccessCallback": {
+                "Actions": [
+                  {
+                    "Name": "PostAkEvent",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IPostAkEvent",
+                        "EventConfig": {
+                          "$type": "IPostAkEventGlobal",
+                          "AkEvent": "/Game/Aki/WwiseAudio/Events/set_state_2_5_scene_yinhai_sliding_off.set_state_2_5_scene_yinhai_sliding_off"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Name": "ExecClientBattleAction",
+                    "Async": true,
+                    "Params": {
+                      "Data0": {
+                        "$type": "IExecClientBattleAction",
+                        "ClientBattleOption": {
+                          "$type": "ITriggerHookPointSkill",
+                          "Type": "TriggerHookPointSkill",
+                          "HookEntityId": 147700153
+                        }
+                      }
+                    },
+                    "NullMask": 1
+                  }
+                ],
+                "SendSelfEvent": "LevelQteSuccess"
+              },
+              "FailureCallback": {
+                "Actions": [
+                  {
+                    "Name": "PostAkEvent",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IPostAkEvent",
+                        "EventConfig": {
+                          "$type": "IPostAkEventGlobal",
+                          "AkEvent": "/Game/Aki/WwiseAudio/Events/set_state_2_5_scene_yinhai_sliding_off.set_state_2_5_scene_yinhai_sliding_off"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "Name": "ExecClientBattleAction",
+                    "Async": true,
+                    "Params": {
+                      "Data0": {
+                        "$type": "IExecClientBattleAction",
+                        "ClientBattleOption": {
+                          "$type": "ITriggerHookPointSkill",
+                          "Type": "TriggerHookPointSkill",
+                          "HookEntityId": 147700153
+                        }
+                      }
+                    },
+                    "NullMask": 1
+                  }
+                ],
+                "SendSelfEvent": "LevelQteFailure"
+              }
+            }
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "LevelQteSuccess"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.完成"
+                      }
+                    },
+                    "ActionId": 1000005,
+                    "ActionGuid": "8c7289bf54cd4f2cac22350d04a6c34e",
+                    "NullMask": 2
+                  }
+                ]
+              },
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "LevelQteFailure"
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.失败"
+                      }
+                    },
+                    "ActionId": 1000006,
+                    "ActionGuid": "976bccf379cb4a769a0ded0b3111f17c",
+                    "NullMask": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "失败态",
+            "State": "关卡.Common.状态.常态",
+            "LockConfig": {
+              "NullMask": 1
+            }
+          }
+        }
+      ]
+    },
+    "Id": 147700155,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": 195678.125,
+        "Y": 164006.734375,
+        "Z": -3217.18994140625,
+        "NullMask": 7
+      },
+      "Rot": {
+        "X": -90.0,
+        "Z": -47.0,
+        "NullMask": 5
+      },
+      "Scale": {}
+    },
+    "IsScaleEnabled": true,
+    "AreaId": 3206,
+    "NullMask": 3082
+  }
+}

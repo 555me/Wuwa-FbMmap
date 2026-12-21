@@ -1,0 +1,1117 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "298750113.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_8_298750399",
+      "e_8_298750397",
+      "e_8_298750398"
+    ],
+    "Reference": [
+      "e_8_298750435",
+      "e_8_298750399",
+      "e_8_298750397",
+      "e_8_298750398",
+      "q_120000001",
+      "q_298750001",
+      "q_298750008",
+      "f_298750001_3"
+    ],
+    "WeakReference": [
+      "q_120000001",
+      "q_298750001",
+      "q_298750008"
+    ],
+    "Id": 298750113,
+    "Key": "骰子自由挑战_1004_“追猎命运”布兰登",
+    "Type": "Quest",
+    "TidName": "LevelPlay_298750113_LevelPlayName_298_1",
+    "LevelId": 8,
+    "InternalDest": "",
+    "LevelPlayEntityId": 298750435,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "ICompletedRefresh",
+      "Type": "Completed"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [
+        {
+          "$type": "IPreChildQuestCondtion",
+          "Type": "PreChildQuest",
+          "PreChildQuest": {
+            "QuestId": 120000001,
+            "ChildQuestId": 39
+          }
+        }
+      ],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "本次返回序号",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "“追猎命运”布兰登",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "一次挑战流程",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 3,
+              "Desc": "唤醒NPC与棋盘",
+              "HideTip": true,
+              "TidTip": "LevelPlay_298750113_ChildQuestTip_298_10",
+              "EnterActions": [],
+              "FinishActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        298750399,
+                        298750397,
+                        298750398
+                      ]
+                    }
+                  },
+                  "ActionId": 4000055,
+                  "ActionGuid": "e06e4f7919b847fc92e6cadf1b21892a",
+                  "NullMask": 2
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICompareVarConditionInChildQuest",
+                "Type": "CompareVar",
+                "Conditions": [
+                  {
+                    "Var1": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    }
+                  }
+                ]
+              },
+              "HideUiExceptTaskList": true,
+              "NullMask": 5648
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "引导完成，监听任务已接取",
+              "HideTip": true,
+              "TidTip": "LevelPlay_298750113_ChildQuestTip_298_11",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 298750001,
+                      "State": "Finish"
+                    },
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 298750008,
+                      "State": "Progress"
+                    }
+                  ]
+                }
+              },
+              "HideUiExceptTaskList": true,
+              "NullMask": 5648
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 4,
+              "Desc": "交互与返回监听",
+              "Children": [
+                {
+                  "$type": "IRepeaterBtNode",
+                  "Type": "Repeater",
+                  "Id": 5,
+                  "Desc": "关界面后可再次交互",
+                  "Child": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 6,
+                    "Desc": "处理完结果再交互",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 7,
+                        "Desc": "等待结果处理完成",
+                        "HideTip": true,
+                        "TidTip": "LevelPlay_298750113_ChildQuestTip_298_10007",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICheckConditionGroupQuestCondition",
+                          "Type": "CheckConditionGroup",
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "IGlobalVarRef",
+                                  "Type": "Int",
+                                  "Source": "Global",
+                                  "Keyword": "骰子_布兰登_返回次数"
+                                },
+                                "Var2": {
+                                  "$type": "IGlobalVarRef",
+                                  "Type": "Int",
+                                  "Source": "Global",
+                                  "Keyword": "骰子_布兰登_已处理次数"
+                                }
+                              },
+                              {
+                                "$type": "ICompareDungeonId",
+                                "Type": "CompareDungeonId",
+                                "DungeonId": 8
+                              }
+                            ]
+                          }
+                        },
+                        "HideUiExceptTaskList": true,
+                        "NullMask": 5648
+                      },
+                      {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 8,
+                        "Desc": "初见或复刷",
+                        "PendingClientResults": true,
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "IGlobalVarRef",
+                                    "Source": "Global",
+                                    "Keyword": "骰子_布兰登_初见完成"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "ISequenceBtNode",
+                              "Type": "Sequence",
+                              "Id": 510,
+                              "Desc": "初见交互与挑战选择",
+                              "Children": [
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 500,
+                                  "Desc": "初见交互",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750113_ChildQuestTip_298_500",
+                                  "EnterActions": [],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IDoInteractQuestCondition",
+                                    "AddOptions": [
+                                      {
+                                        "Option": {
+                                          "Guid": "c755f9f904e94ae09ec36ac549b79c66",
+                                          "Type": {
+                                            "$type": "IInteractActions",
+                                            "Type": "Actions",
+                                            "Actions": []
+                                          },
+                                          "Icon": "DiceNpcBattlePreparation",
+                                          "TidContent": "LevelPlay_298750113_InteractContent_298_2",
+                                          "Condition": {
+                                            "Conditions": [
+                                              {
+                                                "$type": "ICompareVarCondition",
+                                                "Var1": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_布兰登_初见完成"
+                                                },
+                                                "Var2": {
+                                                  "$type": "IConstVarRef",
+                                                  "Value": {
+                                                    "$type": "BooleanValue"
+                                                  }
+                                                }
+                                              },
+                                              {
+                                                "$type": "ICompareVarCondition",
+                                                "Var1": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_布兰登_返回次数"
+                                                },
+                                                "Var2": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_布兰登_已处理次数"
+                                                }
+                                              },
+                                              {
+                                                "$type": "ICompareDungeonId",
+                                                "Type": "CompareDungeonId",
+                                                "DungeonId": 8
+                                              }
+                                            ]
+                                          },
+                                          "OptionLockTypeList": [
+                                            "OnMotor"
+                                          ],
+                                          "OptionUnlockTypeList": [
+                                            "OnMecha"
+                                          ],
+                                          "NullMask": 53
+                                        },
+                                        "EntityId": 298750399,
+                                        "NullMask": 1
+                                      }
+                                    ]
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                },
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 501,
+                                  "Desc": "卸机甲后播放初见对白",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750113_ChildQuestTip_298_501",
+                                  "EnterActions": [
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "IGlobalVarRef",
+                                            "Source": "Global",
+                                            "Keyword": "骰子_布兰登_选择挑战"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 4000042,
+                                      "ActionGuid": "174ef58b688948c1ba910da01280901a",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "ChangeTeamPosition",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeTeamPosition",
+                                          "PositionId": -101
+                                        }
+                                      },
+                                      "ActionId": 8000349,
+                                      "ActionGuid": "3933763c9ca540c49cd7583088ff179d",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IPlayFlowQuestCondition",
+                                    "Type": "PlayFlow",
+                                    "Flow": {
+                                      "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                      "FlowId": 3,
+                                      "StateId": 2,
+                                      "FlowGuid": "aef3af7029124652a18c1df6e3d54b5c"
+                                    }
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                },
+                                {
+                                  "$type": "IConditionSelectorBtNode",
+                                  "Type": "ConditionSelector",
+                                  "Id": 502,
+                                  "Desc": "判断对白是否选择挑战",
+                                  "PendingClientResults": true,
+                                  "Slots": [
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "IGlobalVarRef",
+                                              "Source": "Global",
+                                              "Keyword": "骰子_布兰登_选择挑战"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue",
+                                                "Value": true
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 503,
+                                        "Desc": "选择挑战，执行原完成动作",
+                                        "Actions": [
+                                          {
+                                            "Name": "SetVar",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "ISetVar",
+                                                "VarLeft": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_布兰登_初见完成"
+                                                },
+                                                "VarRight": {
+                                                  "$type": "IConstVarRef",
+                                                  "Value": {
+                                                    "$type": "BooleanValue",
+                                                    "Value": true
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 4000284,
+                                            "ActionGuid": "15ba5a8b1f4839e1552b444086116f1b",
+                                            "NullMask": 2
+                                          },
+                                          {
+                                            "Name": "OpenSystemBoard",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IOpenSystemBoard",
+                                                "SystemType": "DiceNpcBattlePreparation",
+                                                "BoardId": 1004,
+                                                "NullMask": 16
+                                              }
+                                            },
+                                            "ActionId": 4000285,
+                                            "ActionGuid": "e1b695bea9be36da2a95d37428466a80",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "IGlobalVarRef",
+                                              "Source": "Global",
+                                              "Keyword": "骰子_布兰登_选择挑战"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 504,
+                                        "Desc": "选择离开，返回等待交互",
+                                        "Actions": []
+                                      }
+                                    }
+                                  ],
+                                  "NullMask": 8192
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "IGlobalVarRef",
+                                    "Source": "Global",
+                                    "Keyword": "骰子_布兰登_初见完成"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "ISequenceBtNode",
+                              "Type": "Sequence",
+                              "Id": 610,
+                              "Desc": "复刷交互与挑战选择",
+                              "Children": [
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 600,
+                                  "Desc": "复刷交互",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750113_ChildQuestTip_298_600",
+                                  "EnterActions": [],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IDoInteractQuestCondition",
+                                    "AddOptions": [
+                                      {
+                                        "Option": {
+                                          "Guid": "7c7333d28c9448e58d101ad9e96431f7",
+                                          "Type": {
+                                            "$type": "IInteractActions",
+                                            "Type": "Actions",
+                                            "Actions": []
+                                          },
+                                          "Icon": "DiceNpcBattlePreparation",
+                                          "TidContent": "LevelPlay_298750113_InteractContent_298_4",
+                                          "Condition": {
+                                            "Conditions": [
+                                              {
+                                                "$type": "ICompareVarCondition",
+                                                "Var1": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_布兰登_初见完成"
+                                                },
+                                                "Var2": {
+                                                  "$type": "IConstVarRef",
+                                                  "Value": {
+                                                    "$type": "BooleanValue",
+                                                    "Value": true
+                                                  }
+                                                }
+                                              },
+                                              {
+                                                "$type": "ICompareVarCondition",
+                                                "Var1": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_布兰登_返回次数"
+                                                },
+                                                "Var2": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_布兰登_已处理次数"
+                                                }
+                                              },
+                                              {
+                                                "$type": "ICompareDungeonId",
+                                                "Type": "CompareDungeonId",
+                                                "DungeonId": 8
+                                              }
+                                            ]
+                                          },
+                                          "OptionLockTypeList": [
+                                            "OnMotor"
+                                          ],
+                                          "OptionUnlockTypeList": [
+                                            "OnMecha"
+                                          ],
+                                          "NullMask": 53
+                                        },
+                                        "EntityId": 298750399,
+                                        "NullMask": 1
+                                      }
+                                    ]
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                },
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 601,
+                                  "Desc": "卸机甲后播放复刷对白",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750113_ChildQuestTip_298_601",
+                                  "EnterActions": [
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "IGlobalVarRef",
+                                            "Source": "Global",
+                                            "Keyword": "骰子_布兰登_选择挑战"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 4000044,
+                                      "ActionGuid": "e60b762af00a4dbf99acb0e56ada1283",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "ChangeTeamPosition",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeTeamPosition",
+                                          "PositionId": -101
+                                        }
+                                      },
+                                      "ActionId": 8000351,
+                                      "ActionGuid": "2e8bb88f0db14c649c83542d912377c3",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IPlayFlowQuestCondition",
+                                    "Type": "PlayFlow",
+                                    "Flow": {
+                                      "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                      "FlowId": 3,
+                                      "StateId": 5,
+                                      "FlowGuid": "257c3b4f3ad04cadab7f839e15d0abd2"
+                                    }
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                },
+                                {
+                                  "$type": "IConditionSelectorBtNode",
+                                  "Type": "ConditionSelector",
+                                  "Id": 602,
+                                  "Desc": "判断对白是否选择挑战",
+                                  "PendingClientResults": true,
+                                  "Slots": [
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "IGlobalVarRef",
+                                              "Source": "Global",
+                                              "Keyword": "骰子_布兰登_选择挑战"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue",
+                                                "Value": true
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 603,
+                                        "Desc": "选择挑战，执行原完成动作",
+                                        "Actions": [
+                                          {
+                                            "Name": "OpenSystemBoard",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IOpenSystemBoard",
+                                                "SystemType": "DiceNpcBattlePreparation",
+                                                "BoardId": 1004,
+                                                "NullMask": 16
+                                              }
+                                            },
+                                            "ActionId": 4000290,
+                                            "ActionGuid": "2a67b8b3c7c4b5835969f13fa0b3c2a5",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "IGlobalVarRef",
+                                              "Source": "Global",
+                                              "Keyword": "骰子_布兰登_选择挑战"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 604,
+                                        "Desc": "选择离开，返回等待交互",
+                                        "Actions": []
+                                      }
+                                    }
+                                  ],
+                                  "NullMask": 8192
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "NullMask": 8192
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 9,
+                  "Desc": "处理一次返回",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 11,
+                      "Desc": "等待新返回记录",
+                      "HideTip": true,
+                      "TidTip": "LevelPlay_298750113_ChildQuestTip_298_10011",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "ICheckConditionGroupQuestCondition",
+                        "Type": "CheckConditionGroup",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "IGlobalVarRef",
+                                "Type": "Int",
+                                "Source": "Global",
+                                "Keyword": "骰子_布兰登_返回次数"
+                              },
+                              "Compare": "Gt",
+                              "Var2": {
+                                "$type": "IGlobalVarRef",
+                                "Type": "Int",
+                                "Source": "Global",
+                                "Keyword": "骰子_布兰登_已处理次数"
+                              }
+                            },
+                            {
+                              "$type": "ICompareDungeonId",
+                              "Type": "CompareDungeonId",
+                              "DungeonId": 8
+                            }
+                          ]
+                        }
+                      },
+                      "HideUiExceptTaskList": true,
+                      "NullMask": 5648
+                    },
+                    {
+                      "$type": "IActionBtNode",
+                      "Type": "Action",
+                      "Id": 12,
+                      "Desc": "保存本次记录",
+                      "Actions": [
+                        {
+                          "Name": "SetVar",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ISetVar",
+                              "VarLeft": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "本次返回序号"
+                              },
+                              "VarRight": {
+                                "$type": "IGlobalVarRef",
+                                "Type": "Int",
+                                "Source": "Global",
+                                "Keyword": "骰子_布兰登_返回次数"
+                              }
+                            }
+                          },
+                          "ActionId": 8000112,
+                          "ActionGuid": "cde95f8c01ab4c1f831d13911ec0ebd6",
+                          "NullMask": 2
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "IConditionSelectorBtNode",
+                      "Type": "ConditionSelector",
+                      "Id": 23,
+                      "Desc": "判断战后对白",
+                      "PendingClientResults": true,
+                      "Slots": [
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICheckDiceGameChallengeState",
+                                "Type": "CheckDiceGameChallengeState",
+                                "ChallengeId": 1112,
+                                "ChallengeState": "Failed"
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 24,
+                            "Desc": "失败对白",
+                            "HideTip": true,
+                            "TidTip": "LevelPlay_298750113_ChildQuestTip_298_10024",
+                            "EnterActions": [],
+                            "FinishActions": [],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IPlayFlowQuestCondition",
+                              "Type": "PlayFlow",
+                              "Flow": {
+                                "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                "FlowId": 3,
+                                "StateId": 3,
+                                "FlowGuid": "1981754b310340f1887cb5882d9e1adf"
+                              }
+                            },
+                            "HideUiExceptTaskList": true,
+                            "NullMask": 5648
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICheckDiceGameChallengeState",
+                                "Type": "CheckDiceGameChallengeState",
+                                "ChallengeId": 1112,
+                                "ChallengeState": "Succeed"
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IConditionSelectorBtNode",
+                            "Type": "ConditionSelector",
+                            "Id": 27,
+                            "Desc": "胜利对白仅一次",
+                            "Slots": [
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareVarCondition",
+                                      "Var1": {
+                                        "$type": "IGlobalVarRef",
+                                        "Source": "Global",
+                                        "Keyword": "骰子_布兰登_胜利对白已播"
+                                      },
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Value": {
+                                          "$type": "BooleanValue"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 25,
+                                  "Desc": "胜利对白",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750113_ChildQuestTip_298_10025",
+                                  "EnterActions": [],
+                                  "FinishActions": [
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "IGlobalVarRef",
+                                            "Source": "Global",
+                                            "Keyword": "骰子_布兰登_胜利对白已播"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue",
+                                              "Value": true
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 8000223,
+                                      "ActionGuid": "02ca1170db97440487dd85188ff793ad",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IPlayFlowQuestCondition",
+                                    "Type": "PlayFlow",
+                                    "Flow": {
+                                      "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                      "FlowId": 3,
+                                      "StateId": 4,
+                                      "FlowGuid": "76214800adb140e4a97ba4f94dfbf503"
+                                    }
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                }
+                              },
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareVarCondition",
+                                      "Var1": {
+                                        "$type": "IGlobalVarRef",
+                                        "Source": "Global",
+                                        "Keyword": "骰子_布兰登_胜利对白已播"
+                                      },
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Value": {
+                                          "$type": "BooleanValue",
+                                          "Value": true
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 28,
+                                  "Desc": "已播，跳过对白",
+                                  "Actions": []
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue"
+                                  }
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue"
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IActionBtNode",
+                            "Type": "Action",
+                            "Id": 26,
+                            "Desc": "无结果，跳过对白",
+                            "Actions": []
+                          }
+                        }
+                      ],
+                      "NullMask": 8192
+                    },
+                    {
+                      "$type": "IActionBtNode",
+                      "Type": "Action",
+                      "Id": 22,
+                      "Desc": "登记本次已处理",
+                      "Actions": [
+                        {
+                          "Name": "SetVar",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ISetVar",
+                              "VarLeft": {
+                                "$type": "IGlobalVarRef",
+                                "Type": "Int",
+                                "Source": "Global",
+                                "Keyword": "骰子_布兰登_已处理次数"
+                              },
+                              "VarRight": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "本次返回序号"
+                              }
+                            }
+                          },
+                          "ActionId": 8000113,
+                          "ActionGuid": "29bead265af14ff6a698360b916c9dd4",
+                          "NullMask": 2
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 10,
+              "Desc": "完成本轮，玩法刷新",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 7
+  }
+}

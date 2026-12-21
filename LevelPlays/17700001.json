@@ -1,0 +1,1312 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "17700001.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_17700017",
+      "e_100_17700016",
+      "e_100_17700022"
+    ],
+    "Reference": [
+      "e_100_17700014",
+      "e_100_17700017",
+      "e_100_17700016",
+      "e_100_17700015",
+      "e_100_17700018",
+      "e_100_17700019",
+      "e_100_17700021",
+      "e_100_17700022"
+    ],
+    "Id": 17700001,
+    "Key": "3.0打地鼠玩法-累计击打型-已废弃",
+    "Type": "LogicControl",
+    "TidName": "LevelPlay_17700001_LevelPlayName_17_2",
+    "LevelId": 100,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 17700014,
+    "EnterRadius": 24000,
+    "LeaveRadius": 25000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {
+      "ActiveType": "Action"
+    },
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "玩法完成需累计击打次数",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue",
+            "Value": 3
+          }
+        },
+        {
+          "Name": "最多同时出现的旅鼠数量",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue",
+            "Value": 1
+          },
+          "Access": "Public"
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "",
+              "TidTip": "LevelPlay_17700001_ChildQuestTip_17_2",
+              "EnterActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        17700017,
+                        17700016
+                      ]
+                    }
+                  },
+                  "ActionId": 4000001,
+                  "ActionGuid": "ba98ea722add4a90ad2e03607a3ff453",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 4,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IRepeaterBtNode",
+                  "Type": "Repeater",
+                  "Id": 5,
+                  "Desc": "",
+                  "Child": {
+                    "$type": "IConditionSelectorBtNode",
+                    "Type": "ConditionSelector",
+                    "Id": 21,
+                    "Desc": "",
+                    "PendingClientResults": true,
+                    "Slots": [
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 17700015,
+                              "State": "关卡.打击机关.状态6"
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "IOtherVarRef",
+                                "Type": "Int",
+                                "Source": "Other",
+                                "RefId": 17700016,
+                                "Name": "当前旅鼠出现数量"
+                              },
+                              "Compare": "Lt",
+                              "Var2": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "最多同时出现的旅鼠数量"
+                              }
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 6,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 8,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_17700001_ChildQuestTip_17_14",
+                              "EnterActions": [
+                                {
+                                  "Name": "CalculateVar",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ICalculateVar",
+                                      "Var1": {
+                                        "$type": "IOtherVarRef",
+                                        "Type": "Int",
+                                        "Source": "Other",
+                                        "RefId": 17700016,
+                                        "Name": "当前旅鼠出现数量"
+                                      },
+                                      "Op": "Add",
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue",
+                                          "Value": 1
+                                        }
+                                      },
+                                      "Result": {
+                                        "$type": "IOtherVarRef",
+                                        "Type": "Int",
+                                        "Source": "Other",
+                                        "RefId": 17700016,
+                                        "Name": "当前旅鼠出现数量"
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 4000016,
+                                  "ActionGuid": "6fcc445b601e44b389ff4d52675d1564",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "ChangeEntityState",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IChangeEntityStateDirectly",
+                                      "EntityId": 17700015,
+                                      "State": "关卡.打击机关.状态2"
+                                    }
+                                  },
+                                  "ActionId": 4000017,
+                                  "ActionGuid": "f0fdc7d001714f479cd8fdba56ffdaed",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckConditionGroupQuestCondition",
+                                "Type": "CheckConditionGroup",
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareEntityStateCondition",
+                                      "Type": "CompareEntityState",
+                                      "EntityId": 17700015,
+                                      "State": "关卡.打击机关.状态7"
+                                    }
+                                  ]
+                                }
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 17700015,
+                              "State": "关卡.打击机关.状态6"
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "IOtherVarRef",
+                                "Type": "Int",
+                                "Source": "Other",
+                                "RefId": 17700016,
+                                "Name": "地鼠累计击打次数"
+                              },
+                              "Compare": "Ge",
+                              "Var2": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "玩法完成需累计击打次数"
+                              }
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 22,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 24,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_17700001_ChildQuestTip_17_24",
+                              "EnterActions": [
+                                {
+                                  "Name": "ChangeEntityState",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IChangeEntityStateDirectly",
+                                      "EntityId": 17700015,
+                                      "State": "关卡.打击机关.状态4"
+                                    }
+                                  },
+                                  "ActionId": 4000003,
+                                  "ActionGuid": "2323abc6bb44472e90dc4adcdbc2b91e",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckConditionGroupQuestCondition",
+                                "Type": "CheckConditionGroup",
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareEntityStateCondition",
+                                      "Type": "CompareEntityState",
+                                      "EntityId": 17700015,
+                                      "State": "关卡.打击机关.状态6"
+                                    }
+                                  ]
+                                }
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 17700015,
+                              "Compare": "Ne",
+                              "State": "关卡.打击机关.状态6"
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 31,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 32,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_17700001_ChildQuestTip_17_32",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckConditionGroupQuestCondition",
+                                "Type": "CheckConditionGroup",
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareEntityStateCondition",
+                                      "Type": "CompareEntityState",
+                                      "EntityId": 17700015,
+                                      "State": "关卡.打击机关.状态6"
+                                    }
+                                  ]
+                                }
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "NullMask": 8192
+                  },
+                  "ExitCondition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "IOtherVarRef",
+                          "Type": "Int",
+                          "Source": "Other",
+                          "RefId": 17700016,
+                          "Name": "地鼠累计击打次数"
+                        },
+                        "Compare": "Ge",
+                        "Var2": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "玩法完成需累计击打次数"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "IRepeaterBtNode",
+                  "Type": "Repeater",
+                  "Id": 9,
+                  "Desc": "",
+                  "Child": {
+                    "$type": "IConditionSelectorBtNode",
+                    "Type": "ConditionSelector",
+                    "Id": 25,
+                    "Desc": "",
+                    "PendingClientResults": true,
+                    "Slots": [
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 17700018,
+                              "State": "关卡.打击机关.状态6"
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "IOtherVarRef",
+                                "Type": "Int",
+                                "Source": "Other",
+                                "RefId": 17700016,
+                                "Name": "当前旅鼠出现数量"
+                              },
+                              "Compare": "Lt",
+                              "Var2": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "最多同时出现的旅鼠数量"
+                              }
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 10,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 12,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_17700001_ChildQuestTip_17_16",
+                              "EnterActions": [
+                                {
+                                  "Name": "CalculateVar",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ICalculateVar",
+                                      "Var1": {
+                                        "$type": "IOtherVarRef",
+                                        "Type": "Int",
+                                        "Source": "Other",
+                                        "RefId": 17700016,
+                                        "Name": "当前旅鼠出现数量"
+                                      },
+                                      "Op": "Add",
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue",
+                                          "Value": 1
+                                        }
+                                      },
+                                      "Result": {
+                                        "$type": "IOtherVarRef",
+                                        "Type": "Int",
+                                        "Source": "Other",
+                                        "RefId": 17700016,
+                                        "Name": "当前旅鼠出现数量"
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 4000005,
+                                  "ActionGuid": "11c0791dc1ca46a3b8ce02be0e4b02bd",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "ChangeEntityState",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IChangeEntityStateDirectly",
+                                      "EntityId": 17700018,
+                                      "State": "关卡.打击机关.状态2"
+                                    }
+                                  },
+                                  "ActionId": 4000006,
+                                  "ActionGuid": "c0fd56acef9a47f282a30a81a46294c7",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckConditionGroupQuestCondition",
+                                "Type": "CheckConditionGroup",
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareEntityStateCondition",
+                                      "Type": "CompareEntityState",
+                                      "EntityId": 17700018,
+                                      "State": "关卡.打击机关.状态7"
+                                    }
+                                  ]
+                                }
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 17700018,
+                              "State": "关卡.打击机关.状态6"
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "IOtherVarRef",
+                                "Type": "Int",
+                                "Source": "Other",
+                                "RefId": 17700016,
+                                "Name": "当前旅鼠出现数量"
+                              },
+                              "Compare": "Ge",
+                              "Var2": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "最多同时出现的旅鼠数量"
+                              }
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 26,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 11,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_17700001_ChildQuestTip_17_15",
+                              "EnterActions": [
+                                {
+                                  "Name": "ChangeEntityState",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IChangeEntityStateDirectly",
+                                      "EntityId": 17700018,
+                                      "State": "关卡.打击机关.状态4"
+                                    }
+                                  },
+                                  "ActionId": 4000007,
+                                  "ActionGuid": "c21ef9a5eaeb402e8086f24cd812beb8",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckConditionGroupQuestCondition",
+                                "Type": "CheckConditionGroup",
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareEntityStateCondition",
+                                      "Type": "CompareEntityState",
+                                      "EntityId": 17700018,
+                                      "State": "关卡.打击机关.状态6"
+                                    }
+                                  ]
+                                }
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 17700018,
+                              "Compare": "Ne",
+                              "State": "关卡.打击机关.状态6"
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 33,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 34,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_17700001_ChildQuestTip_17_33",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckConditionGroupQuestCondition",
+                                "Type": "CheckConditionGroup",
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareEntityStateCondition",
+                                      "Type": "CompareEntityState",
+                                      "EntityId": 17700018,
+                                      "State": "关卡.打击机关.状态6"
+                                    }
+                                  ]
+                                }
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "NullMask": 8192
+                  },
+                  "ExitCondition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "IOtherVarRef",
+                          "Type": "Int",
+                          "Source": "Other",
+                          "RefId": 17700016,
+                          "Name": "地鼠累计击打次数"
+                        },
+                        "Compare": "Ge",
+                        "Var2": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "玩法完成需累计击打次数"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "IRepeaterBtNode",
+                  "Type": "Repeater",
+                  "Id": 13,
+                  "Desc": "",
+                  "Child": {
+                    "$type": "IConditionSelectorBtNode",
+                    "Type": "ConditionSelector",
+                    "Id": 27,
+                    "Desc": "",
+                    "PendingClientResults": true,
+                    "Slots": [
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 17700019,
+                              "State": "关卡.打击机关.状态6"
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "IOtherVarRef",
+                                "Type": "Int",
+                                "Source": "Other",
+                                "RefId": 17700016,
+                                "Name": "当前旅鼠出现数量"
+                              },
+                              "Compare": "Lt",
+                              "Var2": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "最多同时出现的旅鼠数量"
+                              }
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 14,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 16,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_17700001_ChildQuestTip_17_18",
+                              "EnterActions": [
+                                {
+                                  "Name": "CalculateVar",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ICalculateVar",
+                                      "Var1": {
+                                        "$type": "IOtherVarRef",
+                                        "Type": "Int",
+                                        "Source": "Other",
+                                        "RefId": 17700016,
+                                        "Name": "当前旅鼠出现数量"
+                                      },
+                                      "Op": "Add",
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue",
+                                          "Value": 1
+                                        }
+                                      },
+                                      "Result": {
+                                        "$type": "IOtherVarRef",
+                                        "Type": "Int",
+                                        "Source": "Other",
+                                        "RefId": 17700016,
+                                        "Name": "当前旅鼠出现数量"
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 4000008,
+                                  "ActionGuid": "94ec294cb9ab4fffb1e66ec94c24d50c",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "ChangeEntityState",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IChangeEntityStateDirectly",
+                                      "EntityId": 17700019,
+                                      "State": "关卡.打击机关.状态2"
+                                    }
+                                  },
+                                  "ActionId": 4000009,
+                                  "ActionGuid": "13c417aa033542638a549446507cbcc7",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckConditionGroupQuestCondition",
+                                "Type": "CheckConditionGroup",
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareEntityStateCondition",
+                                      "Type": "CompareEntityState",
+                                      "EntityId": 17700019,
+                                      "State": "关卡.打击机关.状态7"
+                                    }
+                                  ]
+                                }
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 17700019,
+                              "State": "关卡.打击机关.状态6"
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "IOtherVarRef",
+                                "Type": "Int",
+                                "Source": "Other",
+                                "RefId": 17700016,
+                                "Name": "当前旅鼠出现数量"
+                              },
+                              "Compare": "Ge",
+                              "Var2": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "最多同时出现的旅鼠数量"
+                              }
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 28,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 15,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_17700001_ChildQuestTip_17_17",
+                              "EnterActions": [
+                                {
+                                  "Name": "ChangeEntityState",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IChangeEntityStateDirectly",
+                                      "EntityId": 17700019,
+                                      "State": "关卡.打击机关.状态4"
+                                    }
+                                  },
+                                  "ActionId": 4000010,
+                                  "ActionGuid": "1aadd51cf4a04368b14982f4ee6ac470",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckConditionGroupQuestCondition",
+                                "Type": "CheckConditionGroup",
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareEntityStateCondition",
+                                      "Type": "CompareEntityState",
+                                      "EntityId": 17700019,
+                                      "State": "关卡.打击机关.状态6"
+                                    }
+                                  ]
+                                }
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 17700019,
+                              "Compare": "Ne",
+                              "State": "关卡.打击机关.状态6"
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 35,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 36,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_17700001_ChildQuestTip_17_34",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckConditionGroupQuestCondition",
+                                "Type": "CheckConditionGroup",
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareEntityStateCondition",
+                                      "Type": "CompareEntityState",
+                                      "EntityId": 17700019,
+                                      "State": "关卡.打击机关.状态6"
+                                    }
+                                  ]
+                                }
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "NullMask": 8192
+                  },
+                  "ExitCondition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "IOtherVarRef",
+                          "Type": "Int",
+                          "Source": "Other",
+                          "RefId": 17700016,
+                          "Name": "地鼠累计击打次数"
+                        },
+                        "Compare": "Ge",
+                        "Var2": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "玩法完成需累计击打次数"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "IRepeaterBtNode",
+                  "Type": "Repeater",
+                  "Id": 17,
+                  "Desc": "",
+                  "Child": {
+                    "$type": "IConditionSelectorBtNode",
+                    "Type": "ConditionSelector",
+                    "Id": 29,
+                    "Desc": "",
+                    "PendingClientResults": true,
+                    "Slots": [
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 17700021,
+                              "State": "关卡.打击机关.状态6"
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "IOtherVarRef",
+                                "Type": "Int",
+                                "Source": "Other",
+                                "RefId": 17700016,
+                                "Name": "当前旅鼠出现数量"
+                              },
+                              "Compare": "Lt",
+                              "Var2": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "最多同时出现的旅鼠数量"
+                              }
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 18,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 20,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_17700001_ChildQuestTip_17_20",
+                              "EnterActions": [
+                                {
+                                  "Name": "CalculateVar",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ICalculateVar",
+                                      "Var1": {
+                                        "$type": "IOtherVarRef",
+                                        "Type": "Int",
+                                        "Source": "Other",
+                                        "RefId": 17700016,
+                                        "Name": "当前旅鼠出现数量"
+                                      },
+                                      "Op": "Add",
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue",
+                                          "Value": 1
+                                        }
+                                      },
+                                      "Result": {
+                                        "$type": "IOtherVarRef",
+                                        "Type": "Int",
+                                        "Source": "Other",
+                                        "RefId": 17700016,
+                                        "Name": "当前旅鼠出现数量"
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 4000011,
+                                  "ActionGuid": "adc6aa7b80c64c38b7ad42d53a6b1fab",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "ChangeEntityState",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IChangeEntityStateDirectly",
+                                      "EntityId": 17700021,
+                                      "State": "关卡.打击机关.状态2"
+                                    }
+                                  },
+                                  "ActionId": 4000012,
+                                  "ActionGuid": "940a6e59c347492d8a8dc2bc4407aec6",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckConditionGroupQuestCondition",
+                                "Type": "CheckConditionGroup",
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareEntityStateCondition",
+                                      "Type": "CompareEntityState",
+                                      "EntityId": 17700021,
+                                      "State": "关卡.打击机关.状态7"
+                                    }
+                                  ]
+                                }
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 17700021,
+                              "State": "关卡.打击机关.状态6"
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "IOtherVarRef",
+                                "Type": "Int",
+                                "Source": "Other",
+                                "RefId": 17700016,
+                                "Name": "当前旅鼠出现数量"
+                              },
+                              "Compare": "Ge",
+                              "Var2": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "最多同时出现的旅鼠数量"
+                              }
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 30,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 19,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_17700001_ChildQuestTip_17_19",
+                              "EnterActions": [
+                                {
+                                  "Name": "ChangeEntityState",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IChangeEntityStateDirectly",
+                                      "EntityId": 17700021,
+                                      "State": "关卡.打击机关.状态4"
+                                    }
+                                  },
+                                  "ActionId": 4000013,
+                                  "ActionGuid": "a444c13bb14e4f3a8bdbd511615b5f8a",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckConditionGroupQuestCondition",
+                                "Type": "CheckConditionGroup",
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareEntityStateCondition",
+                                      "Type": "CompareEntityState",
+                                      "EntityId": 17700021,
+                                      "State": "关卡.打击机关.状态6"
+                                    }
+                                  ]
+                                }
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareEntityStateCondition",
+                              "Type": "CompareEntityState",
+                              "EntityId": 17700021,
+                              "Compare": "Ne",
+                              "State": "关卡.打击机关.状态6"
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 37,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 38,
+                              "Desc": "",
+                              "TidTip": "LevelPlay_17700001_ChildQuestTip_17_35",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckConditionGroupQuestCondition",
+                                "Type": "CheckConditionGroup",
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareEntityStateCondition",
+                                      "Type": "CompareEntityState",
+                                      "EntityId": 17700021,
+                                      "State": "关卡.打击机关.状态6"
+                                    }
+                                  ]
+                                }
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "NullMask": 8192
+                  },
+                  "ExitCondition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "IOtherVarRef",
+                          "Type": "Int",
+                          "Source": "Other",
+                          "RefId": 17700016,
+                          "Name": "地鼠累计击打次数"
+                        },
+                        "Compare": "Ge",
+                        "Var2": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "玩法完成需累计击打次数"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        17700022
+                      ]
+                    }
+                  },
+                  "ActionId": 4000014,
+                  "ActionGuid": "299f3d7c1d7a431aa9678e831468bc1b",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1027
+  }
+}

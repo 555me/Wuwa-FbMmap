@@ -1,0 +1,2226 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "239851425.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_912_239851447"
+    ],
+    "Reference": [
+      "e_912_239851445",
+      "e_912_239851446",
+      "e_912_239851447",
+      "l_912_255850002",
+      "q_886000002",
+      "f_13850000_10",
+      "f_13850000_11",
+      "f_13850000_40",
+      "f_13850000_42"
+    ],
+    "WeakReference": [
+      "q_886000002"
+    ],
+    "Id": 239851425,
+    "Key": "协战-怪物聚落",
+    "Type": "EntityManage",
+    "TidName": "LevelPlay_239851425_LevelPlayName_239_3",
+    "LevelId": 912,
+    "InternalDest": "",
+    "LevelPlayEntityId": 239851445,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "IFixedDateTimeRefresh",
+      "Type": "FixedDateTime",
+      "UpdateType": "Daily"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "RandAtkRateGuard",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          },
+          "Access": "Public"
+        },
+        {
+          "Name": "RandVoicePick",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          },
+          "Access": "Public"
+        },
+        {
+          "Name": "RandVoiceRate",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          },
+          "Access": "Public"
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 6,
+              "Desc": "还原状态记录为常态",
+              "Actions": [
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 239851446,
+                      "State": "关卡.Common.状态.常态"
+                    }
+                  },
+                  "ActionId": 4000610,
+                  "ActionGuid": "a02afeef99894cefba5a9a56788e2e3c",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        239851447
+                      ]
+                    }
+                  },
+                  "ActionId": 4000012,
+                  "ActionGuid": "186dc295fc124e5dbf6ff8ea0a3d9578",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 5,
+              "Desc": "检测是否到达养成阶段",
+              "TidTip": "LevelPlay_239851425_ChildQuestTip_239_7",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "IGlobalVarRef",
+                        "Type": "Int",
+                        "Source": "Global",
+                        "Keyword": "GiantUpgrade"
+                      },
+                      "Compare": "Ge",
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 1
+                        }
+                      }
+                    },
+                    {
+                      "$type": "ICheckInCombat",
+                      "Type": "CheckInCombat",
+                      "InCombat": true,
+                      "OnlinePlayerConditionTargetOption": {
+                        "$type": "IOnlinePlayerConditionTargetHost"
+                      }
+                    }
+                  ]
+                }
+              },
+              "HideUi": true,
+              "NullMask": 3584
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 137,
+              "Desc": "检测是否在摩托上以及玩法是否开启",
+              "TidTip": "LevelPlay_239851425_ChildQuestTip_239_9",
+              "EnterActions": [],
+              "FinishActions": [],
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckVehicleCondition",
+                      "Type": "CheckVehicleCondition",
+                      "Condition": {
+                        "$type": "ICheckIsPlayerUsingVehicle",
+                        "Type": "PlayerInVehicle",
+                        "OnlinePlayerConditionTargetOption": {
+                          "$type": "IOnlinePlayerConditionTargetHost"
+                        }
+                      }
+                    },
+                    {
+                      "$type": "ICheckLevelPlayState",
+                      "Type": "CheckLevelPlayState",
+                      "LevelId": 255850002,
+                      "State": "Running"
+                    }
+                  ]
+                }
+              },
+              "HideUi": true,
+              "NullMask": 3584
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "唤醒巨人协战控制实体",
+              "TidTip": "LevelPlay_239851425_ChildQuestTip_239_8",
+              "EnterActions": [],
+              "FinishActions": [],
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "X": 2867.06005859375,
+                  "Y": -45058.0,
+                  "Z": -5792.18017578125,
+                  "NullMask": 7
+                },
+                "Range": 1800
+              },
+              "HideUi": true,
+              "NullMask": 3584
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 2,
+              "Desc": "怪守宝箱协战概率触发",
+              "Children": [
+                {
+                  "$type": "IActionBtNode",
+                  "Type": "Action",
+                  "Id": 7,
+                  "Desc": "随机协战触发概率",
+                  "Actions": [
+                    {
+                      "Name": "RandomVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IRandomVar",
+                          "LeftVar": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue",
+                              "Value": 1
+                            }
+                          },
+                          "RightVar": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue",
+                              "Value": 100
+                            }
+                          },
+                          "Result": {
+                            "$type": "ISelfVarRef",
+                            "Type": "Int",
+                            "Source": "Self",
+                            "Name": "RandAtkRateGuard"
+                          }
+                        }
+                      },
+                      "ActionId": 4000612,
+                      "ActionGuid": "6fe08739c9c149a58cf8be806c9a0c5a",
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                {
+                  "$type": "IConditionSelectorBtNode",
+                  "Type": "ConditionSelector",
+                  "Id": 8,
+                  "Desc": "按养成等级概率触发协战",
+                  "PendingClientResults": true,
+                  "Slots": [
+                    {
+                      "Condition": {
+                        "Conditions": [
+                          {
+                            "$type": "ICompareVarCondition",
+                            "Var1": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "GiantUpgrade"
+                            },
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 1
+                              }
+                            }
+                          },
+                          {
+                            "$type": "ICompareVarCondition",
+                            "Var1": {
+                              "$type": "ISelfVarRef",
+                              "Type": "Int",
+                              "Source": "Self",
+                              "Name": "RandAtkRateGuard"
+                            },
+                            "Compare": "Le",
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 30
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "Node": {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 9,
+                        "Desc": "养成1级30%概率触发协战",
+                        "Children": [
+                          {
+                            "$type": "IActionBtNode",
+                            "Type": "Action",
+                            "Id": 80,
+                            "Desc": "养成1级30%概率触发协战",
+                            "Actions": [
+                              {
+                                "Name": "Wait",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IWait",
+                                    "Time": 1.0
+                                  }
+                                },
+                                "ActionId": 4000613,
+                                "ActionGuid": "3308a02e134c4f0db8b3045014f7bd14",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "AdjustPlayerCamera",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IAdjustPlayerCamera",
+                                    "Option": {
+                                      "$type": "IAdjustBasicCamera",
+                                      "Priority": 50,
+                                      "FadeInTime": 1.0,
+                                      "FadeInCurve": {
+                                        "Type": "CurveType5",
+                                        "N": 2.0
+                                      },
+                                      "FadeOutTime": 0.5,
+                                      "FadeOutCurve": {
+                                        "Type": "CurveType5",
+                                        "N": 2.0
+                                      },
+                                      "ArmLength": 1800.0,
+                                      "MinumArmLength": 1800.0,
+                                      "MaxiumArmLength": 2000.0,
+                                      "Offset": {
+                                        "Z": 400.0,
+                                        "NullMask": 4
+                                      },
+                                      "Fov": 90.0
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000614,
+                                "ActionGuid": "8dac42e4d73b4a2785753d1c5a92e5f3",
+                                "Timeout": 1.0,
+                                "NullMask": 10
+                              },
+                              {
+                                "Name": "ChangeEntityState",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IChangeEntityStateDirectly",
+                                    "EntityId": 239851447,
+                                    "State": "关卡.Common.状态.激活"
+                                  }
+                                },
+                                "ActionId": 4000615,
+                                "ActionGuid": "23b6a5716e1847ad882c1a8977dd5dda",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "ChangeEntityState",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IChangeEntityStateDirectly",
+                                    "EntityId": 239851446,
+                                    "State": "关卡.Common.状态.激活"
+                                  }
+                                },
+                                "ActionId": 4000616,
+                                "ActionGuid": "955c871e5ef64609b586e3badbe34d30",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "Wait",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IWait",
+                                    "Time": 1.0
+                                  }
+                                },
+                                "ActionId": 4000617,
+                                "ActionGuid": "bc47fa8a646d47d7a3980f90b9c1838f",
+                                "NullMask": 2
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "ISequenceBtNode",
+                            "Type": "Sequence",
+                            "Id": 128,
+                            "Desc": "协战语音概率触发",
+                            "Children": [
+                              {
+                                "$type": "IActionBtNode",
+                                "Type": "Action",
+                                "Id": 130,
+                                "Desc": "随机语音触发概率",
+                                "Actions": [
+                                  {
+                                    "Name": "RandomVar",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IRandomVar",
+                                        "LeftVar": {
+                                          "$type": "IConstVarRef",
+                                          "Type": "Int",
+                                          "Value": {
+                                            "$type": "IntValue",
+                                            "Value": 1
+                                          }
+                                        },
+                                        "RightVar": {
+                                          "$type": "IConstVarRef",
+                                          "Type": "Int",
+                                          "Value": {
+                                            "$type": "IntValue",
+                                            "Value": 100
+                                          }
+                                        },
+                                        "Result": {
+                                          "$type": "ISelfVarRef",
+                                          "Type": "Int",
+                                          "Source": "Self",
+                                          "Name": "RandVoiceRate"
+                                        }
+                                      }
+                                    },
+                                    "ActionId": 4000672,
+                                    "ActionGuid": "5bbac3f5fc9d42d09f40d8c3a7934807",
+                                    "NullMask": 2
+                                  }
+                                ]
+                              },
+                              {
+                                "$type": "IConditionSelectorBtNode",
+                                "Type": "ConditionSelector",
+                                "Id": 129,
+                                "Desc": "100%概率播放协战语音",
+                                "PendingClientResults": true,
+                                "Slots": [
+                                  {
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "RandVoiceRate"
+                                          },
+                                          "Compare": "Le",
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Type": "Int",
+                                            "Value": {
+                                              "$type": "IntValue",
+                                              "Value": 100
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "Node": {
+                                      "$type": "ISequenceBtNode",
+                                      "Type": "Sequence",
+                                      "Id": 81,
+                                      "Desc": "巨人响应语音随机播放",
+                                      "Children": [
+                                        {
+                                          "$type": "IConditionSelectorBtNode",
+                                          "Type": "ConditionSelector",
+                                          "Id": 82,
+                                          "Desc": "主线前后语音分支",
+                                          "PendingClientResults": true,
+                                          "Slots": [
+                                            {
+                                              "Condition": {
+                                                "Conditions": [
+                                                  {
+                                                    "$type": "IQuestStateEqualCondition",
+                                                    "Type": "CompareQuestState",
+                                                    "QuestId": 886000002,
+                                                    "State": "Finish",
+                                                    "Compare": "Ne"
+                                                  }
+                                                ]
+                                              },
+                                              "Node": {
+                                                "$type": "ISequenceBtNode",
+                                                "Type": "Sequence",
+                                                "Id": 83,
+                                                "Desc": "主线前巨人响应语音",
+                                                "Children": [
+                                                  {
+                                                    "$type": "IActionBtNode",
+                                                    "Type": "Action",
+                                                    "Id": 84,
+                                                    "Desc": "随机语音选项",
+                                                    "Actions": [
+                                                      {
+                                                        "Name": "RandomVar",
+                                                        "Params": {
+                                                          "Data0": {
+                                                            "$type": "IRandomVar",
+                                                            "LeftVar": {
+                                                              "$type": "IConstVarRef",
+                                                              "Type": "Int",
+                                                              "Value": {
+                                                                "$type": "IntValue",
+                                                                "Value": 1
+                                                              }
+                                                            },
+                                                            "RightVar": {
+                                                              "$type": "IConstVarRef",
+                                                              "Type": "Int",
+                                                              "Value": {
+                                                                "$type": "IntValue",
+                                                                "Value": 2
+                                                              }
+                                                            },
+                                                            "Result": {
+                                                              "$type": "ISelfVarRef",
+                                                              "Type": "Int",
+                                                              "Source": "Self",
+                                                              "Name": "RandVoicePick"
+                                                            }
+                                                          }
+                                                        },
+                                                        "ActionId": 4000618,
+                                                        "ActionGuid": "ca990eeaa16040f3b62928431f5e7e53",
+                                                        "NullMask": 2
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "$type": "IConditionSelectorBtNode",
+                                                    "Type": "ConditionSelector",
+                                                    "Id": 85,
+                                                    "Desc": "按随机值播放巨人响应",
+                                                    "Slots": [
+                                                      {
+                                                        "Condition": {
+                                                          "Conditions": [
+                                                            {
+                                                              "$type": "ICompareVarCondition",
+                                                              "Var1": {
+                                                                "$type": "ISelfVarRef",
+                                                                "Type": "Int",
+                                                                "Source": "Self",
+                                                                "Name": "RandVoicePick"
+                                                              },
+                                                              "Var2": {
+                                                                "$type": "IConstVarRef",
+                                                                "Type": "Int",
+                                                                "Value": {
+                                                                  "$type": "IntValue",
+                                                                  "Value": 1
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
+                                                        },
+                                                        "Node": {
+                                                          "$type": "IActionBtNode",
+                                                          "Type": "Action",
+                                                          "Id": 86,
+                                                          "Desc": "主线前协战语音1",
+                                                          "Actions": [
+                                                            {
+                                                              "Name": "GiantTriggerResponse",
+                                                              "Params": {
+                                                                "UnionIndex": 1,
+                                                                "Data1": {
+                                                                  "$type": "IGiantTriggerResponse",
+                                                                  "ResponseFunctions": [
+                                                                    {
+                                                                      "$type": "IGiantResponsePlayFlow",
+                                                                      "Type": "PlayFlow",
+                                                                      "FlowConfig": {
+                                                                        "FlowListName": "剧情_3.7_巨人响应",
+                                                                        "FlowId": 10,
+                                                                        "StateId": 1
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              },
+                                                              "ActionId": 4000619,
+                                                              "ActionGuid": "ca8776e45dd94d2a93bf024190fcbacd",
+                                                              "NullMask": 2
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      {
+                                                        "Condition": {
+                                                          "Conditions": [
+                                                            {
+                                                              "$type": "ICompareVarCondition",
+                                                              "Var1": {
+                                                                "$type": "ISelfVarRef",
+                                                                "Type": "Int",
+                                                                "Source": "Self",
+                                                                "Name": "RandVoicePick"
+                                                              },
+                                                              "Var2": {
+                                                                "$type": "IConstVarRef",
+                                                                "Type": "Int",
+                                                                "Value": {
+                                                                  "$type": "IntValue",
+                                                                  "Value": 2
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
+                                                        },
+                                                        "Node": {
+                                                          "$type": "IActionBtNode",
+                                                          "Type": "Action",
+                                                          "Id": 87,
+                                                          "Desc": "主线前协战语音2",
+                                                          "Actions": [
+                                                            {
+                                                              "Name": "GiantTriggerResponse",
+                                                              "Params": {
+                                                                "UnionIndex": 1,
+                                                                "Data1": {
+                                                                  "$type": "IGiantTriggerResponse",
+                                                                  "ResponseFunctions": [
+                                                                    {
+                                                                      "$type": "IGiantResponsePlayFlow",
+                                                                      "Type": "PlayFlow",
+                                                                      "FlowConfig": {
+                                                                        "FlowListName": "剧情_3.7_巨人响应",
+                                                                        "FlowId": 11,
+                                                                        "StateId": 1
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              },
+                                                              "ActionId": 4000620,
+                                                              "ActionGuid": "4006320d5cd14b00a918a3ab27d19d38",
+                                                              "NullMask": 2
+                                                            }
+                                                          ]
+                                                        }
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            {
+                                              "Condition": {
+                                                "Conditions": [
+                                                  {
+                                                    "$type": "IQuestStateEqualCondition",
+                                                    "Type": "CompareQuestState",
+                                                    "QuestId": 886000002,
+                                                    "State": "Finish"
+                                                  }
+                                                ]
+                                              },
+                                              "Node": {
+                                                "$type": "ISequenceBtNode",
+                                                "Type": "Sequence",
+                                                "Id": 88,
+                                                "Desc": "主线后巨人响应语音",
+                                                "Children": [
+                                                  {
+                                                    "$type": "IActionBtNode",
+                                                    "Type": "Action",
+                                                    "Id": 89,
+                                                    "Desc": "随机语音选项",
+                                                    "Actions": [
+                                                      {
+                                                        "Name": "RandomVar",
+                                                        "Params": {
+                                                          "Data0": {
+                                                            "$type": "IRandomVar",
+                                                            "LeftVar": {
+                                                              "$type": "IConstVarRef",
+                                                              "Type": "Int",
+                                                              "Value": {
+                                                                "$type": "IntValue",
+                                                                "Value": 1
+                                                              }
+                                                            },
+                                                            "RightVar": {
+                                                              "$type": "IConstVarRef",
+                                                              "Type": "Int",
+                                                              "Value": {
+                                                                "$type": "IntValue",
+                                                                "Value": 2
+                                                              }
+                                                            },
+                                                            "Result": {
+                                                              "$type": "ISelfVarRef",
+                                                              "Type": "Int",
+                                                              "Source": "Self",
+                                                              "Name": "RandVoicePick"
+                                                            }
+                                                          }
+                                                        },
+                                                        "ActionId": 4000621,
+                                                        "ActionGuid": "ebb070a847f44169a56ce836f6cf90a4",
+                                                        "NullMask": 2
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "$type": "IConditionSelectorBtNode",
+                                                    "Type": "ConditionSelector",
+                                                    "Id": 90,
+                                                    "Desc": "按随机值播放巨人响应",
+                                                    "Slots": [
+                                                      {
+                                                        "Condition": {
+                                                          "Conditions": [
+                                                            {
+                                                              "$type": "ICompareVarCondition",
+                                                              "Var1": {
+                                                                "$type": "ISelfVarRef",
+                                                                "Type": "Int",
+                                                                "Source": "Self",
+                                                                "Name": "RandVoicePick"
+                                                              },
+                                                              "Var2": {
+                                                                "$type": "IConstVarRef",
+                                                                "Type": "Int",
+                                                                "Value": {
+                                                                  "$type": "IntValue",
+                                                                  "Value": 1
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
+                                                        },
+                                                        "Node": {
+                                                          "$type": "IActionBtNode",
+                                                          "Type": "Action",
+                                                          "Id": 91,
+                                                          "Desc": "主线后神卡攻击语音1",
+                                                          "Actions": [
+                                                            {
+                                                              "Name": "GiantTriggerResponse",
+                                                              "Params": {
+                                                                "UnionIndex": 1,
+                                                                "Data1": {
+                                                                  "$type": "IGiantTriggerResponse",
+                                                                  "ResponseFunctions": [
+                                                                    {
+                                                                      "$type": "IGiantResponsePlayFlow",
+                                                                      "Type": "PlayFlow",
+                                                                      "FlowConfig": {
+                                                                        "FlowListName": "剧情_3.7_巨人响应",
+                                                                        "FlowId": 40,
+                                                                        "StateId": 1
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              },
+                                                              "ActionId": 4000622,
+                                                              "ActionGuid": "fbf30d4b58a04c288d162b5bd447561e",
+                                                              "NullMask": 2
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      {
+                                                        "Condition": {
+                                                          "Conditions": [
+                                                            {
+                                                              "$type": "ICompareVarCondition",
+                                                              "Var1": {
+                                                                "$type": "ISelfVarRef",
+                                                                "Type": "Int",
+                                                                "Source": "Self",
+                                                                "Name": "RandVoicePick"
+                                                              },
+                                                              "Var2": {
+                                                                "$type": "IConstVarRef",
+                                                                "Type": "Int",
+                                                                "Value": {
+                                                                  "$type": "IntValue",
+                                                                  "Value": 2
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
+                                                        },
+                                                        "Node": {
+                                                          "$type": "IActionBtNode",
+                                                          "Type": "Action",
+                                                          "Id": 93,
+                                                          "Desc": "主线后神卡攻击语音3",
+                                                          "Actions": [
+                                                            {
+                                                              "Name": "GiantTriggerResponse",
+                                                              "Params": {
+                                                                "UnionIndex": 1,
+                                                                "Data1": {
+                                                                  "$type": "IGiantTriggerResponse",
+                                                                  "ResponseFunctions": [
+                                                                    {
+                                                                      "$type": "IGiantResponsePlayFlow",
+                                                                      "Type": "PlayFlow",
+                                                                      "FlowConfig": {
+                                                                        "FlowListName": "剧情_3.7_巨人响应",
+                                                                        "FlowId": 42,
+                                                                        "StateId": 1
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              },
+                                                              "ActionId": 4000624,
+                                                              "ActionGuid": "073c5061433545748723fdc80ca2340d",
+                                                              "NullMask": 2
+                                                            }
+                                                          ]
+                                                        }
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ],
+                                          "NullMask": 8192
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "NullMask": 8192
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "IActionBtNode",
+                            "Type": "Action",
+                            "Id": 94,
+                            "Desc": "等待2秒",
+                            "Actions": [
+                              {
+                                "Name": "Wait",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IWait",
+                                    "Time": 2.0
+                                  }
+                                },
+                                "ActionId": 4000625,
+                                "ActionGuid": "9dd0a9d7799344eca0d6a8b7523f1a8f",
+                                "NullMask": 2
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "IActionBtNode",
+                            "Type": "Action",
+                            "Id": 95,
+                            "Desc": "还原协战镜头",
+                            "Actions": [
+                              {
+                                "Name": "RestorePlayerCameraAdjustment",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IRestorePlayerCameraAdjustment"
+                                  }
+                                },
+                                "ActionId": 4000626,
+                                "ActionGuid": "df6eb63452be4cd390670874e29f777c",
+                                "NullMask": 2
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "Condition": {
+                        "Conditions": [
+                          {
+                            "$type": "ICompareVarCondition",
+                            "Var1": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "GiantUpgrade"
+                            },
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 2
+                              }
+                            }
+                          },
+                          {
+                            "$type": "ICompareVarCondition",
+                            "Var1": {
+                              "$type": "ISelfVarRef",
+                              "Type": "Int",
+                              "Source": "Self",
+                              "Name": "RandAtkRateGuard"
+                            },
+                            "Compare": "Le",
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 40
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "Node": {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 10,
+                        "Desc": "养成2级40%概率触发协战",
+                        "Children": [
+                          {
+                            "$type": "IActionBtNode",
+                            "Type": "Action",
+                            "Id": 96,
+                            "Desc": "养成2级40%概率触发协战",
+                            "Actions": [
+                              {
+                                "Name": "Wait",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IWait",
+                                    "Time": 1.0
+                                  }
+                                },
+                                "ActionId": 4000627,
+                                "ActionGuid": "8d3ac5c7fd1942cf910f49fbff8c1a78",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "AdjustPlayerCamera",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IAdjustPlayerCamera",
+                                    "Option": {
+                                      "$type": "IAdjustBasicCamera",
+                                      "Priority": 50,
+                                      "FadeInTime": 1.0,
+                                      "FadeInCurve": {
+                                        "Type": "CurveType5",
+                                        "N": 2.0
+                                      },
+                                      "FadeOutTime": 0.5,
+                                      "FadeOutCurve": {
+                                        "Type": "CurveType5",
+                                        "N": 2.0
+                                      },
+                                      "ArmLength": 1800.0,
+                                      "MinumArmLength": 1800.0,
+                                      "MaxiumArmLength": 2000.0,
+                                      "Offset": {
+                                        "Z": 400.0,
+                                        "NullMask": 4
+                                      },
+                                      "Fov": 90.0
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000628,
+                                "ActionGuid": "820ad486dca74d6896a10e02434a4a2a",
+                                "Timeout": 1.0,
+                                "NullMask": 10
+                              },
+                              {
+                                "Name": "ChangeEntityState",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IChangeEntityStateDirectly",
+                                    "EntityId": 239851447,
+                                    "State": "关卡.Common.状态.激活"
+                                  }
+                                },
+                                "ActionId": 4000629,
+                                "ActionGuid": "02f23db505c54777a1891f5f2bedb505",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "ChangeEntityState",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IChangeEntityStateDirectly",
+                                    "EntityId": 239851446,
+                                    "State": "关卡.Common.状态.激活"
+                                  }
+                                },
+                                "ActionId": 4000630,
+                                "ActionGuid": "36357be469794112a7a759ecc38bd354",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "Wait",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IWait",
+                                    "Time": 1.0
+                                  }
+                                },
+                                "ActionId": 4000631,
+                                "ActionGuid": "78138b37b6374954b8fb641e258f21c3",
+                                "NullMask": 2
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "ISequenceBtNode",
+                            "Type": "Sequence",
+                            "Id": 131,
+                            "Desc": "协战语音概率触发",
+                            "Children": [
+                              {
+                                "$type": "IActionBtNode",
+                                "Type": "Action",
+                                "Id": 133,
+                                "Desc": "随机语音触发概率",
+                                "Actions": [
+                                  {
+                                    "Name": "RandomVar",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IRandomVar",
+                                        "LeftVar": {
+                                          "$type": "IConstVarRef",
+                                          "Type": "Int",
+                                          "Value": {
+                                            "$type": "IntValue",
+                                            "Value": 1
+                                          }
+                                        },
+                                        "RightVar": {
+                                          "$type": "IConstVarRef",
+                                          "Type": "Int",
+                                          "Value": {
+                                            "$type": "IntValue",
+                                            "Value": 100
+                                          }
+                                        },
+                                        "Result": {
+                                          "$type": "ISelfVarRef",
+                                          "Type": "Int",
+                                          "Source": "Self",
+                                          "Name": "RandVoiceRate"
+                                        }
+                                      }
+                                    },
+                                    "ActionId": 4000673,
+                                    "ActionGuid": "d90d5e82548a42c9b4d9a4f88dc42c11",
+                                    "NullMask": 2
+                                  }
+                                ]
+                              },
+                              {
+                                "$type": "IConditionSelectorBtNode",
+                                "Type": "ConditionSelector",
+                                "Id": 132,
+                                "Desc": "100%概率播放协战语音",
+                                "PendingClientResults": true,
+                                "Slots": [
+                                  {
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "RandVoiceRate"
+                                          },
+                                          "Compare": "Le",
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Type": "Int",
+                                            "Value": {
+                                              "$type": "IntValue",
+                                              "Value": 100
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "Node": {
+                                      "$type": "ISequenceBtNode",
+                                      "Type": "Sequence",
+                                      "Id": 97,
+                                      "Desc": "巨人响应语音随机播放",
+                                      "Children": [
+                                        {
+                                          "$type": "IConditionSelectorBtNode",
+                                          "Type": "ConditionSelector",
+                                          "Id": 98,
+                                          "Desc": "主线前后语音分支",
+                                          "PendingClientResults": true,
+                                          "Slots": [
+                                            {
+                                              "Condition": {
+                                                "Conditions": [
+                                                  {
+                                                    "$type": "IQuestStateEqualCondition",
+                                                    "Type": "CompareQuestState",
+                                                    "QuestId": 886000002,
+                                                    "State": "Finish",
+                                                    "Compare": "Ne"
+                                                  }
+                                                ]
+                                              },
+                                              "Node": {
+                                                "$type": "ISequenceBtNode",
+                                                "Type": "Sequence",
+                                                "Id": 99,
+                                                "Desc": "主线前巨人响应语音",
+                                                "Children": [
+                                                  {
+                                                    "$type": "IActionBtNode",
+                                                    "Type": "Action",
+                                                    "Id": 100,
+                                                    "Desc": "随机语音选项",
+                                                    "Actions": [
+                                                      {
+                                                        "Name": "RandomVar",
+                                                        "Params": {
+                                                          "Data0": {
+                                                            "$type": "IRandomVar",
+                                                            "LeftVar": {
+                                                              "$type": "IConstVarRef",
+                                                              "Type": "Int",
+                                                              "Value": {
+                                                                "$type": "IntValue",
+                                                                "Value": 1
+                                                              }
+                                                            },
+                                                            "RightVar": {
+                                                              "$type": "IConstVarRef",
+                                                              "Type": "Int",
+                                                              "Value": {
+                                                                "$type": "IntValue",
+                                                                "Value": 2
+                                                              }
+                                                            },
+                                                            "Result": {
+                                                              "$type": "ISelfVarRef",
+                                                              "Type": "Int",
+                                                              "Source": "Self",
+                                                              "Name": "RandVoicePick"
+                                                            }
+                                                          }
+                                                        },
+                                                        "ActionId": 4000632,
+                                                        "ActionGuid": "c733673541bf411588fe6fde345f2aa5",
+                                                        "NullMask": 2
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "$type": "IConditionSelectorBtNode",
+                                                    "Type": "ConditionSelector",
+                                                    "Id": 101,
+                                                    "Desc": "按随机值播放巨人响应",
+                                                    "Slots": [
+                                                      {
+                                                        "Condition": {
+                                                          "Conditions": [
+                                                            {
+                                                              "$type": "ICompareVarCondition",
+                                                              "Var1": {
+                                                                "$type": "ISelfVarRef",
+                                                                "Type": "Int",
+                                                                "Source": "Self",
+                                                                "Name": "RandVoicePick"
+                                                              },
+                                                              "Var2": {
+                                                                "$type": "IConstVarRef",
+                                                                "Type": "Int",
+                                                                "Value": {
+                                                                  "$type": "IntValue",
+                                                                  "Value": 1
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
+                                                        },
+                                                        "Node": {
+                                                          "$type": "IActionBtNode",
+                                                          "Type": "Action",
+                                                          "Id": 102,
+                                                          "Desc": "主线前协战语音1",
+                                                          "Actions": [
+                                                            {
+                                                              "Name": "GiantTriggerResponse",
+                                                              "Params": {
+                                                                "UnionIndex": 1,
+                                                                "Data1": {
+                                                                  "$type": "IGiantTriggerResponse",
+                                                                  "ResponseFunctions": [
+                                                                    {
+                                                                      "$type": "IGiantResponsePlayFlow",
+                                                                      "Type": "PlayFlow",
+                                                                      "FlowConfig": {
+                                                                        "FlowListName": "剧情_3.7_巨人响应",
+                                                                        "FlowId": 10,
+                                                                        "StateId": 1
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              },
+                                                              "ActionId": 4000633,
+                                                              "ActionGuid": "e9a6d895a88444cf86c97979853d8d85",
+                                                              "NullMask": 2
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      {
+                                                        "Condition": {
+                                                          "Conditions": [
+                                                            {
+                                                              "$type": "ICompareVarCondition",
+                                                              "Var1": {
+                                                                "$type": "ISelfVarRef",
+                                                                "Type": "Int",
+                                                                "Source": "Self",
+                                                                "Name": "RandVoicePick"
+                                                              },
+                                                              "Var2": {
+                                                                "$type": "IConstVarRef",
+                                                                "Type": "Int",
+                                                                "Value": {
+                                                                  "$type": "IntValue",
+                                                                  "Value": 2
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
+                                                        },
+                                                        "Node": {
+                                                          "$type": "IActionBtNode",
+                                                          "Type": "Action",
+                                                          "Id": 103,
+                                                          "Desc": "主线前协战语音2",
+                                                          "Actions": [
+                                                            {
+                                                              "Name": "GiantTriggerResponse",
+                                                              "Params": {
+                                                                "UnionIndex": 1,
+                                                                "Data1": {
+                                                                  "$type": "IGiantTriggerResponse",
+                                                                  "ResponseFunctions": [
+                                                                    {
+                                                                      "$type": "IGiantResponsePlayFlow",
+                                                                      "Type": "PlayFlow",
+                                                                      "FlowConfig": {
+                                                                        "FlowListName": "剧情_3.7_巨人响应",
+                                                                        "FlowId": 11,
+                                                                        "StateId": 1
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              },
+                                                              "ActionId": 4000634,
+                                                              "ActionGuid": "6be00ed92fdc42b2bcdabfe65013ae5f",
+                                                              "NullMask": 2
+                                                            }
+                                                          ]
+                                                        }
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            {
+                                              "Condition": {
+                                                "Conditions": [
+                                                  {
+                                                    "$type": "IQuestStateEqualCondition",
+                                                    "Type": "CompareQuestState",
+                                                    "QuestId": 886000002,
+                                                    "State": "Finish"
+                                                  }
+                                                ]
+                                              },
+                                              "Node": {
+                                                "$type": "ISequenceBtNode",
+                                                "Type": "Sequence",
+                                                "Id": 104,
+                                                "Desc": "主线后巨人响应语音",
+                                                "Children": [
+                                                  {
+                                                    "$type": "IActionBtNode",
+                                                    "Type": "Action",
+                                                    "Id": 105,
+                                                    "Desc": "随机语音选项",
+                                                    "Actions": [
+                                                      {
+                                                        "Name": "RandomVar",
+                                                        "Params": {
+                                                          "Data0": {
+                                                            "$type": "IRandomVar",
+                                                            "LeftVar": {
+                                                              "$type": "IConstVarRef",
+                                                              "Type": "Int",
+                                                              "Value": {
+                                                                "$type": "IntValue",
+                                                                "Value": 1
+                                                              }
+                                                            },
+                                                            "RightVar": {
+                                                              "$type": "IConstVarRef",
+                                                              "Type": "Int",
+                                                              "Value": {
+                                                                "$type": "IntValue",
+                                                                "Value": 2
+                                                              }
+                                                            },
+                                                            "Result": {
+                                                              "$type": "ISelfVarRef",
+                                                              "Type": "Int",
+                                                              "Source": "Self",
+                                                              "Name": "RandVoicePick"
+                                                            }
+                                                          }
+                                                        },
+                                                        "ActionId": 4000635,
+                                                        "ActionGuid": "d02d5bd756f2400e80157c41e34c3a98",
+                                                        "NullMask": 2
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "$type": "IConditionSelectorBtNode",
+                                                    "Type": "ConditionSelector",
+                                                    "Id": 106,
+                                                    "Desc": "按随机值播放巨人响应",
+                                                    "Slots": [
+                                                      {
+                                                        "Condition": {
+                                                          "Conditions": [
+                                                            {
+                                                              "$type": "ICompareVarCondition",
+                                                              "Var1": {
+                                                                "$type": "ISelfVarRef",
+                                                                "Type": "Int",
+                                                                "Source": "Self",
+                                                                "Name": "RandVoicePick"
+                                                              },
+                                                              "Var2": {
+                                                                "$type": "IConstVarRef",
+                                                                "Type": "Int",
+                                                                "Value": {
+                                                                  "$type": "IntValue",
+                                                                  "Value": 1
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
+                                                        },
+                                                        "Node": {
+                                                          "$type": "IActionBtNode",
+                                                          "Type": "Action",
+                                                          "Id": 107,
+                                                          "Desc": "主线后神卡攻击语音1",
+                                                          "Actions": [
+                                                            {
+                                                              "Name": "GiantTriggerResponse",
+                                                              "Params": {
+                                                                "UnionIndex": 1,
+                                                                "Data1": {
+                                                                  "$type": "IGiantTriggerResponse",
+                                                                  "ResponseFunctions": [
+                                                                    {
+                                                                      "$type": "IGiantResponsePlayFlow",
+                                                                      "Type": "PlayFlow",
+                                                                      "FlowConfig": {
+                                                                        "FlowListName": "剧情_3.7_巨人响应",
+                                                                        "FlowId": 40,
+                                                                        "StateId": 1
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              },
+                                                              "ActionId": 4000636,
+                                                              "ActionGuid": "cf503b4ddadb4961abc26925467bb847",
+                                                              "NullMask": 2
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      {
+                                                        "Condition": {
+                                                          "Conditions": [
+                                                            {
+                                                              "$type": "ICompareVarCondition",
+                                                              "Var1": {
+                                                                "$type": "ISelfVarRef",
+                                                                "Type": "Int",
+                                                                "Source": "Self",
+                                                                "Name": "RandVoicePick"
+                                                              },
+                                                              "Var2": {
+                                                                "$type": "IConstVarRef",
+                                                                "Type": "Int",
+                                                                "Value": {
+                                                                  "$type": "IntValue",
+                                                                  "Value": 2
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
+                                                        },
+                                                        "Node": {
+                                                          "$type": "IActionBtNode",
+                                                          "Type": "Action",
+                                                          "Id": 109,
+                                                          "Desc": "主线后神卡攻击语音3",
+                                                          "Actions": [
+                                                            {
+                                                              "Name": "GiantTriggerResponse",
+                                                              "Params": {
+                                                                "UnionIndex": 1,
+                                                                "Data1": {
+                                                                  "$type": "IGiantTriggerResponse",
+                                                                  "ResponseFunctions": [
+                                                                    {
+                                                                      "$type": "IGiantResponsePlayFlow",
+                                                                      "Type": "PlayFlow",
+                                                                      "FlowConfig": {
+                                                                        "FlowListName": "剧情_3.7_巨人响应",
+                                                                        "FlowId": 42,
+                                                                        "StateId": 1
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              },
+                                                              "ActionId": 4000638,
+                                                              "ActionGuid": "93baacbe4f1244aba5d91366ee83c9f0",
+                                                              "NullMask": 2
+                                                            }
+                                                          ]
+                                                        }
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ],
+                                          "NullMask": 8192
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "NullMask": 8192
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "IActionBtNode",
+                            "Type": "Action",
+                            "Id": 110,
+                            "Desc": "等待2秒",
+                            "Actions": [
+                              {
+                                "Name": "Wait",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IWait",
+                                    "Time": 2.0
+                                  }
+                                },
+                                "ActionId": 4000639,
+                                "ActionGuid": "10a64e278d404f5bb95e5a9207f33690",
+                                "NullMask": 2
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "IActionBtNode",
+                            "Type": "Action",
+                            "Id": 111,
+                            "Desc": "还原协战镜头",
+                            "Actions": [
+                              {
+                                "Name": "RestorePlayerCameraAdjustment",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IRestorePlayerCameraAdjustment"
+                                  }
+                                },
+                                "ActionId": 4000640,
+                                "ActionGuid": "094837bbae5344979843c31bc3349e41",
+                                "NullMask": 2
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "Condition": {
+                        "Conditions": [
+                          {
+                            "$type": "ICompareVarCondition",
+                            "Var1": {
+                              "$type": "IGlobalVarRef",
+                              "Type": "Int",
+                              "Source": "Global",
+                              "Keyword": "GiantUpgrade"
+                            },
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 3
+                              }
+                            }
+                          },
+                          {
+                            "$type": "ICompareVarCondition",
+                            "Var1": {
+                              "$type": "ISelfVarRef",
+                              "Type": "Int",
+                              "Source": "Self",
+                              "Name": "RandAtkRateGuard"
+                            },
+                            "Compare": "Le",
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue",
+                                "Value": 50
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "Node": {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 11,
+                        "Desc": "养成3级50%概率触发协战",
+                        "Children": [
+                          {
+                            "$type": "IActionBtNode",
+                            "Type": "Action",
+                            "Id": 112,
+                            "Desc": "养成3级50%概率触发协战",
+                            "Actions": [
+                              {
+                                "Name": "Wait",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IWait",
+                                    "Time": 1.0
+                                  }
+                                },
+                                "ActionId": 4000641,
+                                "ActionGuid": "6a13b8dc3b46433c955ae522daf967ab",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "AdjustPlayerCamera",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IAdjustPlayerCamera",
+                                    "Option": {
+                                      "$type": "IAdjustBasicCamera",
+                                      "Priority": 50,
+                                      "FadeInTime": 1.0,
+                                      "FadeInCurve": {
+                                        "Type": "CurveType5",
+                                        "N": 2.0
+                                      },
+                                      "FadeOutTime": 0.5,
+                                      "FadeOutCurve": {
+                                        "Type": "CurveType5",
+                                        "N": 2.0
+                                      },
+                                      "ArmLength": 1800.0,
+                                      "MinumArmLength": 1800.0,
+                                      "MaxiumArmLength": 2000.0,
+                                      "Offset": {
+                                        "Z": 400.0,
+                                        "NullMask": 4
+                                      },
+                                      "Fov": 90.0
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000642,
+                                "ActionGuid": "d3f9e4e1049241abb9397622a499a8f3",
+                                "Timeout": 1.0,
+                                "NullMask": 10
+                              },
+                              {
+                                "Name": "ChangeEntityState",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IChangeEntityStateDirectly",
+                                    "EntityId": 239851447,
+                                    "State": "关卡.Common.状态.激活"
+                                  }
+                                },
+                                "ActionId": 4000643,
+                                "ActionGuid": "b919fb10ef2b4b8a89d866e1910f38a4",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "ChangeEntityState",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IChangeEntityStateDirectly",
+                                    "EntityId": 239851446,
+                                    "State": "关卡.Common.状态.激活"
+                                  }
+                                },
+                                "ActionId": 4000644,
+                                "ActionGuid": "29facce4ff1847b2811effe824e43f38",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "Wait",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IWait",
+                                    "Time": 1.0
+                                  }
+                                },
+                                "ActionId": 4000645,
+                                "ActionGuid": "b3a6ecbe6c6140548fb1348730238312",
+                                "NullMask": 2
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "ISequenceBtNode",
+                            "Type": "Sequence",
+                            "Id": 134,
+                            "Desc": "协战语音概率触发",
+                            "Children": [
+                              {
+                                "$type": "IActionBtNode",
+                                "Type": "Action",
+                                "Id": 136,
+                                "Desc": "随机语音触发概率",
+                                "Actions": [
+                                  {
+                                    "Name": "RandomVar",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IRandomVar",
+                                        "LeftVar": {
+                                          "$type": "IConstVarRef",
+                                          "Type": "Int",
+                                          "Value": {
+                                            "$type": "IntValue",
+                                            "Value": 1
+                                          }
+                                        },
+                                        "RightVar": {
+                                          "$type": "IConstVarRef",
+                                          "Type": "Int",
+                                          "Value": {
+                                            "$type": "IntValue",
+                                            "Value": 100
+                                          }
+                                        },
+                                        "Result": {
+                                          "$type": "ISelfVarRef",
+                                          "Type": "Int",
+                                          "Source": "Self",
+                                          "Name": "RandVoiceRate"
+                                        }
+                                      }
+                                    },
+                                    "ActionId": 4000674,
+                                    "ActionGuid": "8056838767d445ee90748091f6d9d793",
+                                    "NullMask": 2
+                                  }
+                                ]
+                              },
+                              {
+                                "$type": "IConditionSelectorBtNode",
+                                "Type": "ConditionSelector",
+                                "Id": 135,
+                                "Desc": "100%概率播放协战语音",
+                                "PendingClientResults": true,
+                                "Slots": [
+                                  {
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "ICompareVarCondition",
+                                          "Var1": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "RandVoiceRate"
+                                          },
+                                          "Compare": "Le",
+                                          "Var2": {
+                                            "$type": "IConstVarRef",
+                                            "Type": "Int",
+                                            "Value": {
+                                              "$type": "IntValue",
+                                              "Value": 100
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "Node": {
+                                      "$type": "ISequenceBtNode",
+                                      "Type": "Sequence",
+                                      "Id": 113,
+                                      "Desc": "巨人响应语音随机播放",
+                                      "Children": [
+                                        {
+                                          "$type": "IConditionSelectorBtNode",
+                                          "Type": "ConditionSelector",
+                                          "Id": 114,
+                                          "Desc": "主线前后语音分支",
+                                          "PendingClientResults": true,
+                                          "Slots": [
+                                            {
+                                              "Condition": {
+                                                "Conditions": [
+                                                  {
+                                                    "$type": "IQuestStateEqualCondition",
+                                                    "Type": "CompareQuestState",
+                                                    "QuestId": 886000002,
+                                                    "State": "Finish",
+                                                    "Compare": "Ne"
+                                                  }
+                                                ]
+                                              },
+                                              "Node": {
+                                                "$type": "ISequenceBtNode",
+                                                "Type": "Sequence",
+                                                "Id": 115,
+                                                "Desc": "主线前巨人响应语音",
+                                                "Children": [
+                                                  {
+                                                    "$type": "IActionBtNode",
+                                                    "Type": "Action",
+                                                    "Id": 116,
+                                                    "Desc": "随机语音选项",
+                                                    "Actions": [
+                                                      {
+                                                        "Name": "RandomVar",
+                                                        "Params": {
+                                                          "Data0": {
+                                                            "$type": "IRandomVar",
+                                                            "LeftVar": {
+                                                              "$type": "IConstVarRef",
+                                                              "Type": "Int",
+                                                              "Value": {
+                                                                "$type": "IntValue",
+                                                                "Value": 1
+                                                              }
+                                                            },
+                                                            "RightVar": {
+                                                              "$type": "IConstVarRef",
+                                                              "Type": "Int",
+                                                              "Value": {
+                                                                "$type": "IntValue",
+                                                                "Value": 2
+                                                              }
+                                                            },
+                                                            "Result": {
+                                                              "$type": "ISelfVarRef",
+                                                              "Type": "Int",
+                                                              "Source": "Self",
+                                                              "Name": "RandVoicePick"
+                                                            }
+                                                          }
+                                                        },
+                                                        "ActionId": 4000646,
+                                                        "ActionGuid": "2486109706104f10a4935f93bd7ba011",
+                                                        "NullMask": 2
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "$type": "IConditionSelectorBtNode",
+                                                    "Type": "ConditionSelector",
+                                                    "Id": 117,
+                                                    "Desc": "按随机值播放巨人响应",
+                                                    "Slots": [
+                                                      {
+                                                        "Condition": {
+                                                          "Conditions": [
+                                                            {
+                                                              "$type": "ICompareVarCondition",
+                                                              "Var1": {
+                                                                "$type": "ISelfVarRef",
+                                                                "Type": "Int",
+                                                                "Source": "Self",
+                                                                "Name": "RandVoicePick"
+                                                              },
+                                                              "Var2": {
+                                                                "$type": "IConstVarRef",
+                                                                "Type": "Int",
+                                                                "Value": {
+                                                                  "$type": "IntValue",
+                                                                  "Value": 1
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
+                                                        },
+                                                        "Node": {
+                                                          "$type": "IActionBtNode",
+                                                          "Type": "Action",
+                                                          "Id": 118,
+                                                          "Desc": "主线前协战语音1",
+                                                          "Actions": [
+                                                            {
+                                                              "Name": "GiantTriggerResponse",
+                                                              "Params": {
+                                                                "UnionIndex": 1,
+                                                                "Data1": {
+                                                                  "$type": "IGiantTriggerResponse",
+                                                                  "ResponseFunctions": [
+                                                                    {
+                                                                      "$type": "IGiantResponsePlayFlow",
+                                                                      "Type": "PlayFlow",
+                                                                      "FlowConfig": {
+                                                                        "FlowListName": "剧情_3.7_巨人响应",
+                                                                        "FlowId": 10,
+                                                                        "StateId": 1
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              },
+                                                              "ActionId": 4000647,
+                                                              "ActionGuid": "ebd19e9ef0b44b84a45a4b2b9805c3a2",
+                                                              "NullMask": 2
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      {
+                                                        "Condition": {
+                                                          "Conditions": [
+                                                            {
+                                                              "$type": "ICompareVarCondition",
+                                                              "Var1": {
+                                                                "$type": "ISelfVarRef",
+                                                                "Type": "Int",
+                                                                "Source": "Self",
+                                                                "Name": "RandVoicePick"
+                                                              },
+                                                              "Var2": {
+                                                                "$type": "IConstVarRef",
+                                                                "Type": "Int",
+                                                                "Value": {
+                                                                  "$type": "IntValue",
+                                                                  "Value": 2
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
+                                                        },
+                                                        "Node": {
+                                                          "$type": "IActionBtNode",
+                                                          "Type": "Action",
+                                                          "Id": 119,
+                                                          "Desc": "主线前协战语音2",
+                                                          "Actions": [
+                                                            {
+                                                              "Name": "GiantTriggerResponse",
+                                                              "Params": {
+                                                                "UnionIndex": 1,
+                                                                "Data1": {
+                                                                  "$type": "IGiantTriggerResponse",
+                                                                  "ResponseFunctions": [
+                                                                    {
+                                                                      "$type": "IGiantResponsePlayFlow",
+                                                                      "Type": "PlayFlow",
+                                                                      "FlowConfig": {
+                                                                        "FlowListName": "剧情_3.7_巨人响应",
+                                                                        "FlowId": 11,
+                                                                        "StateId": 1
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              },
+                                                              "ActionId": 4000648,
+                                                              "ActionGuid": "d8240a09c17b454fbbe81a17a82ddaae",
+                                                              "NullMask": 2
+                                                            }
+                                                          ]
+                                                        }
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            {
+                                              "Condition": {
+                                                "Conditions": [
+                                                  {
+                                                    "$type": "IQuestStateEqualCondition",
+                                                    "Type": "CompareQuestState",
+                                                    "QuestId": 886000002,
+                                                    "State": "Finish"
+                                                  }
+                                                ]
+                                              },
+                                              "Node": {
+                                                "$type": "ISequenceBtNode",
+                                                "Type": "Sequence",
+                                                "Id": 120,
+                                                "Desc": "主线后巨人响应语音",
+                                                "Children": [
+                                                  {
+                                                    "$type": "IActionBtNode",
+                                                    "Type": "Action",
+                                                    "Id": 121,
+                                                    "Desc": "随机语音选项",
+                                                    "Actions": [
+                                                      {
+                                                        "Name": "RandomVar",
+                                                        "Params": {
+                                                          "Data0": {
+                                                            "$type": "IRandomVar",
+                                                            "LeftVar": {
+                                                              "$type": "IConstVarRef",
+                                                              "Type": "Int",
+                                                              "Value": {
+                                                                "$type": "IntValue",
+                                                                "Value": 1
+                                                              }
+                                                            },
+                                                            "RightVar": {
+                                                              "$type": "IConstVarRef",
+                                                              "Type": "Int",
+                                                              "Value": {
+                                                                "$type": "IntValue",
+                                                                "Value": 2
+                                                              }
+                                                            },
+                                                            "Result": {
+                                                              "$type": "ISelfVarRef",
+                                                              "Type": "Int",
+                                                              "Source": "Self",
+                                                              "Name": "RandVoicePick"
+                                                            }
+                                                          }
+                                                        },
+                                                        "ActionId": 4000649,
+                                                        "ActionGuid": "6a36473725744f4899ff8380f1b8133b",
+                                                        "NullMask": 2
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "$type": "IConditionSelectorBtNode",
+                                                    "Type": "ConditionSelector",
+                                                    "Id": 122,
+                                                    "Desc": "按随机值播放巨人响应",
+                                                    "Slots": [
+                                                      {
+                                                        "Condition": {
+                                                          "Conditions": [
+                                                            {
+                                                              "$type": "ICompareVarCondition",
+                                                              "Var1": {
+                                                                "$type": "ISelfVarRef",
+                                                                "Type": "Int",
+                                                                "Source": "Self",
+                                                                "Name": "RandVoicePick"
+                                                              },
+                                                              "Var2": {
+                                                                "$type": "IConstVarRef",
+                                                                "Type": "Int",
+                                                                "Value": {
+                                                                  "$type": "IntValue",
+                                                                  "Value": 1
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
+                                                        },
+                                                        "Node": {
+                                                          "$type": "IActionBtNode",
+                                                          "Type": "Action",
+                                                          "Id": 123,
+                                                          "Desc": "主线后神卡攻击语音1",
+                                                          "Actions": [
+                                                            {
+                                                              "Name": "GiantTriggerResponse",
+                                                              "Params": {
+                                                                "UnionIndex": 1,
+                                                                "Data1": {
+                                                                  "$type": "IGiantTriggerResponse",
+                                                                  "ResponseFunctions": [
+                                                                    {
+                                                                      "$type": "IGiantResponsePlayFlow",
+                                                                      "Type": "PlayFlow",
+                                                                      "FlowConfig": {
+                                                                        "FlowListName": "剧情_3.7_巨人响应",
+                                                                        "FlowId": 40,
+                                                                        "StateId": 1
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              },
+                                                              "ActionId": 4000650,
+                                                              "ActionGuid": "ea592f9e14e543f490fcbfdc2a4a13ee",
+                                                              "NullMask": 2
+                                                            }
+                                                          ]
+                                                        }
+                                                      },
+                                                      {
+                                                        "Condition": {
+                                                          "Conditions": [
+                                                            {
+                                                              "$type": "ICompareVarCondition",
+                                                              "Var1": {
+                                                                "$type": "ISelfVarRef",
+                                                                "Type": "Int",
+                                                                "Source": "Self",
+                                                                "Name": "RandVoicePick"
+                                                              },
+                                                              "Var2": {
+                                                                "$type": "IConstVarRef",
+                                                                "Type": "Int",
+                                                                "Value": {
+                                                                  "$type": "IntValue",
+                                                                  "Value": 2
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
+                                                        },
+                                                        "Node": {
+                                                          "$type": "IActionBtNode",
+                                                          "Type": "Action",
+                                                          "Id": 125,
+                                                          "Desc": "主线后神卡攻击语音3",
+                                                          "Actions": [
+                                                            {
+                                                              "Name": "GiantTriggerResponse",
+                                                              "Params": {
+                                                                "UnionIndex": 1,
+                                                                "Data1": {
+                                                                  "$type": "IGiantTriggerResponse",
+                                                                  "ResponseFunctions": [
+                                                                    {
+                                                                      "$type": "IGiantResponsePlayFlow",
+                                                                      "Type": "PlayFlow",
+                                                                      "FlowConfig": {
+                                                                        "FlowListName": "剧情_3.7_巨人响应",
+                                                                        "FlowId": 42,
+                                                                        "StateId": 1
+                                                                      }
+                                                                    }
+                                                                  ]
+                                                                }
+                                                              },
+                                                              "ActionId": 4000652,
+                                                              "ActionGuid": "c75f3fe8b2b743e9ae75ec2d2a48301e",
+                                                              "NullMask": 2
+                                                            }
+                                                          ]
+                                                        }
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          ],
+                                          "NullMask": 8192
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "NullMask": 8192
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "IActionBtNode",
+                            "Type": "Action",
+                            "Id": 126,
+                            "Desc": "等待2秒",
+                            "Actions": [
+                              {
+                                "Name": "Wait",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IWait",
+                                    "Time": 2.0
+                                  }
+                                },
+                                "ActionId": 4000653,
+                                "ActionGuid": "1b7f54efefde4603867e3a500e784833",
+                                "NullMask": 2
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "IActionBtNode",
+                            "Type": "Action",
+                            "Id": 127,
+                            "Desc": "还原协战镜头",
+                            "Actions": [
+                              {
+                                "Name": "RestorePlayerCameraAdjustment",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IRestorePlayerCameraAdjustment"
+                                  }
+                                },
+                                "ActionId": 4000654,
+                                "ActionGuid": "90608665d5534147958977ffda170e8c",
+                                "NullMask": 2
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "NullMask": 8192
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [
+                {
+                  "Name": "DestroyEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IDestroyEntity",
+                      "EntityIds": [
+                        239851447
+                      ]
+                    }
+                  },
+                  "ActionId": 4000660,
+                  "ActionGuid": "cf5f323225504bca9d30375c16b4425d",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1031
+  }
+}

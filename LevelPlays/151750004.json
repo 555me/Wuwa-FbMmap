@@ -1,0 +1,207 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "151750004.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_900_151750079",
+      "e_900_151750272",
+      "e_900_151750080",
+      "e_900_151750731"
+    ],
+    "Reference": [
+      "e_900_151750081",
+      "e_900_151750087",
+      "e_900_151750079",
+      "e_900_151750272",
+      "e_900_151750080",
+      "e_900_151750731",
+      "f_151750000_1"
+    ],
+    "Id": 151750004,
+    "Key": "快速传送门1_离开小岛常驻",
+    "Type": "Quest",
+    "TidName": "LevelPlay_151750004_LevelPlayName_151_1",
+    "LevelId": 900,
+    "InternalDest": "",
+    "LevelPlayEntityId": 151750081,
+    "EnterRadius": 99000,
+    "LeaveRadius": 99500,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "ICompletedRefresh",
+      "Type": "Completed",
+      "MaxRefreshCd": 1
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {
+            "DisableRollbackWhileReconnect": true,
+            "NullMask": 4
+          },
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "库洛洛交互",
+              "TidTip": "LevelPlay_151750004_ChildQuestTip_151_1",
+              "EnterActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        151750079
+                      ]
+                    }
+                  },
+                  "ActionId": 4000074,
+                  "ActionGuid": "c9672bbaece542049a4bbc5e7c72a803",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        151750272,
+                        151750080,
+                        151750731
+                      ]
+                    }
+                  },
+                  "ActionId": 4000080,
+                  "ActionGuid": "aa155b1e646844839e278d22c10cdf6e",
+                  "NullMask": 2
+                }
+              ],
+              "Condition": {
+                "$type": "IDoInteractQuestCondition",
+                "AddOptions": [
+                  {
+                    "Option": {
+                      "Guid": "3e741927c19e44609adcd049898b1186",
+                      "Type": {
+                        "$type": "IInteractFlow",
+                        "Flow": {
+                          "FlowListName": "剧情_玩法_1.3黑海岸野外传送门",
+                          "FlowId": 1,
+                          "StateId": 1
+                        }
+                      },
+                      "NullMask": 5
+                    },
+                    "EntityId": 151750087,
+                    "IsManualFinish": true,
+                    "NullMask": 1
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 5,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 4,
+                  "Desc": "穿过传送门检查",
+                  "TidTip": "LevelPlay_151750004_ChildQuestTip_151_2",
+                  "EnterActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "DestroyEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IDestroyEntity",
+                          "EntityIds": [
+                            151750079,
+                            151750080,
+                            151750731,
+                            151750272
+                          ]
+                        }
+                      },
+                      "ActionId": 4000101,
+                      "ActionGuid": "7f9d8e4737394fd2a08333fd9e290e47",
+                      "NullMask": 2
+                    }
+                  ],
+                  "Condition": {
+                    "$type": "ICheckEntityStateQuestCondition",
+                    "Type": "CheckEntityState",
+                    "Conditions": [
+                      {
+                        "EntityId": 151750272,
+                        "State": "关卡.Common.状态.激活"
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 6,
+                  "Desc": "出范围回退",
+                  "FailedCondition": {
+                    "RangeLimiting": {
+                      "Point": {
+                        "X": 42229.08984375,
+                        "Y": 17297.8203125,
+                        "Z": 681.9400024414062,
+                        "NullMask": 7
+                      },
+                      "Range": 1800
+                    }
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 3
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "21850001.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_21850024"
+    ],
+    "Reference": [
+      "e_100_21850023",
+      "e_100_21850024",
+      "e_100_21850028",
+      "e_100_21850031",
+      "e_100_21850030"
+    ],
+    "Id": 21850001,
+    "Key": "玩法1 ",
+    "Type": "Riddle",
+    "TidName": "LevelPlay_21850001_LevelPlayName_21_1",
+    "LevelId": 100,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 21850023,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {},
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 20,
+              "Desc": "唤醒实体",
+              "TidTip": "LevelPlay_21850001_ChildQuestTip_21_17",
+              "EnterActions": [],
+              "FinishActions": [],
+              "Condition": {
+                "$type": "IAwakeAndLoadEntityCondition",
+                "Type": "AwakeAndLoadEntity",
+                "EntityIds": [
+                  21850024
+                ],
+                "IsWaitForShow": true,
+                "NullMask": 1
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 2,
+              "Desc": "并行执行变狐狸门的检测以及玩法流程",
+              "Children": [
+                {
+                  "$type": "IRepeaterBtNode",
+                  "Type": "Repeater",
+                  "Id": 4,
+                  "Desc": "重复检测",
+                  "Child": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 14,
+                    "Desc": "",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 13,
+                        "Desc": "监听状态记录实体状态变更",
+                        "TidTip": "LevelPlay_21850001_ChildQuestTip_21_9",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "Condition": {
+                          "$type": "IListenToEvent",
+                          "Type": "ListenToEvent",
+                          "EventType": {
+                            "$type": "ICommonEventEntityStateChange",
+                            "Type": "EntityStateChange",
+                            "EntityId": 21850028
+                          }
+                        },
+                        "HideUi": true,
+                        "NullMask": 3584
+                      },
+                      {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 21,
+                        "Desc": "",
+                        "PendingClientResults": true,
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareEntityStateCondition",
+                                  "Type": "CompareEntityState",
+                                  "EntityId": 21850028,
+                                  "State": "关卡.Common.状态.常态"
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 23,
+                              "Desc": "状态记录实体是常态，切人",
+                              "TidTip": "LevelPlay_21850001_ChildQuestTip_21_19",
+                              "EnterActions": [],
+                              "FinishActions": [
+                                {
+                                  "Name": "RestorePhantomFormation",
+                                  "Params": {
+                                    "UnionIndex": 1,
+                                    "Data1": {
+                                      "$type": "IRestorePhantomFormation"
+                                    }
+                                  },
+                                  "ActionId": 4000001,
+                                  "ActionGuid": "2e58bf1a56494e9d82cdae99832752dc",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "RemoveBuffFromPlayer",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IRemoveBuffFromPlayer",
+                                      "BuffIds": [
+                                        640037016,
+                                        640036002,
+                                        640037028,
+                                        611850003
+                                      ]
+                                    }
+                                  },
+                                  "ActionId": 4000008,
+                                  "ActionGuid": "df3412ddea174f47a4f13188484b8581",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "ChangeEntityState",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IChangeEntityStateDirectly",
+                                      "EntityId": 21850028,
+                                      "State": "关卡.Common.状态.完成"
+                                    }
+                                  },
+                                  "ActionId": 4000002,
+                                  "ActionGuid": "8a9aa90c3ac6427c88bcce398410f370",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SetVar",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISetVar",
+                                      "VarLeft": {
+                                        "$type": "IOtherVarRef",
+                                        "Source": "Other",
+                                        "RefId": 21850031,
+                                        "Name": "空气墙开关"
+                                      },
+                                      "VarRight": {
+                                        "$type": "IConstVarRef",
+                                        "Value": {
+                                          "$type": "BooleanValue"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 4000004,
+                                  "ActionGuid": "72e469ba62174e6f81db58a5f3a75dd7",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICompareVarConditionInChildQuest",
+                                "Type": "CompareVar",
+                                "Conditions": [
+                                  {
+                                    "Var1": {
+                                      "$type": "IOtherVarRef",
+                                      "Source": "Other",
+                                      "RefId": 21850031,
+                                      "Name": "空气墙开关"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue",
+                                        "Value": true
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "HideUi": true,
+                              "NullMask": 3584
+                            }
+                          },
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareEntityStateCondition",
+                                  "Type": "CompareEntityState",
+                                  "EntityId": 21850028,
+                                  "State": "关卡.Common.状态.激活"
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 25,
+                              "Desc": "状态记录实体是激活态，切狐狸",
+                              "TidTip": "LevelPlay_21850001_ChildQuestTip_21_20",
+                              "EnterActions": [],
+                              "FinishActions": [
+                                {
+                                  "Name": "ChangePhantomFormation",
+                                  "Params": {
+                                    "UnionIndex": 1,
+                                    "Data1": {
+                                      "$type": "IChangePhantomFormation",
+                                      "FormationId": 31
+                                    }
+                                  },
+                                  "ActionId": 4000005,
+                                  "ActionGuid": "0a42c474933a4348a1681e8477b49dc0",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "AddBuffToPlayer",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IAddBuffToPlayer",
+                                      "BuffIds": [
+                                        640037016,
+                                        640036002,
+                                        640037028,
+                                        611850003
+                                      ]
+                                    }
+                                  },
+                                  "ActionId": 4000009,
+                                  "ActionGuid": "a9ab598c10f74c74851274510e00fb94",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "ChangeEntityState",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IChangeEntityStateDirectly",
+                                      "EntityId": 21850028,
+                                      "State": "关卡.Common.状态.完成"
+                                    }
+                                  },
+                                  "ActionId": 4000006,
+                                  "ActionGuid": "696415c8ce49486db8a1c33da24d5350",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "SetVar",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISetVar",
+                                      "VarLeft": {
+                                        "$type": "IOtherVarRef",
+                                        "Source": "Other",
+                                        "RefId": 21850030,
+                                        "Name": "空气墙开关"
+                                      },
+                                      "VarRight": {
+                                        "$type": "IConstVarRef",
+                                        "Value": {
+                                          "$type": "BooleanValue"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 4000007,
+                                  "ActionGuid": "870296b8715745aabcf7db33c9063e05",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICompareVarConditionInChildQuest",
+                                "Type": "CompareVar",
+                                "Conditions": [
+                                  {
+                                    "Var1": {
+                                      "$type": "IOtherVarRef",
+                                      "Source": "Other",
+                                      "RefId": 21850030,
+                                      "Name": "空气墙开关"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue",
+                                        "Value": true
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "HideUi": true,
+                              "NullMask": 3584
+                            }
+                          }
+                        ],
+                        "NullMask": 8192
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 11,
+                  "Desc": "玩法流程",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 12,
+                      "Desc": "玩法内容",
+                      "TidTip": "LevelPlay_21850001_ChildQuestTip_21_8",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "Condition": {
+                        "$type": "IReachAreaQuestCondition",
+                        "Type": "ReachArea",
+                        "Pos": {
+                          "NullMask": 7
+                        },
+                        "Range": 500
+                      },
+                      "NullMask": 1536
+                    }
+                  ]
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [
+                {
+                  "Name": "RestorePhantomFormation",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IRestorePhantomFormation"
+                    }
+                  },
+                  "ActionId": 4000003,
+                  "ActionGuid": "d1ff92a073764e2a80486fcdd3b5b701",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1027
+  }
+}

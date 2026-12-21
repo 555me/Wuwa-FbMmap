@@ -1,0 +1,161 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "299750001.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_8_299750610",
+      "e_8_299750707"
+    ],
+    "Reference": [
+      "e_8_299750737",
+      "e_8_299750610",
+      "e_8_299750707",
+      "e_8_299750739",
+      "f_237750009_14"
+    ],
+    "Id": 299750001,
+    "Key": "旧伊甸-维持衰败家族声誉的客人-循环对话",
+    "Type": "Quest",
+    "TidName": "LevelPlay_299750001_LevelPlayName_299_1",
+    "LevelId": 8,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 299750737,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "ICompletedRefresh",
+      "Type": "Completed"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "伊甸之东对话循环",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "前半段两人出现，交互播放完整对话",
+              "TidTip": "LevelPlay_299750001_ChildQuestTip_299_1",
+              "EnterActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        299750610,
+                        299750707
+                      ]
+                    }
+                  },
+                  "ActionId": 4000001,
+                  "ActionGuid": "1adf1ef6e5564327b31fcec692ae44a8",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IDoInteractQuestCondition",
+                "AddOptions": [
+                  {
+                    "Option": {
+                      "Guid": "fa58dc88f7014a4cb55aae8c2df1f2b2",
+                      "Type": {
+                        "$type": "IInteractFlow",
+                        "Flow": {
+                          "FlowListName": "剧情_4_0_旧伊甸_伊甸之东_冒泡",
+                          "FlowId": 14,
+                          "StateId": 1
+                        }
+                      },
+                      "OptionLockTypeList": [
+                        "OnMotor"
+                      ],
+                      "NullMask": 20
+                    },
+                    "EntityId": 299750610
+                  }
+                ]
+              },
+              "HideUi": true,
+              "NullMask": 3584
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "保留后半段两名侍者，主机玩家离开检测盒后完成本轮",
+              "TidTip": "LevelPlay_299750001_ChildQuestTip_299_2",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICheckInRangeProperlyCondition",
+                      "Type": "CheckInRangeProperly",
+                      "RangeEntities": [
+                        299750739
+                      ],
+                      "OnlinePlayerConditionTargetOption": {
+                        "$type": "IOnlinePlayerConditionTargetHost"
+                      }
+                    }
+                  ]
+                }
+              },
+              "HideUi": true,
+              "NullMask": 3584
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "完成后零CD刷新，回收本轮NPC并重新出现前半段两人",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1027
+  }
+}

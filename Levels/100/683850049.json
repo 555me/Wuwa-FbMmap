@@ -1,0 +1,364 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "683850049.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Name": "TsEntity_水匣_第三人称修复核心",
+    "BlueprintType": "branch3.7_683_Gameplay_3_7/WaterBox1",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Category": {},
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer6",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne",
+            "IsForceDestroy": true,
+            "NullMask": 131072
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "封锁态",
+            "State": "关卡.Common.状态.解锁",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.常态",
+                "Action": [],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              },
+              {
+                "State": "关卡.Common.状态.激活",
+                "Action": [],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/3_7/WaterBoxPrefab/TPrefab_WaterBox_Core.TPrefab_WaterBox_Core",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1984184746
+                },
+                {
+                  "LevelTag": -374576888,
+                  "SceneInteractionState": "State2"
+                },
+                {
+                  "LevelTag": -1152559349,
+                  "SceneInteractionState": "State3"
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State4"
+                },
+                {
+                  "LevelTag": 1298716444,
+                  "SceneInteractionState": "State5"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 700.0,
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "ChangeSelfEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeSelfEntityState",
+                          "EntityState": "关卡.Common.状态.完成"
+                        }
+                      },
+                      "ActionId": 1000001,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "AddBuffToPlayer",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAddBuffToPlayer",
+                          "BuffIds": [
+                            646831001,
+                            646831005
+                          ]
+                        }
+                      },
+                      "ActionId": 1000005,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.封锁",
+                      "Compare": "Ne"
+                    },
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.完成",
+                      "Compare": "Ne"
+                    }
+                  ]
+                },
+                "LongPressInteractConfig": {
+                  "PressDuration": 3.0,
+                  "PressEffect": {
+                    "CameraShakeBpPath": "/Game/Aki/Data/Camera/Level/CS_Collapse_Lv3_3s_XTD.CS_Collapse_Lv3_3s_XTD",
+                    "GamePadVibration": {
+                      "LongPressingEffect": "/Game/Aki/UI/GamePadFeedBack/Plot/Shake_Long.Shake_Long",
+                      "LongPressFinishedEffect": "/Game/Aki/UI/GamePadFeedBack/Plot/Fall.Fall"
+                    }
+                  },
+                  "LongPressStartActions": [
+                    {
+                      "Name": "ChangeSelfEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeSelfEntityState",
+                          "EntityState": "关卡.Common.状态.激活"
+                        }
+                      },
+                      "ActionId": 1000002,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "LeisureInteract",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ILeisureInteract",
+                          "Option": {
+                            "$type": "ICustomSkill",
+                            "SkillId": 800041
+                          }
+                        }
+                      },
+                      "ActionId": 1000004,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "ClientModifyTargetTag",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IClientModifyTargetTag",
+                          "IsAddTag": true,
+                          "Target": {
+                            "$type": "IClientModifyPlayerTarget",
+                            "Type": "Player"
+                          },
+                          "PerformanceTag": [
+                            "战斗状态.6fc54cfc.5149bf69"
+                          ]
+                        }
+                      },
+                      "ActionId": 1000007,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "ClientModifyTargetTag",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IClientModifyTargetTag",
+                          "Target": {
+                            "$type": "IClientModifyPlayerTarget",
+                            "Type": "Player"
+                          },
+                          "PerformanceTag": [
+                            "关卡.8bc11dc6.0395fe0b.9bf0aac0.fa79fe92"
+                          ]
+                        }
+                      },
+                      "ActionId": 1,
+                      "NullMask": 2
+                    }
+                  ],
+                  "LongPressInterruptedActions": [
+                    {
+                      "Name": "ChangeSelfEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeSelfEntityState",
+                          "EntityState": "关卡.Common.状态.常态"
+                        }
+                      },
+                      "ActionId": 1000003,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "ClientModifyTargetTag",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IClientModifyTargetTag",
+                          "IsAddTag": true,
+                          "Target": {
+                            "$type": "IClientModifyPlayerTarget",
+                            "Type": "Player"
+                          },
+                          "PerformanceTag": [
+                            "关卡.8bc11dc6.0395fe0b.9bf0aac0.fa79fe92"
+                          ]
+                        }
+                      },
+                      "ActionId": 1000008,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "ClientModifyTargetTag",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IClientModifyTargetTag",
+                          "Target": {
+                            "$type": "IClientModifyPlayerTarget",
+                            "Type": "Player"
+                          },
+                          "PerformanceTag": [
+                            "战斗状态.6fc54cfc.5149bf69"
+                          ]
+                        }
+                      },
+                      "ActionId": 1000009,
+                      "NullMask": 2
+                    }
+                  ],
+                  "NullMask": 6
+                }
+              }
+            ],
+            "PointIconConfig": {
+              "MaxShowDistance": 700.0
+            },
+            "NotInterruptPlotModeLevelD": true,
+            "NullMask": 4096
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Disabled": true,
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IListenEntitySelfEventCondition",
+                      "Type": "ListenEntitySelfEvent",
+                      "EventKey": "EventKeyA",
+                      "ResetAfterConditionMet": true,
+                      "NullMask": 1
+                    }
+                  ]
+                },
+                "Actions": [],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              }
+            ],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "LevelPrefabPerformComponent",
+          "Value": {
+            "$type": "ILevelPrefabPerformComponent",
+            "Disabled": true,
+            "PrefabParams": {
+              "ReferenceActorKey": "",
+              "Params": {
+                "$type": "IDecalParams"
+              }
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Disabled": true,
+            "Listeners": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "Disabled": true,
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {},
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 683850049,
+    "Transform": {
+      "Pos": {
+        "X": 106005.0,
+        "Y": -33460.0,
+        "Z": 205.0,
+        "NullMask": 7
+      },
+      "Rot": {
+        "NullMask": 7
+      },
+      "Scale": {
+        "X": 1.0,
+        "Y": 1.0,
+        "Z": 1.0,
+        "NullMask": 7
+      }
+    },
+    "IsScaleEnabled": true,
+    "NullMask": 1024
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "38750023.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "f_38750004_2"
+    ],
+    "Type": "Test",
+    "Id": 38750023,
+    "DungeonId": 100,
+    "TidName": "Quest_38750023_QuestName_38_1",
+    "Key": "播放玩家蒙太奇_16_Stop不影响其他动作",
+    "TidDesc": "Quest_38750023_QuestDesc_38_1",
+    "IsAutoTrack": true,
+    "RegionId": "RegionTest",
+    "DistributeType": "Passive",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "播放玩家蒙太奇测试",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "准备完成后开始，观察后继续",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "开始Stop不影响旧剧情动作",
+              "TidTip": "Quest_38750023_ChildQuestTip_38_2",
+              "Condition": {
+                "$type": "ICompareVarConditionInChildQuest",
+                "Type": "CompareVar",
+                "Conditions": [
+                  {
+                    "Var1": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 3,
+              "Desc": "S6：旧剧情模板播放期间执行新Stop",
+              "Actions": [
+                {
+                  "Name": "PlayFlow",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IPlayFlow",
+                      "FlowListName": "剧情_SZY_TEST_4.0",
+                      "FlowId": 2,
+                      "StateId": 4,
+                      "FlowGuid": "91c1f2cd60d842ef94666e95f5e1ed6c"
+                    }
+                  },
+                  "ActionId": 3000075,
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 5,
+              "Desc": "测试结束",
+              "FinishActions": [
+                {
+                  "Name": "PlayPlayerRoleMontage",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPlayPlayerRoleMontage",
+                      "Config": {
+                        "$type": "IPlayerRoleMontageStop",
+                        "Type": "Stop"
+                      }
+                    }
+                  },
+                  "ActionId": 3000076,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 2.0,
+                      "NullMask": 2
+                    }
+                  },
+                  "ActionId": 3000077,
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 34
+  }
+}

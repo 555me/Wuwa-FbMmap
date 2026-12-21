@@ -1,0 +1,171 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "133000004.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_8_133000500",
+      "e_8_133002109"
+    ],
+    "Reference": [
+      "e_8_133000500",
+      "e_8_133002109",
+      "f_133000001_3"
+    ],
+    "Type": "Branch",
+    "Id": 133000004,
+    "DungeonId": 8,
+    "TidName": "Quest_133000004_QuestName_0_2",
+    "Key": "曲问趣答-一",
+    "TidDesc": "Quest_133000004_QuestDesc_0_2",
+    "RewardId": 44001,
+    "RegionId": "Region5",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 3
+    },
+    "AddInteractOption": {
+      "Option": {
+        "Guid": "d0358bc6d7264bb1bb6a5a79de2f5cc8",
+        "Type": {
+          "$type": "IInteractFlow",
+          "Flow": {
+            "FlowListName": "剧情_无光之森洞穴POI",
+            "FlowId": 3,
+            "StateId": 6
+          }
+        },
+        "NullMask": 4
+      },
+      "EntityId": 133000500
+    },
+    "ActiveActions": [
+      {
+        "Name": "AwakeEntity",
+        "Params": {
+          "Data0": {
+            "$type": "IAwakeEntity",
+            "EntityIds": [
+              133000500,
+              133002109
+            ]
+          }
+        },
+        "ActionId": 3000046,
+        "ActionGuid": "04cc3bea5fcf42e881be2cc4b68ae505",
+        "NullMask": 2
+      }
+    ],
+    "FinishActions": [
+      {
+        "Name": "CommonTip",
+        "Params": {
+          "Data0": {
+            "$type": "ICommonTip",
+            "TipOption": {
+              "$type": "ICommonTipMissionCompleteNew",
+              "Type": "MissionCompleteNew",
+              "TipTextKey": "QuestFinishCommonTips"
+            }
+          }
+        },
+        "ActionId": 3000007,
+        "ActionGuid": "92d34b56b42249d79cca00da5b50060c",
+        "Timeout": 10.0,
+        "NullMask": 10
+      }
+    ],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 6,
+              "Desc": "答对问题",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 7,
+                  "Desc": "问答",
+                  "RewardId": 44001,
+                  "TidTip": "Quest_133000004_ChildQuestTip_0_2",
+                  "EnterActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "DestroyEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IDestroyEntity",
+                          "EntityIds": [
+                            133000500,
+                            133002109
+                          ],
+                          "DelayDestroy": true,
+                          "NullMask": 1
+                        }
+                      },
+                      "ActionId": 3000003,
+                      "ActionGuid": "fb5c0e0af68748ea980a446acad710a6",
+                      "NullMask": 2
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackEntities",
+                      "Type": "Entities",
+                      "EntityIds": [
+                        133000500
+                      ]
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IDoInteractQuestCondition",
+                    "AddOptions": [
+                      {
+                        "Option": {
+                          "Guid": "658e5cc66bca4ba586dcefa69194297b",
+                          "Type": {
+                            "$type": "IInteractFlow",
+                            "Flow": {
+                              "FlowListName": "剧情_无光之森洞穴POI",
+                              "FlowId": 3,
+                              "StateId": 3
+                            }
+                          },
+                          "NullMask": 4
+                        },
+                        "EntityId": 133000500,
+                        "IsManualFinish": true,
+                        "NullMask": 1
+                      }
+                    ]
+                  },
+                  "NullMask": 1540
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": ""
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 164003
+  }
+}

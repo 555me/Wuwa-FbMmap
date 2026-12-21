@@ -1,0 +1,223 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "886850000.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_2530_886850017"
+    ],
+    "Reference": [
+      "e_2530_886850021",
+      "e_2530_886850017",
+      "q_168850009"
+    ],
+    "WeakReference": [
+      "q_168850009"
+    ],
+    "Id": 886850000,
+    "Key": "3.7_狐狸洞生态组别1切换",
+    "Type": "Quest",
+    "TidName": "LevelPlay_886850000_LevelPlayName_886_2",
+    "LevelId": 2530,
+    "InternalDest": "角色生态_2.7_夏空_锁漂泊者",
+    "LevelPlayEntityId": 886850021,
+    "EnterRadius": 6000,
+    "LeaveRadius": 6100,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "ICompletedRefresh",
+      "Type": "Completed"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 168850009
+        }
+      ],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "玩家是否在燃试用漂范围内",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "Access": "Public"
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 4,
+              "Desc": "",
+              "SaveConfig": {},
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 5,
+                  "Desc": "检测变量唤醒状态记录",
+                  "HideTip": true,
+                  "TidTip": "LevelPlay_886850000_ChildQuestTip_886_2",
+                  "FinishActions": [
+                    {
+                      "Name": "AwakeEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAwakeEntity",
+                          "EntityIds": [
+                            886850017
+                          ]
+                        }
+                      },
+                      "ActionId": 4000001,
+                      "ActionGuid": "efe0e08b81694fbc8f5bbdf49918854f",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "ChangeEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeEntityStateDirectly",
+                          "EntityId": 886850017,
+                          "State": "关卡.Common.状态.激活"
+                        }
+                      },
+                      "ActionId": 4000002,
+                      "ActionGuid": "e45a9755b9d346a68d070c7013fe417e",
+                      "NullMask": 2
+                    }
+                  ],
+                  "Condition": {
+                    "$type": "ICheckConditionGroupQuestCondition",
+                    "Type": "CheckConditionGroup",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICompareVarCondition",
+                          "Var1": {
+                            "$type": "IGlobalVarRef",
+                            "Type": "Int",
+                            "Source": "Global",
+                            "Keyword": "3_7狐狸洞"
+                          },
+                          "Var2": {
+                            "$type": "IConstVarRef",
+                            "Type": "Int",
+                            "Value": {
+                              "$type": "IntValue",
+                              "Value": 1
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "HideUi": true,
+                  "NullMask": 3088
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 8,
+                  "Desc": "检测变量修改不为1时，销毁",
+                  "TidTip": "LevelPlay_886850000_ChildQuestTip_886_4",
+                  "FinishActions": [
+                    {
+                      "Name": "ChangeEntityState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IChangeEntityStateDirectly",
+                          "EntityId": 886850017,
+                          "State": "关卡.Common.状态.常态"
+                        }
+                      },
+                      "ActionId": 4000012,
+                      "ActionGuid": "fe97ae25bf2447b39117f1d5c15265f0",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "DestroyEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IDestroyEntity",
+                          "EntityIds": [
+                            886850017
+                          ]
+                        }
+                      },
+                      "ActionId": 4000003,
+                      "ActionGuid": "6d455c6972f84552b958da05adf8d3ec",
+                      "NullMask": 2
+                    }
+                  ],
+                  "Condition": {
+                    "$type": "ICompareVarConditionInChildQuest",
+                    "Type": "CompareVar",
+                    "Conditions": [
+                      {
+                        "Var1": {
+                          "$type": "IGlobalVarRef",
+                          "Type": "Int",
+                          "Source": "Global",
+                          "Keyword": "3_7狐狸洞"
+                        },
+                        "Compare": "Ne",
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 1
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "NullMask": 1024
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 9,
+                  "Desc": "",
+                  "AutoFailed": true,
+                  "NullMask": 8
+                },
+                {
+                  "$type": "IQuestSucceedBtNode",
+                  "Type": "QuestSucceed",
+                  "Id": 10,
+                  "Desc": "",
+                  "FinishActions": [],
+                  "NullMask": 4
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 7
+  }
+}

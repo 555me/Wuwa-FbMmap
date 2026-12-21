@@ -1,0 +1,226 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "172700756.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_906_172700757"
+    ],
+    "Name": "TsEntity_特殊_客户端触发器_跳台吸附矫正",
+    "BlueprintType": "branch3.0_135_Gameplay129_1_6",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_93100b05c2f7173887d9de1f89eb522dbe517fbe1c2f51ed972ccf479a7b8ce0",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer2",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "ICombinationTriggerShape",
+              "Type": "Combination",
+              "CombinationShapes": [
+                {
+                  "$type": "IBoxTriggerShape",
+                  "Center": {
+                    "X": 570.0,
+                    "Z": -46.5099983215332,
+                    "NullMask": 5
+                  },
+                  "Size": {
+                    "X": 650.0,
+                    "Y": 400.0,
+                    "Z": 200.0,
+                    "NullMask": 7
+                  },
+                  "Rotator": {
+                    "Y": 30.0,
+                    "NullMask": 2
+                  }
+                },
+                {
+                  "$type": "IBoxTriggerShape",
+                  "Center": {
+                    "X": -195.0,
+                    "Z": -237.0,
+                    "NullMask": 5
+                  },
+                  "Size": {
+                    "X": 525.0,
+                    "Y": 712.5,
+                    "Z": 200.0,
+                    "NullMask": 7
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchDynamic",
+                "Type": "DynamicEntityMatch",
+                "MatchEntity": [
+                  {
+                    "Category": {
+                      "MainType": "Vehicle",
+                      "VehicleType": "Motorcycle",
+                      "NullMask": 32769
+                    }
+                  }
+                ]
+              }
+            },
+            "OnTriggerEnter": {
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICheckPlayerEnterClientTriggerDir",
+                    "Type": "CheckPlayerEnterClientTriggerDir",
+                    "TargetType": "DrivingVehicle",
+                    "DirConfigs": [
+                      {
+                        "$type": "ICheckEnterTriggerDirTypeForwardAngle",
+                        "AngleRange": {
+                          "HorizontalAngle": 60.0,
+                          "VerticalAngle": 20.0
+                        }
+                      },
+                      {
+                        "$type": "ICheckEnterTriggerDirTypeVelocityDirAngle",
+                        "Type": "VelocityDirAngle",
+                        "AngleRange": {
+                          "HorizontalAngle": 60.0,
+                          "VerticalAngle": 20.0
+                        }
+                      }
+                    ],
+                    "NullMask": 1
+                  }
+                ]
+              },
+              "Actions": [
+                {
+                  "Name": "VehicleMoveWithPathLine",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleMoveWithPathLine",
+                      "TargetVehicle": {
+                        "$type": "ITriggeredVehicle",
+                        "Type": "Triggered"
+                      },
+                      "SplineEntityId": 172700757,
+                      "ControlType": {
+                        "$type": "IVehicleEnterPathMove",
+                        "ControlParams": {
+                          "ForwardSpeed": 3500.0,
+                          "ForwardAcceleration": 3500.0
+                        },
+                        "Pattern": {
+                          "$type": "IMotorcycleTrack",
+                          "Type": "MotorcycleTrack",
+                          "MaxOffsetDistance": 350.0,
+                          "IsOneWay": true,
+                          "ForwardAngleLimit": 20.0,
+                          "InputCorrectionCurve": "/Game/Aki/Data/Fight/Curves/CV_MotorcycleInputCorrectionCurveJumpPad.CV_MotorcycleInputCorrectionCurveJumpPad",
+                          "AccelerationCorrectionCurve": "/Game/Aki/Data/Fight/Curves/CV_MotorcycleAccelerationCorrectionCurve.CV_MotorcycleAccelerationCorrectionCurve",
+                          "NullMask": 3
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 1000001,
+                  "NullMask": 2
+                }
+              ]
+            },
+            "OnTriggerExit": {
+              "Actions": [
+                {
+                  "Name": "VehicleMoveWithPathLine",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleMoveWithPathLine",
+                      "TargetVehicle": {
+                        "$type": "ITriggeredVehicle",
+                        "Type": "Triggered"
+                      },
+                      "SplineEntityId": 172700757,
+                      "ControlType": {
+                        "$type": "IVehicleExitPathMove",
+                        "Type": "ExitPathMoving"
+                      }
+                    }
+                  },
+                  "ActionId": 1000002,
+                  "NullMask": 2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Id": 172700756,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -26477.5,
+        "Y": -515308.09375,
+        "Z": 39971.0,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Z": 54.0,
+        "NullMask": 4
+      },
+      "Scale": {}
+    },
+    "AreaId": 36110,
+    "NullMask": 2058
+  }
+}

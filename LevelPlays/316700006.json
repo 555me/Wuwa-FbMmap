@@ -1,0 +1,335 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "316700006.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "e_905_316700090",
+      "e_905_316700080"
+    ],
+    "Id": 316700006,
+    "Key": "2.5教皇提前开放瘫痪传送",
+    "Type": "Dungeon",
+    "TidName": "LevelPlay_316700006_LevelPlayName_316_1",
+    "LevelId": 905,
+    "InternalDest": "",
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 29,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 30,
+                  "Desc": "刷教皇怪",
+                  "TidTip": "LevelPlay_316700006_ChildQuestTip_316_2",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IKillChildQuestCondition",
+                    "Type": "Kill",
+                    "ExistTargets": [
+                      316700090
+                    ],
+                    "TargetsToAwake": []
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 31,
+                  "Desc": "",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 32,
+                      "Desc": "永远无法完成",
+                      "TidTip": "LevelPlay_316700006_ChildQuestTip_316_3",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IReachAreaQuestCondition",
+                        "Type": "ReachArea",
+                        "Pos": {
+                          "NullMask": 7
+                        },
+                        "Range": 500
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "ISequenceBtNode",
+                      "Type": "Sequence",
+                      "Id": 33,
+                      "Desc": "",
+                      "SaveConfig": {
+                        "EnterActions": [
+                          {
+                            "Name": "RemoveBuffFromPlayer",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IRemoveBuffFromPlayer",
+                                "BuffIds": [
+                                  611720001
+                                ]
+                              }
+                            },
+                            "ActionId": 4000009,
+                            "ActionGuid": "6261bcefb8564e138308cc124ac7e064",
+                            "NullMask": 2
+                          }
+                        ],
+                        "NullMask": 8
+                      },
+                      "Children": [
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 34,
+                          "Desc": "传送通信",
+                          "TidTip": "LevelPlay_316700006_ChildQuestTip_316_4",
+                          "EnterActions": [],
+                          "FinishActions": [],
+                          "TrackTarget": {
+                            "TrackType": {
+                              "$type": "ITrackLocations",
+                              "Locations": []
+                            }
+                          },
+                          "Condition": {
+                            "$type": "IWaitBattleCondition",
+                            "Type": "WaitBattleCondition",
+                            "Option": [
+                              {
+                                "$type": "IBattleTagCondition",
+                                "EntityId": 316700090,
+                                "TagConfigId": 5
+                              }
+                            ]
+                          },
+                          "NullMask": 1536
+                        },
+                        {
+                          "$type": "IConditionSelectorBtNode",
+                          "Type": "ConditionSelector",
+                          "Id": 35,
+                          "Desc": "检测是否在区域内，在区域内则传送",
+                          "Slots": [
+                            {
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICheckInRangeCondition",
+                                    "Type": "CheckInRange",
+                                    "RangeEntities": [
+                                      316700080
+                                    ],
+                                    "InRange": true
+                                  }
+                                ]
+                              },
+                              "Node": {
+                                "$type": "ISequenceBtNode",
+                                "Type": "Sequence",
+                                "Id": 36,
+                                "Desc": "",
+                                "Children": [
+                                  {
+                                    "$type": "IActionBtNode",
+                                    "Type": "Action",
+                                    "Id": 37,
+                                    "Desc": "玩家在罩子内 触发传送",
+                                    "Actions": [
+                                      {
+                                        "Name": "AddBuffToPlayer",
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "IAddBuffToPlayer",
+                                            "BuffIds": [
+                                              611720001
+                                            ]
+                                          }
+                                        },
+                                        "ActionId": 4000010,
+                                        "ActionGuid": "fe24f7e9fbd3447ab42471fd349f79e4",
+                                        "NullMask": 2
+                                      },
+                                      {
+                                        "Name": "Wait",
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "IWait",
+                                            "Time": 1.5
+                                          }
+                                        },
+                                        "ActionId": 4000011,
+                                        "ActionGuid": "47b330890bde41099706fb8243c9097c",
+                                        "NullMask": 2
+                                      },
+                                      {
+                                        "Name": "SetPlayerPos",
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "ISetPlayerPos",
+                                            "TelePortConfig": {
+                                              "$type": "IFixedPos",
+                                              "TargetPos": {
+                                                "X": -368718.28125,
+                                                "Y": 214984.453125,
+                                                "Z": 602306.25,
+                                                "A": 175.0,
+                                                "NullMask": 15
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "ActionId": 4000012,
+                                        "ActionGuid": "cb9bc075d0824a81934b021a38489400",
+                                        "NullMask": 2
+                                      },
+                                      {
+                                        "Name": "RemoveBuffFromPlayer",
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "IRemoveBuffFromPlayer",
+                                            "BuffIds": [
+                                              611720001
+                                            ]
+                                          }
+                                        },
+                                        "ActionId": 4000013,
+                                        "ActionGuid": "9c904615924743de96ff992095897cae",
+                                        "NullMask": 2
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "$type": "IQuestFailedBtNode",
+                                    "Type": "QuestFailed",
+                                    "Id": 38,
+                                    "Desc": "",
+                                    "AutoFailed": true,
+                                    "FailedCondition": {
+                                      "IsTransferFailure": true,
+                                      "IsTeamDeathFailure": true,
+                                      "NullMask": 6
+                                    },
+                                    "FinishActions": [],
+                                    "NullMask": 24
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICheckInRangeCondition",
+                                    "Type": "CheckInRange",
+                                    "RangeEntities": [
+                                      316700080
+                                    ]
+                                  }
+                                ]
+                              },
+                              "Node": {
+                                "$type": "ISequenceBtNode",
+                                "Type": "Sequence",
+                                "Id": 39,
+                                "Desc": "",
+                                "Children": [
+                                  {
+                                    "$type": "IActionBtNode",
+                                    "Type": "Action",
+                                    "Id": 40,
+                                    "Desc": "tag移除 无事发生",
+                                    "Actions": []
+                                  },
+                                  {
+                                    "$type": "IQuestFailedBtNode",
+                                    "Type": "QuestFailed",
+                                    "Id": 41,
+                                    "Desc": "",
+                                    "AutoFailed": true,
+                                    "FailedCondition": {
+                                      "IsTransferFailure": true,
+                                      "IsTeamDeathFailure": true,
+                                      "NullMask": 6
+                                    },
+                                    "FinishActions": [],
+                                    "NullMask": 24
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 2
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "221700000.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_8_123700071"
+    ],
+    "Type": "Hidden",
+    "Id": 221700000,
+    "DungeonId": 8,
+    "TidName": "Quest_221700000_QuestName_221_1",
+    "Key": "塔防活动任务隐藏",
+    "TidDesc": "Quest_221700000_QuestDesc_221_1",
+    "RegionId": "Region9",
+    "DistributeType": "Passive",
+    "ProvideType": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "questVAR",
+          "Type": "String",
+          "Value": {
+            "$type": "StringValue",
+            "Value": ""
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "定义一个任务变量卡住步骤",
+              "TidTip": "Quest_221700000_ChildQuestTip_221_1",
+              "EnterActions": [
+                {
+                  "Name": "ToggleMapMarkState",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IShowMapMark",
+                      "MarkId": 380022
+                    }
+                  },
+                  "ActionId": 3000005,
+                  "ActionGuid": "01246b761de049df93468e694337ecf5",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "UnlockTeleportTrigger",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IUnlockTeleportTrigger",
+                      "TeleportId": 380022
+                    }
+                  },
+                  "ActionId": 3000014,
+                  "ActionGuid": "b071d815be3848e19f77c224f43b1f33",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 123700071,
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  },
+                  "ActionId": 3000008,
+                  "ActionGuid": "a14111927adb4049944d70cd86ceebe2",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICompareVarConditionInChildQuest",
+                "Type": "CompareVar",
+                "Conditions": [
+                  {
+                    "Var1": {
+                      "$type": "ISelfVarRef",
+                      "Type": "String",
+                      "Source": "Self",
+                      "Name": "questVAR"
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "String",
+                      "Value": {
+                        "$type": "StringValue",
+                        "Value": "Can't Pass"
+                      }
+                    }
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 34
+  }
+}

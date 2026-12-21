@@ -1,0 +1,291 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "169700052.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "q_176000004"
+    ],
+    "WeakReference": [
+      "q_176000004"
+    ],
+    "Name": "TsEntity_铺路机_6",
+    "BlueprintType": "branch3.0_169_Gameplay_3_0/Common2",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_863f32571325979f76da2d92cc9e0378832a3b3f96ae5e17a14d2fa40b3dfc87",
+            "Category": {
+              "MainType": "Mechanism",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "InteractComponent",
+          "Value": {
+            "$type": "IInteractComponent",
+            "Range": 400.0,
+            "Options": [
+              {
+                "Type": {
+                  "$type": "IInteractActions",
+                  "Type": "Actions",
+                  "Actions": [
+                    {
+                      "Name": "OpenSystemBoardWithReturn",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IOpenSystemBoardWithReturn",
+                          "SystemType": {
+                            "$type": "IOpenInfrastructureItemDeliveryWithReturn",
+                            "Type": "InfrastructureItemDelivery",
+                            "DeliveryType": {
+                              "$type": "IInfrastructureItemDeliveryRoadBuild",
+                              "Type": "RoadBuild",
+                              "Id": 9
+                            },
+                            "ReturnVar": {
+                              "$type": "ISelfVarRef",
+                              "Type": "Int",
+                              "Source": "Self",
+                              "Name": "Complete"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "TidContent": "Entity_67c3f878d37a14e742f452815446aa3c66bff2897a991db0e028e61f76d89758",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareEntitySelfStateCondition",
+                      "Type": "CompareEntitySelfState",
+                      "State": "关卡.Common.状态.常态"
+                    },
+                    {
+                      "$type": "ICheckChildQuestFinished",
+                      "Type": "CheckChildQuestFinished",
+                      "QuestId": 176000004,
+                      "ChildQuestId": 22,
+                      "NullMask": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "封锁态",
+            "State": "关卡.Common.状态.解锁",
+            "StateChangeBehaviors": [
+              {
+                "State": "关卡.Common.状态.封锁",
+                "Action": [],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              },
+              {
+                "State": "关卡.Common.状态.常态",
+                "Action": [
+                  {
+                    "Name": "EnableNearbyTracking",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IEnableNearbyTracking"
+                      }
+                    },
+                    "ActionId": 5,
+                    "NullMask": 2
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 3
+              }
+            ],
+            "LockConfig": {
+              "IsInitLock": true,
+              "NullMask": 1
+            },
+            "StateConfigs": [],
+            "NullMask": 10
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "ILevelPrefab",
+              "PrefabPath": "/Game/Aki/Scene/InteractionLevel/Prefab/3_0/Common/TPrefab_PuLuJi.TPrefab_PuLuJi",
+              "PrefabStateList": [
+                {
+                  "LevelTag": -1984184746,
+                  "SceneInteractionState": "State8"
+                },
+                {
+                  "LevelTag": -374576888
+                },
+                {
+                  "LevelTag": -1152559349,
+                  "SceneInteractionState": "State2"
+                },
+                {
+                  "LevelTag": -3775711,
+                  "SceneInteractionState": "State3"
+                },
+                {
+                  "LevelTag": 1298716444,
+                  "SceneInteractionState": "State4"
+                }
+              ],
+              "EffectStateList": []
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Vars": [
+              {
+                "Name": "Complete",
+                "Type": "Int",
+                "Value": {
+                  "$type": "IntValue"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ConditionListenerComponent",
+          "Value": {
+            "$type": "IConditionListenerComponent",
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "Complete"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 1
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Actions": [
+                  {
+                    "Name": "ChangeSelfEntityState",
+                    "Params": {
+                      "Data0": {
+                        "$type": "IChangeSelfEntityState",
+                        "EntityState": "关卡.Common.状态.激活"
+                      }
+                    }
+                  }
+                ],
+                "PendingConditionAvailable": true,
+                "NullMask": 1
+              }
+            ]
+          }
+        },
+        {
+          "Key": "ClientConditionListenerComponent",
+          "Value": {
+            "$type": "IClientConditionListenerComponent",
+            "Disabled": true,
+            "Listeners": [
+              {
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "Complete"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 1
+                        }
+                      }
+                    }
+                  ]
+                },
+                "Actions": []
+              }
+            ],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "NearbyTrackingComponent",
+          "Value": {
+            "$type": "INearbyTrackingComponent",
+            "IsEnableWhileUnlock": true,
+            "TrackingType": {
+              "$type": "IIconNearbyTracking",
+              "ShowRange": 4000,
+              "HideRange": 6000,
+              "TexturePath": "Paver",
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        }
+      ]
+    },
+    "Id": 169700052,
+    "Transform": {
+      "Pos": {
+        "X": -142600.5,
+        "Y": -431570.4375,
+        "Z": 40401.8203125,
+        "NullMask": 7
+      },
+      "Rot": {
+        "NullMask": 4
+      },
+      "Scale": {}
+    },
+    "AreaId": 36127,
+    "NullMask": 2054
+  }
+}

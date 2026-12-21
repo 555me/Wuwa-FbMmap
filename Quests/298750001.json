@@ -1,0 +1,1768 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "298750001.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_8_298750447",
+      "e_8_298750450"
+    ],
+    "Reference": [
+      "e_8_298750451",
+      "e_8_298750417",
+      "e_8_298750447",
+      "e_8_298750450",
+      "e_8_298750449",
+      "q_298750006",
+      "q_263000000",
+      "f_298750000_3",
+      "f_298750000_2"
+    ],
+    "WeakReference": [
+      "q_298750006",
+      "q_263000000"
+    ],
+    "Type": "Activity",
+    "Id": 298750001,
+    "DungeonId": 8,
+    "TidName": "Quest_298750001_QuestName_298_1",
+    "Key": "4.0骰子玩法引导任务",
+    "TidDesc": "Quest_298750001_QuestDesc_298_1",
+    "RewardId": 44001,
+    "RegionId": "Region29",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Type": "Any",
+      "Conditions": [
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 298750006
+        },
+        {
+          "$type": "IPreQuestCondtion",
+          "Type": "PreQuest",
+          "PreQuest": 263000000
+        }
+      ],
+      "NullMask": 3
+    },
+    "ActiveActions": [],
+    "FinishActions": [
+      {
+        "Name": "CommonTip",
+        "Params": {
+          "Data0": {
+            "$type": "ICommonTip",
+            "TipOption": {
+              "$type": "ICommonTipMissionCompleteNew",
+              "Type": "MissionCompleteNew",
+              "QuestType": "Activity",
+              "TipTextKey": "QuestFinishCommonTips"
+            }
+          }
+        },
+        "ActionId": 3000001,
+        "ActionGuid": "dca6ee068f6c4c739d4be986593186d6",
+        "Timeout": 10.0,
+        "NullMask": 10
+      }
+    ],
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "引导路线",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          },
+          "IsIgnoreOnRollBack": true,
+          "NullMask": 1
+        }
+      ],
+      "Root": {
+        "Desc": "骰子引导：锁定路线→飞讯→NPC→三关新手。",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "路线引导→共用三关→任务完成。",
+          "Children": [
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 5,
+              "Desc": "首次选路；已有路线沿用。",
+              "PendingClientResults": true,
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "引导路线"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 6,
+                    "Desc": "等待解锁并锁定路线。",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 7,
+                        "Desc": "等待旧伊甸主线96或水牛岩解锁任务成功完成，再进入选路。",
+                        "HideTip": true,
+                        "TidTip": "Quest_298750001_ChildQuestTip_298_19",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICheckConditionGroupQuestCondition",
+                          "Type": "CheckConditionGroup",
+                          "Condition": {
+                            "Type": "Any",
+                            "Conditions": [
+                              {
+                                "$type": "ICheckChildQuestFinished",
+                                "Type": "CheckChildQuestFinished",
+                                "QuestId": 263000000,
+                                "ChildQuestId": 96,
+                                "NullMask": 1
+                              },
+                              {
+                                "$type": "IQuestStateEqualCondition",
+                                "Type": "CompareQuestState",
+                                "QuestId": 298750006,
+                                "State": "Finish"
+                              }
+                            ]
+                          }
+                        },
+                        "HideUi": true,
+                        "NullMask": 3600
+                      },
+                      {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 8,
+                        "Desc": "A优先；仅B满足走路线1。",
+                        "PendingClientResults": true,
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICheckChildQuestFinished",
+                                  "Type": "CheckChildQuestFinished",
+                                  "QuestId": 263000000,
+                                  "ChildQuestId": 96,
+                                  "NullMask": 1
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "IActionBtNode",
+                              "Type": "Action",
+                              "Id": 9,
+                              "Desc": "锁定路线2：旧伊甸。",
+                              "Actions": [
+                                {
+                                  "Name": "SetVar",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISetVar",
+                                      "VarLeft": {
+                                        "$type": "ISelfVarRef",
+                                        "Type": "Int",
+                                        "Source": "Self",
+                                        "Name": "引导路线"
+                                      },
+                                      "VarRight": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue",
+                                          "Value": 2
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 3000009,
+                                  "ActionGuid": "f3ae3d4f6a69455a95a134ff193d3a16",
+                                  "NullMask": 2
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "IQuestStateEqualCondition",
+                                  "Type": "CompareQuestState",
+                                  "QuestId": 298750006,
+                                  "State": "Finish"
+                                },
+                                {
+                                  "$type": "ICheckChildQuestFinished",
+                                  "Type": "CheckChildQuestFinished",
+                                  "QuestId": 263000000,
+                                  "ChildQuestId": 96,
+                                  "Compare": "Ne",
+                                  "NullMask": 1
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "IActionBtNode",
+                              "Type": "Action",
+                              "Id": 10,
+                              "Desc": "锁定路线1：水牛岩。",
+                              "Actions": [
+                                {
+                                  "Name": "SetVar",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ISetVar",
+                                      "VarLeft": {
+                                        "$type": "ISelfVarRef",
+                                        "Type": "Int",
+                                        "Source": "Self",
+                                        "Name": "引导路线"
+                                      },
+                                      "VarRight": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue",
+                                          "Value": 1
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 3000010,
+                                  "ActionGuid": "c685ebc9f7b54f3291a991d1b4e51f96",
+                                  "NullMask": 2
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "NullMask": 8192
+                      }
+                    ]
+                  }
+                }
+              ],
+              "NullMask": 8192
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 11,
+              "Desc": "选路后共用校验：路线须为1或2，才进入飞讯与引导。",
+              "HideTip": true,
+              "TidTip": "Quest_298750001_ChildQuestTip_298_9",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Type": "Any",
+                  "Conditions": [
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "引导路线"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 1
+                        }
+                      }
+                    },
+                    {
+                      "$type": "ICompareVarCondition",
+                      "Var1": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "引导路线"
+                      },
+                      "Var2": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 2
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "HideUi": true,
+              "NullMask": 3600
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 12,
+              "Desc": "按已存路线执行飞讯与引导。",
+              "PendingClientResults": true,
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "引导路线"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 2
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 13,
+                    "Desc": "路线2：旧伊甸真人NPC。",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 39,
+                        "Desc": "发送短信",
+                        "TidTip": "Quest_298750001_ChildQuestTip_298_20",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "PhoneSystemInteract",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IPhoneSystemInteract",
+                                "InteractType": {
+                                  "$type": "ISendPhoneMessage",
+                                  "PhoneRecordActionConfig": {
+                                    "PhoneMessageId": 40023,
+                                    "NullMask": 1
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 3000013,
+                            "ActionGuid": "a9f15626f07f4a448bea93b3c6104289",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 14,
+                        "Desc": "阅读短信",
+                        "TidTip": "Quest_298750001_ChildQuestTip_298_5",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IReadPhoneMessageQuestCondition",
+                          "Type": "ReadPhoneMessage",
+                          "PhoneMessageId": 40023,
+                          "ProgressType": {},
+                          "NullMask": 1
+                        },
+                        "TrackCustomBoard": {
+                          "TrackPhoneMessageBoard": {
+                            "PhoneMessageId": 40023,
+                            "NullMask": 1
+                          }
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 15,
+                        "Desc": "到达旧伊甸娱乐区",
+                        "TidTip": "Quest_298750001_ChildQuestTip_298_6",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackEntities",
+                            "Type": "Entities",
+                            "EntityIds": [
+                              298750417
+                            ]
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICheckConditionGroupQuestCondition",
+                          "Type": "CheckConditionGroup",
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICheckInRangeProperlyCondition",
+                                "Type": "CheckInRangeProperly",
+                                "RangeEntities": [
+                                  298750451
+                                ],
+                                "InRange": true
+                              }
+                            ]
+                          }
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 16,
+                        "Desc": "和主理人交互完成",
+                        "TidTip": "Quest_298750001_ChildQuestTip_298_7",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "OpenSystemBoard",
+                            "Async": true,
+                            "Params": {
+                              "Data0": {
+                                "$type": "IOpenSystemBoard",
+                                "SystemType": "DiceBattle",
+                                "BoardId": 250237
+                              }
+                            },
+                            "ActionId": 3000017,
+                            "ActionGuid": "88a38ee115a8469ca8bda94c875cdfc5",
+                            "NullMask": 3
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackEntities",
+                            "Type": "Entities",
+                            "EntityIds": [
+                              298750417
+                            ]
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IDoInteractQuestCondition",
+                          "AddOptions": [
+                            {
+                              "Option": {
+                                "Guid": "318410c71eed448ea892dd2115528dec",
+                                "Type": {
+                                  "$type": "IInteractFlow",
+                                  "Flow": {
+                                    "FlowListName": "剧情_4_0_骰子玩法引导任务",
+                                    "FlowId": 3,
+                                    "StateId": 1
+                                  }
+                                },
+                                "TidContent": "Quest_298750001_InteractContent_298_2",
+                                "OptionLockTypeList": [
+                                  "OnMotor"
+                                ],
+                                "NullMask": 21
+                              },
+                              "EntityId": 298750417,
+                              "IsManualFinish": true,
+                              "NullMask": 1
+                            }
+                          ]
+                        },
+                        "NullMask": 1536
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "引导路线"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 1
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 17,
+                    "Desc": "路线1：水牛酒吧全息NPC。",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 38,
+                        "Desc": "发送短信",
+                        "TidTip": "Quest_298750001_ChildQuestTip_298_21",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "PhoneSystemInteract",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IPhoneSystemInteract",
+                                "InteractType": {
+                                  "$type": "ISendPhoneMessage",
+                                  "PhoneRecordActionConfig": {
+                                    "PhoneMessageId": 40022,
+                                    "NullMask": 1
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 3000005,
+                            "ActionGuid": "047cf7f8ec9c4d73b19222059eeffde7",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICompareVarConditionInChildQuest",
+                          "Type": "CompareVar",
+                          "Conditions": [
+                            {
+                              "Var1": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 2,
+                        "Desc": "阅读短信后，唤醒全息NPC。",
+                        "TidTip": "Quest_298750001_ChildQuestTip_298_1",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "AwakeEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IAwakeEntity",
+                                "EntityIds": [
+                                  298750447,
+                                  298750450
+                                ]
+                              }
+                            },
+                            "ActionId": 3000011,
+                            "ActionGuid": "a0e50990fe1644a7b87e01a94008cdda",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IReadPhoneMessageQuestCondition",
+                          "Type": "ReadPhoneMessage",
+                          "PhoneMessageId": 40022,
+                          "ProgressType": {},
+                          "NullMask": 1
+                        },
+                        "TrackCustomBoard": {
+                          "TrackPhoneMessageBoard": {
+                            "PhoneMessageId": 40022,
+                            "NullMask": 1
+                          }
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 3,
+                        "Desc": "到达水牛酒吧1F",
+                        "TidTip": "Quest_298750001_ChildQuestTip_298_3",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackEntities",
+                            "Type": "Entities",
+                            "EntityIds": [
+                              298750447
+                            ]
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICheckConditionGroupQuestCondition",
+                          "Type": "CheckConditionGroup",
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICheckInRangeProperlyCondition",
+                                "Type": "CheckInRangeProperly",
+                                "RangeEntities": [
+                                  298750449
+                                ],
+                                "InRange": true
+                              }
+                            ]
+                          }
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 18,
+                        "Desc": "和投影NPC交互完成",
+                        "TidTip": "Quest_298750001_ChildQuestTip_298_4",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "OpenSystemBoard",
+                            "Async": true,
+                            "Params": {
+                              "Data0": {
+                                "$type": "IOpenSystemBoard",
+                                "SystemType": "DiceBattle",
+                                "BoardId": 250237
+                              }
+                            },
+                            "ActionId": 3000018,
+                            "ActionGuid": "e9e43e7e37f64b55abbf94a7041c9803",
+                            "NullMask": 3
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackEntities",
+                            "Type": "Entities",
+                            "EntityIds": [
+                              298750447
+                            ]
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IDoInteractQuestCondition",
+                          "AddOptions": [
+                            {
+                              "Option": {
+                                "Guid": "845914056b9542829b2d7cd2c2c3493e",
+                                "Type": {
+                                  "$type": "IInteractFlow",
+                                  "Flow": {
+                                    "FlowListName": "剧情_4_0_骰子玩法引导任务",
+                                    "FlowId": 2,
+                                    "StateId": 1
+                                  }
+                                },
+                                "TidContent": "Quest_298750001_InteractContent_298_1",
+                                "OptionLockTypeList": [
+                                  "OnMotor"
+                                ],
+                                "NullMask": 21
+                              },
+                              "EntityId": 298750447,
+                              "IsManualFinish": true,
+                              "NullMask": 1
+                            }
+                          ]
+                        },
+                        "NullMask": 1536
+                      }
+                    ]
+                  }
+                }
+              ],
+              "NullMask": 8192
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 19,
+              "Desc": "共用三关；NPC交互与通关追踪按已存路线区分。",
+              "Children": [
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 20,
+                  "Desc": "第一关：成功后结束入口循环。",
+                  "Children": [
+                    {
+                      "$type": "IConditionSelectorBtNode",
+                      "Type": "ConditionSelector",
+                      "Id": 40,
+                      "Desc": "第一关通关追踪：按已存引导路线二选一。",
+                      "PendingClientResults": true,
+                      "Slots": [
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "引导路线"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 1
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 21,
+                            "Desc": "第一关成功；路线1（水牛酒吧全息NPC）追踪。",
+                            "TidTip": "Quest_298750001_ChildQuestTip_298_10",
+                            "EnterActions": [],
+                            "FinishActions": [],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackEntities",
+                                "Type": "Entities",
+                                "EntityIds": [
+                                  298750447
+                                ]
+                              }
+                            },
+                            "Condition": {
+                              "$type": "ICheckConditionGroupQuestCondition",
+                              "Type": "CheckConditionGroup",
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICheckDiceGameChallengeState",
+                                    "Type": "CheckDiceGameChallengeState",
+                                    "ChallengeId": 1116,
+                                    "ChallengeState": "Succeed"
+                                  }
+                                ]
+                              }
+                            },
+                            "NullMask": 3600
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "引导路线"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 2
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 41,
+                            "Desc": "第一关成功；路线2（旧伊甸真人NPC）追踪。",
+                            "TidTip": "Quest_298750001_ChildQuestTip_298_22",
+                            "EnterActions": [],
+                            "FinishActions": [],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackEntities",
+                                "Type": "Entities",
+                                "EntityIds": [
+                                  298750417
+                                ]
+                              }
+                            },
+                            "Condition": {
+                              "$type": "ICheckConditionGroupQuestCondition",
+                              "Type": "CheckConditionGroup",
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICheckDiceGameChallengeState",
+                                    "Type": "CheckDiceGameChallengeState",
+                                    "ChallengeId": 1116,
+                                    "ChallengeState": "Succeed"
+                                  }
+                                ]
+                              }
+                            },
+                            "NullMask": 3600
+                          }
+                        }
+                      ],
+                      "NullMask": 8192
+                    },
+                    {
+                      "$type": "IRepeaterBtNode",
+                      "Type": "Repeater",
+                      "Id": 22,
+                      "Desc": "第一关入口循环；失败或退出可重进。",
+                      "Child": {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 23,
+                        "Desc": "已存路线：1全息，2真人。",
+                        "PendingClientResults": true,
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Type": "Int",
+                                    "Source": "Self",
+                                    "Name": "引导路线"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Type": "Int",
+                                    "Value": {
+                                      "$type": "IntValue",
+                                      "Value": 1
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 24,
+                              "Desc": "投影NPC第一关",
+                              "HideTip": true,
+                              "TidTip": "Quest_298750001_ChildQuestTip_298_11",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackEntities",
+                                  "Type": "Entities",
+                                  "EntityIds": [
+                                    298750447
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IDoInteractQuestCondition",
+                                "AddOptions": [
+                                  {
+                                    "Option": {
+                                      "Guid": "b6cd75a882b748d7b8cb701ba17fe279",
+                                      "Type": {
+                                        "$type": "IInteractActions",
+                                        "Type": "Actions",
+                                        "Actions": [
+                                          {
+                                            "Name": "OpenSystemBoard",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IOpenSystemBoard",
+                                                "SystemType": "DiceBattle",
+                                                "BoardId": 250237
+                                              }
+                                            },
+                                            "ActionId": 3000004,
+                                            "ActionGuid": "006f9773fb964cef80d35ae679d95504",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      },
+                                      "TidContent": "Quest_298750001_InteractContent_298_3",
+                                      "OptionLockTypeList": [
+                                        "OnMotor"
+                                      ],
+                                      "NullMask": 20
+                                    },
+                                    "EntityId": 298750447
+                                  }
+                                ]
+                              },
+                              "HideUi": true,
+                              "NullMask": 3600
+                            }
+                          },
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Type": "Int",
+                                    "Source": "Self",
+                                    "Name": "引导路线"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Type": "Int",
+                                    "Value": {
+                                      "$type": "IntValue",
+                                      "Value": 2
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 25,
+                              "Desc": "主理人第一关",
+                              "HideTip": true,
+                              "TidTip": "Quest_298750001_ChildQuestTip_298_12",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackEntities",
+                                  "Type": "Entities",
+                                  "EntityIds": [
+                                    298750417
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IDoInteractQuestCondition",
+                                "AddOptions": [
+                                  {
+                                    "Option": {
+                                      "Guid": "9ab71031d538413f8f347c293424f862",
+                                      "Type": {
+                                        "$type": "IInteractActions",
+                                        "Type": "Actions",
+                                        "Actions": [
+                                          {
+                                            "Name": "OpenSystemBoard",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IOpenSystemBoard",
+                                                "SystemType": "DiceBattle",
+                                                "BoardId": 250237
+                                              }
+                                            },
+                                            "ActionId": 3000012,
+                                            "ActionGuid": "9e4fac8f78c8459b840233133252ebc0",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      },
+                                      "TidContent": "Quest_298750001_InteractContent_298_4",
+                                      "OptionLockTypeList": [
+                                        "OnMotor"
+                                      ],
+                                      "NullMask": 20
+                                    },
+                                    "EntityId": 298750417
+                                  }
+                                ]
+                              },
+                              "HideUi": true,
+                              "NullMask": 3600
+                            }
+                          }
+                        ],
+                        "NullMask": 8192
+                      }
+                    }
+                  ],
+                  "Count": "Any"
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 26,
+                  "Desc": "第二关：成功后结束入口循环。",
+                  "Children": [
+                    {
+                      "$type": "IConditionSelectorBtNode",
+                      "Type": "ConditionSelector",
+                      "Id": 42,
+                      "Desc": "第二关通关追踪：按已存引导路线二选一。",
+                      "PendingClientResults": true,
+                      "Slots": [
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "引导路线"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 1
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 27,
+                            "Desc": "第二关成功；路线1（水牛酒吧全息NPC）追踪。",
+                            "TidTip": "Quest_298750001_ChildQuestTip_298_13",
+                            "EnterActions": [],
+                            "FinishActions": [],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackEntities",
+                                "Type": "Entities",
+                                "EntityIds": [
+                                  298750447
+                                ]
+                              }
+                            },
+                            "Condition": {
+                              "$type": "ICheckConditionGroupQuestCondition",
+                              "Type": "CheckConditionGroup",
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICheckDiceGameChallengeState",
+                                    "Type": "CheckDiceGameChallengeState",
+                                    "ChallengeId": 1117,
+                                    "ChallengeState": "Succeed"
+                                  }
+                                ]
+                              }
+                            },
+                            "NullMask": 3600
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "引导路线"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 2
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 43,
+                            "Desc": "第二关成功；路线2（旧伊甸真人NPC）追踪。",
+                            "TidTip": "Quest_298750001_ChildQuestTip_298_23",
+                            "EnterActions": [],
+                            "FinishActions": [],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackEntities",
+                                "Type": "Entities",
+                                "EntityIds": [
+                                  298750417
+                                ]
+                              }
+                            },
+                            "Condition": {
+                              "$type": "ICheckConditionGroupQuestCondition",
+                              "Type": "CheckConditionGroup",
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICheckDiceGameChallengeState",
+                                    "Type": "CheckDiceGameChallengeState",
+                                    "ChallengeId": 1117,
+                                    "ChallengeState": "Succeed"
+                                  }
+                                ]
+                              }
+                            },
+                            "NullMask": 3600
+                          }
+                        }
+                      ],
+                      "NullMask": 8192
+                    },
+                    {
+                      "$type": "IRepeaterBtNode",
+                      "Type": "Repeater",
+                      "Id": 28,
+                      "Desc": "第二关入口循环；失败或退出可重进。",
+                      "Child": {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 29,
+                        "Desc": "已存路线：1全息，2真人。",
+                        "PendingClientResults": true,
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Type": "Int",
+                                    "Source": "Self",
+                                    "Name": "引导路线"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Type": "Int",
+                                    "Value": {
+                                      "$type": "IntValue",
+                                      "Value": 1
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 30,
+                              "Desc": "投影NPC第二关",
+                              "HideTip": true,
+                              "TidTip": "Quest_298750001_ChildQuestTip_298_14",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackEntities",
+                                  "Type": "Entities",
+                                  "EntityIds": [
+                                    298750447
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IDoInteractQuestCondition",
+                                "AddOptions": [
+                                  {
+                                    "Option": {
+                                      "Guid": "a77e110d53344e21bd1bcc866fc931b0",
+                                      "Type": {
+                                        "$type": "IInteractActions",
+                                        "Type": "Actions",
+                                        "Actions": [
+                                          {
+                                            "Name": "OpenSystemBoard",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IOpenSystemBoard",
+                                                "SystemType": "DiceBattle",
+                                                "BoardId": 250238
+                                              }
+                                            },
+                                            "ActionId": 3000007,
+                                            "ActionGuid": "d2b1f1aa33e54869948981ef26e5f4b9",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      },
+                                      "TidContent": "Quest_298750001_InteractContent_298_5",
+                                      "OptionLockTypeList": [
+                                        "OnMotor"
+                                      ],
+                                      "NullMask": 20
+                                    },
+                                    "EntityId": 298750447
+                                  }
+                                ]
+                              },
+                              "HideUi": true,
+                              "NullMask": 3600
+                            }
+                          },
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Type": "Int",
+                                    "Source": "Self",
+                                    "Name": "引导路线"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Type": "Int",
+                                    "Value": {
+                                      "$type": "IntValue",
+                                      "Value": 2
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 31,
+                              "Desc": "主理人第二关",
+                              "HideTip": true,
+                              "TidTip": "Quest_298750001_ChildQuestTip_298_15",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackEntities",
+                                  "Type": "Entities",
+                                  "EntityIds": [
+                                    298750417
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IDoInteractQuestCondition",
+                                "AddOptions": [
+                                  {
+                                    "Option": {
+                                      "Guid": "b13e76122b0e4b34b579080a83a5f3e7",
+                                      "Type": {
+                                        "$type": "IInteractActions",
+                                        "Type": "Actions",
+                                        "Actions": [
+                                          {
+                                            "Name": "OpenSystemBoard",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IOpenSystemBoard",
+                                                "SystemType": "DiceBattle",
+                                                "BoardId": 250238
+                                              }
+                                            },
+                                            "ActionId": 3000014,
+                                            "ActionGuid": "2f527264c3aa4b1d989619109c25edc6",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      },
+                                      "TidContent": "Quest_298750001_InteractContent_298_7",
+                                      "OptionLockTypeList": [
+                                        "OnMotor"
+                                      ],
+                                      "NullMask": 20
+                                    },
+                                    "EntityId": 298750417
+                                  }
+                                ]
+                              },
+                              "HideUi": true,
+                              "NullMask": 3600
+                            }
+                          }
+                        ],
+                        "NullMask": 8192
+                      }
+                    }
+                  ],
+                  "Count": "Any"
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 32,
+                  "Desc": "第三关：成功后结束入口循环。",
+                  "Children": [
+                    {
+                      "$type": "IConditionSelectorBtNode",
+                      "Type": "ConditionSelector",
+                      "Id": 44,
+                      "Desc": "第三关通关追踪：按已存引导路线二选一。",
+                      "PendingClientResults": true,
+                      "Slots": [
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "引导路线"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 1
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 33,
+                            "Desc": "第三关成功；路线1（水牛酒吧全息NPC）追踪。",
+                            "RewardId": 44001,
+                            "TidTip": "Quest_298750001_ChildQuestTip_298_16",
+                            "EnterActions": [],
+                            "FinishActions": [
+                              {
+                                "Name": "OpenSystemBoard",
+                                "Async": true,
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IOpenSystemBoard",
+                                    "SystemType": "ActivitySubInterface",
+                                    "BoardId": 112100001,
+                                    "WaitLoading": true,
+                                    "NullMask": 128
+                                  }
+                                },
+                                "ActionId": 3000019,
+                                "ActionGuid": "e4dd03df736f48efa506e73c5e060b5f",
+                                "NullMask": 3
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackEntities",
+                                "Type": "Entities",
+                                "EntityIds": [
+                                  298750447
+                                ]
+                              }
+                            },
+                            "Condition": {
+                              "$type": "ICheckConditionGroupQuestCondition",
+                              "Type": "CheckConditionGroup",
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICheckDiceGameChallengeState",
+                                    "Type": "CheckDiceGameChallengeState",
+                                    "ChallengeId": 1118,
+                                    "ChallengeState": "Succeed"
+                                  }
+                                ]
+                              }
+                            },
+                            "NullMask": 3604
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "引导路线"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 2
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 45,
+                            "Desc": "第三关成功；路线2（旧伊甸真人NPC）追踪。",
+                            "RewardId": 44001,
+                            "TidTip": "Quest_298750001_ChildQuestTip_298_24",
+                            "EnterActions": [],
+                            "FinishActions": [
+                              {
+                                "Name": "OpenSystemBoard",
+                                "Async": true,
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IOpenSystemBoard",
+                                    "SystemType": "ActivitySubInterface",
+                                    "BoardId": 112100001,
+                                    "WaitLoading": true,
+                                    "NullMask": 128
+                                  }
+                                },
+                                "ActionId": 3000020,
+                                "ActionGuid": "0b2d17b1ad1b4fb6a183407791e747eb",
+                                "NullMask": 3
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackEntities",
+                                "Type": "Entities",
+                                "EntityIds": [
+                                  298750417
+                                ]
+                              }
+                            },
+                            "Condition": {
+                              "$type": "ICheckConditionGroupQuestCondition",
+                              "Type": "CheckConditionGroup",
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICheckDiceGameChallengeState",
+                                    "Type": "CheckDiceGameChallengeState",
+                                    "ChallengeId": 1118,
+                                    "ChallengeState": "Succeed"
+                                  }
+                                ]
+                              }
+                            },
+                            "NullMask": 3604
+                          }
+                        }
+                      ],
+                      "NullMask": 8192
+                    },
+                    {
+                      "$type": "IRepeaterBtNode",
+                      "Type": "Repeater",
+                      "Id": 34,
+                      "Desc": "第三关入口循环；失败或退出可重进。",
+                      "Child": {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 35,
+                        "Desc": "已存路线：1全息，2真人。",
+                        "PendingClientResults": true,
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Type": "Int",
+                                    "Source": "Self",
+                                    "Name": "引导路线"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Type": "Int",
+                                    "Value": {
+                                      "$type": "IntValue",
+                                      "Value": 1
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 36,
+                              "Desc": "投影NPC第三关",
+                              "HideTip": true,
+                              "TidTip": "Quest_298750001_ChildQuestTip_298_17",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackEntities",
+                                  "Type": "Entities",
+                                  "EntityIds": [
+                                    298750447
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IDoInteractQuestCondition",
+                                "AddOptions": [
+                                  {
+                                    "Option": {
+                                      "Guid": "03abd56378d14bbbab02db834eaa5c15",
+                                      "Type": {
+                                        "$type": "IInteractActions",
+                                        "Type": "Actions",
+                                        "Actions": [
+                                          {
+                                            "Name": "OpenSystemBoard",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IOpenSystemBoard",
+                                                "SystemType": "DiceBattle",
+                                                "BoardId": 250239
+                                              }
+                                            },
+                                            "ActionId": 3000015,
+                                            "ActionGuid": "1912d4d02f144b41848be689e4d73bb4",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      },
+                                      "TidContent": "Quest_298750001_InteractContent_298_6",
+                                      "OptionLockTypeList": [
+                                        "OnMotor"
+                                      ],
+                                      "NullMask": 20
+                                    },
+                                    "EntityId": 298750447
+                                  }
+                                ]
+                              },
+                              "HideUi": true,
+                              "NullMask": 3600
+                            }
+                          },
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Type": "Int",
+                                    "Source": "Self",
+                                    "Name": "引导路线"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Type": "Int",
+                                    "Value": {
+                                      "$type": "IntValue",
+                                      "Value": 2
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 37,
+                              "Desc": "主理人第三关",
+                              "HideTip": true,
+                              "TidTip": "Quest_298750001_ChildQuestTip_298_18",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackEntities",
+                                  "Type": "Entities",
+                                  "EntityIds": [
+                                    298750417
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "IDoInteractQuestCondition",
+                                "AddOptions": [
+                                  {
+                                    "Option": {
+                                      "Guid": "8e3a62e8b240409b9f8ac0443df74c03",
+                                      "Type": {
+                                        "$type": "IInteractActions",
+                                        "Type": "Actions",
+                                        "Actions": [
+                                          {
+                                            "Name": "OpenSystemBoard",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IOpenSystemBoard",
+                                                "SystemType": "DiceBattle",
+                                                "BoardId": 250239
+                                              }
+                                            },
+                                            "ActionId": 3000016,
+                                            "ActionGuid": "91a894978f8a4c4f916c66675925adc6",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      },
+                                      "TidContent": "Quest_298750001_InteractContent_298_8",
+                                      "OptionLockTypeList": [
+                                        "OnMotor"
+                                      ],
+                                      "NullMask": 20
+                                    },
+                                    "EntityId": 298750417
+                                  }
+                                ]
+                              },
+                              "HideUi": true,
+                              "NullMask": 3600
+                            }
+                          }
+                        ],
+                        "NullMask": 8192
+                      }
+                    }
+                  ],
+                  "Count": "Any"
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 4,
+              "Desc": "三关结束后完成；唤醒实体随任务清理。",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 164071
+  }
+}

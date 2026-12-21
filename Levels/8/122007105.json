@@ -1,0 +1,205 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "122007105.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Name": "TsEntity_玩法_可破坏汽车10",
+    "BlueprintType": "Gameplay519",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_e6ce62aad695d698161dae80a5e3830e23e873f9ecba3ed68ad0551e901ce1cc",
+            "Category": {},
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer2",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne"
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "物体阶段",
+            "State": "物体.物体阶段.完整",
+            "StateChangeBehaviors": [
+              {
+                "State": "物体.物体阶段.完全破坏",
+                "Action": [
+                  {
+                    "Name": "TriggerCameraShake",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "ITriggerCameraShake",
+                        "CameraShakeConfig": {
+                          "$type": "IConstantCameraShake"
+                        },
+                        "CameraShakeBp": "/Game/Aki/Data/Camera/Level/CS_TempShake.CS_TempShake"
+                      }
+                    },
+                    "ActionId": 1000001,
+                    "ActionGuid": "8f7a2b2527a241999b802f6fb14ede53",
+                    "NullMask": 2
+                  }
+                ],
+                "NullMask": 1
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "TargetGearComponent",
+          "Value": {
+            "$type": "ITargetGearComponent",
+            "Type": "物体阶段",
+            "CycleStates": [
+              "物体.物体阶段.完整",
+              "物体.物体阶段.完全破坏"
+            ],
+            "HitLogicType": {
+              "$type": "IHitLogicChangeNextAndLockTargetState",
+              "Type": "ChangeNextAndLockTargetState",
+              "TargetState": "物体.物体阶段.完全破坏"
+            },
+            "HitCd": 1.0,
+            "NullMask": 5
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Match": {
+              "OnlyPlayer": true,
+              "NullMask": 2
+            },
+            "Condition": {
+              "Conditions": [
+                {
+                  "$type": "ICompareEntitySelfStateCondition",
+                  "Type": "CompareEntitySelfState",
+                  "State": "物体.物体阶段.完整"
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Name": "ChangeSelfEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeSelfEntityState",
+                    "EntityState": "物体.物体阶段.完全破坏"
+                  }
+                },
+                "ActionId": 1000002,
+                "ActionGuid": "4b1013d844114e3d82d17bd6e0053285",
+                "NullMask": 2
+              }
+            ],
+            "MatchRoleOption": [
+              {
+                "$type": "IMatchPhantomRole",
+                "Type": "Phantom",
+                "Id": 5008001
+              }
+            ],
+            "NullMask": 8
+          }
+        },
+        {
+          "Key": "SceneItemMovementComponent",
+          "Value": {
+            "$type": "ISceneItemMovementComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {
+              "PerformDuration": 3.0,
+              "NullMask": 1
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "FightInteractComponent",
+          "Value": {
+            "$type": "IFightInteractComponent",
+            "Disabled": true,
+            "LockRange": -1,
+            "LockOffset": {
+              "Z": 100.0,
+              "NullMask": 7
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "Z": 85.0,
+                "NullMask": 7
+              },
+              "Size": {
+                "X": 270.0,
+                "Y": 90.0,
+                "Z": 85.0,
+                "NullMask": 7
+              }
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 518059
+            },
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 122007105,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -145037.84375,
+        "Y": 218878.328125,
+        "Z": 10446.1904296875,
+        "NullMask": 7
+      },
+      "Rot": {
+        "X": 2.259999990463257,
+        "Y": 1.7400000095367432,
+        "Z": -151.8300018310547,
+        "NullMask": 7
+      },
+      "Scale": {}
+    },
+    "AreaId": 606,
+    "NullMask": 2056
+  }
+}

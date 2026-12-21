@@ -1,0 +1,141 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "38750014.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Type": "Test",
+    "Id": 38750014,
+    "DungeonId": 100,
+    "TidName": "Quest_38750014_QuestName_38_1",
+    "Key": "播放玩家蒙太奇_07_同步播放并行停止",
+    "TidDesc": "Quest_38750014_QuestDesc_38_1",
+    "IsAutoTrack": true,
+    "RegionId": "RegionTest",
+    "DistributeType": "Passive",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "播放玩家蒙太奇测试",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "准备完成后开始，观察后继续",
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 5,
+              "Desc": "S5：同步播放与4秒后停止同时执行",
+              "Children": [
+                {
+                  "$type": "IActionBtNode",
+                  "Type": "Action",
+                  "Id": 3,
+                  "Desc": "同步三段循环30秒",
+                  "Actions": [
+                    {
+                      "Name": "PlayPlayerRoleMontage",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IPlayPlayerRoleMontage",
+                          "Config": {
+                            "$type": "IPlayerRoleMontagePlay",
+                            "MontageId": 96,
+                            "LoopDuration": 30.0,
+                            "NullMask": 40
+                          }
+                        }
+                      },
+                      "ActionId": 3000031,
+                      "NullMask": 2
+                    }
+                  ]
+                },
+                {
+                  "$type": "IActionBtNode",
+                  "Type": "Action",
+                  "Id": 4,
+                  "Desc": "4秒后Stop；等待同步分支完成",
+                  "Actions": [
+                    {
+                      "Name": "Wait",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IWait",
+                          "Time": 4.0,
+                          "NullMask": 2
+                        }
+                      },
+                      "ActionId": 3000032,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "PlayPlayerRoleMontage",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IPlayPlayerRoleMontage",
+                          "Config": {
+                            "$type": "IPlayerRoleMontageStop",
+                            "Type": "Stop"
+                          }
+                        }
+                      },
+                      "ActionId": 3000033,
+                      "NullMask": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 7,
+              "Desc": "测试结束",
+              "FinishActions": [
+                {
+                  "Name": "PlayPlayerRoleMontage",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPlayPlayerRoleMontage",
+                      "Config": {
+                        "$type": "IPlayerRoleMontageStop",
+                        "Type": "Stop"
+                      }
+                    }
+                  },
+                  "ActionId": 3000034,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 2.0,
+                      "NullMask": 2
+                    }
+                  },
+                  "ActionId": 3000035,
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32
+  }
+}

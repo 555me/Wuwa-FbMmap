@@ -1,0 +1,676 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "610000020.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_77_610000026",
+      "l_77_610000023"
+    ],
+    "Reference": [
+      "e_77_102000011",
+      "e_77_610000026",
+      "l_77_610000023"
+    ],
+    "Id": 610000020,
+    "Key": "功能-剧情副本气墙战斗",
+    "Type": "Quest",
+    "TidName": "LevelPlay_610000020_LevelPlayName_0_2",
+    "LevelId": 77,
+    "InstanceId": 8,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 102000011,
+    "EnterRadius": 2300,
+    "LeaveRadius": 2500,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": 150
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "战斗3_首次",
+          "Value": {
+            "$type": "BooleanValue",
+            "Value": true
+          },
+          "IsIgnoreOnRollBack": true,
+          "NullMask": 1
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 25,
+              "Desc": "",
+              "UIConfig": {
+                "UiType": "LevelPlay",
+                "MainTitle": {
+                  "TidTitle": "LevelPlay_610000020_QuestScheduleMainTitle_0_2",
+                  "QuestScheduleType": {
+                    "$type": "IQuestScheduleNone"
+                  }
+                },
+                "SubTitles": [
+                  {
+                    "TidTitle": "LevelPlay_610000020_QuestScheduleSubTitle_0_2",
+                    "QuestScheduleType": {
+                      "$type": "IQuestScheduleNone"
+                    }
+                  }
+                ]
+              },
+              "SaveConfig": {},
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 8,
+                  "Desc": "",
+                  "TidTip": "LevelPlay_610000020_ChildQuestTip_0_10",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": [
+                        {
+                          "X": 16000.0,
+                          "Y": -11000.0,
+                          "Z": -4000.0,
+                          "NullMask": 7
+                        }
+                      ]
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ILeaveDungeonCondition",
+                    "Type": "LeaveDungeon"
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 11,
+                  "Desc": "死亡检测",
+                  "FailedCondition": {
+                    "CanGiveUp": true,
+                    "IsTeamDeathFailure": true,
+                    "NullMask": 7
+                  },
+                  "FinishActions": [
+                    {
+                      "Name": "SetAreaState",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetAreaState",
+                          "AreaId": 799
+                        }
+                      },
+                      "ActionId": 4000036,
+                      "Disabled": true,
+                      "ActionGuid": "89690999f8e74c4a9e64ea2142f3dd17",
+                      "NullMask": 6
+                    }
+                  ],
+                  "NullMask": 16
+                }
+              ]
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 13,
+              "Desc": "死亡回退主流程 (副本失败节点bug)",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 14,
+                  "Desc": "战斗间步骤",
+                  "TidTip": "LevelPlay_610000020_ChildQuestTip_0_11",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": [
+                        {
+                          "X": 14336.6103515625,
+                          "Y": -11230.0,
+                          "Z": -3997.47998046875,
+                          "NullMask": 7
+                        }
+                      ]
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IReachAreaQuestCondition",
+                    "Type": "ReachArea",
+                    "Pos": {
+                      "X": 14336.6103515625,
+                      "Y": -11230.0,
+                      "Z": -3997.47998046875,
+                      "NullMask": 7
+                    },
+                    "Range": 500
+                  },
+                  "NullMask": 1536
+                }
+              ]
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 12,
+              "Desc": "死亡仅回退怪物和气墙",
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 2,
+                  "Desc": "向前探索(开启玩法)",
+                  "TidTip": "LevelPlay_610000020_ChildQuestTip_0_12",
+                  "EnterActions": [
+                    {
+                      "Name": "EnableLevelPlay",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IEnableLevelPlay",
+                          "Configs": [
+                            {
+                              "LevelPlayId": 610000023,
+                              "Enable": true
+                            }
+                          ]
+                        }
+                      },
+                      "ActionId": 4000033,
+                      "ActionGuid": "b34edd6ef38f4e2b8e388b4ff02879dc",
+                      "NullMask": 2
+                    }
+                  ],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": [
+                        {
+                          "X": 16000.0,
+                          "Y": -11000.0,
+                          "Z": -4000.0,
+                          "NullMask": 7
+                        }
+                      ]
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IReachAreaQuestCondition",
+                    "Type": "ReachArea",
+                    "Pos": {
+                      "X": 16000.0,
+                      "Y": -11000.0,
+                      "Z": -4000.0,
+                      "NullMask": 7
+                    },
+                    "Range": 600
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 5,
+                  "Desc": "气墙战斗(检测玩法完成)",
+                  "TidTip": "LevelPlay_610000020_ChildQuestTip_0_13",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": [
+                        {
+                          "X": 16005.0,
+                          "Y": -10995.0,
+                          "Z": -4000.0,
+                          "NullMask": 7
+                        }
+                      ]
+                    },
+                    "Range": 800.0,
+                    "NullMask": 2
+                  },
+                  "Condition": {
+                    "$type": "ICheckLevelPlayQuestCondition",
+                    "Type": "CheckLevelPlay",
+                    "LevelPlayIds": [
+                      610000023
+                    ],
+                    "CompleteNumber": 1
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 7,
+                  "Desc": "战斗间步骤",
+                  "TidTip": "LevelPlay_610000020_ChildQuestTip_0_14",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": [
+                        {
+                          "X": 14336.6103515625,
+                          "Y": -11230.0,
+                          "Z": -3997.47998046875,
+                          "NullMask": 7
+                        }
+                      ]
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IReachAreaQuestCondition",
+                    "Type": "ReachArea",
+                    "Pos": {
+                      "X": 14336.6103515625,
+                      "Y": -11230.0,
+                      "Z": -3997.47998046875,
+                      "NullMask": 7
+                    },
+                    "Range": 500
+                  },
+                  "NullMask": 1536
+                }
+              ]
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 15,
+              "Desc": "区分首次和重复流程(副本失败Bug)",
+              "Children": [
+                {
+                  "$type": "ISequenceBtNode",
+                  "Type": "Sequence",
+                  "Id": 26,
+                  "Desc": "",
+                  "SaveConfig": {},
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 16,
+                      "Desc": "",
+                      "TidTip": "LevelPlay_610000020_ChildQuestTip_0_15",
+                      "EnterActions": [],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": [
+                            {
+                              "X": 16000.0,
+                              "Y": -11000.0,
+                              "Z": -4000.0,
+                              "NullMask": 7
+                            }
+                          ]
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IReachAreaQuestCondition",
+                        "Type": "ReachArea",
+                        "Pos": {
+                          "X": 16000.0,
+                          "Y": -11000.0,
+                          "Z": -4000.0,
+                          "NullMask": 7
+                        },
+                        "Range": 600
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IConditionSelectorBtNode",
+                      "Type": "ConditionSelector",
+                      "Id": 17,
+                      "Desc": "分支选择(变量有bug)",
+                      "Slots": [
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Source": "Self",
+                                  "Name": "战斗3_首次"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue",
+                                    "Value": true
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IParallelSelectBtNode",
+                            "Type": "ParallelSelect",
+                            "Id": 21,
+                            "Desc": "首次流程",
+                            "Children": [
+                              {
+                                "$type": "IChildQuestBtNode",
+                                "Type": "ChildQuest",
+                                "Id": 18,
+                                "Desc": "气墙战斗",
+                                "TidTip": "LevelPlay_610000020_ChildQuestTip_0_16",
+                                "EnterActions": [
+                                  {
+                                    "Name": "SetAreaState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "ISetAreaState",
+                                        "AreaId": 800,
+                                        "State": 1
+                                      }
+                                    },
+                                    "ActionId": 4000037,
+                                    "Disabled": true,
+                                    "ActionGuid": "3dd1fcbb4d224860a9364d772b84120b",
+                                    "NullMask": 6
+                                  }
+                                ],
+                                "FinishActions": [
+                                  {
+                                    "Name": "SetAreaState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "ISetAreaState",
+                                        "AreaId": 800
+                                      }
+                                    },
+                                    "ActionId": 4000038,
+                                    "Disabled": true,
+                                    "ActionGuid": "f6a4ab0f1b3444afba5c3bf1186d1893",
+                                    "NullMask": 6
+                                  }
+                                ],
+                                "TrackTarget": {
+                                  "TrackType": {
+                                    "$type": "ITrackLocations",
+                                    "Locations": [
+                                      {
+                                        "X": 16000.0,
+                                        "Y": -11000.0,
+                                        "Z": -4000.0,
+                                        "NullMask": 7
+                                      }
+                                    ]
+                                  },
+                                  "Range": 800.0,
+                                  "NullMask": 2
+                                },
+                                "Condition": {
+                                  "$type": "IMonsterCreatorQuestCondition",
+                                  "Type": "MonsterCreator",
+                                  "MonsterCreatorEntityIds": [
+                                    610000026
+                                  ]
+                                },
+                                "NullMask": 1536
+                              },
+                              {
+                                "$type": "IQuestFailedBtNode",
+                                "Type": "QuestFailed",
+                                "Id": 19,
+                                "Desc": "死亡检测",
+                                "FailedCondition": {
+                                  "IsTeamDeathFailure": true,
+                                  "NullMask": 7
+                                },
+                                "FinishActions": [
+                                  {
+                                    "Name": "SetAreaState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "ISetAreaState",
+                                        "AreaId": 800
+                                      }
+                                    },
+                                    "ActionId": 4000039,
+                                    "Disabled": true,
+                                    "ActionGuid": "be2695a3cf8c498b82b4752631a6736e",
+                                    "NullMask": 6
+                                  },
+                                  {
+                                    "Name": "SetVar",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "ISetVar",
+                                        "VarLeft": {
+                                          "$type": "ISelfVarRef",
+                                          "Source": "Self",
+                                          "Name": "战斗3_首次"
+                                        },
+                                        "VarRight": {
+                                          "$type": "IConstVarRef",
+                                          "Value": {
+                                            "$type": "BooleanValue"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "ActionId": 4000040,
+                                    "ActionGuid": "7ca76d09ca9446b5b50561d1b8660d34",
+                                    "NullMask": 2
+                                  }
+                                ],
+                                "NullMask": 16
+                              }
+                            ],
+                            "Count": "Any"
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Source": "Self",
+                                  "Name": "战斗3_首次"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue"
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "Node": {
+                            "$type": "IParallelSelectBtNode",
+                            "Type": "ParallelSelect",
+                            "Id": 22,
+                            "Desc": "重复流程",
+                            "Children": [
+                              {
+                                "$type": "IChildQuestBtNode",
+                                "Type": "ChildQuest",
+                                "Id": 23,
+                                "Desc": "气墙战斗",
+                                "TidTip": "LevelPlay_610000020_ChildQuestTip_0_17",
+                                "EnterActions": [
+                                  {
+                                    "Name": "SetAreaState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "ISetAreaState",
+                                        "AreaId": 800,
+                                        "State": 1
+                                      }
+                                    },
+                                    "ActionId": 4000041,
+                                    "Disabled": true,
+                                    "ActionGuid": "cca0874e82aa43d8a9355161678f887a",
+                                    "NullMask": 6
+                                  }
+                                ],
+                                "FinishActions": [
+                                  {
+                                    "Name": "SetAreaState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "ISetAreaState",
+                                        "AreaId": 800
+                                      }
+                                    },
+                                    "ActionId": 4000042,
+                                    "Disabled": true,
+                                    "ActionGuid": "21eb260659d94aecbdcee40aaba94291",
+                                    "NullMask": 6
+                                  }
+                                ],
+                                "TrackTarget": {
+                                  "TrackType": {
+                                    "$type": "ITrackLocations",
+                                    "Locations": [
+                                      {
+                                        "X": 16000.0,
+                                        "Y": -11000.0,
+                                        "Z": -4000.0,
+                                        "NullMask": 7
+                                      }
+                                    ]
+                                  },
+                                  "Range": 800.0,
+                                  "NullMask": 2
+                                },
+                                "Condition": {
+                                  "$type": "IMonsterCreatorQuestCondition",
+                                  "Type": "MonsterCreator",
+                                  "MonsterCreatorEntityIds": [
+                                    610000026
+                                  ]
+                                },
+                                "NullMask": 1536
+                              },
+                              {
+                                "$type": "IQuestFailedBtNode",
+                                "Type": "QuestFailed",
+                                "Id": 24,
+                                "Desc": "死亡检测",
+                                "FailedCondition": {
+                                  "IsTeamDeathFailure": true,
+                                  "NullMask": 7
+                                },
+                                "FinishActions": [
+                                  {
+                                    "Name": "SetAreaState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "ISetAreaState",
+                                        "AreaId": 800
+                                      }
+                                    },
+                                    "ActionId": 4000043,
+                                    "Disabled": true,
+                                    "ActionGuid": "79c0066ee7ee4470be1dfdb47554e790",
+                                    "NullMask": 6
+                                  }
+                                ],
+                                "NullMask": 16
+                              }
+                            ],
+                            "Count": "Any"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 20,
+                  "Desc": "战斗间步骤",
+                  "TidTip": "LevelPlay_610000020_ChildQuestTip_0_18",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": [
+                        {
+                          "X": 14336.6103515625,
+                          "Y": -11230.0,
+                          "Z": -3997.47998046875,
+                          "NullMask": 7
+                        }
+                      ]
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IReachAreaQuestCondition",
+                    "Type": "ReachArea",
+                    "Pos": {
+                      "X": 14336.6103515625,
+                      "Y": -11230.0,
+                      "Z": -3997.47998046875,
+                      "NullMask": 7
+                    },
+                    "Range": 500
+                  },
+                  "NullMask": 1536
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 35
+  }
+}

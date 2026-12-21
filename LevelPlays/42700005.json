@@ -1,0 +1,1916 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "42700005.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_88_42700008",
+      "e_88_42700002",
+      "e_88_42700010",
+      "e_88_42700013",
+      "e_88_42700014"
+    ],
+    "Reference": [
+      "e_88_42700008",
+      "e_88_42700002",
+      "e_88_42700003",
+      "e_88_42700004",
+      "e_88_42700005",
+      "e_88_42700006",
+      "e_88_42700007",
+      "e_88_42700010",
+      "e_88_42700000",
+      "e_88_42700009",
+      "e_88_42700013",
+      "e_88_42700014"
+    ],
+    "Id": 42700005,
+    "Key": "3.4肉鸽爬塔试炼测试",
+    "Type": "Dungeon",
+    "TidName": "LevelPlay_42700005_LevelPlayName_42_1",
+    "LevelId": 88,
+    "InternalDest": "",
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "当前层数",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue",
+            "Value": 1
+          },
+          "Access": "Public"
+        },
+        {
+          "Name": "总层数",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue",
+            "Value": 5
+          },
+          "Access": "Public"
+        },
+        {
+          "Name": "本层Boss",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          },
+          "Access": "Public"
+        },
+        {
+          "Name": "当前阶段",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          },
+          "Access": "Public"
+        },
+        {
+          "Name": "是否快速重新挑战",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "Access": "Public"
+        },
+        {
+          "Name": "关闭门1",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "Access": "Public"
+        },
+        {
+          "Name": "关闭门2",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "Access": "Public"
+        },
+        {
+          "Name": "关闭门3",
+          "Value": {
+            "$type": "BooleanValue",
+            "Value": true
+          },
+          "Access": "Public"
+        },
+        {
+          "Name": "关闭门4",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "Access": "Public"
+        },
+        {
+          "Name": "关闭门5",
+          "Value": {
+            "$type": "BooleanValue"
+          },
+          "Access": "Public"
+        },
+        {
+          "Name": "失败界面点击结果",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue",
+            "Value": -1
+          },
+          "Access": "Public"
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 2,
+              "Desc": "首次进大厅初始化",
+              "Actions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        42700008,
+                        42700002
+                      ]
+                    }
+                  },
+                  "ActionId": 4000006,
+                  "ActionGuid": "4db987c4ef0d40b181cf7084fbdf03f6",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 42700008,
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  },
+                  "ActionId": 4000007,
+                  "ActionGuid": "33e5cb960b9f4610856857e0be5be340",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IRepeaterBtNode",
+              "Type": "Repeater",
+              "Id": 3,
+              "Desc": "循环挑战5层boss",
+              "Child": {
+                "$type": "ISequenceBtNode",
+                "Type": "Sequence",
+                "Id": 4,
+                "Desc": "",
+                "Children": [
+                  {
+                    "$type": "IParallelSelectBtNode",
+                    "Type": "ParallelSelect",
+                    "Id": 16,
+                    "Desc": "检查5个门是否要关闭",
+                    "Children": [
+                      {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 17,
+                        "Desc": "门1",
+                        "PendingClientResults": true,
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "关闭门1"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "ISequenceBtNode",
+                              "Type": "Sequence",
+                              "Id": 18,
+                              "Desc": "",
+                              "Children": [
+                                {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 19,
+                                  "Desc": "关闭门1",
+                                  "Actions": [
+                                    {
+                                      "Name": "ChangeEntityState",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeEntityStateDirectly",
+                                          "EntityId": 42700003,
+                                          "State": "关卡.Common.状态.常态"
+                                        }
+                                      },
+                                      "ActionId": 4000021,
+                                      "ActionGuid": "5971f1aa5b5d43eda2941f7a887ca515",
+                                      "NullMask": 2
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "NullMask": 8192
+                      },
+                      {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 20,
+                        "Desc": "门2",
+                        "PendingClientResults": true,
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "关闭门2"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "ISequenceBtNode",
+                              "Type": "Sequence",
+                              "Id": 21,
+                              "Desc": "",
+                              "Children": [
+                                {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 22,
+                                  "Desc": "关闭门2",
+                                  "Actions": [
+                                    {
+                                      "Name": "ChangeEntityState",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeEntityStateDirectly",
+                                          "EntityId": 42700004,
+                                          "State": "关卡.Common.状态.常态"
+                                        }
+                                      },
+                                      "ActionId": 4000022,
+                                      "ActionGuid": "c2936235702f4c76aa838b022de86c4a",
+                                      "NullMask": 2
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "NullMask": 8192
+                      },
+                      {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 23,
+                        "Desc": "门3-初始关闭-检测其余四门都关闭则打开",
+                        "PendingClientResults": true,
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "关闭门1"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "关闭门2"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "关闭门4"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                },
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "关闭门5"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "ISequenceBtNode",
+                              "Type": "Sequence",
+                              "Id": 24,
+                              "Desc": "",
+                              "Children": [
+                                {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 25,
+                                  "Desc": "最终打开门3",
+                                  "Actions": [
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "关闭门3"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 4000042,
+                                      "ActionGuid": "c589dba52d2c4674b9617e6da702e67c",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "ChangeEntityState",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeEntityStateDirectly",
+                                          "EntityId": 42700005,
+                                          "State": "关卡.Common.状态.激活"
+                                        }
+                                      },
+                                      "ActionId": 4000023,
+                                      "ActionGuid": "aec17627adfa41e79f72b53baea13f12",
+                                      "NullMask": 2
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "NullMask": 8192
+                      },
+                      {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 26,
+                        "Desc": "门4",
+                        "PendingClientResults": true,
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "关闭门4"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "ISequenceBtNode",
+                              "Type": "Sequence",
+                              "Id": 27,
+                              "Desc": "",
+                              "Children": [
+                                {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 28,
+                                  "Desc": "关闭门4",
+                                  "Actions": [
+                                    {
+                                      "Name": "ChangeEntityState",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeEntityStateDirectly",
+                                          "EntityId": 42700006,
+                                          "State": "关卡.Common.状态.常态"
+                                        }
+                                      },
+                                      "ActionId": 4000024,
+                                      "ActionGuid": "9c633c2efea7485f983d4e3be4dd4d16",
+                                      "NullMask": 2
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "NullMask": 8192
+                      },
+                      {
+                        "$type": "IConditionSelectorBtNode",
+                        "Type": "ConditionSelector",
+                        "Id": 29,
+                        "Desc": "门5",
+                        "PendingClientResults": true,
+                        "Slots": [
+                          {
+                            "Condition": {
+                              "Conditions": [
+                                {
+                                  "$type": "ICompareVarCondition",
+                                  "Var1": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "关闭门5"
+                                  },
+                                  "Var2": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue",
+                                      "Value": true
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "Node": {
+                              "$type": "ISequenceBtNode",
+                              "Type": "Sequence",
+                              "Id": 30,
+                              "Desc": "",
+                              "Children": [
+                                {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 31,
+                                  "Desc": "关闭门5",
+                                  "Actions": [
+                                    {
+                                      "Name": "ChangeEntityState",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeEntityStateDirectly",
+                                          "EntityId": 42700007,
+                                          "State": "关卡.Common.状态.常态"
+                                        }
+                                      },
+                                      "ActionId": 4000025,
+                                      "ActionGuid": "a3cc39e650094c8a8c7fca8f03352d03",
+                                      "NullMask": 2
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "NullMask": 8192
+                      }
+                    ]
+                  },
+                  {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 57,
+                    "Desc": "新存档段",
+                    "SaveConfig": {},
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 60,
+                        "Desc": "回大厅处理",
+                        "Actions": [
+                          {
+                            "Name": "AddBuffToPlayer",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IAddBuffToPlayer",
+                                "BuffIds": [
+                                  600020016,
+                                  600020014
+                                ]
+                              }
+                            },
+                            "ActionId": 4000001,
+                            "ActionGuid": "e8850faba8b540f58f6f7a355ef25082",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "ChangeEntityState",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IChangeEntityStateDirectly",
+                                "EntityId": 42700008,
+                                "State": "关卡.Common.状态.激活"
+                              }
+                            },
+                            "ActionId": 4000002,
+                            "ActionGuid": "c5674665da0345c4a4a17f98ca7e2a41",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SetEntityVisible",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetEntityVisible",
+                                "EntityIds": [
+                                  42700002
+                                ],
+                                "Visible": true
+                              }
+                            },
+                            "ActionId": 4000003,
+                            "ActionGuid": "aaf098ab6a66489ca2e3e24ccf35834f",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "DestroyEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IDestroyEntity",
+                                "EntityIds": [
+                                  42700010
+                                ]
+                              }
+                            },
+                            "ActionId": 4000005,
+                            "ActionGuid": "98af8a78e6f5490b8719e4e999746f4f",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SetPlayerPos",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetPlayerPos",
+                                "TelePortConfig": {
+                                  "$type": "INearestEntity",
+                                  "Type": "NearestEntity",
+                                  "EntityIds": [
+                                    42700000
+                                  ]
+                                }
+                              }
+                            },
+                            "ActionId": 4000008,
+                            "ActionGuid": "1119b0811e1f43bc857d83d1f06eefcb",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "FadeOutScreen",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFadeOutScreen",
+                                "Ease": {
+                                  "Type": "InOutCubic",
+                                  "Duration": 1.0
+                                }
+                              }
+                            },
+                            "ActionId": 4000037,
+                            "ActionGuid": "8ab952ec8a774b33b5db551539b02bce",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 58,
+                        "Desc": "准备挑战",
+                        "UIConfig": {
+                          "MainTitle": {
+                            "TidTitle": "LevelPlay_42700005_QuestScheduleMainTitle_42_1",
+                            "QuestScheduleType": {
+                              "$type": "IQuestScheduleNone"
+                            }
+                          },
+                          "SubTitles": [
+                            {
+                              "TidTitle": "LevelPlay_42700005_QuestScheduleSubTitle_42_1",
+                              "QuestScheduleType": {
+                                "$type": "IQuestScheduleNone"
+                              }
+                            }
+                          ]
+                        },
+                        "Children": [
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 59,
+                            "Desc": "当前阶段=0。检测 阶段==1，则传送到boss房开干",
+                            "TidTip": "LevelPlay_42700005_ChildQuestTip_42_2",
+                            "EnterActions": [
+                              {
+                                "Name": "AddBuffToPlayer",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IAddBuffToPlayer",
+                                    "BuffIds": [
+                                      600100010
+                                    ]
+                                  }
+                                },
+                                "ActionId": 4000009,
+                                "ActionGuid": "8705f2019d37499b9f5b2ea7fedfd728",
+                                "NullMask": 2
+                              }
+                            ],
+                            "FinishActions": [
+                              {
+                                "Name": "SetEntityVisible",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetEntityVisible",
+                                    "EntityIds": [
+                                      42700002
+                                    ]
+                                  }
+                                },
+                                "ActionId": 4000011,
+                                "ActionGuid": "69ab3eb1c4e149dfbc5849ee69eb46dc",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "FadeInScreen",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IFadeInScreen",
+                                    "Ease": {
+                                      "Type": "InOutCubic",
+                                      "Duration": 0.5
+                                    },
+                                    "ScreenType": "Black",
+                                    "NullMask": 2
+                                  }
+                                },
+                                "ActionId": 4000012,
+                                "ActionGuid": "0c7622c9902c4c41ba8196a0a8ec954f",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetPlayerPos",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetPlayerPos",
+                                    "TelePortConfig": {
+                                      "$type": "INearestEntity",
+                                      "Type": "NearestEntity",
+                                      "EntityIds": [
+                                        42700009
+                                      ]
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000013,
+                                "ActionGuid": "c9a52cee226843df8d746c8d6d0b3eab",
+                                "NullMask": 2
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "ICheckConditionGroupQuestCondition",
+                              "Type": "CheckConditionGroup",
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICompareVarCondition",
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "当前阶段"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Type": "Int",
+                                      "Value": {
+                                        "$type": "IntValue",
+                                        "Value": 1
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "$type": "ICompareVarCondition",
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "本层Boss"
+                                    },
+                                    "Compare": "Ne",
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Type": "Int",
+                                      "Value": {
+                                        "$type": "IntValue"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "NullMask": 1536
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 82,
+                        "Desc": "开战前处理",
+                        "Actions": [
+                          {
+                            "Name": "SetVar",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetVar",
+                                "VarLeft": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "失败界面点击结果"
+                                },
+                                "VarRight": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": -1
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 4000014,
+                            "ActionGuid": "cbfdc47757f94fc9b46eb9732f33c766",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "FadeOutScreen",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFadeOutScreen",
+                                "Ease": {
+                                  "Type": "InOutCubic",
+                                  "Duration": 0.5
+                                }
+                              }
+                            },
+                            "ActionId": 4000015,
+                            "ActionGuid": "078141802c05453986ef15ddb926932d",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "RemoveBuffFromPlayer",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IRemoveBuffFromPlayer",
+                                "BuffIds": [
+                                  600100010
+                                ]
+                              }
+                            },
+                            "ActionId": 4000016,
+                            "ActionGuid": "35de11a9dad24c58a7782ad740fd3ad6",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "AwakeEntity",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IAwakeEntity",
+                                "EntityIds": [
+                                  42700010
+                                ]
+                              }
+                            },
+                            "ActionId": 4000017,
+                            "ActionGuid": "f00dc0f129a34df7b5a21307e4c8b1af",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "CommonTip",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ICommonTip",
+                                "TipOption": {
+                                  "$type": "ICommonTipChallengeCondition",
+                                  "TidMainText": "LevelPlay_42700005_ChallengeConditionMainText_42_2",
+                                  "TidSubText": "LevelPlay_42700005_ChallengeConditionSubText_42_2"
+                                }
+                              }
+                            },
+                            "ActionId": 4000018,
+                            "ActionGuid": "010ff529c44641d2abf64f392033ba7b",
+                            "Timeout": 10.0,
+                            "NullMask": 10
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 83,
+                        "Desc": "选择召唤boss",
+                        "Children": [
+                          {
+                            "$type": "IConditionSelectorBtNode",
+                            "Type": "ConditionSelector",
+                            "Id": 84,
+                            "Desc": "依次判断“本层Boss”、“当前层数”",
+                            "PendingClientResults": true,
+                            "Slots": [
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareVarCondition",
+                                      "Var1": {
+                                        "$type": "ISelfVarRef",
+                                        "Type": "Int",
+                                        "Source": "Self",
+                                        "Name": "本层Boss"
+                                      },
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue",
+                                          "Value": 1
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IConditionSelectorBtNode",
+                                  "Type": "ConditionSelector",
+                                  "Id": 85,
+                                  "Desc": "Boss 1",
+                                  "PendingClientResults": true,
+                                  "Slots": [
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "ISelfVarRef",
+                                              "Type": "Int",
+                                              "Source": "Self",
+                                              "Name": "当前层数"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Type": "Int",
+                                              "Value": {
+                                                "$type": "IntValue",
+                                                "Value": 1
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 86,
+                                        "Desc": "Boss 1 层数 1",
+                                        "Actions": [
+                                          {
+                                            "Name": "AwakeEntity",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IAwakeEntity",
+                                                "EntityIds": [
+                                                  42700013
+                                                ]
+                                              }
+                                            },
+                                            "ActionId": 4000019,
+                                            "ActionGuid": "162f62636eec488c8690733e2263a74b",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "ISelfVarRef",
+                                              "Type": "Int",
+                                              "Source": "Self",
+                                              "Name": "当前层数"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Type": "Int",
+                                              "Value": {
+                                                "$type": "IntValue",
+                                                "Value": 2
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 87,
+                                        "Desc": "Boss 1 层数 2",
+                                        "Actions": [
+                                          {
+                                            "Name": "AwakeEntity",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IAwakeEntity",
+                                                "EntityIds": [
+                                                  42700013
+                                                ]
+                                              }
+                                            },
+                                            "ActionId": 4000020,
+                                            "ActionGuid": "4d9e777b0e0d475e9f62b5172463cffb",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "ISelfVarRef",
+                                              "Type": "Int",
+                                              "Source": "Self",
+                                              "Name": "当前层数"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Type": "Int",
+                                              "Value": {
+                                                "$type": "IntValue",
+                                                "Value": 3
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 88,
+                                        "Desc": "Boss 1 层数 3",
+                                        "Actions": [
+                                          {
+                                            "Name": "AwakeEntity",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IAwakeEntity",
+                                                "EntityIds": [
+                                                  42700013
+                                                ]
+                                              }
+                                            },
+                                            "ActionId": 4000026,
+                                            "ActionGuid": "4a3f0dfb639e4fd28491387ab0f2f2ab",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "ISelfVarRef",
+                                              "Type": "Int",
+                                              "Source": "Self",
+                                              "Name": "当前层数"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Type": "Int",
+                                              "Value": {
+                                                "$type": "IntValue",
+                                                "Value": 4
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 89,
+                                        "Desc": "Boss 1 层数 4",
+                                        "Actions": [
+                                          {
+                                            "Name": "AwakeEntity",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IAwakeEntity",
+                                                "EntityIds": [
+                                                  42700013
+                                                ]
+                                              }
+                                            },
+                                            "ActionId": 4000027,
+                                            "ActionGuid": "2d739a287d0a4823a48377b6acf4d4e9",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "ISelfVarRef",
+                                              "Type": "Int",
+                                              "Source": "Self",
+                                              "Name": "当前层数"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Type": "Int",
+                                              "Value": {
+                                                "$type": "IntValue",
+                                                "Value": 5
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 90,
+                                        "Desc": "Boss 1 层数 5",
+                                        "Actions": [
+                                          {
+                                            "Name": "AwakeEntity",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IAwakeEntity",
+                                                "EntityIds": [
+                                                  42700013
+                                                ]
+                                              }
+                                            },
+                                            "ActionId": 4000028,
+                                            "ActionGuid": "f614ff94c565458d8f108806661444db",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "NullMask": 8192
+                                }
+                              },
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareVarCondition",
+                                      "Var1": {
+                                        "$type": "ISelfVarRef",
+                                        "Type": "Int",
+                                        "Source": "Self",
+                                        "Name": "本层Boss"
+                                      },
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue",
+                                          "Value": 2
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IConditionSelectorBtNode",
+                                  "Type": "ConditionSelector",
+                                  "Id": 91,
+                                  "Desc": "Boss 2",
+                                  "PendingClientResults": true,
+                                  "Slots": [
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "ISelfVarRef",
+                                              "Type": "Int",
+                                              "Source": "Self",
+                                              "Name": "当前层数"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Type": "Int",
+                                              "Value": {
+                                                "$type": "IntValue",
+                                                "Value": 1
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 92,
+                                        "Desc": "Boss 2 层数 1",
+                                        "Actions": [
+                                          {
+                                            "Name": "AwakeEntity",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IAwakeEntity",
+                                                "EntityIds": [
+                                                  42700014
+                                                ]
+                                              }
+                                            },
+                                            "ActionId": 4000029,
+                                            "ActionGuid": "870178b3bf19483c9aa495fbe161b9f9",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "ISelfVarRef",
+                                              "Type": "Int",
+                                              "Source": "Self",
+                                              "Name": "当前层数"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Type": "Int",
+                                              "Value": {
+                                                "$type": "IntValue",
+                                                "Value": 2
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 93,
+                                        "Desc": "Boss 2 层数 2",
+                                        "Actions": [
+                                          {
+                                            "Name": "AwakeEntity",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IAwakeEntity",
+                                                "EntityIds": [
+                                                  42700014
+                                                ]
+                                              }
+                                            },
+                                            "ActionId": 4000030,
+                                            "ActionGuid": "d78016b1fd154055963bd1de4f444b28",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "NullMask": 8192
+                                }
+                              }
+                            ],
+                            "NullMask": 8192
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IParallelSelectBtNode",
+                        "Type": "ParallelSelect",
+                        "Id": 94,
+                        "Desc": "当前阶段=1",
+                        "UIConfig": {
+                          "MainTitle": {
+                            "TidTitle": "LevelPlay_42700005_QuestScheduleMainTitle_42_2",
+                            "QuestScheduleType": {
+                              "$type": "IQuestScheduleNone"
+                            }
+                          },
+                          "SubTitles": [
+                            {
+                              "TidTitle": "LevelPlay_42700005_QuestScheduleSubTitle_42_2",
+                              "QuestScheduleType": {
+                                "$type": "IQuestScheduleMultiBtTreeVar",
+                                "Type": "MultiVar",
+                                "Vars": [
+                                  {
+                                    "$type": "ISelfVarRef",
+                                    "Type": "Int",
+                                    "Source": "Self",
+                                    "Name": "当前层数"
+                                  },
+                                  {
+                                    "$type": "ISelfVarRef",
+                                    "Type": "Int",
+                                    "Source": "Self",
+                                    "Name": "总层数"
+                                  }
+                                ],
+                                "ShowAsWordArt": {
+                                  "EffectiveTarget": {
+                                    "ShowUiMotion": true,
+                                    "NullMask": 1
+                                  },
+                                  "Resource": {}
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "Children": [
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 95,
+                            "Desc": "检测 Boss死亡 则挑战成功",
+                            "TidTip": "LevelPlay_42700005_ChildQuestTip_42_3",
+                            "EnterActions": [],
+                            "FinishActions": [
+                              {
+                                "Name": "SetVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetVar",
+                                    "VarLeft": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "当前阶段"
+                                    },
+                                    "VarRight": {
+                                      "$type": "IConstVarRef",
+                                      "Type": "Int",
+                                      "Value": {
+                                        "$type": "IntValue",
+                                        "Value": 2
+                                      }
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000033,
+                                "ActionGuid": "d7c01f82ac8d4d778f3fbefca2cc2128",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "PlayDynamicSettlement",
+                                "Params": {
+                                  "UnionIndex": 1,
+                                  "Data1": {
+                                    "$type": "IPlayDynamicSettlement",
+                                    "DynamicSettlementConfig": {
+                                      "$type": "IBattleSettlement"
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000034,
+                                "ActionGuid": "89134447e36a4d96a35de8d69ff552df",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "CommonTip",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ICommonTip",
+                                    "TipOption": {
+                                      "$type": "ICommonTipChallengeSuccess",
+                                      "Type": "ChallengeSuccess",
+                                      "TidMainText": "LevelPlay_42700005_ChallengeSuccessMainText_42_2"
+                                    }
+                                  }
+                                },
+                                "ActionId": 4000035,
+                                "ActionGuid": "15cf52805a544a0aa82f4cebccb515f9",
+                                "Timeout": 10.0,
+                                "NullMask": 10
+                              },
+                              {
+                                "Name": "Wait",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "IWait",
+                                    "Time": 1.0
+                                  }
+                                },
+                                "ActionId": 4000036,
+                                "ActionGuid": "b6f5224210894120ae857dc11650433d",
+                                "NullMask": 2
+                              }
+                            ],
+                            "Condition": {
+                              "$type": "ICheckConditionGroupQuestCondition",
+                              "Type": "CheckConditionGroup",
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICheckEntitiesExist",
+                                    "Type": "CheckEntitesExist",
+                                    "EntityIds": [
+                                      42700013,
+                                      42700014
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "HideUi": true,
+                            "NullMask": 3584
+                          },
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 104,
+                            "Desc": "快速结算",
+                            "TidTip": "LevelPlay_42700005_ChildQuestTip_42_23",
+                            "EnterActions": [],
+                            "FinishActions": [],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "ICheckConditionGroupQuestCondition",
+                              "Type": "CheckConditionGroup",
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICompareVarCondition",
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "失败界面点击结果"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Type": "Int",
+                                      "Value": {
+                                        "$type": "IntValue"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "NullMask": 1536
+                          },
+                          {
+                            "$type": "ISequenceBtNode",
+                            "Type": "Sequence",
+                            "Id": 97,
+                            "Desc": "",
+                            "Children": [
+                              {
+                                "$type": "IChildQuestBtNode",
+                                "Type": "ChildQuest",
+                                "Id": 103,
+                                "Desc": "检测 玩家角色死亡",
+                                "TidTip": "LevelPlay_42700005_ChildQuestTip_42_22",
+                                "EnterActions": [],
+                                "FinishActions": [
+                                  {
+                                    "Name": "OpenSystemBoardWithReturn",
+                                    "Params": {
+                                      "UnionIndex": 1,
+                                      "Data1": {
+                                        "$type": "IOpenSystemBoardWithReturn",
+                                        "SystemType": {
+                                          "$type": "IOpenConfirmBox2WithReturn",
+                                          "Type": "ConfirmBox2",
+                                          "Id": 519,
+                                          "ReturnVar": {
+                                            "$type": "ISelfVarRef",
+                                            "Type": "Int",
+                                            "Source": "Self",
+                                            "Name": "失败界面点击结果"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "ActionId": 4000039,
+                                    "ActionGuid": "00e364fe08814ec289f1e9d9db35fe28",
+                                    "NullMask": 2
+                                  }
+                                ],
+                                "TrackTarget": {
+                                  "TrackType": {
+                                    "$type": "ITrackLocations",
+                                    "Locations": []
+                                  }
+                                },
+                                "Condition": {
+                                  "$type": "ICheckTargetBattleAttributeCondition",
+                                  "Type": "CheckTargetBattleAttribute",
+                                  "Option": [
+                                    {
+                                      "$type": "ICheckPlayerBattleAttribute",
+                                      "Option": {
+                                        "Max": 100.0,
+                                        "NullMask": 1
+                                      }
+                                    }
+                                  ]
+                                },
+                                "NullMask": 1536
+                              },
+                              {
+                                "$type": "IChildQuestBtNode",
+                                "Type": "ChildQuest",
+                                "Id": 98,
+                                "Desc": "检测 点击结果==1 则复活回大厅",
+                                "TidTip": "LevelPlay_42700005_ChildQuestTip_42_20",
+                                "EnterActions": [],
+                                "FinishActions": [
+                                  {
+                                    "Name": "FadeInScreen",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IFadeInScreen",
+                                        "Ease": {
+                                          "Type": "InOutCubic"
+                                        },
+                                        "ScreenType": "Black",
+                                        "NullMask": 2
+                                      }
+                                    },
+                                    "ActionId": 4000038,
+                                    "ActionGuid": "b3a70cc5d8c54b1189f5053392d5f828",
+                                    "NullMask": 2
+                                  }
+                                ],
+                                "Condition": {
+                                  "$type": "ICheckConditionGroupQuestCondition",
+                                  "Type": "CheckConditionGroup",
+                                  "Condition": {
+                                    "Conditions": [
+                                      {
+                                        "$type": "ICompareVarCondition",
+                                        "Var1": {
+                                          "$type": "ISelfVarRef",
+                                          "Type": "Int",
+                                          "Source": "Self",
+                                          "Name": "失败界面点击结果"
+                                        },
+                                        "Var2": {
+                                          "$type": "IConstVarRef",
+                                          "Type": "Int",
+                                          "Value": {
+                                            "$type": "IntValue",
+                                            "Value": 1
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                "HideUi": true,
+                                "NullMask": 3584
+                              },
+                              {
+                                "$type": "IQuestFailedBtNode",
+                                "Type": "QuestFailed",
+                                "Id": 99,
+                                "Desc": "失败回退",
+                                "AutoFailed": true,
+                                "FinishActions": [],
+                                "NullMask": 24
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "IAlwaysFalseBtNode",
+                            "Type": "AlwaysFalse",
+                            "Id": 100,
+                            "Desc": "",
+                            "Child": {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 101,
+                              "Desc": "倒计时5min后，boss叠buff",
+                              "TidTip": "LevelPlay_42700005_ChildQuestTip_42_4",
+                              "EnterActions": [],
+                              "FinishActions": [
+                                {
+                                  "Name": "CommonTip",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "ICommonTip",
+                                      "TipOption": {
+                                        "$type": "ICommonTipGeneralFloatingTip",
+                                        "Type": "GeneralFloatingTip",
+                                        "TidMainText": "LevelPlay_42700005_GeneralFloatingTipMainText_42_1"
+                                      }
+                                    }
+                                  },
+                                  "ActionId": 4000041,
+                                  "ActionGuid": "a1a940a9b85a4d3a9e32babb88b987b3",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "Wait",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IWait",
+                                      "Time": 1.0
+                                    }
+                                  },
+                                  "ActionId": 4000043,
+                                  "ActionGuid": "2a5f9d5eba804b6eb1164b1d02fee6b5",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "AddBuffToEntity",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IAddBuffToEntity",
+                                      "EntityIds": [
+                                        42700013,
+                                        42700014
+                                      ],
+                                      "BuffIds": [
+                                        900910000001
+                                      ],
+                                      "NullMask": 2
+                                    }
+                                  },
+                                  "ActionId": 4000044,
+                                  "ActionGuid": "560467e4152c4cda82850b04225bfa95",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ITimerQuestCondition",
+                                "Type": "Timer",
+                                "Time": 180,
+                                "NullMask": 1
+                              },
+                              "NullMask": 1536
+                            }
+                          }
+                        ],
+                        "Count": "Any"
+                      }
+                    ]
+                  },
+                  {
+                    "$type": "IConditionSelectorBtNode",
+                    "Type": "ConditionSelector",
+                    "Id": 49,
+                    "Desc": "战后 阶段==2 则主动交互",
+                    "PendingClientResults": true,
+                    "Slots": [
+                      {
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "当前阶段"
+                              },
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 2
+                                }
+                              }
+                            },
+                            {
+                              "$type": "ICompareVarCondition",
+                              "Var1": {
+                                "$type": "ISelfVarRef",
+                                "Type": "Int",
+                                "Source": "Self",
+                                "Name": "当前层数"
+                              },
+                              "Compare": "Le",
+                              "Var2": {
+                                "$type": "IConstVarRef",
+                                "Type": "Int",
+                                "Value": {
+                                  "$type": "IntValue",
+                                  "Value": 4
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "Node": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 50,
+                          "Desc": "",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 51,
+                              "Desc": "交互修改 阶段=0 回大厅",
+                              "TidTip": "LevelPlay_42700005_ChildQuestTip_42_5",
+                              "EnterActions": [
+                                {
+                                  "Name": "ChangeEntityState",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IChangeEntityStateDirectly",
+                                      "EntityId": 42700008,
+                                      "State": "关卡.Common.状态.常态"
+                                    }
+                                  },
+                                  "ActionId": 4000031,
+                                  "ActionGuid": "987823304195469bb237612b5fc8f528",
+                                  "NullMask": 2
+                                },
+                                {
+                                  "Name": "DestroyEntity",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IDestroyEntity",
+                                      "EntityIds": [
+                                        42700010
+                                      ]
+                                    }
+                                  },
+                                  "ActionId": 4000032,
+                                  "ActionGuid": "4c546278efa748689fdad05f10284429",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "FinishActions": [
+                                {
+                                  "Name": "FadeInScreen",
+                                  "Params": {
+                                    "Data0": {
+                                      "$type": "IFadeInScreen",
+                                      "Ease": {
+                                        "Type": "InOutCubic"
+                                      },
+                                      "ScreenType": "Black",
+                                      "NullMask": 2
+                                    }
+                                  },
+                                  "ActionId": 4000040,
+                                  "ActionGuid": "06d31a9e379e43f0a8977b12f1d8d6ec",
+                                  "NullMask": 2
+                                }
+                              ],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackEntities",
+                                  "Type": "Entities",
+                                  "EntityIds": [
+                                    42700008
+                                  ]
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckConditionGroupQuestCondition",
+                                "Type": "CheckConditionGroup",
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareVarCondition",
+                                      "Var1": {
+                                        "$type": "ISelfVarRef",
+                                        "Type": "Int",
+                                        "Source": "Self",
+                                        "Name": "当前阶段"
+                                      },
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "NullMask": 1536
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "NullMask": 8192
+                  }
+                ]
+              },
+              "ExitCondition": {
+                "Type": "Any",
+                "Conditions": [
+                  {
+                    "$type": "ICompareVarCondition",
+                    "Var1": {
+                      "$type": "ISelfVarRef",
+                      "Type": "Int",
+                      "Source": "Self",
+                      "Name": "当前层数"
+                    },
+                    "Compare": "Gt",
+                    "Var2": {
+                      "$type": "ISelfVarRef",
+                      "Type": "Int",
+                      "Source": "Self",
+                      "Name": "总层数"
+                    }
+                  },
+                  {
+                    "$type": "ICompareVarCondition",
+                    "Var1": {
+                      "$type": "ISelfVarRef",
+                      "Type": "Int",
+                      "Source": "Self",
+                      "Name": "失败界面点击结果"
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 12,
+              "Desc": "层数>5 或 点击结果==0 结算",
+              "FinishActions": [
+                {
+                  "Name": "FinishDungeon",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFinishDungeon",
+                      "IsSuccess": true
+                    }
+                  },
+                  "ActionId": 4000004,
+                  "ActionGuid": "aadbd53f407c4ca8825302afaad29d89",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SettlementDungeon",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISettlementDungeon"
+                    }
+                  },
+                  "ActionId": 4000010,
+                  "ActionGuid": "1f8a4629758e42b0a3e367729b511799",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 3
+  }
+}

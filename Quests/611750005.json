@@ -1,0 +1,382 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "611750005.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_100_611750032",
+      "e_100_611750036",
+      "e_100_611750002",
+      "e_100_611750033",
+      "e_100_611750004"
+    ],
+    "Type": "Test",
+    "Id": 611750005,
+    "DungeonId": 100,
+    "TidName": "Quest_611750005_QuestName_611_2",
+    "Key": "失败条件库",
+    "TidDesc": "Quest_611750005_QuestDesc_611_2",
+    "RegionId": "RegionTest",
+    "DistributeType": "Passive",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "FinishActions": [],
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "计时器时长",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue",
+            "Value": 30
+          }
+        },
+        {
+          "Name": "失败判定",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {},
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 5,
+              "Desc": "",
+              "TidTip": "Quest_611750005_ChildQuestTip_611_3",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "NullMask": 7
+                },
+                "Range": 500
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 4,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 6,
+                  "Desc": "直接失败｜隐藏:不配失败条件时必须勾选直接失败，否则编辑器报错",
+                  "AutoFailed": true,
+                  "FinishActions": [],
+                  "NullMask": 24
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 8,
+                  "Desc": "传送时失败｜隐藏:指使用地图、系统传送时失败,SetPlayerPos等关卡传送不算在内;传送失败优先于出范围失败触发",
+                  "FailedCondition": {
+                    "IsTransferFailure": true,
+                    "NullMask": 2
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 9,
+                  "Desc": "全队死亡时失败｜隐藏:走死亡复活流程,大世界中没有设置实体复活点,会复活到最近的已激活传送点;",
+                  "FailedCondition": {
+                    "IsTeamDeathFailure": true,
+                    "NullMask": 4
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 10,
+                  "Desc": "允许主动放弃｜可选:主动放弃文本,主动放弃确认弹窗文本｜隐藏:开启主动放弃后任务追踪出现P键,有追踪才能用,按P弹窗确认后放弃",
+                  "FailedCondition": {
+                    "CanGiveUp": true,
+                    "TidGiveUpText": "Quest_611750005_QuestFailedGiveUp_611_1",
+                    "TidGiveUpConfirmText": "Quest_611750005_QuestFailedGiveUpConfirm_611_1",
+                    "NullMask": 1
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 2,
+                  "Desc": "时间限制-限时时长｜可选: 计时器UI配置,时长补充规则｜隐藏:同一行为树中，同时跑多个计时器时相同TimeType会覆盖，需要区分TimeType。 只跑一个计时器且不需要UI用WaitTime，同时跑更多无UI计时器用BehaviorTreeTimer1~5;CountDownChallenge 是跨树唯一的:另一棵树一旦启用同类计时,当前这棵树会被判失败",
+                  "FailedCondition": {
+                    "Timer": {
+                      "Time": 30,
+                      "UiConfig": {
+                        "UiType": "CountDownChallengeSlashAndTower"
+                      },
+                      "NullMask": 1
+                    },
+                    "AddTimeConfig": {
+                      "MonsterConfig": {
+                        "NormalAddTime": 5,
+                        "SpecialTime": [
+                          {
+                            "EntityId": 611750032,
+                            "AddTime": 8
+                          }
+                        ],
+                        "NullMask": 1
+                      },
+                      "StateConfig": [
+                        {
+                          "Condition": {
+                            "EntityId": 611750036,
+                            "State": "关卡.Common.状态.激活"
+                          },
+                          "AddTime": 10
+                        }
+                      ],
+                      "NullMask": 1
+                    }
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 7,
+                  "Desc": "时间限制-引用变量｜可选: 计时器UI配置,时长补充规则｜隐藏:同一行为树中，同时跑多个计时器时相同TimeType会覆盖，需要区分TimeType。 只跑一个计时器且不需要UI用WaitTime，同时跑更多无UI计时器用BehaviorTreeTimer1~5;CountDownChallenge 是跨树唯一的:另一棵树一旦启用同类计时,当前这棵树会被判失败",
+                  "FailedCondition": {
+                    "Timer": {
+                      "VarForTime": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "计时器时长"
+                      },
+                      "UiConfig": {
+                        "UiType": "CountDownChallengeSlashAndTower"
+                      }
+                    },
+                    "AddTimeConfig": {
+                      "MonsterConfig": {
+                        "NormalAddTime": 5,
+                        "SpecialTime": [
+                          {
+                            "EntityId": 611750032,
+                            "AddTime": 8
+                          }
+                        ],
+                        "NullMask": 1
+                      },
+                      "StateConfig": [
+                        {
+                          "Condition": {
+                            "EntityId": 611750036,
+                            "State": "关卡.Common.状态.激活"
+                          },
+                          "AddTime": 10
+                        }
+                      ],
+                      "NullMask": 1
+                    }
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 11,
+                  "Desc": "范围限制-默认球形｜可选: 超出范围倒计时(秒),不在副本时只失败一次,允许进入的副本列表｜隐藏:任务设定了失败范围后,去往白名单外的副本也算失败,可固定勾选【不在副本时只失败一次】",
+                  "FailedCondition": {
+                    "RangeLimiting": {
+                      "Point": {
+                        "NullMask": 7
+                      },
+                      "Range": 10000,
+                      "OverRangeCountdown": 10.0,
+                      "AcceptableDungeonIds": [
+                        1501
+                      ],
+                      "OnlyFailOnceOutsideDungeon": true,
+                      "NullMask": 194
+                    }
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 13,
+                  "Desc": "范围限制-范围实体数组｜可选: 超出范围倒计时(秒),不在副本时只失败一次,允许进入的副本列表｜隐藏:任务设定了失败范围后,去往白名单外的副本也算失败,可固定勾选【不在副本时只失败一次】",
+                  "FailedCondition": {
+                    "RangeLimiting": {
+                      "Point": {
+                        "NullMask": 7
+                      },
+                      "Range": 10000,
+                      "OverRangeCountdown": 10.0,
+                      "RangeEntities": [
+                        611750002
+                      ],
+                      "AcceptableDungeonIds": [
+                        1501
+                      ],
+                      "OnlyFailOnceOutsideDungeon": true,
+                      "NullMask": 210
+                    }
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 12,
+                  "Desc": "实体距离限制",
+                  "FailedCondition": {
+                    "EntityDistanceLimiting": {
+                      "EntityId": 611750033,
+                      "MaxDistance": 10000.0,
+                      "OverMaxCountdown": 10.0
+                    }
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 14,
+                  "Desc": "检测副本失败｜隐藏:用于流程副本,副本未成功完成前退出视为副本失败  ",
+                  "FailedCondition": {
+                    "CheckDungeonFailure": [
+                      1501
+                    ],
+                    "NullMask": 64
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 15,
+                  "Desc": "比较变量",
+                  "FailedCondition": {
+                    "CompareVar": {
+                      "Conditions": [
+                        {
+                          "Var1": {
+                            "$type": "ISelfVarRef",
+                            "Source": "Self",
+                            "Name": "失败判定"
+                          },
+                          "Var2": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 16,
+                  "Desc": "检测目标死亡｜隐藏:多个目标只要有一个死亡就算失败",
+                  "FailedCondition": {
+                    "EntityDeathCondition": {
+                      "EntityIds": [
+                        611750032
+                      ]
+                    }
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 17,
+                  "Desc": "检测目标状态｜隐藏:多个目标只要有一个达到目标状态就算失败",
+                  "FailedCondition": {
+                    "EntityStateCondition": {
+                      "Conditions": [
+                        {
+                          "EntityId": 611750004,
+                          "State": "关卡.Common.状态.激活"
+                        }
+                      ]
+                    }
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                },
+                {
+                  "$type": "IQuestFailedBtNode",
+                  "Type": "QuestFailed",
+                  "Id": 18,
+                  "Desc": "检测DataLayer是否加载",
+                  "FailedCondition": {
+                    "CheckDataLayer": {
+                      "DataLayerId": 250001,
+                      "IsLoad": true
+                    }
+                  },
+                  "FinishActions": [],
+                  "NullMask": 16
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 163938
+  }
+}

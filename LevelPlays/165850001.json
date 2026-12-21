@@ -1,0 +1,191 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "165850001.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "e_907_165850059",
+      "f_165000001_5"
+    ],
+    "Id": 165850001,
+    "Key": "秋千赖着不走彩蛋剧情",
+    "Type": "Quest",
+    "TidName": "LevelPlay_165850001_LevelPlayName_165_1",
+    "LevelId": 907,
+    "PackId": 1526,
+    "InternalDest": "",
+    "LevelPlayEntityId": 165850059,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {
+      "ActiveType": "Action"
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 7,
+              "Desc": "等待15s",
+              "Actions": [
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 15.0
+                    }
+                  },
+                  "ActionId": 4000013,
+                  "ActionGuid": "c996a2d9a58a430f9fc9fa32ae6c4475",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 2,
+              "Desc": "",
+              "PendingClientResults": true,
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "IComparePlayerMotionState2",
+                        "Type": "ComparePlayerMotionState2",
+                        "Compare": "Ne"
+                      },
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "IGlobalVarRef",
+                          "Source": "Global",
+                          "Keyword": "2_8坐回秋千"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Value": {
+                            "$type": "BooleanValue"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "IActionBtNode",
+                    "Type": "Action",
+                    "Id": 4,
+                    "Desc": "如果还在开始的秋千上",
+                    "Actions": [
+                      {
+                        "Name": "PlayFlow",
+                        "Async": true,
+                        "Params": {
+                          "Data0": {
+                            "$type": "IPlayFlow",
+                            "FlowListName": "剧情_2_8_下半_穗波市",
+                            "FlowId": 5,
+                            "StateId": 3
+                          }
+                        },
+                        "ActionId": 4000129,
+                        "ActionGuid": "3c65bcca650449fc96cd7a6a840073d4",
+                        "NullMask": 3
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "IComparePlayerMotionState2",
+                        "Type": "ComparePlayerMotionState2"
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 8,
+                    "Desc": "如果已经下来了",
+                    "TidTip": "LevelPlay_165850001_ChildQuestTip_165_1",
+                    "EnterActions": [],
+                    "FinishActions": [],
+                    "TrackTarget": {
+                      "TrackType": {
+                        "$type": "ITrackLocations",
+                        "Locations": []
+                      }
+                    },
+                    "Condition": {
+                      "$type": "ICheckConditionGroupQuestCondition",
+                      "Type": "CheckConditionGroup",
+                      "Condition": {
+                        "Conditions": [
+                          {
+                            "$type": "ICompareVarCondition",
+                            "Var1": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue"
+                              }
+                            },
+                            "Var2": {
+                              "$type": "IConstVarRef",
+                              "Type": "Int",
+                              "Value": {
+                                "$type": "IntValue"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "NullMask": 1536
+                  }
+                }
+              ],
+              "NullMask": 8192
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 2
+  }
+}

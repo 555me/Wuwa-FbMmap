@@ -1,0 +1,149 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "38750019.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Type": "Test",
+    "Id": 38750019,
+    "DungeonId": 100,
+    "TidName": "Quest_38750019_QuestName_38_1",
+    "Key": "播放玩家蒙太奇_12_不同资源连续播放",
+    "TidDesc": "Quest_38750019_QuestDesc_38_1",
+    "IsAutoTrack": true,
+    "RegionId": "RegionTest",
+    "DistributeType": "Passive",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "播放玩家蒙太奇测试",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "准备完成后开始，观察后继续",
+          "Children": [
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 5,
+              "Desc": "G-7：普通思考替换为递东西",
+              "Children": [
+                {
+                  "$type": "IAlwaysTrueBtNode",
+                  "Type": "AlwaysTrue",
+                  "Id": 20,
+                  "Desc": "第一次被替换失败后仍等待第二次完成",
+                  "Child": {
+                    "$type": "IActionBtNode",
+                    "Type": "Action",
+                    "Id": 3,
+                    "Desc": "第一次同步20秒",
+                    "Actions": [
+                      {
+                        "Name": "PlayPlayerRoleMontage",
+                        "Params": {
+                          "UnionIndex": 1,
+                          "Data1": {
+                            "$type": "IPlayPlayerRoleMontage",
+                            "Config": {
+                              "$type": "IPlayerRoleMontagePlay",
+                              "MontageId": 96,
+                              "LoopDuration": 20.0,
+                              "NullMask": 40
+                            }
+                          }
+                        },
+                        "ActionId": 3000054,
+                        "NullMask": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "IActionBtNode",
+                  "Type": "Action",
+                  "Id": 4,
+                  "Desc": "3秒后不同资源播放",
+                  "Actions": [
+                    {
+                      "Name": "Wait",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IWait",
+                          "Time": 3.0,
+                          "NullMask": 2
+                        }
+                      },
+                      "ActionId": 3000055,
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "PlayPlayerRoleMontage",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "IPlayPlayerRoleMontage",
+                          "Config": {
+                            "$type": "IPlayerRoleMontagePlay",
+                            "MontageId": 94,
+                            "LoopDuration": 3.0,
+                            "NullMask": 40
+                          }
+                        }
+                      },
+                      "ActionId": 3000056,
+                      "NullMask": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 7,
+              "Desc": "测试结束",
+              "FinishActions": [
+                {
+                  "Name": "PlayPlayerRoleMontage",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPlayPlayerRoleMontage",
+                      "Config": {
+                        "$type": "IPlayerRoleMontageStop",
+                        "Type": "Stop"
+                      }
+                    }
+                  },
+                  "ActionId": 3000057,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 2.0,
+                      "NullMask": 2
+                    }
+                  },
+                  "ActionId": 3000058,
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32
+  }
+}

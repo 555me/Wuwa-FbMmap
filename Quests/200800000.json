@@ -1,0 +1,228 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "200800000.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_8_200800055",
+      "e_8_200800056",
+      "f_200800000_1"
+    ],
+    "Type": "Activity",
+    "Id": 200800000,
+    "DungeonId": 8,
+    "TidName": "Quest_200800000_QuestName_200_2",
+    "Key": "3.6联机道馆引导",
+    "TidDesc": "Quest_200800000_QuestDesc_200_2",
+    "RewardId": 44001,
+    "RegionId": "Region28",
+    "DistributeType": "Activity",
+    "ProvideType": {},
+    "ActiveActions": [],
+    "FinishActions": [
+      {
+        "Name": "CommonTip",
+        "Params": {
+          "Data0": {
+            "$type": "ICommonTip",
+            "TipOption": {
+              "$type": "ICommonTipMissionCompleteNew",
+              "Type": "MissionCompleteNew",
+              "QuestType": "Activity",
+              "TipTextKey": "QuestFinishCommonTips"
+            }
+          }
+        },
+        "ActionId": 3000001,
+        "ActionGuid": "c887b98f02c0496a981bd67d54546660",
+        "Timeout": 10.0,
+        "NullMask": 10
+      }
+    ],
+    "ActivityId": 101900004,
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "白猫短信",
+              "TidTip": "Quest_200800000_ChildQuestTip_200_2",
+              "EnterActions": [
+                {
+                  "Name": "PhoneSystemInteract",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPhoneSystemInteract",
+                      "InteractType": {
+                        "$type": "ISendPhoneMessage",
+                        "PhoneRecordActionConfig": {
+                          "PhoneMessageId": 36007,
+                          "NullMask": 1
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 3000002,
+                  "ActionGuid": "770a183aad404ee2a66d54d4c8c7b84a",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IReadPhoneMessageQuestCondition",
+                "Type": "ReadPhoneMessage",
+                "PhoneMessageId": 36007,
+                "ProgressType": {},
+                "NullMask": 1
+              },
+              "TrackCustomBoard": {
+                "TrackPhoneMessageBoard": {
+                  "PhoneMessageId": 36007,
+                  "NullMask": 1
+                }
+              },
+              "NullMask": 5648
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "白猫对话",
+              "RewardId": 44001,
+              "TidTip": "Quest_200800000_ChildQuestTip_200_3",
+              "EnterActions": [
+                {
+                  "Name": "UnlockTeleportTrigger",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IUnlockTeleportTrigger",
+                      "TeleportId": 3640001
+                    }
+                  },
+                  "ActionId": 3000003,
+                  "ActionGuid": "bbfedfae418f4ae7927e2d0a80d1a582",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ToggleMapMarkState",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IShowMapMark",
+                      "MarkId": 3640001,
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 3000006,
+                  "ActionGuid": "2d14bf5e2b8d452faf1e182de80c47c0",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 200800056,
+                      "State": "关卡.Common.状态.激活"
+                    }
+                  },
+                  "ActionId": 3000009,
+                  "ActionGuid": "7b4183b2cc1d409984e11f65f9d9c950",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 2.0
+                    }
+                  },
+                  "ActionId": 3000010,
+                  "ActionGuid": "fbd5eb8e29714ed991e3bd7189707199",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "OpenSystemBoard",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "IOpenSystemBoard",
+                      "SystemType": "ActivitySubInterface",
+                      "BoardId": 101900004
+                    }
+                  },
+                  "ActionId": 3000004,
+                  "ActionGuid": "307a0227e1f24fe583f8a6099307fd3d",
+                  "NullMask": 3
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackEntities",
+                  "Type": "Entities",
+                  "EntityIds": [
+                    200800055
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "IDoInteractQuestCondition",
+                "AddOptions": [
+                  {
+                    "Option": {
+                      "Guid": "c235f064666b41219a880a60d4143fa3",
+                      "Type": {
+                        "$type": "IInteractFlow",
+                        "Flow": {
+                          "FlowListName": "剧情_3.6联机道馆",
+                          "FlowId": 1,
+                          "StateId": 3
+                        }
+                      },
+                      "OptionLockTypeList": [
+                        "OnMotor"
+                      ],
+                      "NullMask": 20
+                    },
+                    "EntityId": 200800055
+                  }
+                ]
+              },
+              "NullMask": 1540
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 2261218
+  }
+}

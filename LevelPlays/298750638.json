@@ -1,0 +1,2852 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "298750638.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_8_298750637",
+      "e_8_298750622"
+    ],
+    "Reference": [
+      "e_8_298750638",
+      "e_8_298750637",
+      "e_8_165750346",
+      "e_8_298750622",
+      "q_120000001",
+      "q_298750001",
+      "q_298750008",
+      "f_298750001_4"
+    ],
+    "WeakReference": [
+      "q_120000001",
+      "q_298750001",
+      "q_298750008"
+    ],
+    "Id": 298750638,
+    "Key": "骰子自由挑战_1001_艾莉盖特_棋盘召唤",
+    "Type": "Quest",
+    "TidName": "LevelPlay_298750638_LevelPlayName_298_1",
+    "LevelId": 8,
+    "InternalDest": "",
+    "LevelPlayEntityId": 298750638,
+    "EnterRadius": 24000,
+    "LeaveRadius": 25000,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "ICompletedRefresh",
+      "Type": "Completed"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [
+        {
+          "$type": "IPreChildQuestCondtion",
+          "Type": "PreChildQuest",
+          "PreChildQuest": {
+            "QuestId": 120000001,
+            "ChildQuestId": 39
+          }
+        }
+      ],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "本次返回序号",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "棋盘召唤",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        },
+        {
+          "Name": "本轮已召唤",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        },
+        {
+          "Name": "棋盘名字显示",
+          "Value": {
+            "$type": "BooleanValue",
+            "Value": true
+          },
+          "Access": "Public"
+        },
+        {
+          "Name": "日程NPC交互",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        },
+        {
+          "Name": "待入场",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        },
+        {
+          "Name": "客户端已卸载",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "艾莉盖特棋盘召唤",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "解锁后长期监听棋盘与NPC",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "引导完成，监听任务已接取",
+              "HideTip": true,
+              "TidTip": "LevelPlay_298750638_ChildQuestTip_298_1",
+              "EnterActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        298750637
+                      ]
+                    }
+                  },
+                  "ActionId": 4000006,
+                  "ActionGuid": "ff58ad75c6554ba29e4c95b02d60627e",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "ICheckConditionGroupQuestCondition",
+                "Type": "CheckConditionGroup",
+                "Condition": {
+                  "Conditions": [
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 298750001,
+                      "State": "Finish"
+                    },
+                    {
+                      "$type": "IQuestStateEqualCondition",
+                      "Type": "CompareQuestState",
+                      "QuestId": 298750008,
+                      "State": "Progress"
+                    }
+                  ]
+                }
+              },
+              "HideUiExceptTaskList": true,
+              "NullMask": 5648
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 71,
+              "Desc": "交互、战后返回与出流送清理",
+              "Children": [
+                {
+                  "$type": "IRepeaterBtNode",
+                  "Type": "Repeater",
+                  "Id": 70,
+                  "Desc": "战后保持交互，离开流送范围后结束本轮召唤",
+                  "Child": {
+                    "$type": "IParallelSelectBtNode",
+                    "Type": "ParallelSelect",
+                    "Id": 4,
+                    "Desc": "交互与本地点对战返回",
+                    "Children": [
+                      {
+                        "$type": "IRepeaterBtNode",
+                        "Type": "Repeater",
+                        "Id": 5,
+                        "Desc": "离开菜单或关闭界面后仍可交互",
+                        "Child": {
+                          "$type": "ISequenceBtNode",
+                          "Type": "Sequence",
+                          "Id": 6,
+                          "Desc": "一次交互与对话",
+                          "Children": [
+                            {
+                              "$type": "IChildQuestBtNode",
+                              "Type": "ChildQuest",
+                              "Id": 7,
+                              "Desc": "等待结果处理完成",
+                              "HideTip": true,
+                              "TidTip": "LevelPlay_298750638_ChildQuestTip_298_2",
+                              "EnterActions": [],
+                              "FinishActions": [],
+                              "TrackTarget": {
+                                "TrackType": {
+                                  "$type": "ITrackLocations",
+                                  "Locations": []
+                                }
+                              },
+                              "Condition": {
+                                "$type": "ICheckConditionGroupQuestCondition",
+                                "Type": "CheckConditionGroup",
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareVarCondition",
+                                      "Var1": {
+                                        "$type": "IGlobalVarRef",
+                                        "Type": "Int",
+                                        "Source": "Global",
+                                        "Keyword": "骰子_艾莉盖特_返回次数"
+                                      },
+                                      "Var2": {
+                                        "$type": "IGlobalVarRef",
+                                        "Type": "Int",
+                                        "Source": "Global",
+                                        "Keyword": "骰子_艾莉盖特_已处理次数"
+                                      }
+                                    },
+                                    {
+                                      "$type": "ICompareDungeonId",
+                                      "Type": "CompareDungeonId",
+                                      "DungeonId": 8
+                                    }
+                                  ]
+                                }
+                              },
+                              "HideUiExceptTaskList": true,
+                              "NullMask": 5648
+                            },
+                            {
+                              "$type": "IParallelSelectBtNode",
+                              "Type": "ParallelSelect",
+                              "Id": 40,
+                              "Desc": "值班本体、棋盘或已召唤NPC交互",
+                              "Children": [
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 510,
+                                  "Desc": "餐厅值班本体交互，先对话再决定是否去棋盘",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750638_ChildQuestTip_298_13",
+                                  "EnterActions": [],
+                                  "FinishActions": [
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "日程NPC交互"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue",
+                                              "Value": true
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 8000229,
+                                      "ActionGuid": "21ab1dcff73347cba8b37ff5ad28b325",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "棋盘召唤"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 8000230,
+                                      "ActionGuid": "03c2f78ac6984e6f9f10a2d0c9d2f22b",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "待入场"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 8000231,
+                                      "ActionGuid": "4aa5d6d467a14b179f3797e30b514374",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "本轮已召唤"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 8000259,
+                                      "ActionGuid": "b7ec0638e472453e965a0fba79485e52",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "客户端已卸载"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 8000274,
+                                      "ActionGuid": "4c03d6a8eacb47f6a9adc9f8da237a25",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IDoInteractQuestCondition",
+                                    "AddOptions": [
+                                      {
+                                        "Option": {
+                                          "Guid": "9f518a791c1245778026ca00c0d76c3f",
+                                          "Type": {
+                                            "$type": "IInteractActions",
+                                            "Type": "Actions",
+                                            "Actions": [
+                                              {
+                                                "Name": "ChangeTeamPosition",
+                                                "Params": {
+                                                  "Data0": {
+                                                    "$type": "IChangeTeamPosition",
+                                                    "PositionId": -101
+                                                  }
+                                                },
+                                                "ActionId": 8000400,
+                                                "ActionGuid": "153465ac825844fab76402a0499498c2",
+                                                "NullMask": 2
+                                              }
+                                            ]
+                                          },
+                                          "Icon": "DiceNpcBattlePreparation",
+                                          "TidContent": "LevelPlay_298750638_InteractContent_298_3",
+                                          "Condition": {
+                                            "Conditions": [
+                                              {
+                                                "$type": "ICompareVarCondition",
+                                                "Var1": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_艾莉盖特_返回次数"
+                                                },
+                                                "Var2": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_艾莉盖特_已处理次数"
+                                                }
+                                              },
+                                              {
+                                                "$type": "ICompareDungeonId",
+                                                "Type": "CompareDungeonId",
+                                                "DungeonId": 8
+                                              },
+                                              {
+                                                "$type": "IHourToHourCondition",
+                                                "Type": "HourToHour",
+                                                "Start": {
+                                                  "Hour": 12
+                                                },
+                                                "End": {
+                                                  "Hour": 18
+                                                },
+                                                "Compare": "Ne"
+                                              },
+                                              {
+                                                "$type": "IHourToHourCondition",
+                                                "Type": "HourToHour",
+                                                "Start": {
+                                                  "Hour": 22
+                                                },
+                                                "End": {
+                                                  "Hour": 9
+                                                },
+                                                "Compare": "Ne"
+                                              }
+                                            ]
+                                          },
+                                          "DoIntactType": "Option",
+                                          "OptionLockTypeList": [
+                                            "OnMotor"
+                                          ],
+                                          "OptionUnlockTypeList": [
+                                            "OnMecha"
+                                          ],
+                                          "NullMask": 53
+                                        },
+                                        "EntityId": 165750346
+                                      }
+                                    ]
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                },
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 512,
+                                  "Desc": "棋盘交互召唤NPC",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750638_ChildQuestTip_298_3",
+                                  "EnterActions": [],
+                                  "FinishActions": [
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "棋盘召唤"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue",
+                                              "Value": true
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 8000193,
+                                      "ActionGuid": "921438c420db4183b101c35c7d611704",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "IGlobalVarRef",
+                                            "Source": "Global",
+                                            "Keyword": "骰子_艾莉盖特_固定点会话"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue",
+                                              "Value": true
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 8000194,
+                                      "ActionGuid": "dc2638fba0b642f7996b0c668377db6f",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "棋盘名字显示"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 4000003,
+                                      "ActionGuid": "ce379969179345808cecd7fd83bfb7b0",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "日程NPC交互"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 8000232,
+                                      "ActionGuid": "f001fc88999d4f83aa3c04c29885b42c",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "待入场"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 8000233,
+                                      "ActionGuid": "390494c5f5ac488e9d6cca875edc912f",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IDoInteractQuestCondition",
+                                    "AddOptions": [
+                                      {
+                                        "Option": {
+                                          "Guid": "d60b94b06e65460ea7f5e8bf20876109",
+                                          "Type": {
+                                            "$type": "IInteractActions",
+                                            "Type": "Actions",
+                                            "Actions": [
+                                              {
+                                                "Name": "ChangeTeamPosition",
+                                                "Params": {
+                                                  "Data0": {
+                                                    "$type": "IChangeTeamPosition",
+                                                    "PositionId": -101
+                                                  }
+                                                },
+                                                "ActionId": 8000401,
+                                                "ActionGuid": "9dbafdf1662f49bda0942039315f6edb",
+                                                "NullMask": 2
+                                              }
+                                            ]
+                                          },
+                                          "Icon": "DiceNpcBattlePreparation",
+                                          "TidContent": "LevelPlay_298750638_InteractContent_298_1",
+                                          "Condition": {
+                                            "Conditions": [
+                                              {
+                                                "$type": "ICompareVarCondition",
+                                                "Var1": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_艾莉盖特_返回次数"
+                                                },
+                                                "Var2": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_艾莉盖特_已处理次数"
+                                                }
+                                              },
+                                              {
+                                                "$type": "ICompareDungeonId",
+                                                "Type": "CompareDungeonId",
+                                                "DungeonId": 8
+                                              },
+                                              {
+                                                "$type": "ICheckEntitiesExist",
+                                                "Type": "CheckEntitesExist",
+                                                "EntityIds": [
+                                                  298750622
+                                                ],
+                                                "NullMask": 1
+                                              }
+                                            ]
+                                          },
+                                          "OptionLockTypeList": [
+                                            "OnMotor"
+                                          ],
+                                          "OptionUnlockTypeList": [
+                                            "OnMecha"
+                                          ],
+                                          "NullMask": 53
+                                        },
+                                        "EntityId": 298750637
+                                      }
+                                    ]
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                },
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 520,
+                                  "Desc": "已召唤NPC再次对话",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750638_ChildQuestTip_298_4",
+                                  "EnterActions": [],
+                                  "FinishActions": [
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "棋盘召唤"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 8000195,
+                                      "ActionGuid": "245bceb4b8094a67a659fc36dff3b50f",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "IGlobalVarRef",
+                                            "Source": "Global",
+                                            "Keyword": "骰子_艾莉盖特_固定点会话"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue",
+                                              "Value": true
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 8000196,
+                                      "ActionGuid": "ec93d750dca144d787f860063ce61082",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "SetVar",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "ISetVar",
+                                          "VarLeft": {
+                                            "$type": "ISelfVarRef",
+                                            "Source": "Self",
+                                            "Name": "日程NPC交互"
+                                          },
+                                          "VarRight": {
+                                            "$type": "IConstVarRef",
+                                            "Value": {
+                                              "$type": "BooleanValue"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "ActionId": 8000234,
+                                      "ActionGuid": "e91160b42ebd497489f26d50d12d8a6b",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IDoInteractQuestCondition",
+                                    "AddOptions": [
+                                      {
+                                        "Option": {
+                                          "Guid": "9e8fb873d61842749ae0d52ea8583516",
+                                          "Type": {
+                                            "$type": "IInteractActions",
+                                            "Type": "Actions",
+                                            "Actions": [
+                                              {
+                                                "Name": "ChangeTeamPosition",
+                                                "Params": {
+                                                  "Data0": {
+                                                    "$type": "IChangeTeamPosition",
+                                                    "PositionId": -101
+                                                  }
+                                                },
+                                                "ActionId": 8000402,
+                                                "ActionGuid": "d9583e79ec5a44b49d38f94da889e161",
+                                                "NullMask": 2
+                                              }
+                                            ]
+                                          },
+                                          "Icon": "DiceNpcBattlePreparation",
+                                          "TidContent": "LevelPlay_298750638_InteractContent_298_2",
+                                          "Condition": {
+                                            "Conditions": [
+                                              {
+                                                "$type": "ICompareVarCondition",
+                                                "Var1": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_艾莉盖特_返回次数"
+                                                },
+                                                "Var2": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Type": "Int",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_艾莉盖特_已处理次数"
+                                                }
+                                              },
+                                              {
+                                                "$type": "ICompareDungeonId",
+                                                "Type": "CompareDungeonId",
+                                                "DungeonId": 8
+                                              },
+                                              {
+                                                "$type": "ICheckEntitiesExist",
+                                                "Type": "CheckEntitesExist",
+                                                "EntityIds": [
+                                                  298750622
+                                                ],
+                                                "IsExist": true,
+                                                "NullMask": 1
+                                              }
+                                            ]
+                                          },
+                                          "OptionLockTypeList": [
+                                            "OnMotor"
+                                          ],
+                                          "OptionUnlockTypeList": [
+                                            "OnMecha"
+                                          ],
+                                          "NullMask": 53
+                                        },
+                                        "EntityId": 298750622
+                                      }
+                                    ]
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                }
+                              ],
+                              "Count": "Any"
+                            },
+                            {
+                              "$type": "IConditionSelectorBtNode",
+                              "Type": "ConditionSelector",
+                              "Id": 42,
+                              "Desc": "棋盘召唤时黑幕定位",
+                              "PendingClientResults": true,
+                              "Slots": [
+                                {
+                                  "Condition": {
+                                    "Conditions": [
+                                      {
+                                        "$type": "ICompareVarCondition",
+                                        "Var1": {
+                                          "$type": "ISelfVarRef",
+                                          "Source": "Self",
+                                          "Name": "棋盘召唤"
+                                        },
+                                        "Var2": {
+                                          "$type": "IConstVarRef",
+                                          "Value": {
+                                            "$type": "BooleanValue",
+                                            "Value": true
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "Node": {
+                                    "$type": "ISequenceBtNode",
+                                    "Type": "Sequence",
+                                    "Id": 43,
+                                    "Desc": "黑幕唤醒并站到NPC面前",
+                                    "Children": [
+                                      {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 44,
+                                        "Desc": "黑幕淡入",
+                                        "Actions": [
+                                          {
+                                            "Name": "FadeInScreen",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IFadeInScreen",
+                                                "Ease": {
+                                                  "Type": "InOutCubic",
+                                                  "Duration": 0.5
+                                                },
+                                                "ScreenType": "Black",
+                                                "NullMask": 2
+                                              }
+                                            },
+                                            "ActionId": 8000197,
+                                            "ActionGuid": "9a4f69b30c71411f871004619c0dfd16",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "$type": "IChildQuestBtNode",
+                                        "Type": "ChildQuest",
+                                        "Id": 46,
+                                        "Desc": "唤醒并等待NPC加载显示",
+                                        "HideTip": true,
+                                        "TidTip": "LevelPlay_298750638_ChildQuestTip_298_5",
+                                        "EnterActions": [],
+                                        "FinishActions": [
+                                          {
+                                            "Name": "SetVar",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "ISetVar",
+                                                "VarLeft": {
+                                                  "$type": "ISelfVarRef",
+                                                  "Source": "Self",
+                                                  "Name": "本轮已召唤"
+                                                },
+                                                "VarRight": {
+                                                  "$type": "IConstVarRef",
+                                                  "Value": {
+                                                    "$type": "BooleanValue",
+                                                    "Value": true
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 8000205,
+                                            "ActionGuid": "6824c41ea3f848ae906959c7878e25cb",
+                                            "NullMask": 2
+                                          },
+                                          {
+                                            "Name": "SetVar",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "ISetVar",
+                                                "VarLeft": {
+                                                  "$type": "ISelfVarRef",
+                                                  "Source": "Self",
+                                                  "Name": "客户端已卸载"
+                                                },
+                                                "VarRight": {
+                                                  "$type": "IConstVarRef",
+                                                  "Value": {
+                                                    "$type": "BooleanValue"
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 8000269,
+                                            "ActionGuid": "6910b9006f164d96baa12d5eeb3c15d9",
+                                            "NullMask": 2
+                                          }
+                                        ],
+                                        "TrackTarget": {
+                                          "TrackType": {
+                                            "$type": "ITrackLocations",
+                                            "Locations": []
+                                          }
+                                        },
+                                        "Condition": {
+                                          "$type": "IAwakeAndLoadEntityCondition",
+                                          "Type": "AwakeAndLoadEntity",
+                                          "EntityIds": [
+                                            298750622
+                                          ],
+                                          "IsWaitForShow": true,
+                                          "NullMask": 1
+                                        },
+                                        "HideUiExceptTaskList": true,
+                                        "NullMask": 5648
+                                      },
+                                      {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 45,
+                                        "Desc": "玩家定位到NPC正前方1米并面对NPC",
+                                        "Actions": [
+                                          {
+                                            "Name": "SetPlayerPos",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "ISetPlayerPos",
+                                                "TelePortConfig": {
+                                                  "$type": "IFixedPos",
+                                                  "TargetPos": {
+                                                    "X": 1130794.25,
+                                                    "Y": -298896.21875,
+                                                    "Z": 150.0,
+                                                    "A": 38.77000045776367,
+                                                    "NullMask": 15
+                                                  }
+                                                },
+                                                "DisableAutoFadeInScreen": true,
+                                                "NullMask": 1
+                                              }
+                                            },
+                                            "ActionId": 8000198,
+                                            "ActionGuid": "9b42da060ca54b8dba1a1d0ca3d5759c",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 47,
+                                        "Desc": "黑幕内完成镜头设置后淡出",
+                                        "Actions": [
+                                          {
+                                            "Name": "ResetPlayerCameraFocus",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IResetPlayerCameraFocus",
+                                                "ResetType": {
+                                                  "$type": "IResetPlayerFocusToFixedDirection",
+                                                  "Type": "ResetToFixedDirection",
+                                                  "Direction": {
+                                                    "Y": -17.9143009185791,
+                                                    "Z": 71.4872817993164,
+                                                    "NullMask": 7
+                                                  }
+                                                },
+                                                "NullMask": 3
+                                              }
+                                            },
+                                            "ActionId": 8000287,
+                                            "ActionGuid": "2dfea1cace214cff98962b4baf06813b",
+                                            "NullMask": 2
+                                          },
+                                          {
+                                            "Name": "AdjustPlayerCamera",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IAdjustPlayerCamera",
+                                                "Option": {
+                                                  "$type": "IAdjustBasicCamera",
+                                                  "Priority": 100,
+                                                  "FadeOutTime": 0.30000001192092896,
+                                                  "ArmLength": 100.60921478271484,
+                                                  "MinumArmLength": 100.60921478271484,
+                                                  "MaxiumArmLength": 100.60921478271484,
+                                                  "Offset": {
+                                                    "NullMask": 7
+                                                  },
+                                                  "Fov": 75.0,
+                                                  "IsSynchronous": true,
+                                                  "NullMask": 128
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 8000404,
+                                            "ActionGuid": "ce67cd637d644a2faf7055fec48c293b",
+                                            "NullMask": 2
+                                          },
+                                          {
+                                            "Name": "FadeOutScreen",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IFadeOutScreen",
+                                                "Ease": {
+                                                  "Type": "InOutCubic",
+                                                  "Duration": 0.5
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 8000199,
+                                            "ActionGuid": "a93ab197ae6449aaa3b8e9f0e98ed006",
+                                            "NullMask": 2
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "Condition": {
+                                    "Conditions": [
+                                      {
+                                        "$type": "ICompareVarCondition",
+                                        "Var1": {
+                                          "$type": "ISelfVarRef",
+                                          "Source": "Self",
+                                          "Name": "棋盘召唤"
+                                        },
+                                        "Var2": {
+                                          "$type": "IConstVarRef",
+                                          "Value": {
+                                            "$type": "BooleanValue"
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "Node": {
+                                    "$type": "IActionBtNode",
+                                    "Type": "Action",
+                                    "Id": 48,
+                                    "Desc": "原地进入对话",
+                                    "Actions": []
+                                  }
+                                }
+                              ],
+                              "NullMask": 8192
+                            },
+                            {
+                              "$type": "IConditionSelectorBtNode",
+                              "Type": "ConditionSelector",
+                              "Id": 52,
+                              "Desc": "传送后再次交互直接进入准备，其余交互正常对话",
+                              "PendingClientResults": true,
+                              "Slots": [
+                                {
+                                  "Condition": {
+                                    "Conditions": [
+                                      {
+                                        "$type": "ICompareVarCondition",
+                                        "Var1": {
+                                          "$type": "ISelfVarRef",
+                                          "Source": "Self",
+                                          "Name": "待入场"
+                                        },
+                                        "Var2": {
+                                          "$type": "IConstVarRef",
+                                          "Value": {
+                                            "$type": "BooleanValue",
+                                            "Value": true
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "Node": {
+                                    "$type": "IActionBtNode",
+                                    "Type": "Action",
+                                    "Id": 53,
+                                    "Desc": "消耗棋盘旁二次交互，准备进入对战",
+                                    "Actions": [
+                                      {
+                                        "Name": "SetVar",
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "ISetVar",
+                                            "VarLeft": {
+                                              "$type": "IGlobalVarRef",
+                                              "Source": "Global",
+                                              "Keyword": "骰子_艾莉盖特_选择挑战"
+                                            },
+                                            "VarRight": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue",
+                                                "Value": true
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "ActionId": 8000235,
+                                        "ActionGuid": "7aaa970a2337487d9ae2411d8088e603",
+                                        "NullMask": 2
+                                      },
+                                      {
+                                        "Name": "SetVar",
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "ISetVar",
+                                            "VarLeft": {
+                                              "$type": "ISelfVarRef",
+                                              "Source": "Self",
+                                              "Name": "待入场"
+                                            },
+                                            "VarRight": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "ActionId": 8000236,
+                                        "ActionGuid": "d7821105247046f0b7f6ee3ab270af9e",
+                                        "NullMask": 2
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "Condition": {
+                                    "Conditions": [
+                                      {
+                                        "$type": "ICompareVarCondition",
+                                        "Var1": {
+                                          "$type": "ISelfVarRef",
+                                          "Source": "Self",
+                                          "Name": "待入场"
+                                        },
+                                        "Var2": {
+                                          "$type": "IConstVarRef",
+                                          "Value": {
+                                            "$type": "BooleanValue"
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "Node": {
+                                    "$type": "IConditionSelectorBtNode",
+                                    "Type": "ConditionSelector",
+                                    "Id": 8,
+                                    "Desc": "初见或复刷",
+                                    "PendingClientResults": true,
+                                    "Slots": [
+                                      {
+                                        "Condition": {
+                                          "Conditions": [
+                                            {
+                                              "$type": "ICompareVarCondition",
+                                              "Var1": {
+                                                "$type": "IGlobalVarRef",
+                                                "Source": "Global",
+                                                "Keyword": "骰子_艾莉盖特_初见完成"
+                                              },
+                                              "Var2": {
+                                                "$type": "IConstVarRef",
+                                                "Value": {
+                                                  "$type": "BooleanValue"
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        "Node": {
+                                          "$type": "IConditionSelectorBtNode",
+                                          "Type": "ConditionSelector",
+                                          "Id": 502,
+                                          "Desc": "初见对白按系统本体与棋盘召唤分流",
+                                          "PendingClientResults": true,
+                                          "Slots": [
+                                            {
+                                              "Condition": {
+                                                "Conditions": [
+                                                  {
+                                                    "$type": "ICompareVarCondition",
+                                                    "Var1": {
+                                                      "$type": "ISelfVarRef",
+                                                      "Source": "Self",
+                                                      "Name": "日程NPC交互"
+                                                    },
+                                                    "Var2": {
+                                                      "$type": "IConstVarRef",
+                                                      "Value": {
+                                                        "$type": "BooleanValue",
+                                                        "Value": true
+                                                      }
+                                                    }
+                                                  }
+                                                ]
+                                              },
+                                              "Node": {
+                                                "$type": "IChildQuestBtNode",
+                                                "Type": "ChildQuest",
+                                                "Id": 500,
+                                                "Desc": "初见对白",
+                                                "HideTip": true,
+                                                "TidTip": "LevelPlay_298750638_ChildQuestTip_298_6",
+                                                "EnterActions": [
+                                                  {
+                                                    "Name": "SetVar",
+                                                    "Params": {
+                                                      "Data0": {
+                                                        "$type": "ISetVar",
+                                                        "VarLeft": {
+                                                          "$type": "IGlobalVarRef",
+                                                          "Source": "Global",
+                                                          "Keyword": "骰子_艾莉盖特_选择挑战"
+                                                        },
+                                                        "VarRight": {
+                                                          "$type": "IConstVarRef",
+                                                          "Value": {
+                                                            "$type": "BooleanValue"
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "ActionId": 8000216,
+                                                    "ActionGuid": "ef7a6a9b8d02415899e5cb7ef417bd21",
+                                                    "NullMask": 2
+                                                  }
+                                                ],
+                                                "FinishActions": [
+                                                  {
+                                                    "Name": "SetVar",
+                                                    "Params": {
+                                                      "Data0": {
+                                                        "$type": "ISetVar",
+                                                        "VarLeft": {
+                                                          "$type": "IGlobalVarRef",
+                                                          "Source": "Global",
+                                                          "Keyword": "骰子_艾莉盖特_初见完成"
+                                                        },
+                                                        "VarRight": {
+                                                          "$type": "IConstVarRef",
+                                                          "Value": {
+                                                            "$type": "BooleanValue",
+                                                            "Value": true
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "ActionId": 8000200,
+                                                    "ActionGuid": "61e91fcef555435e85ce6fa751d2ed65",
+                                                    "NullMask": 2
+                                                  }
+                                                ],
+                                                "TrackTarget": {
+                                                  "TrackType": {
+                                                    "$type": "ITrackLocations",
+                                                    "Locations": []
+                                                  }
+                                                },
+                                                "Condition": {
+                                                  "$type": "IPlayFlowQuestCondition",
+                                                  "Type": "PlayFlow",
+                                                  "Flow": {
+                                                    "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                                    "FlowId": 4,
+                                                    "StateId": 1,
+                                                    "FlowGuid": "039991a9fd8f426f8ebec40c7e3d2240"
+                                                  }
+                                                },
+                                                "HideUiExceptTaskList": true,
+                                                "NullMask": 5648
+                                              }
+                                            },
+                                            {
+                                              "Condition": {
+                                                "Conditions": [
+                                                  {
+                                                    "$type": "ICompareVarCondition",
+                                                    "Var1": {
+                                                      "$type": "ISelfVarRef",
+                                                      "Source": "Self",
+                                                      "Name": "日程NPC交互"
+                                                    },
+                                                    "Var2": {
+                                                      "$type": "IConstVarRef",
+                                                      "Value": {
+                                                        "$type": "BooleanValue"
+                                                      }
+                                                    }
+                                                  }
+                                                ]
+                                              },
+                                              "Node": {
+                                                "$type": "IChildQuestBtNode",
+                                                "Type": "ChildQuest",
+                                                "Id": 501,
+                                                "Desc": "召唤NPC初见对白，开始时保持玩家当前镜头",
+                                                "HideTip": true,
+                                                "TidTip": "LevelPlay_298750638_ChildQuestTip_298_18",
+                                                "EnterActions": [
+                                                  {
+                                                    "Name": "SetVar",
+                                                    "Params": {
+                                                      "Data0": {
+                                                        "$type": "ISetVar",
+                                                        "VarLeft": {
+                                                          "$type": "IGlobalVarRef",
+                                                          "Source": "Global",
+                                                          "Keyword": "骰子_艾莉盖特_选择挑战"
+                                                        },
+                                                        "VarRight": {
+                                                          "$type": "IConstVarRef",
+                                                          "Value": {
+                                                            "$type": "BooleanValue"
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "ActionId": 8000289,
+                                                    "ActionGuid": "d0a543a9554b4d33a4c5c03a16976cc5",
+                                                    "NullMask": 2
+                                                  }
+                                                ],
+                                                "FinishActions": [
+                                                  {
+                                                    "Name": "SetVar",
+                                                    "Params": {
+                                                      "Data0": {
+                                                        "$type": "ISetVar",
+                                                        "VarLeft": {
+                                                          "$type": "IGlobalVarRef",
+                                                          "Source": "Global",
+                                                          "Keyword": "骰子_艾莉盖特_初见完成"
+                                                        },
+                                                        "VarRight": {
+                                                          "$type": "IConstVarRef",
+                                                          "Value": {
+                                                            "$type": "BooleanValue",
+                                                            "Value": true
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "ActionId": 8000290,
+                                                    "ActionGuid": "38eca604a0e54f6f8cf399f8122d58c1",
+                                                    "NullMask": 2
+                                                  },
+                                                  {
+                                                    "Name": "RestorePlayerCameraAdjustment",
+                                                    "Params": {
+                                                      "Data0": {
+                                                        "$type": "IRestorePlayerCameraAdjustment"
+                                                      }
+                                                    },
+                                                    "ActionId": 8000407,
+                                                    "ActionGuid": "a7929b405b144be6a4454d0222175a99",
+                                                    "NullMask": 2
+                                                  }
+                                                ],
+                                                "TrackTarget": {
+                                                  "TrackType": {
+                                                    "$type": "ITrackLocations",
+                                                    "Locations": []
+                                                  }
+                                                },
+                                                "Condition": {
+                                                  "$type": "IPlayFlowQuestCondition",
+                                                  "Type": "PlayFlow",
+                                                  "Flow": {
+                                                    "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                                    "FlowId": 4,
+                                                    "StateId": 5,
+                                                    "FlowGuid": "51d383ff32fc4b27b92381133510b3b3"
+                                                  }
+                                                },
+                                                "HideUiExceptTaskList": true,
+                                                "NullMask": 5648
+                                              }
+                                            }
+                                          ],
+                                          "NullMask": 8192
+                                        }
+                                      },
+                                      {
+                                        "Condition": {
+                                          "Conditions": [
+                                            {
+                                              "$type": "ICompareVarCondition",
+                                              "Var1": {
+                                                "$type": "IGlobalVarRef",
+                                                "Source": "Global",
+                                                "Keyword": "骰子_艾莉盖特_初见完成"
+                                              },
+                                              "Var2": {
+                                                "$type": "IConstVarRef",
+                                                "Value": {
+                                                  "$type": "BooleanValue",
+                                                  "Value": true
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        "Node": {
+                                          "$type": "IConditionSelectorBtNode",
+                                          "Type": "ConditionSelector",
+                                          "Id": 602,
+                                          "Desc": "复刷对白按系统本体与棋盘召唤分流",
+                                          "PendingClientResults": true,
+                                          "Slots": [
+                                            {
+                                              "Condition": {
+                                                "Conditions": [
+                                                  {
+                                                    "$type": "ICompareVarCondition",
+                                                    "Var1": {
+                                                      "$type": "ISelfVarRef",
+                                                      "Source": "Self",
+                                                      "Name": "日程NPC交互"
+                                                    },
+                                                    "Var2": {
+                                                      "$type": "IConstVarRef",
+                                                      "Value": {
+                                                        "$type": "BooleanValue",
+                                                        "Value": true
+                                                      }
+                                                    }
+                                                  }
+                                                ]
+                                              },
+                                              "Node": {
+                                                "$type": "IChildQuestBtNode",
+                                                "Type": "ChildQuest",
+                                                "Id": 600,
+                                                "Desc": "复刷对白",
+                                                "HideTip": true,
+                                                "TidTip": "LevelPlay_298750638_ChildQuestTip_298_7",
+                                                "EnterActions": [
+                                                  {
+                                                    "Name": "SetVar",
+                                                    "Params": {
+                                                      "Data0": {
+                                                        "$type": "ISetVar",
+                                                        "VarLeft": {
+                                                          "$type": "IGlobalVarRef",
+                                                          "Source": "Global",
+                                                          "Keyword": "骰子_艾莉盖特_选择挑战"
+                                                        },
+                                                        "VarRight": {
+                                                          "$type": "IConstVarRef",
+                                                          "Value": {
+                                                            "$type": "BooleanValue"
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "ActionId": 8000217,
+                                                    "ActionGuid": "fa79ca281ebe4a459aa36318a091e727",
+                                                    "NullMask": 2
+                                                  }
+                                                ],
+                                                "FinishActions": [],
+                                                "TrackTarget": {
+                                                  "TrackType": {
+                                                    "$type": "ITrackLocations",
+                                                    "Locations": []
+                                                  }
+                                                },
+                                                "Condition": {
+                                                  "$type": "IPlayFlowQuestCondition",
+                                                  "Type": "PlayFlow",
+                                                  "Flow": {
+                                                    "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                                    "FlowId": 4,
+                                                    "StateId": 4,
+                                                    "FlowGuid": "ce8323fb4abe4472841062557f66004c"
+                                                  }
+                                                },
+                                                "HideUiExceptTaskList": true,
+                                                "NullMask": 5648
+                                              }
+                                            },
+                                            {
+                                              "Condition": {
+                                                "Conditions": [
+                                                  {
+                                                    "$type": "ICompareVarCondition",
+                                                    "Var1": {
+                                                      "$type": "ISelfVarRef",
+                                                      "Source": "Self",
+                                                      "Name": "日程NPC交互"
+                                                    },
+                                                    "Var2": {
+                                                      "$type": "IConstVarRef",
+                                                      "Value": {
+                                                        "$type": "BooleanValue"
+                                                      }
+                                                    }
+                                                  }
+                                                ]
+                                              },
+                                              "Node": {
+                                                "$type": "IChildQuestBtNode",
+                                                "Type": "ChildQuest",
+                                                "Id": 601,
+                                                "Desc": "召唤NPC复刷对白，开始时保持玩家当前镜头",
+                                                "HideTip": true,
+                                                "TidTip": "LevelPlay_298750638_ChildQuestTip_298_19",
+                                                "EnterActions": [
+                                                  {
+                                                    "Name": "SetVar",
+                                                    "Params": {
+                                                      "Data0": {
+                                                        "$type": "ISetVar",
+                                                        "VarLeft": {
+                                                          "$type": "IGlobalVarRef",
+                                                          "Source": "Global",
+                                                          "Keyword": "骰子_艾莉盖特_选择挑战"
+                                                        },
+                                                        "VarRight": {
+                                                          "$type": "IConstVarRef",
+                                                          "Value": {
+                                                            "$type": "BooleanValue"
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "ActionId": 8000292,
+                                                    "ActionGuid": "26c25c48823c4fd68af9e6b4ee9ed214",
+                                                    "NullMask": 2
+                                                  }
+                                                ],
+                                                "FinishActions": [
+                                                  {
+                                                    "Name": "RestorePlayerCameraAdjustment",
+                                                    "Params": {
+                                                      "Data0": {
+                                                        "$type": "IRestorePlayerCameraAdjustment"
+                                                      }
+                                                    },
+                                                    "ActionId": 8000408,
+                                                    "ActionGuid": "04b7ad408c874155a3643e93522a42bf",
+                                                    "NullMask": 2
+                                                  }
+                                                ],
+                                                "TrackTarget": {
+                                                  "TrackType": {
+                                                    "$type": "ITrackLocations",
+                                                    "Locations": []
+                                                  }
+                                                },
+                                                "Condition": {
+                                                  "$type": "IPlayFlowQuestCondition",
+                                                  "Type": "PlayFlow",
+                                                  "Flow": {
+                                                    "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                                    "FlowId": 4,
+                                                    "StateId": 6,
+                                                    "FlowGuid": "6d48661785dc47c1a505ff34a2192630"
+                                                  }
+                                                },
+                                                "HideUiExceptTaskList": true,
+                                                "NullMask": 5648
+                                              }
+                                            }
+                                          ],
+                                          "NullMask": 8192
+                                        }
+                                      }
+                                    ],
+                                    "NullMask": 8192
+                                  }
+                                }
+                              ],
+                              "NullMask": 8192
+                            },
+                            {
+                              "$type": "IConditionSelectorBtNode",
+                              "Type": "ConditionSelector",
+                              "Id": 49,
+                              "Desc": "选择挑战后按入口传送或打开准备界面",
+                              "PendingClientResults": true,
+                              "Slots": [
+                                {
+                                  "Condition": {
+                                    "Conditions": [
+                                      {
+                                        "$type": "ICompareVarCondition",
+                                        "Var1": {
+                                          "$type": "IGlobalVarRef",
+                                          "Source": "Global",
+                                          "Keyword": "骰子_艾莉盖特_选择挑战"
+                                        },
+                                        "Var2": {
+                                          "$type": "IConstVarRef",
+                                          "Value": {
+                                            "$type": "BooleanValue",
+                                            "Value": true
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "Node": {
+                                    "$type": "IConditionSelectorBtNode",
+                                    "Type": "ConditionSelector",
+                                    "Id": 54,
+                                    "Desc": "值班本体入口传送棋盘旁，其余入口在棋盘旁开战",
+                                    "PendingClientResults": true,
+                                    "Slots": [
+                                      {
+                                        "Condition": {
+                                          "Conditions": [
+                                            {
+                                              "$type": "ICompareVarCondition",
+                                              "Var1": {
+                                                "$type": "ISelfVarRef",
+                                                "Source": "Self",
+                                                "Name": "日程NPC交互"
+                                              },
+                                              "Var2": {
+                                                "$type": "IConstVarRef",
+                                                "Value": {
+                                                  "$type": "BooleanValue",
+                                                  "Value": true
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        "Node": {
+                                          "$type": "ISequenceBtNode",
+                                          "Type": "Sequence",
+                                          "Id": 55,
+                                          "Desc": "本体对白选择挑战后黑幕传送，等待棋盘旁再次交互",
+                                          "Children": [
+                                            {
+                                              "$type": "IActionBtNode",
+                                              "Type": "Action",
+                                              "Id": 56,
+                                              "Desc": "黑幕淡入",
+                                              "Actions": [
+                                                {
+                                                  "Name": "FadeInScreen",
+                                                  "Params": {
+                                                    "Data0": {
+                                                      "$type": "IFadeInScreen",
+                                                      "Ease": {
+                                                        "Type": "InOutCubic",
+                                                        "Duration": 0.5
+                                                      },
+                                                      "ScreenType": "Black",
+                                                      "NullMask": 2
+                                                    }
+                                                  },
+                                                  "ActionId": 8000238,
+                                                  "ActionGuid": "bbafb6601fcc405799ce8027df9eccec",
+                                                  "NullMask": 2
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "$type": "IChildQuestBtNode",
+                                              "Type": "ChildQuest",
+                                              "Id": 58,
+                                              "Desc": "对白选择挑战后唤醒并等待棋盘NPC显示",
+                                              "HideTip": true,
+                                              "TidTip": "LevelPlay_298750638_ChildQuestTip_298_14",
+                                              "EnterActions": [],
+                                              "FinishActions": [],
+                                              "TrackTarget": {
+                                                "TrackType": {
+                                                  "$type": "ITrackLocations",
+                                                  "Locations": []
+                                                }
+                                              },
+                                              "Condition": {
+                                                "$type": "IAwakeAndLoadEntityCondition",
+                                                "Type": "AwakeAndLoadEntity",
+                                                "EntityIds": [
+                                                  298750622
+                                                ],
+                                                "IsWaitForShow": true,
+                                                "NullMask": 1
+                                              },
+                                              "HideUiExceptTaskList": true,
+                                              "NullMask": 5648
+                                            },
+                                            {
+                                              "$type": "IActionBtNode",
+                                              "Type": "Action",
+                                              "Id": 57,
+                                              "Desc": "玩家定位到NPC正前方1米并面对NPC",
+                                              "Actions": [
+                                                {
+                                                  "Name": "SetPlayerPos",
+                                                  "Params": {
+                                                    "Data0": {
+                                                      "$type": "ISetPlayerPos",
+                                                      "TelePortConfig": {
+                                                        "$type": "IFixedPos",
+                                                        "TargetPos": {
+                                                          "X": 1130794.25,
+                                                          "Y": -298896.21875,
+                                                          "Z": 150.0,
+                                                          "A": 38.77000045776367,
+                                                          "NullMask": 15
+                                                        }
+                                                      },
+                                                      "DisableAutoFadeInScreen": true,
+                                                      "NullMask": 1
+                                                    }
+                                                  },
+                                                  "ActionId": 8000239,
+                                                  "ActionGuid": "341109e0f4a04fef9983dab6c44bb789",
+                                                  "NullMask": 2
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "$type": "IChildQuestBtNode",
+                                              "Type": "ChildQuest",
+                                              "Id": 61,
+                                              "Desc": "传送后确认棋盘NPC在客户端加载完成，避免远处唤醒跳过等待",
+                                              "HideTip": true,
+                                              "TidTip": "LevelPlay_298750638_ChildQuestTip_298_15",
+                                              "EnterActions": [],
+                                              "FinishActions": [
+                                                {
+                                                  "Name": "SetVar",
+                                                  "Params": {
+                                                    "Data0": {
+                                                      "$type": "ISetVar",
+                                                      "VarLeft": {
+                                                        "$type": "ISelfVarRef",
+                                                        "Source": "Self",
+                                                        "Name": "本轮已召唤"
+                                                      },
+                                                      "VarRight": {
+                                                        "$type": "IConstVarRef",
+                                                        "Value": {
+                                                          "$type": "BooleanValue",
+                                                          "Value": true
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "ActionId": 8000260,
+                                                  "ActionGuid": "390d1066aecd4a5ba9725644b70c85b7",
+                                                  "NullMask": 2
+                                                },
+                                                {
+                                                  "Name": "SetVar",
+                                                  "Params": {
+                                                    "Data0": {
+                                                      "$type": "ISetVar",
+                                                      "VarLeft": {
+                                                        "$type": "ISelfVarRef",
+                                                        "Source": "Self",
+                                                        "Name": "客户端已卸载"
+                                                      },
+                                                      "VarRight": {
+                                                        "$type": "IConstVarRef",
+                                                        "Value": {
+                                                          "$type": "BooleanValue"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "ActionId": 8000270,
+                                                  "ActionGuid": "f814ba5abdf14d6a9d805a0c45f3ec68",
+                                                  "NullMask": 2
+                                                }
+                                              ],
+                                              "TrackTarget": {
+                                                "TrackType": {
+                                                  "$type": "ITrackLocations",
+                                                  "Locations": []
+                                                }
+                                              },
+                                              "Condition": {
+                                                "$type": "ICheckClientConditionGroupQuestCondition",
+                                                "Type": "CheckClientConditionGroup",
+                                                "Condition": {
+                                                  "Conditions": [
+                                                    {
+                                                      "$type": "ICheckEntitiesExist",
+                                                      "Type": "CheckEntitesExist",
+                                                      "EntityIds": [
+                                                        298750622
+                                                      ],
+                                                      "IsExist": true,
+                                                      "IsFinishLoading": true,
+                                                      "NullMask": 1
+                                                    }
+                                                  ]
+                                                }
+                                              },
+                                              "HideUiExceptTaskList": true,
+                                              "NullMask": 5648
+                                            },
+                                            {
+                                              "$type": "IActionBtNode",
+                                              "Type": "Action",
+                                              "Id": 60,
+                                              "Desc": "显示召唤NPC图标并等待玩家再次交互",
+                                              "Actions": [
+                                                {
+                                                  "Name": "SetVar",
+                                                  "Params": {
+                                                    "Data0": {
+                                                      "$type": "ISetVar",
+                                                      "VarLeft": {
+                                                        "$type": "IGlobalVarRef",
+                                                        "Source": "Global",
+                                                        "Keyword": "骰子_艾莉盖特_固定点会话"
+                                                      },
+                                                      "VarRight": {
+                                                        "$type": "IConstVarRef",
+                                                        "Value": {
+                                                          "$type": "BooleanValue",
+                                                          "Value": true
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "ActionId": 8000241,
+                                                  "ActionGuid": "7a241831c3a2406182ce2e3d0eb90c68",
+                                                  "NullMask": 2
+                                                },
+                                                {
+                                                  "Name": "SetVar",
+                                                  "Params": {
+                                                    "Data0": {
+                                                      "$type": "ISetVar",
+                                                      "VarLeft": {
+                                                        "$type": "ISelfVarRef",
+                                                        "Source": "Self",
+                                                        "Name": "棋盘名字显示"
+                                                      },
+                                                      "VarRight": {
+                                                        "$type": "IConstVarRef",
+                                                        "Value": {
+                                                          "$type": "BooleanValue"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "ActionId": 8000242,
+                                                  "ActionGuid": "ee64094de74c42908a3a50316e4112bc",
+                                                  "NullMask": 2
+                                                },
+                                                {
+                                                  "Name": "SetVar",
+                                                  "Params": {
+                                                    "Data0": {
+                                                      "$type": "ISetVar",
+                                                      "VarLeft": {
+                                                        "$type": "ISelfVarRef",
+                                                        "Source": "Self",
+                                                        "Name": "待入场"
+                                                      },
+                                                      "VarRight": {
+                                                        "$type": "IConstVarRef",
+                                                        "Value": {
+                                                          "$type": "BooleanValue",
+                                                          "Value": true
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "ActionId": 8000243,
+                                                  "ActionGuid": "119052e6837647dbbd57caed78d28d61",
+                                                  "NullMask": 2
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "$type": "IActionBtNode",
+                                              "Type": "Action",
+                                              "Id": 59,
+                                              "Desc": "黑幕淡出",
+                                              "Actions": [
+                                                {
+                                                  "Name": "ResetPlayerCameraFocus",
+                                                  "Params": {
+                                                    "Data0": {
+                                                      "$type": "IResetPlayerCameraFocus",
+                                                      "ResetType": {
+                                                        "$type": "IResetPlayerFocusToFixedDirection",
+                                                        "Type": "ResetToFixedDirection",
+                                                        "Direction": {
+                                                          "Y": -17.9143009185791,
+                                                          "Z": 71.4872817993164,
+                                                          "NullMask": 7
+                                                        }
+                                                      },
+                                                      "NullMask": 3
+                                                    }
+                                                  },
+                                                  "ActionId": 8000288,
+                                                  "ActionGuid": "18628283dc874e9ca49b37da8b062703",
+                                                  "NullMask": 2
+                                                },
+                                                {
+                                                  "Name": "FadeOutScreen",
+                                                  "Params": {
+                                                    "Data0": {
+                                                      "$type": "IFadeOutScreen",
+                                                      "Ease": {
+                                                        "Type": "InOutCubic",
+                                                        "Duration": 0.5
+                                                      }
+                                                    }
+                                                  },
+                                                  "ActionId": 8000240,
+                                                  "ActionGuid": "4de864b3a40e4f19bca797ab802b2739",
+                                                  "NullMask": 2
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "Condition": {
+                                          "Conditions": [
+                                            {
+                                              "$type": "ICompareVarCondition",
+                                              "Var1": {
+                                                "$type": "ISelfVarRef",
+                                                "Source": "Self",
+                                                "Name": "日程NPC交互"
+                                              },
+                                              "Var2": {
+                                                "$type": "IConstVarRef",
+                                                "Value": {
+                                                  "$type": "BooleanValue"
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        },
+                                        "Node": {
+                                          "$type": "IActionBtNode",
+                                          "Type": "Action",
+                                          "Id": 50,
+                                          "Desc": "选择挑战，打开骰子准备界面",
+                                          "Actions": [
+                                            {
+                                              "Name": "OpenSystemBoard",
+                                              "Params": {
+                                                "Data0": {
+                                                  "$type": "IOpenSystemBoard",
+                                                  "SystemType": "DiceNpcBattlePreparation",
+                                                  "BoardId": 1001,
+                                                  "NullMask": 16
+                                                }
+                                              },
+                                              "ActionId": 8000218,
+                                              "ActionGuid": "41753ce50bf94509a2e89038d824df11",
+                                              "NullMask": 2
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    ],
+                                    "NullMask": 8192
+                                  }
+                                },
+                                {
+                                  "Condition": {
+                                    "Conditions": [
+                                      {
+                                        "$type": "ICompareVarCondition",
+                                        "Var1": {
+                                          "$type": "IGlobalVarRef",
+                                          "Source": "Global",
+                                          "Keyword": "骰子_艾莉盖特_选择挑战"
+                                        },
+                                        "Var2": {
+                                          "$type": "IConstVarRef",
+                                          "Value": {
+                                            "$type": "BooleanValue"
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "Node": {
+                                    "$type": "IActionBtNode",
+                                    "Type": "Action",
+                                    "Id": 51,
+                                    "Desc": "选择离开，继续等待交互",
+                                    "Actions": []
+                                  }
+                                }
+                              ],
+                              "NullMask": 8192
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "$type": "ISequenceBtNode",
+                        "Type": "Sequence",
+                        "Id": 9,
+                        "Desc": "处理一次返回",
+                        "Children": [
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 11,
+                            "Desc": "等待新返回记录",
+                            "HideTip": true,
+                            "TidTip": "LevelPlay_298750638_ChildQuestTip_298_8",
+                            "EnterActions": [],
+                            "FinishActions": [],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "ICheckConditionGroupQuestCondition",
+                              "Type": "CheckConditionGroup",
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICompareVarCondition",
+                                    "Var1": {
+                                      "$type": "IGlobalVarRef",
+                                      "Type": "Int",
+                                      "Source": "Global",
+                                      "Keyword": "骰子_艾莉盖特_返回次数"
+                                    },
+                                    "Compare": "Gt",
+                                    "Var2": {
+                                      "$type": "IGlobalVarRef",
+                                      "Type": "Int",
+                                      "Source": "Global",
+                                      "Keyword": "骰子_艾莉盖特_已处理次数"
+                                    }
+                                  },
+                                  {
+                                    "$type": "ICompareDungeonId",
+                                    "Type": "CompareDungeonId",
+                                    "DungeonId": 8
+                                  },
+                                  {
+                                    "$type": "ICompareVarCondition",
+                                    "Var1": {
+                                      "$type": "IGlobalVarRef",
+                                      "Source": "Global",
+                                      "Keyword": "骰子_艾莉盖特_固定点会话"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue",
+                                        "Value": true
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "HideUiExceptTaskList": true,
+                            "NullMask": 5648
+                          },
+                          {
+                            "$type": "IActionBtNode",
+                            "Type": "Action",
+                            "Id": 12,
+                            "Desc": "保存本次记录",
+                            "Actions": [
+                              {
+                                "Name": "SetVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetVar",
+                                    "VarLeft": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "本次返回序号"
+                                    },
+                                    "VarRight": {
+                                      "$type": "IGlobalVarRef",
+                                      "Type": "Int",
+                                      "Source": "Global",
+                                      "Keyword": "骰子_艾莉盖特_返回次数"
+                                    }
+                                  }
+                                },
+                                "ActionId": 8000201,
+                                "ActionGuid": "06e4d080d6514f15acffaecc67f925d0",
+                                "NullMask": 2
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "IChildQuestBtNode",
+                            "Type": "ChildQuest",
+                            "Id": 13,
+                            "Desc": "待处理对战返回时加载本地点NPC",
+                            "HideTip": true,
+                            "TidTip": "LevelPlay_298750638_ChildQuestTip_298_9",
+                            "EnterActions": [],
+                            "FinishActions": [
+                              {
+                                "Name": "SetVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetVar",
+                                    "VarLeft": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "本轮已召唤"
+                                    },
+                                    "VarRight": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue",
+                                        "Value": true
+                                      }
+                                    }
+                                  }
+                                },
+                                "ActionId": 8000206,
+                                "ActionGuid": "dd75fe81f16141438507019c99f1cec9",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetVar",
+                                    "VarLeft": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "客户端已卸载"
+                                    },
+                                    "VarRight": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue"
+                                      }
+                                    }
+                                  }
+                                },
+                                "ActionId": 8000271,
+                                "ActionGuid": "7c4a9e932e33489aa89fe40bb7e5209d",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetVar",
+                                    "VarLeft": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "待入场"
+                                    },
+                                    "VarRight": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue"
+                                      }
+                                    }
+                                  }
+                                },
+                                "ActionId": 8000272,
+                                "ActionGuid": "01e82b33b44840639d4abe3eedd1fe0f",
+                                "NullMask": 2
+                              },
+                              {
+                                "Name": "SetVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetVar",
+                                    "VarLeft": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "棋盘名字显示"
+                                    },
+                                    "VarRight": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue"
+                                      }
+                                    }
+                                  }
+                                },
+                                "ActionId": 8000273,
+                                "ActionGuid": "fe1890dd7a0142bbbb86a720107ac021",
+                                "NullMask": 2
+                              }
+                            ],
+                            "TrackTarget": {
+                              "TrackType": {
+                                "$type": "ITrackLocations",
+                                "Locations": []
+                              }
+                            },
+                            "Condition": {
+                              "$type": "IAwakeAndLoadEntityCondition",
+                              "Type": "AwakeAndLoadEntity",
+                              "EntityIds": [
+                                298750622
+                              ],
+                              "IsWaitForShow": true,
+                              "NullMask": 1
+                            },
+                            "HideUiExceptTaskList": true,
+                            "NullMask": 5648
+                          },
+                          {
+                            "$type": "IConditionSelectorBtNode",
+                            "Type": "ConditionSelector",
+                            "Id": 23,
+                            "Desc": "判断战后对白",
+                            "PendingClientResults": true,
+                            "Slots": [
+                              {
+                                "Condition": {
+                                  "Type": "Any",
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICheckDiceGameChallengeState",
+                                      "Type": "CheckDiceGameChallengeState",
+                                      "ChallengeId": 1109,
+                                      "ChallengeState": "Failed"
+                                    },
+                                    {
+                                      "$type": "ICheckDiceGameChallengeState",
+                                      "Type": "CheckDiceGameChallengeState",
+                                      "ChallengeId": 1109
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 24,
+                                  "Desc": "失败对白",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_298750638_ChildQuestTip_298_10",
+                                  "EnterActions": [],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "IPlayFlowQuestCondition",
+                                    "Type": "PlayFlow",
+                                    "Flow": {
+                                      "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                      "FlowId": 4,
+                                      "StateId": 2,
+                                      "FlowGuid": "71247327654b4f18ad463be9515ce4cf"
+                                    }
+                                  },
+                                  "HideUiExceptTaskList": true,
+                                  "NullMask": 5648
+                                }
+                              },
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICheckDiceGameChallengeState",
+                                      "Type": "CheckDiceGameChallengeState",
+                                      "ChallengeId": 1109,
+                                      "ChallengeState": "Succeed"
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IConditionSelectorBtNode",
+                                  "Type": "ConditionSelector",
+                                  "Id": 27,
+                                  "Desc": "胜利对白仅一次",
+                                  "Slots": [
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "IGlobalVarRef",
+                                              "Source": "Global",
+                                              "Keyword": "骰子_艾莉盖特_胜利对白已播"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IChildQuestBtNode",
+                                        "Type": "ChildQuest",
+                                        "Id": 25,
+                                        "Desc": "胜利对白",
+                                        "HideTip": true,
+                                        "TidTip": "LevelPlay_298750638_ChildQuestTip_298_11",
+                                        "EnterActions": [],
+                                        "FinishActions": [
+                                          {
+                                            "Name": "SetVar",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "ISetVar",
+                                                "VarLeft": {
+                                                  "$type": "IGlobalVarRef",
+                                                  "Source": "Global",
+                                                  "Keyword": "骰子_艾莉盖特_胜利对白已播"
+                                                },
+                                                "VarRight": {
+                                                  "$type": "IConstVarRef",
+                                                  "Value": {
+                                                    "$type": "BooleanValue",
+                                                    "Value": true
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 8000228,
+                                            "ActionGuid": "8d09d46d22434b6ca56ced33d7fd7b82",
+                                            "NullMask": 2
+                                          }
+                                        ],
+                                        "TrackTarget": {
+                                          "TrackType": {
+                                            "$type": "ITrackLocations",
+                                            "Locations": []
+                                          }
+                                        },
+                                        "Condition": {
+                                          "$type": "IPlayFlowQuestCondition",
+                                          "Type": "PlayFlow",
+                                          "Flow": {
+                                            "FlowListName": "剧情_4_0_骰子玩法自由挑战",
+                                            "FlowId": 4,
+                                            "StateId": 3,
+                                            "FlowGuid": "5858f2170c2149b9b696a57badc36c26"
+                                          }
+                                        },
+                                        "HideUiExceptTaskList": true,
+                                        "NullMask": 5648
+                                      }
+                                    },
+                                    {
+                                      "Condition": {
+                                        "Conditions": [
+                                          {
+                                            "$type": "ICompareVarCondition",
+                                            "Var1": {
+                                              "$type": "IGlobalVarRef",
+                                              "Source": "Global",
+                                              "Keyword": "骰子_艾莉盖特_胜利对白已播"
+                                            },
+                                            "Var2": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue",
+                                                "Value": true
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "Node": {
+                                        "$type": "IActionBtNode",
+                                        "Type": "Action",
+                                        "Id": 28,
+                                        "Desc": "已播，跳过对白",
+                                        "Actions": []
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "Condition": {
+                                  "Conditions": [
+                                    {
+                                      "$type": "ICompareVarCondition",
+                                      "Var1": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue"
+                                        }
+                                      },
+                                      "Var2": {
+                                        "$type": "IConstVarRef",
+                                        "Type": "Int",
+                                        "Value": {
+                                          "$type": "IntValue"
+                                        }
+                                      }
+                                    }
+                                  ]
+                                },
+                                "Node": {
+                                  "$type": "IActionBtNode",
+                                  "Type": "Action",
+                                  "Id": 26,
+                                  "Desc": "无结果，跳过对白",
+                                  "Actions": []
+                                }
+                              }
+                            ],
+                            "NullMask": 8192
+                          },
+                          {
+                            "$type": "IActionBtNode",
+                            "Type": "Action",
+                            "Id": 22,
+                            "Desc": "登记本次已处理",
+                            "Actions": [
+                              {
+                                "Name": "SetVar",
+                                "Params": {
+                                  "Data0": {
+                                    "$type": "ISetVar",
+                                    "VarLeft": {
+                                      "$type": "IGlobalVarRef",
+                                      "Type": "Int",
+                                      "Source": "Global",
+                                      "Keyword": "骰子_艾莉盖特_已处理次数"
+                                    },
+                                    "VarRight": {
+                                      "$type": "ISelfVarRef",
+                                      "Type": "Int",
+                                      "Source": "Self",
+                                      "Name": "本次返回序号"
+                                    }
+                                  }
+                                },
+                                "ActionId": 8000202,
+                                "ActionGuid": "5da65ef4042e467fbe43576aaf9dd1c0",
+                                "NullMask": 2
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "Count": "Any"
+                  }
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 72,
+                  "Desc": "客户端出流送且返回记录处理完成后销毁本轮召唤NPC",
+                  "HideTip": true,
+                  "TidTip": "LevelPlay_298750638_ChildQuestTip_298_12",
+                  "EnterActions": [],
+                  "FinishActions": [
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Source": "Self",
+                            "Name": "本轮已召唤"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 8000265,
+                      "ActionGuid": "20d9390142d547f1af8ebbeab36c03bc",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "DestroyEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IDestroyEntity",
+                          "EntityIds": [
+                            298750622
+                          ]
+                        }
+                      },
+                      "ActionId": 8000266,
+                      "ActionGuid": "a63f6e1eeff84ef2a6beb6bd3f3dc62e",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Source": "Self",
+                            "Name": "待入场"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 8000267,
+                      "ActionGuid": "0f1dc3118a9b4ac6ac8b010c8ca61b09",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Source": "Self",
+                            "Name": "客户端已卸载"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue"
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 8000268,
+                      "ActionGuid": "8981107244a4410db1434d74860666cf",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "SetVar",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ISetVar",
+                          "VarLeft": {
+                            "$type": "ISelfVarRef",
+                            "Source": "Self",
+                            "Name": "棋盘名字显示"
+                          },
+                          "VarRight": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        }
+                      },
+                      "ActionId": 4000004,
+                      "ActionGuid": "c59908af174c4bd29eefed28b154645a",
+                      "NullMask": 2
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ICheckConditionGroupQuestCondition",
+                    "Type": "CheckConditionGroup",
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICompareVarCondition",
+                          "Var1": {
+                            "$type": "ISelfVarRef",
+                            "Source": "Self",
+                            "Name": "本轮已召唤"
+                          },
+                          "Var2": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        },
+                        {
+                          "$type": "ICompareVarCondition",
+                          "Var1": {
+                            "$type": "ISelfVarRef",
+                            "Source": "Self",
+                            "Name": "客户端已卸载"
+                          },
+                          "Var2": {
+                            "$type": "IConstVarRef",
+                            "Value": {
+                              "$type": "BooleanValue",
+                              "Value": true
+                            }
+                          }
+                        },
+                        {
+                          "$type": "ICompareDungeonId",
+                          "Type": "CompareDungeonId",
+                          "DungeonId": 8
+                        },
+                        {
+                          "$type": "ICompareVarCondition",
+                          "Var1": {
+                            "$type": "IGlobalVarRef",
+                            "Type": "Int",
+                            "Source": "Global",
+                            "Keyword": "骰子_艾莉盖特_返回次数"
+                          },
+                          "Var2": {
+                            "$type": "IGlobalVarRef",
+                            "Type": "Int",
+                            "Source": "Global",
+                            "Keyword": "骰子_艾莉盖特_已处理次数"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "HideUiExceptTaskList": true,
+                  "NullMask": 5648
+                },
+                {
+                  "$type": "IRepeaterBtNode",
+                  "Type": "Repeater",
+                  "Id": 73,
+                  "Desc": "持续监听召唤NPC的客户端加载与卸载",
+                  "Child": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 74,
+                    "Desc": "完整加载后才监听出流送",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 76,
+                        "Desc": "先确认召唤NPC在客户端完整加载，避免未加载时误清理",
+                        "HideTip": true,
+                        "TidTip": "LevelPlay_298750638_ChildQuestTip_298_16",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "SetVar",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetVar",
+                                "VarLeft": {
+                                  "$type": "ISelfVarRef",
+                                  "Source": "Self",
+                                  "Name": "客户端已卸载"
+                                },
+                                "VarRight": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue"
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 8000263,
+                            "ActionGuid": "41a5371bf4ad4cfcac8c522a251f8837",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICheckClientConditionGroupQuestCondition",
+                          "Type": "CheckClientConditionGroup",
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICheckEntitiesExist",
+                                "Type": "CheckEntitesExist",
+                                "EntityIds": [
+                                  298750622
+                                ],
+                                "IsExist": true,
+                                "IsFinishLoading": true,
+                                "NullMask": 1
+                              }
+                            ]
+                          }
+                        },
+                        "HideUiExceptTaskList": true,
+                        "NullMask": 5648
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 77,
+                        "Desc": "监听已召唤NPC离开客户端流送范围",
+                        "HideTip": true,
+                        "TidTip": "LevelPlay_298750638_ChildQuestTip_298_17",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "SetVar",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetVar",
+                                "VarLeft": {
+                                  "$type": "ISelfVarRef",
+                                  "Source": "Self",
+                                  "Name": "客户端已卸载"
+                                },
+                                "VarRight": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue",
+                                    "Value": true
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 8000264,
+                            "ActionGuid": "3a6ba9cd6e6447ba8a3529b42d044d2d",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "ICheckClientConditionGroupQuestCondition",
+                          "Type": "CheckClientConditionGroup",
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "ISelfVarRef",
+                                  "Source": "Self",
+                                  "Name": "本轮已召唤"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue",
+                                    "Value": true
+                                  }
+                                }
+                              },
+                              {
+                                "$type": "ICheckEntitiesExist",
+                                "Type": "CheckEntitesExist",
+                                "EntityIds": [
+                                  298750622
+                                ],
+                                "NullMask": 1
+                              }
+                            ]
+                          }
+                        },
+                        "HideUiExceptTaskList": true,
+                        "NullMask": 5648
+                      }
+                    ]
+                  }
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 10,
+              "Desc": "清理召唤会话后刷新，重新监听本体与棋盘交互",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "IsTrackOnlyWhenQuestBind": true,
+    "NullMask": 524295
+  }
+}

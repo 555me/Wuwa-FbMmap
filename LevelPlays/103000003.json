@@ -1,0 +1,312 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "103000003.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_103000007",
+      "e_100_103000010",
+      "e_100_103000011"
+    ],
+    "Reference": [
+      "e_100_32000019",
+      "e_100_103000007",
+      "e_100_103000010",
+      "e_100_103000011"
+    ],
+    "Id": 103000003,
+    "Key": "玩法样例-全息训练-限时击杀多波怪",
+    "Type": "Challenge",
+    "TidName": "LevelPlay_103000003_LevelPlayName_0_2",
+    "LevelId": 100,
+    "InstanceId": 8,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 32000019,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {},
+    "ReferenceAllEntity": [
+      103000007,
+      103000010,
+      103000011
+    ],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 16,
+              "Desc": "",
+              "SaveConfig": {},
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 2,
+                  "Desc": "交互开启挑战",
+                  "TidTip": "LevelPlay_103000003_ChildQuestTip_0_3",
+                  "EnterActions": [
+                    {
+                      "Name": "AwakeEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAwakeEntity",
+                          "EntityIds": [
+                            103000007
+                          ]
+                        }
+                      },
+                      "ActionId": 4000045,
+                      "ActionGuid": "564f614e088347d780585cf708748ba1",
+                      "NullMask": 2
+                    }
+                  ],
+                  "FinishActions": [
+                    {
+                      "Name": "Wait",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IWait",
+                          "Time": 1.0
+                        }
+                      },
+                      "ActionId": 4000046,
+                      "ActionGuid": "561e29e2363f455d8a513bd89534aae0",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "CommonTip",
+                      "Params": {
+                        "Data0": {
+                          "$type": "ICommonTip",
+                          "TipOption": {
+                            "$type": "ICommonTipChallengeCondition",
+                            "TidMainText": "LevelPlay_103000003_ChallengeConditionMainText_0_2",
+                            "TidSubText": "LevelPlay_103000003_ChallengeConditionSubText_0_2"
+                          }
+                        }
+                      },
+                      "ActionId": 4000047,
+                      "ActionGuid": "0bea929fc7bc4ca0b75424c411150249",
+                      "NullMask": 2
+                    }
+                  ],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ICheckEntityStateQuestCondition",
+                    "Type": "CheckEntityState",
+                    "Conditions": [
+                      {
+                        "EntityId": 103000007,
+                        "State": "关卡.Common.状态.激活"
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 4,
+                  "Desc": "并行步骤",
+                  "Children": [
+                    {
+                      "$type": "ISequenceBtNode",
+                      "Type": "Sequence",
+                      "Id": 5,
+                      "Desc": "失败规则",
+                      "Children": [
+                        {
+                          "$type": "IQuestFailedBtNode",
+                          "Type": "QuestFailed",
+                          "Id": 15,
+                          "Desc": "失败检测",
+                          "FailedCondition": {
+                            "Timer": {
+                              "Time": 60,
+                              "NullMask": 1
+                            },
+                            "CanGiveUp": true,
+                            "IsTransferFailure": true,
+                            "IsTeamDeathFailure": true,
+                            "AddTimeConfig": {
+                              "MonsterConfig": {
+                                "NormalAddTime": 5
+                              }
+                            },
+                            "NullMask": 7
+                          },
+                          "FinishActions": [
+                            {
+                              "Name": "Wait",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IWait",
+                                  "Time": 1.0
+                                }
+                              },
+                              "ActionId": 4000048,
+                              "ActionGuid": "45ccb2f7f6814a3b9ced83c3613778b0",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "Prompt",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IPrompt",
+                                  "GeneralTextId": 15
+                                }
+                              },
+                              "ActionId": 4000049,
+                              "ActionGuid": "4210cf7b3926453dbe25b99390feee50",
+                              "NullMask": 2
+                            }
+                          ],
+                          "NullMask": 16
+                        }
+                      ]
+                    },
+                    {
+                      "$type": "ISequenceBtNode",
+                      "Type": "Sequence",
+                      "Id": 6,
+                      "Desc": "挑战流程",
+                      "Children": [
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 11,
+                          "Desc": "阶段1-击杀目标",
+                          "TidTip": "LevelPlay_103000003_ChildQuestTip_0_4",
+                          "EnterActions": [
+                            {
+                              "Name": "AwakeEntity",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IAwakeEntity",
+                                  "EntityIds": [
+                                    103000010
+                                  ]
+                                }
+                              },
+                              "ActionId": 4000050,
+                              "ActionGuid": "8af5e796e9934e388a94bb1549b651e4",
+                              "NullMask": 2
+                            }
+                          ],
+                          "FinishActions": [
+                            {
+                              "Name": "Wait",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IWait",
+                                  "Time": 1.0
+                                }
+                              },
+                              "ActionId": 4000051,
+                              "ActionGuid": "5406729ffc6142cda881cc23bda3ad51",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "ChangeEntityState",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IChangeEntityStateDirectly",
+                                  "EntityId": 103000007,
+                                  "State": "关卡.Common.状态.完成"
+                                }
+                              },
+                              "ActionId": 4000052,
+                              "ActionGuid": "536ed0219dd1450ba212cabf40b1a0fc",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "Prompt",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IPrompt",
+                                  "GeneralTextId": 14
+                                }
+                              },
+                              "ActionId": 4000053,
+                              "ActionGuid": "69a14d0a7a374baaa9164ff8c366e1de",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "AwakeEntity",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IAwakeEntity",
+                                  "EntityIds": [
+                                    103000011
+                                  ]
+                                }
+                              },
+                              "ActionId": 4000054,
+                              "ActionGuid": "80dab6d1e405429183d730ba98e11941",
+                              "NullMask": 2
+                            }
+                          ],
+                          "TrackTarget": {
+                            "TrackType": {
+                              "$type": "ITrackLocations",
+                              "Locations": []
+                            }
+                          },
+                          "Condition": {
+                            "$type": "IMonsterCreatorQuestCondition",
+                            "Type": "MonsterCreator",
+                            "MonsterCreatorEntityIds": [
+                              103000010
+                            ]
+                          },
+                          "NullMask": 1536
+                        },
+                        {
+                          "$type": "IQuestSucceedBtNode",
+                          "Type": "QuestSucceed",
+                          "Id": 12,
+                          "Desc": "挑战成功"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 65571
+  }
+}

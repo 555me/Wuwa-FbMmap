@@ -1,0 +1,471 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "298750129.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "e_8_298750631",
+      "e_8_298750572",
+      "l_8_298750129",
+      "f_237750013_5"
+    ],
+    "Id": 298750129,
+    "Key": "佣兵给巧克力豆",
+    "Type": "Quest",
+    "TidName": "LevelPlay_298750129_LevelPlayName_298_1",
+    "LevelId": 8,
+    "InternalDest": "",
+    "LevelPlayEntityId": 298750631,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "IAutomaticRewardParam",
+      "Type": "Automatic",
+      "RewardId": 9054
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "IFixedDateTimeRefresh",
+      "Type": "FixedDateTime",
+      "UpdateType": "Daily"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 7
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "接受巧克力豆",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "每日对话",
+          "Children": [
+            {
+              "$type": "IRepeaterBtNode",
+              "Type": "Repeater",
+              "Id": 8,
+              "Desc": "拒绝可再次对话；接受才退出并完成玩法",
+              "Child": {
+                "$type": "IConditionSelectorBtNode",
+                "Type": "ConditionSelector",
+                "Id": 2,
+                "Desc": "初见/复刷",
+                "Slots": [
+                  {
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICheckLevelPlayCompleteNumber",
+                          "Type": "CheckLevelPlayCompleteNumber",
+                          "LevelId": 298750129
+                        }
+                      ]
+                    },
+                    "Node": {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 3,
+                      "Desc": "初见完整对话",
+                      "TidTip": "LevelPlay_298750129_ChildQuestTip_298_1",
+                      "EnterActions": [
+                        {
+                          "Name": "SetVar",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ISetVar",
+                              "VarLeft": {
+                                "$type": "ISelfVarRef",
+                                "Source": "Self",
+                                "Name": "接受巧克力豆"
+                              },
+                              "VarRight": {
+                                "$type": "IConstVarRef",
+                                "Value": {
+                                  "$type": "BooleanValue"
+                                }
+                              }
+                            }
+                          },
+                          "ActionId": 4000009,
+                          "ActionGuid": "8c596e3ed2c54146856463a156c14f36",
+                          "NullMask": 2
+                        }
+                      ],
+                      "FinishActions": [
+                        {
+                          "Name": "EntityTurnTo",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IEntityTurnTo",
+                              "EntityId": 298750572,
+                              "Target": {
+                                "$type": "IActorTurnToPositionData",
+                                "Type": "Position",
+                                "Pos": {
+                                  "X": 1176512.125,
+                                  "Y": -556491.625,
+                                  "Z": 47584.0,
+                                  "NullMask": 7
+                                }
+                              },
+                              "NullMask": 1
+                            }
+                          },
+                          "ActionId": 4000006,
+                          "ActionGuid": "e43a76fa629b4e1d97d96253b7280440",
+                          "NullMask": 3
+                        }
+                      ],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IDoInteractQuestCondition",
+                        "AddOptions": [
+                          {
+                            "Option": {
+                              "Guid": "b2b54b23654e430288f00f3db32788f1",
+                              "Type": {
+                                "$type": "IInteractFlow",
+                                "Flow": {
+                                  "FlowListName": "剧情_4_0_下城_冒泡",
+                                  "FlowId": 5,
+                                  "StateId": 1
+                                }
+                              },
+                              "TidContent": "LevelPlay_298750129_InteractContent_298_2",
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICheckLevelPlayState",
+                                    "Type": "CheckLevelPlayState",
+                                    "LevelId": 298750129,
+                                    "State": "Running"
+                                  }
+                                ]
+                              },
+                              "OptionLockTypeList": [
+                                "OnMotor"
+                              ],
+                              "NullMask": 21
+                            },
+                            "EntityId": 298750572,
+                            "IsManualFinish": true,
+                            "NullMask": 1
+                          }
+                        ]
+                      },
+                      "HideUi": true,
+                      "NullMask": 3584
+                    }
+                  },
+                  {
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICheckLevelPlayCompleteNumber",
+                          "Type": "CheckLevelPlayCompleteNumber",
+                          "LevelId": 298750129,
+                          "Compare": "Ne"
+                        }
+                      ]
+                    },
+                    "Node": {
+                      "$type": "ISequenceBtNode",
+                      "Type": "Sequence",
+                      "Id": 6,
+                      "Desc": "复刷对话与收尾",
+                      "Children": [
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 4,
+                          "Desc": "复刷对话",
+                          "TidTip": "LevelPlay_298750129_ChildQuestTip_298_2",
+                          "EnterActions": [
+                            {
+                              "Name": "SetVar",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "ISetVar",
+                                  "VarLeft": {
+                                    "$type": "ISelfVarRef",
+                                    "Source": "Self",
+                                    "Name": "接受巧克力豆"
+                                  },
+                                  "VarRight": {
+                                    "$type": "IConstVarRef",
+                                    "Value": {
+                                      "$type": "BooleanValue"
+                                    }
+                                  }
+                                }
+                              },
+                              "ActionId": 4000010,
+                              "ActionGuid": "c8024cd8f96b4226b58e10de4c9229b1",
+                              "NullMask": 2
+                            }
+                          ],
+                          "FinishActions": [],
+                          "TrackTarget": {
+                            "TrackType": {
+                              "$type": "ITrackLocations",
+                              "Locations": []
+                            }
+                          },
+                          "Condition": {
+                            "$type": "IDoInteractQuestCondition",
+                            "AddOptions": [
+                              {
+                                "Option": {
+                                  "Guid": "7940014ecbfe45d48eadc8f5d9a490fb",
+                                  "Type": {
+                                    "$type": "IInteractFlow",
+                                    "Flow": {
+                                      "FlowListName": "剧情_4_0_下城_冒泡",
+                                      "FlowId": 5,
+                                      "StateId": 2
+                                    }
+                                  },
+                                  "TidContent": "LevelPlay_298750129_InteractContent_298_1",
+                                  "Condition": {
+                                    "Conditions": [
+                                      {
+                                        "$type": "ICheckLevelPlayState",
+                                        "Type": "CheckLevelPlayState",
+                                        "LevelId": 298750129,
+                                        "State": "Running"
+                                      }
+                                    ]
+                                  },
+                                  "OptionLockTypeList": [
+                                    "OnMotor"
+                                  ],
+                                  "NullMask": 21
+                                },
+                                "EntityId": 298750572,
+                                "NullMask": 1
+                              }
+                            ]
+                          },
+                          "HideUi": true,
+                          "NullMask": 3584
+                        },
+                        {
+                          "$type": "IConditionSelectorBtNode",
+                          "Type": "ConditionSelector",
+                          "Id": 9,
+                          "Desc": "接受后后台收尾，拒绝后收尾完再交互",
+                          "Slots": [
+                            {
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICompareVarCondition",
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "接受巧克力豆"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue",
+                                        "Value": true
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "Node": {
+                                "$type": "IActionBtNode",
+                                "Type": "Action",
+                                "Id": 7,
+                                "Desc": "后台收尾并转回",
+                                "Actions": [
+                                  {
+                                    "Name": "RunActions",
+                                    "Async": true,
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IRunActions",
+                                        "ActionList": [
+                                          {
+                                            "Name": "PlayMontage",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IPlayMontage",
+                                                "EntityId": 298750572,
+                                                "ActionMontage": {
+                                                  "Path": "/Game/Aki/Character/NPC/MaleM/BaseAnim/Stand_Invite_Bagsnack_End_Montage.Stand_Invite_Bagsnack_End_Montage"
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 4000005,
+                                            "ActionGuid": "937864ba34844f6892fc0d2686158349",
+                                            "NullMask": 3
+                                          },
+                                          {
+                                            "Name": "EntityLookAt",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IEntityLookAt",
+                                                "EntityId": 298750572,
+                                                "Pos": {
+                                                  "X": 1176512.125,
+                                                  "Y": -556491.625,
+                                                  "Z": 47584.0,
+                                                  "NullMask": 7
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 4000007,
+                                            "ActionGuid": "0fd3bffced93456fbc1c65acd6b6a640",
+                                            "NullMask": 3
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "ActionId": 4000008,
+                                    "ActionGuid": "80866069da394b3cbf139a95f51228e1",
+                                    "NullMask": 3
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "Condition": {
+                                "Conditions": [
+                                  {
+                                    "$type": "ICompareVarCondition",
+                                    "Var1": {
+                                      "$type": "ISelfVarRef",
+                                      "Source": "Self",
+                                      "Name": "接受巧克力豆"
+                                    },
+                                    "Var2": {
+                                      "$type": "IConstVarRef",
+                                      "Value": {
+                                        "$type": "BooleanValue"
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              "Node": {
+                                "$type": "IActionBtNode",
+                                "Type": "Action",
+                                "Id": 10,
+                                "Desc": "拒绝后收尾并转回，再允许交互",
+                                "Actions": [
+                                  {
+                                    "Name": "RunActions",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IRunActions",
+                                        "ActionList": [
+                                          {
+                                            "Name": "PlayMontage",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IPlayMontage",
+                                                "EntityId": 298750572,
+                                                "ActionMontage": {
+                                                  "Path": "/Game/Aki/Character/NPC/MaleM/BaseAnim/Stand_Invite_Bagsnack_End_Montage.Stand_Invite_Bagsnack_End_Montage"
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 4000012,
+                                            "ActionGuid": "1d881acfab644a9994d60d05b1c0e2a2",
+                                            "NullMask": 3
+                                          },
+                                          {
+                                            "Name": "EntityLookAt",
+                                            "Params": {
+                                              "Data0": {
+                                                "$type": "IEntityLookAt",
+                                                "EntityId": 298750572,
+                                                "Pos": {
+                                                  "X": 1176512.125,
+                                                  "Y": -556491.625,
+                                                  "Z": 47584.0,
+                                                  "NullMask": 7
+                                                }
+                                              }
+                                            },
+                                            "ActionId": 4000013,
+                                            "ActionGuid": "9df84f3919184467b77076deae895fa1",
+                                            "NullMask": 3
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "ActionId": 4000011,
+                                    "ActionGuid": "93d57eae28f141d69f291e4eefa5c781",
+                                    "NullMask": 3
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "ExitCondition": {
+                "Conditions": [
+                  {
+                    "$type": "ICompareVarCondition",
+                    "Var1": {
+                      "$type": "ISelfVarRef",
+                      "Source": "Self",
+                      "Name": "接受巧克力豆"
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Value": {
+                        "$type": "BooleanValue",
+                        "Value": true
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 5,
+              "Desc": "领取巧克力豆",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 1026
+  }
+}

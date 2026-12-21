@@ -1,0 +1,472 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "158800010.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "l_8_158800001"
+    ],
+    "Reference": [
+      "e_8_158800016",
+      "e_8_158800004",
+      "l_8_158800001",
+      "q_158800013",
+      "f_158800004_1",
+      "f_158800004_3"
+    ],
+    "WeakReference": [
+      "q_158800013"
+    ],
+    "Type": "Hidden",
+    "Id": 158800010,
+    "DungeonId": 8,
+    "TidName": "Quest_158800010_QuestName_158_2",
+    "Key": "（隐藏UI）椿生态初见",
+    "TidDesc": "Quest_158800010_QuestDesc_158_2",
+    "RegionId": "Region11",
+    "DistributeType": "System",
+    "ProvideType": {
+      "Conditions": [
+        {
+          "$type": "IPreChildQuestCondtion",
+          "Type": "PreChildQuest",
+          "PreChildQuest": {
+            "QuestId": 158800013,
+            "ChildQuestId": 4
+          }
+        }
+      ],
+      "NullMask": 2
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 4,
+              "Desc": "开启换角色的玩法",
+              "Actions": [
+                {
+                  "Name": "EnableLevelPlay",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IEnableLevelPlay",
+                      "Configs": [
+                        {
+                          "LevelPlayId": 158800001,
+                          "Enable": true
+                        }
+                      ]
+                    }
+                  },
+                  "ActionId": 3000003,
+                  "ActionGuid": "4732c2f250424520b9367ef1fa26f8f4",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IParallelSelectBtNode",
+              "Type": "ParallelSelect",
+              "Id": 6,
+              "Desc": "",
+              "Children": [
+                {
+                  "$type": "IAlwaysFalseBtNode",
+                  "Type": "AlwaysFalse",
+                  "Id": 7,
+                  "Desc": "",
+                  "Child": {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 8,
+                    "Desc": "检测玩家性别，为女则激活状态记录实体",
+                    "TidTip": "Quest_158800010_ChildQuestTip_158_6",
+                    "EnterActions": [],
+                    "FinishActions": [
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 158800016,
+                            "State": "关卡.Common.状态.激活"
+                          }
+                        },
+                        "ActionId": 3000001,
+                        "ActionGuid": "297a48f745b243eaa5fbe811d67a2d4b",
+                        "NullMask": 2
+                      }
+                    ],
+                    "TrackTarget": {
+                      "TrackType": {
+                        "$type": "ITrackLocations",
+                        "Locations": []
+                      }
+                    },
+                    "Condition": {
+                      "$type": "ICheckConditionGroupQuestCondition",
+                      "Type": "CheckConditionGroup",
+                      "Condition": {
+                        "Conditions": [
+                          {
+                            "$type": "ICheckPlayerGender",
+                            "Type": "CheckPlayerGender",
+                            "Gender": "F"
+                          }
+                        ]
+                      }
+                    },
+                    "NullMask": 1536
+                  }
+                },
+                {
+                  "$type": "IAlwaysFalseBtNode",
+                  "Type": "AlwaysFalse",
+                  "Id": 18,
+                  "Desc": "",
+                  "Child": {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 19,
+                    "Desc": "检测玩家性别，为男则完成状态记录实体",
+                    "TidTip": "Quest_158800010_ChildQuestTip_158_12",
+                    "EnterActions": [],
+                    "FinishActions": [
+                      {
+                        "Name": "ChangeEntityState",
+                        "Params": {
+                          "Data0": {
+                            "$type": "IChangeEntityStateDirectly",
+                            "EntityId": 158800016,
+                            "State": "关卡.Common.状态.完成"
+                          }
+                        },
+                        "ActionId": 3000009,
+                        "ActionGuid": "37fd9843c9d1487b899a232bc1a4758d",
+                        "NullMask": 2
+                      }
+                    ],
+                    "TrackTarget": {
+                      "TrackType": {
+                        "$type": "ITrackLocations",
+                        "Locations": []
+                      }
+                    },
+                    "Condition": {
+                      "$type": "ICheckConditionGroupQuestCondition",
+                      "Type": "CheckConditionGroup",
+                      "Condition": {
+                        "Conditions": [
+                          {
+                            "$type": "ICheckPlayerGender",
+                            "Type": "CheckPlayerGender"
+                          }
+                        ]
+                      }
+                    },
+                    "NullMask": 1536
+                  }
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 9,
+                  "Desc": "自动通过，给判断性别占位",
+                  "TidTip": "Quest_158800010_ChildQuestTip_158_7",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "Condition": {
+                    "$type": "ICompareVarConditionInChildQuest",
+                    "Type": "CompareVar",
+                    "Conditions": [
+                      {
+                        "Var1": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue"
+                          }
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                }
+              ],
+              "Count": "Any"
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 10,
+              "Desc": "区分男女",
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareEntityStateCondition",
+                        "Type": "CompareEntityState",
+                        "EntityId": 158800016,
+                        "State": "关卡.Common.状态.激活"
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 11,
+                    "Desc": "女",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 2,
+                        "Desc": "和悬崖边的椿对话",
+                        "TidTip": "Quest_158800010_ChildQuestTip_158_2",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 1.5
+                              }
+                            },
+                            "ActionId": 3000005,
+                            "ActionGuid": "133f0941c6a54023bb6de78fb7bedcf3",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SetTime",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IAdjustTodTime",
+                                "Hour": 6,
+                                "Min": 9
+                              }
+                            },
+                            "ActionId": 3000006,
+                            "ActionGuid": "fd86b5ac65c142299929c9f9c764f016",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IDoInteractQuestCondition",
+                          "AddOptions": [
+                            {
+                              "Option": {
+                                "Guid": "7d1d9424a2634eb3aeed736b3f797e25",
+                                "Type": {
+                                  "$type": "IInteractActions",
+                                  "Type": "Actions",
+                                  "Actions": [
+                                    {
+                                      "Name": "PlayFlow",
+                                      "Async": true,
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IPlayFlow",
+                                          "FlowListName": "剧情_角色生态_椿",
+                                          "FlowId": 1,
+                                          "StateId": 3
+                                        }
+                                      },
+                                      "ActionId": 3000002,
+                                      "ActionGuid": "92c5e9f9940243c88b70db04ebb4e2c8",
+                                      "NullMask": 3
+                                    }
+                                  ]
+                                },
+                                "NullMask": 4
+                              },
+                              "EntityId": 158800004
+                            }
+                          ]
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 5,
+                        "Desc": "坐下后对话",
+                        "Actions": [
+                          {
+                            "Name": "PlayFlow",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IPlayFlow",
+                                "FlowListName": "剧情_角色生态_椿",
+                                "FlowId": 3,
+                                "StateId": 3
+                              }
+                            },
+                            "ActionId": 3000007,
+                            "ActionGuid": "e06e0792d84444388e671a557a329d2f",
+                            "NullMask": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareEntityStateCondition",
+                        "Type": "CompareEntityState",
+                        "EntityId": 158800016,
+                        "State": "关卡.Common.状态.完成"
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 15,
+                    "Desc": "男",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 16,
+                        "Desc": "和悬崖边的椿对话",
+                        "TidTip": "Quest_158800010_ChildQuestTip_158_11",
+                        "EnterActions": [],
+                        "FinishActions": [
+                          {
+                            "Name": "Wait",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IWait",
+                                "Time": 1.5
+                              }
+                            },
+                            "ActionId": 3000010,
+                            "ActionGuid": "4ddbabf5eaed41fabc7fdab59fd5ba09",
+                            "NullMask": 2
+                          },
+                          {
+                            "Name": "SetTime",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IAdjustTodTime",
+                                "Hour": 6,
+                                "Min": 9
+                              }
+                            },
+                            "ActionId": 3000011,
+                            "ActionGuid": "4b7ee2d27fb9497aa328cbe51fb3e8a9",
+                            "NullMask": 2
+                          }
+                        ],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IDoInteractQuestCondition",
+                          "AddOptions": [
+                            {
+                              "Option": {
+                                "Guid": "7ff87589439a4f6884bcec1231100cde",
+                                "Type": {
+                                  "$type": "IInteractActions",
+                                  "Type": "Actions",
+                                  "Actions": [
+                                    {
+                                      "Name": "PlayFlow",
+                                      "Async": true,
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IPlayFlow",
+                                          "FlowListName": "剧情_角色生态_椿",
+                                          "FlowId": 1,
+                                          "StateId": 1
+                                        }
+                                      },
+                                      "ActionId": 3000008,
+                                      "ActionGuid": "81f7e3ab90634cd49dddbcbcedc69ecc",
+                                      "NullMask": 3
+                                    }
+                                  ]
+                                },
+                                "NullMask": 4
+                              },
+                              "EntityId": 158800004
+                            }
+                          ]
+                        },
+                        "NullMask": 1536
+                      },
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 17,
+                        "Desc": "坐下后对话",
+                        "Actions": [
+                          {
+                            "Name": "PlayFlow",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IPlayFlow",
+                                "FlowListName": "剧情_角色生态_椿",
+                                "FlowId": 3,
+                                "StateId": 2
+                              }
+                            },
+                            "ActionId": 3000012,
+                            "ActionGuid": "62185f1a3e0e4c5395101f8b57ac17f2",
+                            "NullMask": 2
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 7
+  }
+}

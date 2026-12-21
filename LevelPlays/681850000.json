@@ -1,0 +1,354 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "681850000.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Id": 681850000,
+    "Key": "NPC_AI行为树_Lv0_上阵单张1C",
+    "Type": "DecisionBt",
+    "BindSystems": [
+      "Bvb"
+    ],
+    "TidName": "LevelPlay_681850000_LevelPlayName_681_3",
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "记录手牌1",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "记录手牌2",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "记录场上卡牌1",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "记录场上卡牌2",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "记录场上位置1",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "记录场上位置2",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "NPC能量最大可能值",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "随机数",
+          "Type": "Float",
+          "Value": {
+            "$type": "FloatValue"
+          }
+        },
+        {
+          "Name": "是否结束回合",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 4,
+              "Desc": "",
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISystemVarRef",
+                          "Type": "Int",
+                          "Source": "System",
+                          "Var": {
+                            "$type": "IBvbCurRound",
+                            "Type": "BvbCurRound"
+                          }
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 1
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 5,
+                    "Desc": "",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 9,
+                        "Desc": "",
+                        "Actions": [
+                          {
+                            "Name": "SetVar",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetVar",
+                                "VarLeft": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "记录手牌1"
+                                },
+                                "VarRight": {
+                                  "$type": "ISystemVarRef",
+                                  "Type": "Int",
+                                  "Source": "System",
+                                  "Var": {
+                                    "$type": "IBvbFetchHandCard",
+                                    "Type": "BvbFetchHandCard",
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "IBvbCardFilterCompareCost",
+                                          "Cost": 1
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 4000030,
+                            "ActionGuid": "e73f8c131fcb42dc962416ec598a37ed",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IActionWithResultBtNode",
+                        "Type": "ActionWithResult",
+                        "Id": 7,
+                        "Desc": "",
+                        "Action": {
+                          "Name": "BvbSendAiEvent",
+                          "Params": {
+                            "UnionIndex": 1,
+                            "Data1": {
+                              "$type": "IBvbSendAiEvent",
+                              "EventData": {
+                                "$type": "IBvbAiDeployData",
+                                "Type": "AIDeploy",
+                                "HandCard": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "记录手牌1"
+                                },
+                                "BoardPos": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 1
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "ActionId": 4000041,
+                          "ActionGuid": "319ce714e1754ce9a96188157e9dde40",
+                          "NullMask": 2
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISystemVarRef",
+                          "Type": "Int",
+                          "Source": "System",
+                          "Var": {
+                            "$type": "IBvbCurRound",
+                            "Type": "BvbCurRound"
+                          }
+                        },
+                        "Compare": "Gt",
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 1
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 6,
+                    "Desc": "",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 10,
+                        "Desc": "",
+                        "Actions": [
+                          {
+                            "Name": "SetVar",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetVar",
+                                "VarLeft": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "记录手牌1"
+                                },
+                                "VarRight": {
+                                  "$type": "ISystemVarRef",
+                                  "Type": "Int",
+                                  "Source": "System",
+                                  "Var": {
+                                    "$type": "IBvbFetchHandCard",
+                                    "Type": "BvbFetchHandCard",
+                                    "Condition": {
+                                      "Conditions": [
+                                        {
+                                          "$type": "IBvbCardFilterCompareCost",
+                                          "Cost": 1
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 4000050,
+                            "ActionGuid": "44328e7df79943caa4f16ec4d640694a",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IActionWithResultBtNode",
+                        "Type": "ActionWithResult",
+                        "Id": 11,
+                        "Desc": "",
+                        "Action": {
+                          "Name": "BvbSendAiEvent",
+                          "Params": {
+                            "UnionIndex": 1,
+                            "Data1": {
+                              "$type": "IBvbSendAiEvent",
+                              "EventData": {
+                                "$type": "IBvbAiDeployData",
+                                "Type": "AIDeploy",
+                                "HandCard": {
+                                  "$type": "ISelfVarRef",
+                                  "Type": "Int",
+                                  "Source": "Self",
+                                  "Name": "记录手牌1"
+                                },
+                                "BoardPos": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 2
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "ActionId": 4000060,
+                          "ActionGuid": "851f0358b2db46e18f0db4632752e01a",
+                          "NullMask": 2
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": ""
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 24
+  }
+}

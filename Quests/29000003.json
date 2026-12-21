@@ -1,0 +1,211 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "29000003.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_32_29000013",
+      "e_32_29000012"
+    ],
+    "Reference": [
+      "e_32_29000011",
+      "e_32_29000013",
+      "e_32_29000012",
+      "f_31000162_8",
+      "f_31000162_5"
+    ],
+    "Type": "Test",
+    "Id": 29000003,
+    "DungeonId": 32,
+    "TidName": "Quest_29000003_QuestName_0_2",
+    "Key": "任务屏蔽联机节点",
+    "TidDesc": "Quest_29000003_QuestDesc_0_2",
+    "RegionId": "RegionTest",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "AddInteractOption": {
+      "Option": {
+        "Guid": "b5627a6b7e764f61973be1d7036d6c3c",
+        "Type": {
+          "$type": "IInteractFlow",
+          "Flow": {
+            "FlowListName": "剧情_QuestText",
+            "FlowId": 8,
+            "StateId": 1
+          }
+        },
+        "TidContent": "Quest_29000003_InteractContent_0_3",
+        "NullMask": 4
+      },
+      "EntityId": 29000011
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "到达指定区域",
+              "TidTip": "Quest_29000003_ChildQuestTip_0_4",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": [
+                    {
+                      "X": -8240.0,
+                      "Y": -8590.0,
+                      "Z": 20.0,
+                      "NullMask": 7
+                    }
+                  ]
+                },
+                "Effect": "ShortLightBeam",
+                "NullMask": 8
+              },
+              "Condition": {
+                "$type": "IReachAreaQuestCondition",
+                "Type": "ReachArea",
+                "Pos": {
+                  "X": -8300.0,
+                  "Y": -8590.0,
+                  "Z": 10.0,
+                  "NullMask": 7
+                },
+                "Range": 300
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 6,
+              "Desc": "",
+              "DisableOnline": true,
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 10,
+                  "Desc": "击杀怪物",
+                  "TidTip": "Quest_29000003_ChildQuestTip_0_5",
+                  "EnterActions": [],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "IKillChildQuestCondition",
+                    "Type": "Kill",
+                    "ExistTargets": [],
+                    "TargetsToAwake": [
+                      29000013,
+                      29000012
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 11,
+                  "Desc": "交付任务",
+                  "TidTip": "Quest_29000003_ChildQuestTip_0_6",
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackEntities",
+                      "Type": "Entities",
+                      "EntityIds": [
+                        29000011
+                      ]
+                    },
+                    "Effect": "ShortLightBeam",
+                    "NullMask": 8
+                  },
+                  "Condition": {
+                    "$type": "IDoInteractQuestCondition",
+                    "AddOptions": [
+                      {
+                        "Option": {
+                          "Guid": "afa7e4dd7302440bbb3deddf8669b95e",
+                          "Type": {
+                            "$type": "IInteractFlow",
+                            "Flow": {
+                              "FlowListName": "剧情_QuestText",
+                              "FlowId": 5,
+                              "StateId": 1
+                            }
+                          },
+                          "TidContent": "Quest_29000003_InteractContent_0_4",
+                          "NullMask": 4
+                        },
+                        "EntityId": 29000011
+                      }
+                    ]
+                  }
+                }
+              ],
+              "NullMask": 8
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [
+                {
+                  "Name": "Log",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ILog",
+                      "Level": "Info",
+                      "Content": "任务结束"
+                    }
+                  },
+                  "ActionId": 3000008,
+                  "ActionGuid": "41a12b7416e6451b933a2e2605e8c6fd",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "CommonTip",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ICommonTip",
+                      "TipOption": {
+                        "$type": "ICommonTipMissionComplete",
+                        "Type": "MissionComplete",
+                        "TidMainText": "Quest_29000003_MissionCompleteMainText_0_2",
+                        "TidSubText": "Quest_29000003_MissionCompleteSubText_0_2"
+                      }
+                    }
+                  },
+                  "ActionId": 3000009,
+                  "ActionGuid": "0289edb819df4b98b51a5dcfc5f72496",
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 163
+  }
+}

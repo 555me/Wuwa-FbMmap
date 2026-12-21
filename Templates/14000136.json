@@ -1,0 +1,214 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Templates",
+  "rootType": "Entity.IEntityTemplate",
+  "source": "14000136.bytes",
+  "data": {
+    "ObjType": "EntityTemplate",
+    "Name": "玩法_骑士_火球",
+    "BlueprintType": "Gameplay408",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_010568a026900d9b4bbd867b71d016966cb8502e5f5a7f8fed5193c830a11153",
+            "Category": {},
+            "Camp": "CommonFriend",
+            "AoiLayer": "Large",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "NoOne"
+          }
+        },
+        {
+          "Key": "EntityStateComponent",
+          "Value": {
+            "$type": "IEntityStateComponent",
+            "Type": "物体阶段",
+            "State": "物体.物体阶段.完整",
+            "StateChangeBehaviors": [
+              {
+                "State": "物体.物体阶段.完全破坏",
+                "Action": [
+                  {
+                    "Name": "TriggerCameraShake",
+                    "Params": {
+                      "UnionIndex": 1,
+                      "Data1": {
+                        "$type": "ITriggerCameraShake",
+                        "CameraShakeConfig": {
+                          "$type": "IConstantCameraShake"
+                        },
+                        "CameraShakeBp": "/Game/Aki/Data/Camera/Level/CS_TempShake.CS_TempShake"
+                      }
+                    },
+                    "ActionId": 1000001,
+                    "ActionGuid": "8f7a2b2527a241999b802f6fb14ede53",
+                    "NullMask": 2
+                  }
+                ],
+                "NullMask": 1
+              }
+            ],
+            "LockConfig": {
+              "NullMask": 1
+            },
+            "NullMask": 2
+          }
+        },
+        {
+          "Key": "TriggerComponent",
+          "Value": {
+            "$type": "ITriggerComponent",
+            "Match": {
+              "OnlyPlayer": true,
+              "NullMask": 2
+            },
+            "Condition": {
+              "Conditions": [
+                {
+                  "$type": "ICompareEntitySelfStateCondition",
+                  "Type": "CompareEntitySelfState",
+                  "State": "物体.物体阶段.完整"
+                }
+              ]
+            },
+            "Actions": [
+              {
+                "Name": "ChangeSelfEntityState",
+                "Params": {
+                  "Data0": {
+                    "$type": "IChangeSelfEntityState",
+                    "EntityState": "物体.物体阶段.完全破坏"
+                  }
+                },
+                "ActionId": 1000002,
+                "ActionGuid": "4b1013d844114e3d82d17bd6e0053285",
+                "NullMask": 2
+              },
+              {
+                "Name": "FireBullet",
+                "Params": {
+                  "Data0": {
+                    "$type": "IFireBullet",
+                    "Type": {
+                      "$type": "IFireBulletTrackTarget",
+                      "BulletId": 200300011,
+                      "Launcher": {
+                        "$type": "IPlayerEntity",
+                        "Type": "Player"
+                      },
+                      "Target": {
+                        "$type": "IPlayerEntity",
+                        "Type": "Player"
+                      }
+                    }
+                  }
+                },
+                "ActionId": 1000003,
+                "ActionGuid": "cc9082fbe4bb4ff687bcd676c17da62a",
+                "NullMask": 2
+              }
+            ],
+            "MatchRoleOption": [
+              {
+                "$type": "IMatchPhantomRole",
+                "Type": "Phantom",
+                "Id": 5008001
+              }
+            ],
+            "NullMask": 8
+          }
+        },
+        {
+          "Key": "SceneItemLifeCycleComponent",
+          "Value": {
+            "$type": "ISceneItemLifeCycleComponent",
+            "CreateStageConfig": {},
+            "DestroyStageConfig": {
+              "PerformDuration": 3.0,
+              "NullMask": 1
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "FightInteractComponent",
+          "Value": {
+            "$type": "IFightInteractComponent",
+            "Disabled": true,
+            "LockRange": -1,
+            "LockOffset": {
+              "Z": 100.0,
+              "NullMask": 7
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "TargetGearComponent",
+          "Value": {
+            "$type": "ITargetGearComponent",
+            "Type": "物体阶段",
+            "CycleStates": [
+              "物体.物体阶段.完整",
+              "物体.物体阶段.完全破坏"
+            ],
+            "HitLogicType": {
+              "$type": "IHitLogicChangeNextAndLockTargetState",
+              "Type": "ChangeNextAndLockTargetState",
+              "TargetState": "物体.物体阶段.完全破坏"
+            },
+            "HitCd": 1.0,
+            "NullMask": 5
+          }
+        },
+        {
+          "Key": "SceneItemMovementComponent",
+          "Value": {
+            "$type": "ISceneItemMovementComponent",
+            "Disabled": true,
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "ISphereTriggerShape",
+              "Type": "Sphere",
+              "Center": {
+                "Z": 400.0,
+                "NullMask": 7
+              },
+              "Radius": 400
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 518051
+            },
+            "NullMask": 1
+          }
+        }
+      ]
+    },
+    "Id": 14000136,
+    "BpPath": "/Game/Aki/UniverseEditor/Entity/Gameplay/YLYX/TsEntity_玩法_火球.TsEntity_玩法_火球",
+    "EntityType": "RollingFireball",
+    "WorldEditorTemplateConfig": {
+      "Icon": "/Game/Aki/UniverseEditor/WorldEditor/Texture/Icon/T_IconMap_Play_Train_UI.T_IconMap_Play_Train_UI",
+      "MainType": "玩法",
+      "SubType": "流程定制",
+      "Tags": ""
+    }
+  }
+}

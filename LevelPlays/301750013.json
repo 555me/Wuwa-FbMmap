@@ -1,0 +1,1320 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "301750013.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_8_301750466",
+      "e_8_301750373"
+    ],
+    "Reference": [
+      "e_8_301750375",
+      "e_8_301750457",
+      "e_8_301750458",
+      "e_8_301751948",
+      "e_8_301750374",
+      "e_8_301752438",
+      "e_8_301750368",
+      "e_8_301750385",
+      "e_8_301750412",
+      "e_8_301750417",
+      "e_8_301750436",
+      "e_8_301750437",
+      "e_8_301750442",
+      "e_8_301750448",
+      "e_8_301750395",
+      "e_8_301750466",
+      "e_8_301750373",
+      "e_8_301750372",
+      "e_8_301750376",
+      "e_8_301752510",
+      "l_8_301750012",
+      "l_8_301750011",
+      "l_8_301750015",
+      "l_8_301750017",
+      "l_8_301750019",
+      "l_8_301750021",
+      "l_8_301750023"
+    ],
+    "WeakReference": [
+      "l_8_301750012"
+    ],
+    "Id": 301750013,
+    "Key": "方块后段",
+    "Type": "Riddle",
+    "TidName": "LevelPlay_301750013_LevelPlayName_301_1",
+    "LevelId": 8,
+    "InternalDest": "",
+    "LevelPlayEntityId": 301750375,
+    "EnterRadius": 99000,
+    "LeaveRadius": 100000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "AutoRestoreTreeAddedPlayerBuff": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 5000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "IAutomaticRewardParam",
+      "Type": "Automatic",
+      "RewardId": 9041
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [
+        {
+          "$type": "IPreLevelPlayCondtion",
+          "Type": "PreLevelPlay",
+          "PreLevelPlay": 301750012
+        }
+      ],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "ExploratoryConfig": {
+      "AddType": 118,
+      "AreaId": 4001002,
+      "NullMask": 1
+    },
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "已开始结算演出",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 47,
+          "Desc": "梦路后段：梦境玩法、出梦与结算",
+          "Children": [
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 44,
+              "Desc": "重登优先补结算，否则继续梦境玩法",
+              "PendingClientResults": true,
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "IGlobalVarRef",
+                          "Type": "Int",
+                          "Source": "Global",
+                          "Keyword": "梦路的遗物_待结算"
+                        },
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 301750013
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "IActionBtNode",
+                    "Type": "Action",
+                    "Id": 43,
+                    "Desc": "已到达 Mark A，直接继续出梦结算",
+                    "Actions": []
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "IGlobalVarRef",
+                          "Type": "Int",
+                          "Source": "Global",
+                          "Keyword": "梦路的遗物_待结算"
+                        },
+                        "Compare": "Ne",
+                        "Var2": {
+                          "$type": "IConstVarRef",
+                          "Type": "Int",
+                          "Value": {
+                            "$type": "IntValue",
+                            "Value": 301750013
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 1,
+                    "Desc": "梦境内存档与回退：到达 Mark A 时结束",
+                    "DisableOnline": true,
+                    "SaveConfig": {
+                      "PosRollbackCfg": {
+                        "RangeEntityId": 301750457,
+                        "PositionEntityId": 301750458,
+                        "NullMask": 1
+                      },
+                      "InitConditionActions": [
+                        {
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ISaveConfigEnterMethod",
+                                "Type": "SaveConfigEnterMethod",
+                                "Compare": "Ne"
+                              }
+                            ]
+                          },
+                          "Action": [
+                            {
+                              "Name": "ChangeEntityState",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IChangeEntityStateDirectly",
+                                  "EntityId": 301751948,
+                                  "State": "关卡.Common.状态.完成"
+                                }
+                              },
+                              "ActionId": 4000975,
+                              "ActionGuid": "e3237f86585946e6ae7e2b43424db0e9",
+                              "NullMask": 2
+                            },
+                            {
+                              "Name": "ChangeEntityState",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IChangeEntityStateDirectly",
+                                  "EntityId": 301750374,
+                                  "State": "关卡.Common.状态.完成"
+                                }
+                              },
+                              "ActionId": 4000262,
+                              "ActionGuid": "f03e6bfbca7e497992453ccf4d551a71",
+                              "NullMask": 2
+                            }
+                          ]
+                        }
+                      ],
+                      "NullMask": 16
+                    },
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 5,
+                        "Desc": "同时确认玩家已入梦且本次入口变量匹配，随后清除入口变量",
+                        "HideTip": true,
+                        "TidTip": "LevelPlay_301750013_ChildQuestTip_301_5",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "Condition": {
+                          "$type": "ICheckConditionGroupQuestCondition",
+                          "Type": "CheckConditionGroup",
+                          "Condition": {
+                            "Conditions": [
+                              {
+                                "$type": "ICheckInRangeProperlyCondition",
+                                "Type": "CheckInRangeProperly",
+                                "RangeEntities": [
+                                  301752438
+                                ],
+                                "InRange": true,
+                                "OnlinePlayerConditionTargetOption": {
+                                  "$type": "IOnlinePlayerConditionTargetHost"
+                                }
+                              },
+                              {
+                                "$type": "ICompareVarCondition",
+                                "Var1": {
+                                  "$type": "IGlobalVarRef",
+                                  "Type": "Int",
+                                  "Source": "Global",
+                                  "Keyword": "梦路的遗物_进行中玩法"
+                                },
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Type": "Int",
+                                  "Value": {
+                                    "$type": "IntValue",
+                                    "Value": 2
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "NullMask": 1552
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 15,
+                        "Desc": "确认已入梦：玩家进入出界判定盒",
+                        "HideTip": true,
+                        "TidTip": "LevelPlay_301750013_ChildQuestTip_301_215",
+                        "EnterActions": [
+                          {
+                            "Name": "EnableTemporaryTeleport",
+                            "Params": {
+                              "UnionIndex": 1,
+                              "Data1": {
+                                "$type": "IEnableTemporaryTeleport",
+                                "RangeEntity": 301750457
+                              }
+                            },
+                            "ActionId": 4000041,
+                            "ActionGuid": "b424e670b36d46779ca4c1850e30d25d",
+                            "NullMask": 2
+                          }
+                        ],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IReachAreaQuestCondition",
+                          "Type": "ReachArea",
+                          "Pos": {
+                            "X": 1318419.0,
+                            "Y": -523580.0,
+                            "Z": 739.0,
+                            "NullMask": 7
+                          },
+                          "Range": 4713,
+                          "RangeEntities": [
+                            301752438
+                          ],
+                          "NullMask": 4
+                        },
+                        "NullMask": 1552
+                      },
+                      {
+                        "$type": "IParallelSelectBtNode",
+                        "Type": "ParallelSelect",
+                        "Id": 21,
+                        "Desc": "梦境后段：主流程与结算前出界监听并行",
+                        "Children": [
+                          {
+                            "$type": "ISequenceBtNode",
+                            "Type": "Sequence",
+                            "Id": 16,
+                            "Desc": "原后段流程：保留调查、提示与结算",
+                            "Children": [
+                              {
+                                "$type": "IActionBtNode",
+                                "Type": "Action",
+                                "Id": 10,
+                                "Desc": "隐藏其它线路残留的场景物件：301750368,301750385,301750412,301750417,301750436,301750437,301750442,301750448,301750395",
+                                "Actions": [
+                                  {
+                                    "Name": "ChangeEntityState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IChangeEntityStateDirectly",
+                                        "EntityId": 301750368,
+                                        "State": "关卡.Common.状态.完成"
+                                      }
+                                    },
+                                    "ActionId": 4000409,
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "ChangeEntityState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IChangeEntityStateDirectly",
+                                        "EntityId": 301750385,
+                                        "State": "关卡.Common.状态.完成"
+                                      }
+                                    },
+                                    "ActionId": 4000410,
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "ChangeEntityState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IChangeEntityStateDirectly",
+                                        "EntityId": 301750412,
+                                        "State": "关卡.Common.状态.完成"
+                                      }
+                                    },
+                                    "ActionId": 4000411,
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "ChangeEntityState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IChangeEntityStateDirectly",
+                                        "EntityId": 301750417,
+                                        "State": "关卡.Common.状态.完成"
+                                      }
+                                    },
+                                    "ActionId": 4000412,
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "ChangeEntityState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IChangeEntityStateDirectly",
+                                        "EntityId": 301750436,
+                                        "State": "关卡.Common.状态.完成"
+                                      }
+                                    },
+                                    "ActionId": 4000413,
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "ChangeEntityState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IChangeEntityStateDirectly",
+                                        "EntityId": 301750437,
+                                        "State": "关卡.Common.状态.完成"
+                                      }
+                                    },
+                                    "ActionId": 4000414,
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "ChangeEntityState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IChangeEntityStateDirectly",
+                                        "EntityId": 301750442,
+                                        "State": "关卡.Common.状态.完成"
+                                      }
+                                    },
+                                    "ActionId": 4000415,
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "ChangeEntityState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IChangeEntityStateDirectly",
+                                        "EntityId": 301750448,
+                                        "State": "关卡.Common.状态.完成"
+                                      }
+                                    },
+                                    "ActionId": 4000416,
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "ChangeEntityState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IChangeEntityStateDirectly",
+                                        "EntityId": 301750395,
+                                        "State": "关卡.时间回放.状态3"
+                                      }
+                                    },
+                                    "ActionId": 4000417,
+                                    "NullMask": 2
+                                  }
+                                ]
+                              },
+                              {
+                                "$type": "IActionBtNode",
+                                "Type": "Action",
+                                "Id": 9,
+                                "Desc": "唤醒并激活进门复活点（7 条线共用）",
+                                "Actions": [
+                                  {
+                                    "Name": "AwakeEntity",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IAwakeEntity",
+                                        "EntityIds": [
+                                          301750466
+                                        ]
+                                      }
+                                    },
+                                    "ActionId": 4000122,
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "ChangeEntityState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IChangeEntityStateDirectly",
+                                        "EntityId": 301751948,
+                                        "State": "关卡.Common.状态.常态"
+                                      }
+                                    },
+                                    "ActionId": 4000944,
+                                    "ActionGuid": "7f6eabdd8da846cd8007f250e0979a19",
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "ChangeEntityState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IChangeEntityStateDirectly",
+                                        "EntityId": 301750466,
+                                        "State": "关卡.Common.状态.激活"
+                                      }
+                                    },
+                                    "ActionId": 4000123,
+                                    "NullMask": 2
+                                  }
+                                ]
+                              },
+                              {
+                                "$type": "IActionBtNode",
+                                "Type": "Action",
+                                "Id": 22,
+                                "Desc": "唤醒最终交互物并显示结算表现",
+                                "Actions": [
+                                  {
+                                    "Name": "AwakeEntity",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IAwakeEntity",
+                                        "EntityIds": [
+                                          301750373
+                                        ]
+                                      }
+                                    },
+                                    "ActionId": 4000011,
+                                    "ActionGuid": "313fbcc649354f4b9fa8a3c6e9a2a56b",
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "ChangeEntityState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IChangeEntityStateDirectly",
+                                        "EntityId": 301750374,
+                                        "State": "关卡.Common.状态.常态"
+                                      }
+                                    },
+                                    "ActionId": 4000945,
+                                    "ActionGuid": "2676002393804f759a97a534ca766aca",
+                                    "NullMask": 2
+                                  }
+                                ]
+                              },
+                              {
+                                "$type": "IParallelSelectBtNode",
+                                "Type": "ParallelSelect",
+                                "Id": 36,
+                                "Desc": "交互随时可进行：入梦后30秒未互动才显示紫色标记",
+                                "Children": [
+                                  {
+                                    "$type": "IChildQuestBtNode",
+                                    "Type": "ChildQuest",
+                                    "Id": 24,
+                                    "Desc": "交互301750373：黑屏→传送到镜头起点→禁用操作，完成后301750374激活播结算seq",
+                                    "TidTip": "LevelPlay_301750013_ChildQuestTip_301_2",
+                                    "EnterActions": [],
+                                    "FinishActions": [
+                                      {
+                                        "Name": "SetVar",
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "ISetVar",
+                                            "VarLeft": {
+                                              "$type": "ISelfVarRef",
+                                              "Source": "Self",
+                                              "Name": "已开始结算演出"
+                                            },
+                                            "VarRight": {
+                                              "$type": "IConstVarRef",
+                                              "Value": {
+                                                "$type": "BooleanValue",
+                                                "Value": true
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "ActionId": 4000070,
+                                        "ActionGuid": "9423e932f4084b229e4cd170e0ae34f2",
+                                        "NullMask": 2
+                                      },
+                                      {
+                                        "Name": "ChangeEntityState",
+                                        "Params": {
+                                          "Data0": {
+                                            "$type": "IChangeEntityStateDirectly",
+                                            "EntityId": 301750374,
+                                            "State": "关卡.Common.状态.激活"
+                                          }
+                                        },
+                                        "ActionId": 4000036,
+                                        "ActionGuid": "061ec5d93a064e1ab76dec4e9cff6a18",
+                                        "NullMask": 2
+                                      }
+                                    ],
+                                    "Condition": {
+                                      "$type": "IDoInteractQuestCondition",
+                                      "AddOptions": [
+                                        {
+                                          "Option": {
+                                            "Guid": "8ab8c5e40fa547fbb4642a04bbe2f8b0",
+                                            "Type": {
+                                              "$type": "IInteractActions",
+                                              "Type": "Actions",
+                                              "Actions": [
+                                                {
+                                                  "Name": "FadeInScreen",
+                                                  "Params": {
+                                                    "Data0": {
+                                                      "$type": "IFadeInScreen",
+                                                      "Ease": {
+                                                        "Type": "InOutCubic",
+                                                        "Duration": 0.5
+                                                      },
+                                                      "ScreenType": "Black",
+                                                      "NullMask": 2
+                                                    }
+                                                  },
+                                                  "ActionId": 4000015,
+                                                  "ActionGuid": "a4ccea6de12a4550910ceeb76b4f20cd",
+                                                  "NullMask": 2
+                                                },
+                                                {
+                                                  "Name": "SetPlayerPos",
+                                                  "Params": {
+                                                    "Data0": {
+                                                      "$type": "ISetPlayerPos",
+                                                      "TelePortConfig": {
+                                                        "$type": "IFixedPos",
+                                                        "TargetPos": {
+                                                          "X": 1321305.0,
+                                                          "Y": -523570.0,
+                                                          "Z": 745.0,
+                                                          "NullMask": 15
+                                                        }
+                                                      },
+                                                      "DisableAutoFadeInScreen": true,
+                                                      "NullMask": 1
+                                                    }
+                                                  },
+                                                  "ActionId": 4000025,
+                                                  "ActionGuid": "20eff0d2a1564e409104277daeea64a1",
+                                                  "NullMask": 2
+                                                },
+                                                {
+                                                  "Name": "SetPlayerOperationRestriction",
+                                                  "Params": {
+                                                    "UnionIndex": 1,
+                                                    "Data1": {
+                                                      "$type": "IDisableAllPlayerOperation",
+                                                      "Type": "DisableAll",
+                                                      "NullMask": 1
+                                                    }
+                                                  },
+                                                  "ActionId": 4000029,
+                                                  "ActionGuid": "e9bad53e9c274aa9956e6cd4928ee323",
+                                                  "NullMask": 2
+                                                }
+                                              ]
+                                            },
+                                            "TidContent": "LevelPlay_301750013_InteractContent_301_1",
+                                            "OptionLockTypeList": [
+                                              "OnMotor"
+                                            ],
+                                            "OptionUnlockTypeList": [
+                                              "OnMecha"
+                                            ],
+                                            "NullMask": 52
+                                          },
+                                          "EntityId": 301750373
+                                        }
+                                      ]
+                                    },
+                                    "NullMask": 1536
+                                  },
+                                  {
+                                    "$type": "IAlwaysFalseBtNode",
+                                    "Type": "AlwaysFalse",
+                                    "Id": 37,
+                                    "Desc": "可选提示分支，不参与完成计数",
+                                    "Child": {
+                                      "$type": "ISequenceBtNode",
+                                      "Type": "Sequence",
+                                      "Id": 38,
+                                      "Desc": "先计时，之后才显示标记",
+                                      "Children": [
+                                        {
+                                          "$type": "IChildQuestBtNode",
+                                          "Type": "ChildQuest",
+                                          "Id": 39,
+                                          "Desc": "入梦后等待30秒（无UI计时器）",
+                                          "HideTip": true,
+                                          "TidTip": "LevelPlay_301750013_ChildQuestTip_301_220",
+                                          "EnterActions": [],
+                                          "FinishActions": [],
+                                          "Condition": {
+                                            "$type": "ITimerQuestCondition",
+                                            "Type": "Timer",
+                                            "Time": 30,
+                                            "TimerType": "WaitTime",
+                                            "NullMask": 1
+                                          },
+                                          "NullMask": 1552
+                                        },
+                                        {
+                                          "$type": "IChildQuestBtNode",
+                                          "Type": "ChildQuest",
+                                          "Id": 40,
+                                          "Desc": "30秒未互动：显示交互物紫色标记",
+                                          "HideTip": true,
+                                          "TidTip": "LevelPlay_301750013_ChildQuestTip_301_221",
+                                          "EnterActions": [],
+                                          "FinishActions": [],
+                                          "TrackTarget": {
+                                            "TrackType": {
+                                              "$type": "ITrackEntities",
+                                              "Type": "Entities",
+                                              "EntityIds": [
+                                                301750373
+                                              ]
+                                            }
+                                          },
+                                          "Condition": {
+                                            "$type": "ICompareVarConditionInChildQuest",
+                                            "Type": "CompareVar",
+                                            "Conditions": [
+                                              {
+                                                "Var1": {
+                                                  "$type": "ISelfVarRef",
+                                                  "Source": "Self",
+                                                  "Name": "已开始结算演出"
+                                                },
+                                                "Var2": {
+                                                  "$type": "IConstVarRef",
+                                                  "Value": {
+                                                    "$type": "BooleanValue",
+                                                    "Value": true
+                                                  }
+                                                }
+                                              }
+                                            ]
+                                          },
+                                          "NullMask": 1552
+                                        }
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "Count": "Any"
+                              },
+                              {
+                                "$type": "IChildQuestBtNode",
+                                "Type": "ChildQuest",
+                                "Id": 30,
+                                "Desc": "等待结算 Sequence 到达 Mark A",
+                                "HideTip": true,
+                                "TidTip": "LevelPlay_301750013_ChildQuestTip_301_219",
+                                "EnterActions": [
+                                  {
+                                    "Name": "ChangeEntityState",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "IChangeEntityStateDirectly",
+                                        "EntityId": 301750372,
+                                        "State": "关卡.Common.状态.常态"
+                                      }
+                                    },
+                                    "ActionId": 4000052,
+                                    "NullMask": 2
+                                  },
+                                  {
+                                    "Name": "SetEntityVisible",
+                                    "Params": {
+                                      "Data0": {
+                                        "$type": "ISetEntityVisible",
+                                        "EntityIds": [
+                                          301750372
+                                        ]
+                                      }
+                                    },
+                                    "ActionId": 4000096,
+                                    "NullMask": 2
+                                  }
+                                ],
+                                "FinishActions": [],
+                                "TrackTarget": {
+                                  "TrackType": {
+                                    "$type": "ITrackLocations",
+                                    "Locations": []
+                                  }
+                                },
+                                "Condition": {
+                                  "$type": "IWaitUntilLevelSequenceReachMark",
+                                  "Type": "WaitUntilLevelSequenceReachMark",
+                                  "EntityId": 301750374,
+                                  "Mark": "A"
+                                },
+                                "NullMask": 1552
+                              }
+                            ]
+                          },
+                          {
+                            "$type": "IAlwaysFalseBtNode",
+                            "Type": "AlwaysFalse",
+                            "Id": 20,
+                            "Desc": "仅负责失败监听，不推进主流程",
+                            "Child": {
+                              "$type": "IParallelSelectBtNode",
+                              "Type": "ParallelSelect",
+                              "Id": 19,
+                              "Desc": "结算开始与出界判定并行",
+                              "Children": [
+                                {
+                                  "$type": "IChildQuestBtNode",
+                                  "Type": "ChildQuest",
+                                  "Id": 17,
+                                  "Desc": "本轮开始结算演出后停止出界监听",
+                                  "HideTip": true,
+                                  "TidTip": "LevelPlay_301750013_ChildQuestTip_301_217",
+                                  "EnterActions": [],
+                                  "FinishActions": [],
+                                  "TrackTarget": {
+                                    "TrackType": {
+                                      "$type": "ITrackLocations",
+                                      "Locations": []
+                                    }
+                                  },
+                                  "Condition": {
+                                    "$type": "ICompareVarConditionInChildQuest",
+                                    "Type": "CompareVar",
+                                    "Conditions": [
+                                      {
+                                        "Var1": {
+                                          "$type": "ISelfVarRef",
+                                          "Source": "Self",
+                                          "Name": "已开始结算演出"
+                                        },
+                                        "Var2": {
+                                          "$type": "IConstVarRef",
+                                          "Value": {
+                                            "$type": "BooleanValue",
+                                            "Value": true
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  "NullMask": 1552
+                                },
+                                {
+                                  "$type": "IQuestFailedBtNode",
+                                  "Type": "QuestFailed",
+                                  "Id": 18,
+                                  "Desc": "结算前离开梦境范围：清理本轮实体和演出，回到后段存档点",
+                                  "FailedCondition": {
+                                    "RangeLimiting": {
+                                      "Point": {
+                                        "X": 1318419.0,
+                                        "Y": -523580.0,
+                                        "Z": 739.0,
+                                        "NullMask": 7
+                                      },
+                                      "Range": 4713,
+                                      "RangeEntities": [
+                                        301752438
+                                      ],
+                                      "NullMask": 16
+                                    }
+                                  },
+                                  "FinishActions": [
+                                    {
+                                      "Name": "ChangeEntityState",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeEntityStateDirectly",
+                                          "EntityId": 301751948,
+                                          "State": "关卡.Common.状态.完成"
+                                        }
+                                      },
+                                      "ActionId": 4000946,
+                                      "ActionGuid": "bb7cb0eda8b84a4d9197e7ece34f9313",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "ChangeEntityState",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IChangeEntityStateDirectly",
+                                          "EntityId": 301750374,
+                                          "State": "关卡.Common.状态.完成"
+                                        }
+                                      },
+                                      "ActionId": 4000947,
+                                      "ActionGuid": "48fc16320d5e4e54be614caf6044e6d9",
+                                      "NullMask": 2
+                                    },
+                                    {
+                                      "Name": "DestroyEntity",
+                                      "Params": {
+                                        "Data0": {
+                                          "$type": "IDestroyEntity",
+                                          "EntityIds": [
+                                            301750466,
+                                            301750373
+                                          ],
+                                          "NullMask": 1
+                                        }
+                                      },
+                                      "ActionId": 4000948,
+                                      "ActionGuid": "979eaa64d21d4ae29377b60490d6d685",
+                                      "NullMask": 2
+                                    }
+                                  ],
+                                  "NullMask": 16
+                                }
+                              ],
+                              "Count": "Any"
+                            }
+                          }
+                        ],
+                        "Count": "Any"
+                      }
+                    ],
+                    "NullMask": 8
+                  }
+                }
+              ],
+              "NullMask": 8192
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 45,
+              "Desc": "记录本玩法待结算，过图闪退后可补跑",
+              "Actions": [
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "IGlobalVarRef",
+                        "Type": "Int",
+                        "Source": "Global",
+                        "Keyword": "梦路的遗物_待结算"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 301750013
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 4000997,
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 31,
+              "Desc": "出梦传送：其余六条后段都完成则去安泽尼，否则回本线原坐标",
+              "PendingClientResults": true,
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICheckLevelPlayState",
+                        "Type": "CheckLevelPlayState",
+                        "LevelId": 301750011,
+                        "State": "Complete"
+                      },
+                      {
+                        "$type": "ICheckLevelPlayState",
+                        "Type": "CheckLevelPlayState",
+                        "LevelId": 301750015,
+                        "State": "Complete"
+                      },
+                      {
+                        "$type": "ICheckLevelPlayState",
+                        "Type": "CheckLevelPlayState",
+                        "LevelId": 301750017,
+                        "State": "Complete"
+                      },
+                      {
+                        "$type": "ICheckLevelPlayState",
+                        "Type": "CheckLevelPlayState",
+                        "LevelId": 301750019,
+                        "State": "Complete"
+                      },
+                      {
+                        "$type": "ICheckLevelPlayState",
+                        "Type": "CheckLevelPlayState",
+                        "LevelId": 301750021,
+                        "State": "Complete"
+                      },
+                      {
+                        "$type": "ICheckLevelPlayState",
+                        "Type": "CheckLevelPlayState",
+                        "LevelId": 301750023,
+                        "State": "Complete"
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 32,
+                    "Desc": "七条均完成：传送到统一坐标",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 33,
+                        "Desc": "七条均完成：传送到统一坐标",
+                        "Actions": [
+                          {
+                            "Name": "SetPlayerPos",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetPlayerPos",
+                                "TelePortConfig": {
+                                  "$type": "IFixedPos",
+                                  "TargetPos": {
+                                    "X": 1276655.0,
+                                    "Y": -587795.0,
+                                    "Z": 17171.80078125,
+                                    "NullMask": 15
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 4000922,
+                            "ActionGuid": "57baa151205e49c8933ef0d81d4f436a",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 41,
+                        "Desc": "确认玩家已到达出梦落点",
+                        "HideTip": true,
+                        "TidTip": "LevelPlay_301750013_ChildQuestTip_301_222",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "Condition": {
+                          "$type": "IReachAreaQuestCondition",
+                          "Type": "ReachArea",
+                          "Pos": {
+                            "X": 1276655.0,
+                            "Y": -587795.0,
+                            "Z": 17171.80078125,
+                            "NullMask": 7
+                          },
+                          "Range": 1500
+                        },
+                        "NullMask": 1552
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Type": "Any",
+                    "Conditions": [
+                      {
+                        "$type": "ICheckLevelPlayState",
+                        "Type": "CheckLevelPlayState",
+                        "LevelId": 301750011,
+                        "Compare": "Ne",
+                        "State": "Complete"
+                      },
+                      {
+                        "$type": "ICheckLevelPlayState",
+                        "Type": "CheckLevelPlayState",
+                        "LevelId": 301750015,
+                        "Compare": "Ne",
+                        "State": "Complete"
+                      },
+                      {
+                        "$type": "ICheckLevelPlayState",
+                        "Type": "CheckLevelPlayState",
+                        "LevelId": 301750017,
+                        "Compare": "Ne",
+                        "State": "Complete"
+                      },
+                      {
+                        "$type": "ICheckLevelPlayState",
+                        "Type": "CheckLevelPlayState",
+                        "LevelId": 301750019,
+                        "Compare": "Ne",
+                        "State": "Complete"
+                      },
+                      {
+                        "$type": "ICheckLevelPlayState",
+                        "Type": "CheckLevelPlayState",
+                        "LevelId": 301750021,
+                        "Compare": "Ne",
+                        "State": "Complete"
+                      },
+                      {
+                        "$type": "ICheckLevelPlayState",
+                        "Type": "CheckLevelPlayState",
+                        "LevelId": 301750023,
+                        "Compare": "Ne",
+                        "State": "Complete"
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 34,
+                    "Desc": "仍有未完成：传回本玩法原坐标",
+                    "Children": [
+                      {
+                        "$type": "IActionBtNode",
+                        "Type": "Action",
+                        "Id": 35,
+                        "Desc": "仍有未完成：传回本玩法原坐标",
+                        "Actions": [
+                          {
+                            "Name": "SetPlayerPos",
+                            "Params": {
+                              "Data0": {
+                                "$type": "ISetPlayerPos",
+                                "TelePortConfig": {
+                                  "$type": "IFixedPos",
+                                  "TargetPos": {
+                                    "X": 1262835.0,
+                                    "Y": -568860.0,
+                                    "Z": 23095.0,
+                                    "NullMask": 15
+                                  }
+                                }
+                              }
+                            },
+                            "ActionId": 4000037,
+                            "ActionGuid": "c04434e98eb24e3896820396b4bd9049",
+                            "NullMask": 2
+                          }
+                        ]
+                      },
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 42,
+                        "Desc": "确认玩家已到达出梦落点",
+                        "HideTip": true,
+                        "TidTip": "LevelPlay_301750013_ChildQuestTip_301_223",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "Condition": {
+                          "$type": "IReachAreaQuestCondition",
+                          "Type": "ReachArea",
+                          "Pos": {
+                            "X": 1262835.0,
+                            "Y": -568860.0,
+                            "Z": 23095.0,
+                            "NullMask": 7
+                          },
+                          "Range": 1500
+                        },
+                        "NullMask": 1552
+                      }
+                    ]
+                  }
+                }
+              ],
+              "NullMask": 8192
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 46,
+              "Desc": "到达落点后统一还原表现、隐藏入口并恢复操作",
+              "Actions": [
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 301750374,
+                      "State": "关卡.Common.状态.完成"
+                    }
+                  },
+                  "ActionId": 4000501,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 301750376,
+                      "State": "关卡.Common.状态.完成"
+                    }
+                  },
+                  "ActionId": 4000995,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ChangeEntityState",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IChangeEntityStateDirectly",
+                      "EntityId": 301751948,
+                      "State": "关卡.Common.状态.完成"
+                    }
+                  },
+                  "ActionId": 4000996,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetEntityVisible",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetEntityVisible",
+                      "EntityIds": [
+                        301752510
+                      ]
+                    }
+                  },
+                  "ActionId": 4000602,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "DestroyEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IDestroyEntity",
+                      "EntityIds": [
+                        301750466,
+                        301750373
+                      ],
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 4000981,
+                  "ActionGuid": "6b54ca3510904643bfeb7949d744368b",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "FadeOutScreen",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IFadeOutScreen",
+                      "Ease": {
+                        "Type": "InOutCubic",
+                        "Duration": 0.5
+                      }
+                    }
+                  },
+                  "ActionId": 4000923,
+                  "ActionGuid": "515b34922e40463186f1da9a14f8c4fb",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetPlayerOperationRestriction",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IEnableAllPlayerOperation"
+                    }
+                  },
+                  "ActionId": 4000023,
+                  "ActionGuid": "3e9adc7fd18147aab7a1df11010a27ce",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "IGlobalVarRef",
+                        "Type": "Int",
+                        "Source": "Global",
+                        "Keyword": "梦路的遗物_进行中玩法"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 4000051,
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 4,
+              "Desc": "",
+              "FinishActions": [
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "IGlobalVarRef",
+                        "Type": "Int",
+                        "Source": "Global",
+                        "Keyword": "梦路的遗物_待结算"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 4000998,
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "RewardConfig": {
+      "CompleteRewardIds": [
+        42397
+      ],
+      "NullMask": 4
+    },
+    "NullMask": 1031
+  }
+}

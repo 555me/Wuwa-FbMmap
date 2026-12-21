@@ -1,0 +1,237 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "109000074.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "e_100_109000119",
+      "e_100_109000120"
+    ],
+    "Id": 109000074,
+    "Key": "3.3-光能感应组件-01",
+    "Type": "Riddle",
+    "TidName": "LevelPlay_109000074_LevelPlayName_109_1",
+    "LevelId": 100,
+    "InternalDest": "01型组件，在充满前会自动衰减，充满后则维持",
+    "LevelPlayEntityId": 109000119,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IRepeaterBtNode",
+              "Type": "Repeater",
+              "Id": 4,
+              "Desc": "",
+              "Child": {
+                "$type": "IConditionSelectorBtNode",
+                "Type": "ConditionSelector",
+                "Id": 5,
+                "Desc": "",
+                "PendingClientResults": true,
+                "Slots": [
+                  {
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICompareEntityStateCondition",
+                          "Type": "CompareEntityState",
+                          "EntityId": 109000120,
+                          "State": "关卡.Common.状态.常态"
+                        }
+                      ]
+                    },
+                    "Node": {
+                      "$type": "ISequenceBtNode",
+                      "Type": "Sequence",
+                      "Id": 6,
+                      "Desc": "未充满",
+                      "Children": [
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 7,
+                          "Desc": "充满后切换为激活态",
+                          "TidTip": "LevelPlay_109000074_ChildQuestTip_109_1",
+                          "EnterActions": [],
+                          "FinishActions": [
+                            {
+                              "Name": "ChangeEntityState",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IChangeEntityStateDirectly",
+                                  "EntityId": 109000120,
+                                  "State": "关卡.Common.状态.激活"
+                                }
+                              },
+                              "ActionId": 4000001,
+                              "ActionGuid": "f6ce8095e52f4e0aa1afa507d234842b",
+                              "NullMask": 2
+                            }
+                          ],
+                          "TrackTarget": {
+                            "TrackType": {
+                              "$type": "ITrackLocations",
+                              "Locations": []
+                            }
+                          },
+                          "Condition": {
+                            "$type": "ICompareActorVar",
+                            "Type": "CompareActorVar",
+                            "Conditions": [
+                              {
+                                "ActorRef": {
+                                  "PathName": "/Game/Aki/Map/WPMapTest/AkiWorld_WPTest.AkiWorld_WPTest:PersistentLevel.BP_E_Battery_01_C_UAID_60CF84DDA791437E02_1792454402"
+                                },
+                                "Var1": "Is_Fully_Charged",
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue",
+                                    "Value": true
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "NullMask": 1536
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "Condition": {
+                      "Conditions": [
+                        {
+                          "$type": "ICompareEntityStateCondition",
+                          "Type": "CompareEntityState",
+                          "EntityId": 109000120,
+                          "State": "关卡.Common.状态.激活"
+                        }
+                      ]
+                    },
+                    "Node": {
+                      "$type": "ISequenceBtNode",
+                      "Type": "Sequence",
+                      "Id": 8,
+                      "Desc": "已充满",
+                      "Children": [
+                        {
+                          "$type": "IChildQuestBtNode",
+                          "Type": "ChildQuest",
+                          "Id": 9,
+                          "Desc": "不满则切换为常态",
+                          "TidTip": "LevelPlay_109000074_ChildQuestTip_109_4",
+                          "EnterActions": [],
+                          "FinishActions": [
+                            {
+                              "Name": "ChangeEntityState",
+                              "Params": {
+                                "Data0": {
+                                  "$type": "IChangeEntityStateDirectly",
+                                  "EntityId": 109000120,
+                                  "State": "关卡.Common.状态.常态"
+                                }
+                              },
+                              "ActionId": 4000002,
+                              "ActionGuid": "09f6ba971fa84231a0aa01c430068916",
+                              "NullMask": 2
+                            }
+                          ],
+                          "TrackTarget": {
+                            "TrackType": {
+                              "$type": "ITrackLocations",
+                              "Locations": []
+                            }
+                          },
+                          "Condition": {
+                            "$type": "ICompareActorVar",
+                            "Type": "CompareActorVar",
+                            "Conditions": [
+                              {
+                                "ActorRef": {
+                                  "PathName": "/Game/Aki/Map/WPMapTest/AkiWorld_WPTest.AkiWorld_WPTest:PersistentLevel.BP_E_Battery_01_C_UAID_60CF84DDA791437E02_1792454402"
+                                },
+                                "Var1": "Is_Fully_Charged",
+                                "Var2": {
+                                  "$type": "IConstVarRef",
+                                  "Value": {
+                                    "$type": "BooleanValue"
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "NullMask": 1536
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "NullMask": 8192
+              },
+              "ExitCondition": {
+                "Conditions": [
+                  {
+                    "$type": "ICompareVarCondition",
+                    "Var1": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue"
+                      }
+                    },
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue",
+                        "Value": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 2
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "24750010.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Reference": [
+      "e_100_24750012",
+      "f_24750001_3",
+      "f_24750001_4"
+    ],
+    "Type": "Test",
+    "Id": 24750010,
+    "DungeonId": 100,
+    "TidName": "Quest_24750010_QuestName_24_1",
+    "Key": "中途接管与上下机甲",
+    "TidDesc": "Quest_24750010_QuestDesc_24_1",
+    "IsAutoTrack": true,
+    "IsAutoCoverCurTrack": true,
+    "RewardId": 1001,
+    "RegionId": "RegionTest",
+    "RoleId": "anke",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "AddInteractOption": {
+      "Option": {
+        "Guid": "0fe73fa150a2401eb1c2f5300ecec062",
+        "Type": {
+          "$type": "IInteractFlow",
+          "Flow": {
+            "FlowListName": "剧情_J测试_机甲通讯界面效果",
+            "FlowId": 3,
+            "StateId": 2
+          }
+        },
+        "TidContent": "Quest_24750010_InteractContent_24_1",
+        "DoIntactType": "Option",
+        "OptionLockTypeList": [
+          "OnMotor"
+        ],
+        "NullMask": 20
+      },
+      "EntityId": 24750012
+    },
+    "ActiveActions": [],
+    "FinishActions": [
+      {
+        "Name": "CommonTip",
+        "Params": {
+          "Data0": {
+            "$type": "ICommonTip",
+            "TipOption": {
+              "$type": "ICommonTipMissionCompleteNew",
+              "Type": "MissionCompleteNew",
+              "QuestType": "Activity",
+              "TipTextKey": "QuestFinishCommonTips"
+            }
+          }
+        },
+        "ActionId": 3000004,
+        "ActionGuid": "e4d2daf0ddcc44abb20d8df7af2896e3",
+        "Timeout": 10.0,
+        "NullMask": 10
+      }
+    ],
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "手动实测：T09-A → T06/T07/T08/T10（同一通通讯）→ T09-B；确认仅推进任务，不代表用例通过",
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "T09-A：不接电话且不执行显示动作，验证上下机甲不会凭空打开通讯",
+              "HideTip": true,
+              "TidTip": "Quest_24750010_ChildQuestTip_24_2",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IPlayFlowQuestCondition",
+                "Type": "PlayFlow",
+                "Flow": {
+                  "FlowListName": "剧情_J测试_机甲通讯界面效果",
+                  "FlowId": 4,
+                  "StateId": 1
+                }
+              },
+              "NullMask": 5648
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 4,
+              "Desc": "记录T09-A后继续",
+              "TidTip": "Quest_24750010_ChildQuestTip_24_4",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackEntities",
+                  "Type": "Entities",
+                  "EntityIds": [
+                    24750012
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "IDoInteractQuestCondition",
+                "AddOptions": [
+                  {
+                    "Option": {
+                      "Guid": "0a2e499c4612475fb6f9dd95d49e14ea",
+                      "Type": {
+                        "$type": "IInteractActions",
+                        "Type": "Actions",
+                        "Actions": []
+                      },
+                      "Icon": "CyberpunkShareMoon",
+                      "TidContent": "Quest_24750010_InteractContent_24_4",
+                      "DoIntactType": "Option",
+                      "OptionLockTypeList": [
+                        "OnMotor"
+                      ],
+                      "NullMask": 21
+                    },
+                    "EntityId": 24750012
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 5,
+              "Desc": "沿用24750009的守岸人接听入口",
+              "TidTip": "Quest_24750010_ChildQuestTip_24_5",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IReceiveTelecomChildQuestCondition",
+                "Type": "ReceiveTelecom",
+                "TelecomId": 50001
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 6,
+              "Desc": "T06/T07/T08同一通持续通讯，无额外显示或中断；T10在机甲上自然结束",
+              "HideTip": true,
+              "TidTip": "Quest_24750010_ChildQuestTip_24_6",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IPlayFlowQuestCondition",
+                "Type": "PlayFlow",
+                "Flow": {
+                  "FlowListName": "剧情_J测试_机甲通讯界面效果",
+                  "FlowId": 4,
+                  "StateId": 2
+                }
+              },
+              "NullMask": 5648
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 7,
+              "Desc": "先在机甲上检查T10结束恢复，再切回常态准备隐藏用例",
+              "TidTip": "Quest_24750010_ChildQuestTip_24_7",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackEntities",
+                  "Type": "Entities",
+                  "EntityIds": [
+                    24750012
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "IDoInteractQuestCondition",
+                "AddOptions": [
+                  {
+                    "Option": {
+                      "Guid": "69328a2326264d0b8ceea06aea057c66",
+                      "Type": {
+                        "$type": "IInteractActions",
+                        "Type": "Actions",
+                        "Actions": []
+                      },
+                      "Icon": "CyberpunkShareMoon",
+                      "TidContent": "Quest_24750010_InteractContent_24_7",
+                      "DoIntactType": "Option",
+                      "OptionLockTypeList": [
+                        "OnMotor"
+                      ],
+                      "NullMask": 21
+                    },
+                    "EntityId": 24750012
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 8,
+              "Desc": "沿用24750009的守岸人接听入口",
+              "TidTip": "Quest_24750010_ChildQuestTip_24_8",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IReceiveTelecomChildQuestCondition",
+                "Type": "ReceiveTelecom",
+                "TelecomId": 50001
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 9,
+              "Desc": "T09-B：普通通讯被机甲接管后显式隐藏；同一D级剧情内继续上下机甲且不再显示",
+              "HideTip": true,
+              "TidTip": "Quest_24750010_ChildQuestTip_24_9",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IPlayFlowQuestCondition",
+                "Type": "PlayFlow",
+                "Flow": {
+                  "FlowListName": "剧情_J测试_机甲通讯界面效果",
+                  "FlowId": 4,
+                  "StateId": 3
+                }
+              },
+              "NullMask": 5648
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 10,
+              "Desc": "记录实测结果后结束；任务成功不代表用例自动验证通过",
+              "TidTip": "Quest_24750010_ChildQuestTip_24_10",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackEntities",
+                  "Type": "Entities",
+                  "EntityIds": [
+                    24750012
+                  ]
+                }
+              },
+              "Condition": {
+                "$type": "IDoInteractQuestCondition",
+                "AddOptions": [
+                  {
+                    "Option": {
+                      "Guid": "f9cd4e77589e4a928b47fcdb2346aa2c",
+                      "Type": {
+                        "$type": "IInteractActions",
+                        "Type": "Actions",
+                        "Actions": []
+                      },
+                      "Icon": "CyberpunkShareMoon",
+                      "TidContent": "Quest_24750010_InteractContent_24_10",
+                      "DoIntactType": "Option",
+                      "OptionLockTypeList": [
+                        "OnMotor"
+                      ],
+                      "NullMask": 21
+                    },
+                    "EntityId": 24750012
+                  }
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "测试流程结束，各项结果以实机记录为准",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 166114
+  }
+}

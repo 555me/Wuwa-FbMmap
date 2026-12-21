@@ -1,0 +1,325 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "29800013.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Children": [
+      "e_100_29800032",
+      "e_100_29800031",
+      "e_100_29800030",
+      "e_100_29800033",
+      "e_100_29800034"
+    ],
+    "Reference": [
+      "e_100_29800030",
+      "e_100_29800032",
+      "e_100_29800031",
+      "e_100_29800033",
+      "e_100_29800034",
+      "f_31000156_1"
+    ],
+    "Type": "Test",
+    "Id": 29800013,
+    "DungeonId": 100,
+    "TidName": "Quest_29800013_QuestName_29_1",
+    "Key": "计数统计判断击杀者",
+    "TidDesc": "Quest_29800013_QuestDesc_29_1",
+    "RewardId": 1001,
+    "RegionId": "RegionTest",
+    "DistributeType": "Passive",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "ActiveActions": [],
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "椿击杀",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "玩家击杀",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "SaveConfig": {},
+          "Statistics": {
+            "StatisticsConfig": [
+              {
+                "$type": "IQuestMonsterPoint",
+                "Type": "MonsterPoint",
+                "Var": {
+                  "$type": "ISelfVarRef",
+                  "Type": "Int",
+                  "Source": "Self",
+                  "Name": "椿击杀"
+                },
+                "KillByEntities": [
+                  29800030
+                ],
+                "TypeConfigs": [
+                  {
+                    "Point": 1
+                  },
+                  {
+                    "MonsterType": "Elite",
+                    "Point": 1
+                  }
+                ],
+                "NullMask": 20
+              },
+              {
+                "$type": "IQuestMonsterPoint",
+                "Type": "MonsterPoint",
+                "Var": {
+                  "$type": "ISelfVarRef",
+                  "Type": "Int",
+                  "Source": "Self",
+                  "Name": "玩家击杀"
+                },
+                "TypeConfigs": [
+                  {
+                    "Point": 1
+                  },
+                  {
+                    "MonsterType": "Elite",
+                    "Point": 1
+                  }
+                ],
+                "NullMask": 16
+              }
+            ]
+          },
+          "Children": [
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 2,
+              "Desc": "刷怪器1波",
+              "TidTip": "Quest_29800013_ChildQuestTip_29_1",
+              "EnterActions": [
+                {
+                  "Name": "AwakeEntity",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAwakeEntity",
+                      "EntityIds": [
+                        29800030
+                      ]
+                    }
+                  },
+                  "ActionId": 3000001,
+                  "ActionGuid": "352ee0f891664586ad8ba4a96ba7cabd",
+                  "NullMask": 2
+                }
+              ],
+              "FinishActions": [
+                {
+                  "Name": "PlayFlow",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "IPlayFlow",
+                      "FlowListName": "剧情_Default",
+                      "FlowId": 1,
+                      "StateId": 1,
+                      "FlowGuid": "6e7ddbd33bcc49579231d74e3b12eebc"
+                    }
+                  },
+                  "ActionId": 3000002,
+                  "ActionGuid": "5e23faaae05946bd8c5add4986e1b7ea",
+                  "NullMask": 3
+                }
+              ],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IKillChildQuestCondition",
+                "Type": "Kill",
+                "ExistTargets": [],
+                "TargetsToAwake": [
+                  29800032,
+                  29800031
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IChildQuestBtNode",
+              "Type": "ChildQuest",
+              "Id": 10,
+              "Desc": "刷怪器2波",
+              "TidTip": "Quest_29800013_ChildQuestTip_29_4",
+              "EnterActions": [],
+              "FinishActions": [],
+              "TrackTarget": {
+                "TrackType": {
+                  "$type": "ITrackLocations",
+                  "Locations": []
+                }
+              },
+              "Condition": {
+                "$type": "IKillChildQuestCondition",
+                "Type": "Kill",
+                "ExistTargets": [],
+                "TargetsToAwake": [
+                  29800033,
+                  29800034
+                ]
+              },
+              "NullMask": 1536
+            },
+            {
+              "$type": "IConditionSelectorBtNode",
+              "Type": "ConditionSelector",
+              "Id": 4,
+              "Desc": "",
+              "Slots": [
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "椿击杀"
+                        },
+                        "Compare": "Gt",
+                        "Var2": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "玩家击杀"
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 5,
+                    "Desc": "",
+                    "Children": [
+                      {
+                        "$type": "IQuestFailedBtNode",
+                        "Type": "QuestFailed",
+                        "Id": 9,
+                        "Desc": "",
+                        "AutoFailed": true,
+                        "FinishActions": [
+                          {
+                            "Name": "PlayFlow",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IPlayFlow",
+                                "FlowListName": "剧情_Default",
+                                "FlowId": 1,
+                                "StateId": 1,
+                                "FlowGuid": "9c6579c26c324a769a2a26706fc721f5"
+                              }
+                            },
+                            "ActionId": 3000004,
+                            "ActionGuid": "ff343c67249e47e7923879ade1499fba",
+                            "NullMask": 2
+                          }
+                        ],
+                        "NullMask": 24
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Condition": {
+                    "Conditions": [
+                      {
+                        "$type": "ICompareVarCondition",
+                        "Var1": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "椿击杀"
+                        },
+                        "Compare": "Le",
+                        "Var2": {
+                          "$type": "ISelfVarRef",
+                          "Type": "Int",
+                          "Source": "Self",
+                          "Name": "玩家击杀"
+                        }
+                      }
+                    ]
+                  },
+                  "Node": {
+                    "$type": "ISequenceBtNode",
+                    "Type": "Sequence",
+                    "Id": 7,
+                    "Desc": "",
+                    "Children": [
+                      {
+                        "$type": "IChildQuestBtNode",
+                        "Type": "ChildQuest",
+                        "Id": 8,
+                        "Desc": "胜利剧情",
+                        "TidTip": "Quest_29800013_ChildQuestTip_29_5",
+                        "EnterActions": [],
+                        "FinishActions": [],
+                        "TrackTarget": {
+                          "TrackType": {
+                            "$type": "ITrackLocations",
+                            "Locations": []
+                          }
+                        },
+                        "Condition": {
+                          "$type": "IPlayFlowQuestCondition",
+                          "Type": "PlayFlow",
+                          "Flow": {
+                            "FlowListName": "剧情_Default",
+                            "FlowId": 1,
+                            "StateId": 1,
+                            "FlowGuid": "fa3e7cc999574aac858ccda17d0c1353"
+                          }
+                        },
+                        "NullMask": 1536
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32931
+  }
+}

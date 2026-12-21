@@ -1,0 +1,284 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "200700003.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Id": 200700003,
+    "Key": "角色爬塔test",
+    "Type": "Dungeon",
+    "BindSystems": [
+      "RoleTower"
+    ],
+    "TidName": "LevelPlay_200700003_LevelPlayName_200_1",
+    "LevelId": 10001,
+    "InternalDest": "",
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "当前波次",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "最大波次",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        },
+        {
+          "Name": "是否为本阶段最后一层",
+          "Value": {
+            "$type": "BooleanValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "启用系统",
+          "EnableSystem": {
+            "$type": "IRoleTowerSystemConfig",
+            "Type": "RoleTower",
+            "Vars": [
+              {},
+              {}
+            ]
+          },
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 15,
+              "Desc": "",
+              "Actions": [
+                {
+                  "Name": "AddBuffToPlayer",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAddBuffToPlayer",
+                      "BuffIds": [
+                        631110004
+                      ]
+                    }
+                  },
+                  "ActionId": 4000007,
+                  "ActionGuid": "dd7cec3925774bef8a75af90bcc6829b",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IRepeaterBtNode",
+              "Type": "Repeater",
+              "Id": 8,
+              "Desc": "当前波次>最大波次则退出",
+              "Child": {
+                "$type": "ISequenceBtNode",
+                "Type": "Sequence",
+                "Id": 5,
+                "Desc": "",
+                "Children": [
+                  {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 9,
+                    "Desc": "准备阶段",
+                    "TidTip": "LevelPlay_200700003_ChildQuestTip_30_2",
+                    "EnterActions": [],
+                    "FinishActions": [],
+                    "TrackTarget": {
+                      "TrackType": {
+                        "$type": "ITrackLocations",
+                        "Locations": []
+                      }
+                    },
+                    "Condition": {
+                      "$type": "IFinishRoleTowerCondition",
+                      "Type": "FinishRoleTower",
+                      "Step": {
+                        "$type": "IRoleTowerConditionStepPrepare"
+                      },
+                      "Batch": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "当前波次"
+                      }
+                    },
+                    "NullMask": 1536
+                  },
+                  {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 10,
+                    "Desc": "战斗阶段",
+                    "TidTip": "LevelPlay_200700003_ChildQuestTip_30_3",
+                    "EnterActions": [],
+                    "FinishActions": [],
+                    "TrackTarget": {
+                      "TrackType": {
+                        "$type": "ITrackLocations",
+                        "Locations": []
+                      }
+                    },
+                    "Condition": {
+                      "$type": "IFinishRoleTowerCondition",
+                      "Type": "FinishRoleTower",
+                      "Step": {
+                        "$type": "IRoleTowerConditionStepBattle",
+                        "Type": "Battle"
+                      },
+                      "Batch": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "当前波次"
+                      }
+                    },
+                    "NullMask": 1536
+                  },
+                  {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 11,
+                    "Desc": "结算阶段",
+                    "TidTip": "LevelPlay_200700003_ChildQuestTip_30_4",
+                    "EnterActions": [],
+                    "FinishActions": [],
+                    "TrackTarget": {
+                      "TrackType": {
+                        "$type": "ITrackLocations",
+                        "Locations": []
+                      }
+                    },
+                    "Condition": {
+                      "$type": "IFinishRoleTowerCondition",
+                      "Type": "FinishRoleTower",
+                      "Step": {
+                        "$type": "IRoleTowerConditionStepSettle",
+                        "Type": "Settle"
+                      },
+                      "Batch": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "当前波次"
+                      }
+                    },
+                    "NullMask": 1536
+                  },
+                  {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 12,
+                    "Desc": "队伍升星阶段",
+                    "TidTip": "LevelPlay_200700003_ChildQuestTip_30_5",
+                    "EnterActions": [],
+                    "FinishActions": [],
+                    "TrackTarget": {
+                      "TrackType": {
+                        "$type": "ITrackLocations",
+                        "Locations": []
+                      }
+                    },
+                    "Condition": {
+                      "$type": "IFinishRoleTowerCondition",
+                      "Type": "FinishRoleTower",
+                      "Step": {
+                        "$type": "IRoleTowerConditionStepTeamUpgrade",
+                        "Type": "TeamUpgrade"
+                      },
+                      "Batch": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "当前波次"
+                      }
+                    },
+                    "NullMask": 1536
+                  },
+                  {
+                    "$type": "IChildQuestBtNode",
+                    "Type": "ChildQuest",
+                    "Id": 13,
+                    "Desc": "子关卡加载阶段",
+                    "TidTip": "LevelPlay_200700003_ChildQuestTip_30_6",
+                    "EnterActions": [],
+                    "FinishActions": [],
+                    "TrackTarget": {
+                      "TrackType": {
+                        "$type": "ITrackLocations",
+                        "Locations": []
+                      }
+                    },
+                    "Condition": {
+                      "$type": "IFinishRoleTowerCondition",
+                      "Type": "FinishRoleTower",
+                      "Step": {
+                        "$type": "IRoleTowerConditionStepLoadSubLevel",
+                        "Type": "LoadSubLevel"
+                      },
+                      "Batch": {
+                        "$type": "ISelfVarRef",
+                        "Type": "Int",
+                        "Source": "Self",
+                        "Name": "当前波次"
+                      }
+                    },
+                    "NullMask": 1536
+                  }
+                ]
+              },
+              "ExitCondition": {
+                "Conditions": [
+                  {
+                    "$type": "ICompareVarCondition",
+                    "Var1": {
+                      "$type": "ISelfVarRef",
+                      "Type": "Int",
+                      "Source": "Self",
+                      "Name": "当前波次"
+                    },
+                    "Compare": "Gt",
+                    "Var2": {
+                      "$type": "ISelfVarRef",
+                      "Type": "Int",
+                      "Source": "Self",
+                      "Name": "最大波次"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 14,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "CustomTrackUiIcon": 9,
+    "NullMask": 262160
+  }
+}

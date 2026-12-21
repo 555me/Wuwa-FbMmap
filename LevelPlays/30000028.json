@@ -1,0 +1,206 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "30000028.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Children": [
+      "e_100_30000382",
+      "e_100_30000381"
+    ],
+    "Reference": [
+      "e_100_30000380",
+      "e_100_30000382",
+      "e_100_30000381"
+    ],
+    "Id": 30000028,
+    "Key": "调试工具 - 客户端报错测试",
+    "Type": "Challenge",
+    "TidName": "LevelPlay_30000028_LevelPlayName_0_3",
+    "LevelId": 100,
+    "InstanceId": 8,
+    "OnlineType": "Multiplayer",
+    "InternalDest": "",
+    "LevelPlayEntityId": 30000380,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayRefresh": true,
+    "DelayDestroy": true,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "INoneRefresh"
+    },
+    "LevelPlayOpenCondition": {},
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "ISequenceBtNode",
+              "Type": "Sequence",
+              "Id": 8,
+              "Desc": "",
+              "SaveConfig": {},
+              "Children": [
+                {
+                  "$type": "IChildQuestBtNode",
+                  "Type": "ChildQuest",
+                  "Id": 9,
+                  "Desc": "",
+                  "TidTip": "LevelPlay_30000028_ChildQuestTip_0_5",
+                  "EnterActions": [
+                    {
+                      "Name": "AwakeEntity",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IAwakeEntity",
+                          "EntityIds": [
+                            30000382
+                          ]
+                        }
+                      },
+                      "ActionId": 4000114,
+                      "ActionGuid": "310570d0f9474d59bd4ea14e1affce27",
+                      "NullMask": 2
+                    }
+                  ],
+                  "FinishActions": [],
+                  "TrackTarget": {
+                    "TrackType": {
+                      "$type": "ITrackLocations",
+                      "Locations": []
+                    }
+                  },
+                  "Condition": {
+                    "$type": "ICheckEntityStateQuestCondition",
+                    "Type": "CheckEntityState",
+                    "Conditions": [
+                      {
+                        "EntityId": 30000382,
+                        "State": "关卡.Common.状态.激活"
+                      }
+                    ]
+                  },
+                  "NullMask": 1536
+                },
+                {
+                  "$type": "IParallelSelectBtNode",
+                  "Type": "ParallelSelect",
+                  "Id": 10,
+                  "Desc": "挑战UI",
+                  "Children": [
+                    {
+                      "$type": "IChildQuestBtNode",
+                      "Type": "ChildQuest",
+                      "Id": 11,
+                      "Desc": "",
+                      "TidTip": "LevelPlay_30000028_ChildQuestTip_0_6",
+                      "EnterActions": [
+                        {
+                          "Name": "AwakeEntity",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IAwakeEntity",
+                              "EntityIds": [
+                                30000381
+                              ]
+                            }
+                          },
+                          "ActionId": 4000115,
+                          "ActionGuid": "b5ea54b703414a1cb24003cb4760ae6a",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "SetBattleState",
+                          "Params": {
+                            "Data0": {
+                              "$type": "ISetBattleState",
+                              "StateOption": {
+                                "$type": "ISetBattleTag",
+                                "SetTags": [
+                                  {
+                                    "EntityId": 30000381,
+                                    "GameplayTag": "怪物.common.关卡.生态.通用.睡觉"
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "ActionId": 4000116,
+                          "ActionGuid": "38e85d6dfccf49dfb9c10887d49e4d36",
+                          "NullMask": 2
+                        }
+                      ],
+                      "FinishActions": [],
+                      "TrackTarget": {
+                        "TrackType": {
+                          "$type": "ITrackLocations",
+                          "Locations": []
+                        }
+                      },
+                      "Condition": {
+                        "$type": "IUseSkillQuestCondition",
+                        "Type": "UseSkill",
+                        "Check": {
+                          "$type": "IUseSkillCheckBySkillId",
+                          "Type": "CheckSkillId",
+                          "SkillId": 210004
+                        }
+                      },
+                      "NullMask": 1536
+                    },
+                    {
+                      "$type": "IQuestFailedBtNode",
+                      "Type": "QuestFailed",
+                      "Id": 12,
+                      "Desc": "失败检测",
+                      "FailedCondition": {
+                        "Timer": {
+                          "Time": 120,
+                          "NullMask": 1
+                        },
+                        "CanGiveUp": true,
+                        "IsTransferFailure": true,
+                        "IsTeamDeathFailure": true,
+                        "NullMask": 7
+                      },
+                      "FinishActions": [],
+                      "NullMask": 16
+                    }
+                  ],
+                  "Count": "Any"
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 35
+  }
+}

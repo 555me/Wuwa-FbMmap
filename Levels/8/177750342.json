@@ -1,0 +1,234 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "177750342.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_8_177750014"
+    ],
+    "Name": "TsEntity_特殊_客户端触发器_滑雪运动实体",
+    "BlueprintType": "Gameplay129_1_2",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_93100b05c2f7173887d9de1f89eb522dbe517fbe1c2f51ed972ccf479a7b8ce0",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "AoiLayer": "Layer3",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "X": -714.6199951171875,
+                "Z": -34.599998474121094,
+                "NullMask": 5
+              },
+              "Size": {
+                "X": 4665.0,
+                "Y": 872.0,
+                "Z": 712.0,
+                "NullMask": 7
+              }
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchPlayer",
+                "MatchRoleOption": [
+                  {
+                    "$type": "IMatchPlayerRole"
+                  }
+                ]
+              }
+            },
+            "OnTriggerEnter": {
+              "Actions": [
+                {
+                  "Name": "SetSportsState",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "ISetSportsState",
+                      "Config": {
+                        "$type": "ISkiConfig",
+                        "Type": "Ski",
+                        "Config": {
+                          "$type": "IOpenSkiConfig",
+                          "Target": {
+                            "$type": "IPlayerEntity",
+                            "Type": "Player"
+                          },
+                          "SkiConfig": "/Game/Aki/Data/Level/Ski/DA_Ski_Common.DA_Ski_Common"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 1,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "EnableSplineMoveModel",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IEnableSplineMoveModel",
+                      "Config": {
+                        "$type": "IOpenSplineMove",
+                        "Target": {
+                          "$type": "IPlayerEntity",
+                          "Type": "Player"
+                        },
+                        "SplineEntityId": 177750014,
+                        "Pattern": {
+                          "$type": "ISlideTrackMove",
+                          "Type": "SlideTrack",
+                          "MaxOffsetDistance": 100.0,
+                          "DirectionAngleLimit": 50.0,
+                          "EdgeLimitCurveFactor": 1.0,
+                          "NullMask": 1
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 2,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "AdjustPlayerCamera",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAdjustPlayerCamera",
+                      "Option": {
+                        "$type": "IAdjustBasicCamera",
+                        "Priority": 100,
+                        "FadeInTime": 0.5,
+                        "FadeOutTime": 0.5,
+                        "ArmLength": 600.0,
+                        "MinumArmLength": 600.0,
+                        "MaxiumArmLength": 600.0,
+                        "Offset": {
+                          "NullMask": 7
+                        },
+                        "Fov": 75.0
+                      }
+                    }
+                  },
+                  "ActionId": 3,
+                  "Timeout": 0.5,
+                  "NullMask": 10
+                }
+              ]
+            },
+            "OnTriggerExit": {
+              "Actions": [
+                {
+                  "Name": "SetSportsState",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "ISetSportsState",
+                      "Config": {
+                        "$type": "ISkiConfig",
+                        "Type": "Ski",
+                        "Config": {
+                          "$type": "ICloseSkiConfig",
+                          "Type": "Close",
+                          "Target": {
+                            "$type": "IPlayerEntity",
+                            "Type": "Player"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 4,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "EnableSplineMoveModel",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IEnableSplineMoveModel",
+                      "Config": {
+                        "$type": "ICloseSplineMove",
+                        "Type": "Close",
+                        "Target": {
+                          "$type": "IPlayerEntity",
+                          "Type": "Player"
+                        },
+                        "SplineEntityId": 177750014
+                      }
+                    }
+                  },
+                  "ActionId": 5,
+                  "NullMask": 2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Id": 177750342,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": 1230452.25,
+        "Y": 1351394.75,
+        "Z": 7838.580078125,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Y": -10.170000076293945,
+        "NullMask": 2
+      },
+      "Scale": {}
+    },
+    "AreaId": 36009,
+    "NullMask": 3082
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "format": "FlatBuffers table",
+  "category": "LevelPlays",
+  "rootType": "LevelPlay.ILevelPlay",
+  "source": "32750002.bytes",
+  "data": {
+    "ObjType": "LevelPlay",
+    "Reference": [
+      "e_8_32850000",
+      "e_8_123700018",
+      "e_8_123700016",
+      "e_8_123700017",
+      "e_8_123700106",
+      "l_8_6700000"
+    ],
+    "WeakReference": [
+      "l_8_6700000"
+    ],
+    "Id": 32750002,
+    "Key": "回顾_1.2追月节猜谜",
+    "Type": "Riddle",
+    "TidName": "LevelPlay_6700000_LevelPlayName_6_6",
+    "LevelId": 8,
+    "InternalDest": "",
+    "LevelPlayEntityId": 32850000,
+    "EnterRadius": 12000,
+    "LeaveRadius": 15000,
+    "DelayDestroy": true,
+    "LevelPlayMark": {
+      "MapBgPath": ""
+    },
+    "LevelPlayTrack": {
+      "TrackRadius": 2000,
+      "TrackPriority": -5
+    },
+    "LevelPlayRewardConfig": {
+      "$type": "INoneRewardParam"
+    },
+    "LevelPlayRefreshConfig": {
+      "$type": "ICompletedRefresh",
+      "Type": "Completed"
+    },
+    "LevelPlayOpenCondition": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "LevelPlayActive": {},
+    "Tree": {
+      "Vars": [
+        {
+          "Name": "Branch",
+          "Type": "Int",
+          "Value": {
+            "$type": "IntValue"
+          }
+        }
+      ],
+      "Root": {
+        "Desc": "",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "",
+          "Children": [
+            {
+              "$type": "IConditionBtNode",
+              "Type": "Condition",
+              "Id": 12,
+              "Desc": "等待实体创建",
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICompareEntityStateCondition",
+                    "Type": "CompareEntityState",
+                    "EntityId": 123700018,
+                    "State": "关卡.Common.状态.激活"
+                  }
+                ]
+              },
+              "WaitUntilTrue": true,
+              "NullMask": 4
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 4,
+              "Desc": "初始化变量",
+              "Actions": [
+                {
+                  "Name": "RandomVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IRandomVar",
+                      "LeftVar": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 1
+                        }
+                      },
+                      "RightVar": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue",
+                          "Value": 7
+                        }
+                      },
+                      "Result": {
+                        "$type": "IOtherVarRef",
+                        "Type": "Int",
+                        "Source": "Other",
+                        "RefId": 123700018,
+                        "Name": "GuessTalk"
+                      }
+                    }
+                  },
+                  "ActionId": 4000001,
+                  "ActionGuid": "ba458aff39d247eeb2057a5e20f0c0e5",
+                  "NullMask": 2
+                },
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "IOtherVarRef",
+                        "Type": "Int",
+                        "Source": "Other",
+                        "RefId": 123700018,
+                        "Name": "GuessResult"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 4000002,
+                  "ActionGuid": "21d5aaa1bce645f2b36e6c8de7d9689d",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IConditionBtNode",
+              "Type": "Condition",
+              "Id": 11,
+              "Desc": "等待结果变量",
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICompareVarCondition",
+                    "Var1": {
+                      "$type": "IOtherVarRef",
+                      "Type": "Int",
+                      "Source": "Other",
+                      "RefId": 123700018,
+                      "Name": "GuessResult"
+                    },
+                    "Compare": "Ge",
+                    "Var2": {
+                      "$type": "IConstVarRef",
+                      "Type": "Int",
+                      "Value": {
+                        "$type": "IntValue",
+                        "Value": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              "WaitUntilTrue": true,
+              "NullMask": 4
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 10,
+              "Desc": "清空随机对话",
+              "Actions": [
+                {
+                  "Name": "SetVar",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ISetVar",
+                      "VarLeft": {
+                        "$type": "IOtherVarRef",
+                        "Type": "Int",
+                        "Source": "Other",
+                        "RefId": 123700018,
+                        "Name": "GuessTalk"
+                      },
+                      "VarRight": {
+                        "$type": "IConstVarRef",
+                        "Type": "Int",
+                        "Value": {
+                          "$type": "IntValue"
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 4000003,
+                  "ActionGuid": "ded2c035b6534f75af23682d20a16593",
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 3,
+              "Desc": "",
+              "FinishActions": [],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "RecallConfig": {
+      "RecallId": 6700000,
+      "RecallEntityList": [
+        123700018,
+        123700016,
+        123700017,
+        123700106
+      ]
+    },
+    "NullMask": 6
+  }
+}

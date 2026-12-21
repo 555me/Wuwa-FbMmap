@@ -1,0 +1,146 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Quests",
+  "rootType": "Quest.IQuest",
+  "source": "38750008.bytes",
+  "data": {
+    "ObjType": "Quest",
+    "Type": "Test",
+    "Id": 38750008,
+    "DungeonId": 100,
+    "TidName": "Quest_38750008_QuestName_38_1",
+    "Key": "播放玩家蒙太奇_01_同步单段循环",
+    "TidDesc": "Quest_38750008_QuestDesc_38_1",
+    "IsAutoTrack": true,
+    "RegionId": "RegionTest",
+    "DistributeType": "Passive",
+    "ProvideType": {
+      "Conditions": [],
+      "NullMask": 2
+    },
+    "Tree": {
+      "Vars": [],
+      "Root": {
+        "Desc": "播放玩家蒙太奇测试",
+        "Child": {
+          "$type": "ISequenceBtNode",
+          "Type": "Sequence",
+          "Id": 1,
+          "Desc": "准备完成后开始，观察后继续",
+          "Children": [
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 3,
+              "Desc": "L1 默认一次",
+              "Actions": [
+                {
+                  "Name": "PlayPlayerRoleMontage",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPlayPlayerRoleMontage",
+                      "Config": {
+                        "$type": "IPlayerRoleMontagePlay",
+                        "MontageId": 42003284
+                      }
+                    }
+                  },
+                  "ActionId": 3000001,
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 6,
+              "Desc": "L2 指定一次",
+              "Actions": [
+                {
+                  "Name": "PlayPlayerRoleMontage",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPlayPlayerRoleMontage",
+                      "Config": {
+                        "$type": "IPlayerRoleMontagePlay",
+                        "MontageId": 42003284,
+                        "RepeatTimes": 1,
+                        "NullMask": 16
+                      }
+                    }
+                  },
+                  "ActionId": 3000002,
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IActionBtNode",
+              "Type": "Action",
+              "Id": 9,
+              "Desc": "L3 三次",
+              "Actions": [
+                {
+                  "Name": "PlayPlayerRoleMontage",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPlayPlayerRoleMontage",
+                      "Config": {
+                        "$type": "IPlayerRoleMontagePlay",
+                        "MontageId": 42003284,
+                        "RepeatTimes": 3,
+                        "NullMask": 16
+                      }
+                    }
+                  },
+                  "ActionId": 3000003,
+                  "NullMask": 2
+                }
+              ]
+            },
+            {
+              "$type": "IQuestSucceedBtNode",
+              "Type": "QuestSucceed",
+              "Id": 11,
+              "Desc": "测试结束",
+              "FinishActions": [
+                {
+                  "Name": "PlayPlayerRoleMontage",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IPlayPlayerRoleMontage",
+                      "Config": {
+                        "$type": "IPlayerRoleMontageStop",
+                        "Type": "Stop"
+                      }
+                    }
+                  },
+                  "ActionId": 3000004,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "Wait",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IWait",
+                      "Time": 2.0,
+                      "NullMask": 2
+                    }
+                  },
+                  "ActionId": 3000005,
+                  "NullMask": 2
+                }
+              ],
+              "NullMask": 4
+            }
+          ]
+        }
+      }
+    },
+    "NullMask": 32
+  }
+}

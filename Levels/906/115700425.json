@@ -1,0 +1,320 @@
+{
+  "format": "FlatBuffers table",
+  "category": "Levels",
+  "rootType": "Entity.IEntityData",
+  "source": "115700425.bytes",
+  "data": {
+    "ObjType": "Entity",
+    "Reference": [
+      "e_906_115700423"
+    ],
+    "Name": "TsEntity_特殊_超级跳台启动",
+    "BlueprintType": "Gameplay129_1_2",
+    "ComponentsData": {
+      "Items": [
+        {
+          "Key": "BaseInfoComponent",
+          "Value": {
+            "$type": "IBaseInfoComponent",
+            "TidName": "Entity_93100b05c2f7173887d9de1f89eb522dbe517fbe1c2f51ed972ccf479a7b8ce0",
+            "Category": {
+              "MainType": "Play",
+              "NullMask": 1
+            },
+            "Camp": "CommonFriend",
+            "EntityPropertyId": 2,
+            "OnlineInteractType": "EveryOne",
+            "IsForceDestroy": true,
+            "NullMask": 131104
+          }
+        },
+        {
+          "Key": "RangeComponent",
+          "Value": {
+            "$type": "IRangeComponent",
+            "Shape": {
+              "$type": "IBoxTriggerShape",
+              "Center": {
+                "NullMask": 7
+              },
+              "Size": {
+                "X": 500.0,
+                "Y": 700.0,
+                "Z": 400.0,
+                "NullMask": 7
+              }
+            }
+          }
+        },
+        {
+          "Key": "ModelComponent",
+          "Value": {
+            "$type": "IModelComponent",
+            "ModelType": {
+              "$type": "IModelId",
+              "Type": "ModelId",
+              "ModelId": 709999
+            },
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "VarComponent",
+          "Value": {
+            "$type": "IVarComponent",
+            "Disabled": true,
+            "Vars": [],
+            "NullMask": 1
+          }
+        },
+        {
+          "Key": "ClientTriggerComponent",
+          "Value": {
+            "$type": "IClientTriggerComponent",
+            "TriggerMatch": {
+              "EntityMatch": {
+                "$type": "IEntityMatchPlayer",
+                "MatchRoleOption": [
+                  {
+                    "$type": "IMatchPlayerRole"
+                  }
+                ]
+              }
+            },
+            "OnTriggerEnter": {
+              "Condition": {
+                "Conditions": [
+                  {
+                    "$type": "ICheckVehicleCondition",
+                    "Type": "CheckVehicleCondition",
+                    "Condition": {
+                      "$type": "ICheckIsPlayerUsingVehicle",
+                      "Type": "PlayerInVehicle",
+                      "CheckType": true
+                    }
+                  }
+                ]
+              },
+              "Actions": [
+                {
+                  "Name": "PlayEffect2",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IPlayCommonEffect",
+                      "Path": "/Game/Aki/Effect/EffectGroup/BigWorld/LHL/DA_Fx_Group_Sl2_LHL_Tiaotai_Burst_01.DA_Fx_Group_Sl2_LHL_Tiaotai_Burst_01",
+                      "Pos2": {
+                        "$type": "IEffectPlayerPos2",
+                        "Offset": {
+                          "NullMask": 7
+                        },
+                        "AttachSocket": "Bip001"
+                      }
+                    }
+                  },
+                  "ActionId": 6,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "VehicleMoveWithPathLine",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleMoveWithPathLine",
+                      "TargetVehicle": {
+                        "$type": "ICurrentVehicle"
+                      },
+                      "SplineEntityId": 115700423,
+                      "ControlType": {
+                        "$type": "IVehicleEnterPathMove",
+                        "ControlParams": {
+                          "ForwardSpeed": 6500.0,
+                          "ForwardAcceleration": 6500.0
+                        },
+                        "Pattern": {
+                          "$type": "IMotorcycleTrack",
+                          "Type": "MotorcycleTrack",
+                          "MaxOffsetDistance": 150.0,
+                          "IsOneWay": true,
+                          "ForwardAngleLimit": 10.0,
+                          "InputCorrectionCurve": "/Game/Aki/Data/Fight/Curves/CV_MotorcycleInputCorrectionCurveJumpPad.CV_MotorcycleInputCorrectionCurveJumpPad",
+                          "AccelerationCorrectionCurve": "/Game/Aki/Data/Fight/Curves/CV_MotorcycleAccelerationCorrectionCurve.CV_MotorcycleAccelerationCorrectionCurve",
+                          "NullMask": 3
+                        }
+                      }
+                    }
+                  },
+                  "ActionId": 1,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "AdjustPlayerCamera",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAdjustPlayerCamera",
+                      "Option": {
+                        "$type": "IAdjustBasicCamera",
+                        "Priority": 100,
+                        "FadeInTime": 0.5,
+                        "FadeOutTime": 0.5,
+                        "ArmLength": 600.0,
+                        "MinumArmLength": 600.0,
+                        "MaxiumArmLength": 600.0,
+                        "Offset": {
+                          "NullMask": 7
+                        },
+                        "Fov": 110.0
+                      }
+                    }
+                  },
+                  "ActionId": 3,
+                  "Timeout": 0.5,
+                  "NullMask": 10
+                },
+                {
+                  "Name": "DriveMotorInSpecConfig",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDriveMotorInSpecConfig",
+                      "MotorParamsChangeConfig": {
+                        "$type": "IMotorSpeedUpConfig",
+                        "SpeedUpTagId": "SpeedUp35mPerSecInHalf"
+                      },
+                      "IsEnableNitrogen": true,
+                      "Duration": 2.5,
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 2,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "ExecClientBattleAction",
+                  "Async": true,
+                  "Params": {
+                    "Data0": {
+                      "$type": "IExecClientBattleAction",
+                      "ClientBattleOption": {
+                        "$type": "ITriggerMotorSkill",
+                        "Type": "TriggerMotorSkill",
+                        "MotorSkillId": 10001002
+                      }
+                    }
+                  },
+                  "ActionId": 4,
+                  "NullMask": 3
+                },
+                {
+                  "Name": "AdjustPlayerCamera",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IAdjustPlayerCamera",
+                      "Option": {
+                        "$type": "IAdjustBasicCamera",
+                        "Priority": 100,
+                        "FadeInTime": 0.5,
+                        "FadeOutTime": 0.5,
+                        "ArmLength": 600.0,
+                        "MinumArmLength": 600.0,
+                        "MaxiumArmLength": 600.0,
+                        "Offset": {
+                          "NullMask": 7
+                        },
+                        "Fov": 125.0
+                      }
+                    }
+                  },
+                  "ActionId": 13,
+                  "Timeout": 0.5,
+                  "NullMask": 10
+                },
+                {
+                  "Name": "DriveMotorInSpecConfig",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IDriveMotorInSpecConfig",
+                      "MotorParamsChangeConfig": {
+                        "$type": "IMotorSpeedUpConfig",
+                        "SpeedUpTagId": "SpeedUp35mPerSecInHalf"
+                      },
+                      "IsEnableNitrogen": true,
+                      "Duration": 2.5,
+                      "NullMask": 1
+                    }
+                  },
+                  "ActionId": 5,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "VehicleMoveWithPathLine",
+                  "Params": {
+                    "UnionIndex": 1,
+                    "Data1": {
+                      "$type": "IVehicleMoveWithPathLine",
+                      "TargetVehicle": {
+                        "$type": "ICurrentVehicle"
+                      },
+                      "SplineEntityId": 115700423,
+                      "ControlType": {
+                        "$type": "IVehicleExitPathMove",
+                        "Type": "ExitPathMoving"
+                      }
+                    }
+                  },
+                  "ActionId": 10,
+                  "NullMask": 2
+                },
+                {
+                  "Name": "RestorePlayerCameraAdjustment",
+                  "Params": {
+                    "Data0": {
+                      "$type": "IRestorePlayerCameraAdjustment"
+                    }
+                  },
+                  "ActionId": 9,
+                  "NullMask": 2
+                }
+              ]
+            },
+            "OnTriggerExit": {
+              "Actions": [
+                {
+                  "Name": "Log",
+                  "Params": {
+                    "Data0": {
+                      "$type": "ILog",
+                      "Level": "Info",
+                      "Content": "客户端触发器：离开"
+                    }
+                  },
+                  "ActionId": 1000002,
+                  "ActionGuid": "f930f5342d3c4424a020e5c09e6c39a8",
+                  "NullMask": 2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Id": 115700425,
+    "InSleep": true,
+    "Transform": {
+      "Pos": {
+        "X": -101895.1796875,
+        "Y": -763561.875,
+        "Z": 20343.2890625,
+        "NullMask": 7
+      },
+      "Rot": {
+        "Y": -16.420000076293945,
+        "Z": -161.42999267578125,
+        "NullMask": 6
+      },
+      "Scale": {}
+    },
+    "AreaId": 36105,
+    "NullMask": 2058
+  }
+}
