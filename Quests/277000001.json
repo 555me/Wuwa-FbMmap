@@ -147,6 +147,7 @@
       "l_8_277750004",
       "l_8_277750000",
       "q_263000000",
+      "q_277000001",
       "f_120000000_84",
       "f_120000000_35",
       "f_120000000_37",
@@ -203,7 +204,8 @@
       "e_8_279750245",
       "e_8_150751020",
       "e_8_938750575",
-      "q_263000000"
+      "q_263000000",
+      "q_277000001"
     ],
     "Type": "Main",
     "Id": 277000001,
@@ -3826,7 +3828,32 @@
                       "Id": 79,
                       "Desc": "调查密室-扑克牌",
                       "TidTip": "Quest_277000001_ChildQuestTip_277_32",
-                      "EnterActions": [],
+                      "EnterActions": [
+                        {
+                          "Name": "EnableSystem",
+                          "Params": {
+                            "Data0": {
+                              "$type": "IEnableSystem",
+                              "SystemType": "Map"
+                            }
+                          },
+                          "ActionId": 3000181,
+                          "ActionGuid": "d08ded065ff4492a99f589c29d3341f9",
+                          "NullMask": 2
+                        },
+                        {
+                          "Name": "EnableFunction",
+                          "Params": {
+                            "UnionIndex": 1,
+                            "Data1": {
+                              "$type": "ITeleportDungeonFunction"
+                            }
+                          },
+                          "ActionId": 3000182,
+                          "ActionGuid": "b05242751e224077a33bb0b278cb17b5",
+                          "NullMask": 2
+                        }
+                      ],
                       "FinishActions": [
                         {
                           "Name": "PlayerLookAt",
@@ -4087,12 +4114,85 @@
                 },
                 "SubTitles": []
               },
+              "TrackCustomBoard": {
+                "FastReturnMapPos": {
+                  "ShowButtonConditionGroup": [
+                    {
+                      "Conditions": [
+                        {
+                          "$type": "ICheckChildQuestFinished",
+                          "Type": "CheckChildQuestFinished",
+                          "QuestId": 277000001,
+                          "ChildQuestId": 155,
+                          "NullMask": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "DefaultPos": {
+                    "$type": "IFastReturnEntityPos",
+                    "EntityId": 277750106
+                  },
+                  "ConditionPositionGroup": [],
+                  "NullMask": 1
+                }
+              },
               "Children": [
                 {
                   "$type": "IChildQuestBtNode",
                   "Type": "ChildQuest",
                   "Id": 155,
                   "Desc": "离开密室",
+                  "FixProcessor": {
+                    "FixActions": [
+                      {
+                        "Timing": "OnProgress",
+                        "Condition": {
+                          "Conditions": [
+                            {
+                              "$type": "ICheckPlayerPosition",
+                              "Type": "CheckPlayerPosition",
+                              "Range": {
+                                "$type": "IBoxRange",
+                                "Type": "BoxRange",
+                                "Pos": {
+                                  "X": 1217573.375,
+                                  "Y": -303881.34375,
+                                  "Z": -33576.80078125,
+                                  "NullMask": 7
+                                },
+                                "Size": {
+                                  "X": 800.0,
+                                  "Y": 500.0,
+                                  "Z": 300.0,
+                                  "NullMask": 7
+                                },
+                                "Rotator": {
+                                  "Z": -7.0,
+                                  "NullMask": 4
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "ThenActions": [
+                          {
+                            "Name": "FinishCondition",
+                            "Params": {
+                              "Data0": {
+                                "$type": "IFinishCondition"
+                              }
+                            },
+                            "ActionId": 3000183,
+                            "ActionGuid": "1bce03df6bfc454ab47e63beb35e9576",
+                            "NullMask": 2
+                          }
+                        ],
+                        "CheckPeriod": 10.0,
+                        "NullMask": 2
+                      }
+                    ]
+                  },
                   "HideTip": true,
                   "TidTip": "Quest_277000001_ChildQuestTip_277_104",
                   "EnterActions": [],
@@ -4107,6 +4207,43 @@
                       },
                       "ActionId": 3000039,
                       "ActionGuid": "50ca1eb0a3ac47b4915ac8e38f598aee",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "EnableSystem",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IEnableSystem",
+                          "SystemType": "Map",
+                          "IsEnable": true
+                        }
+                      },
+                      "ActionId": 3000184,
+                      "ActionGuid": "4c5211a28fd64f379901aa882bc57409",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "EnableFunction",
+                      "Params": {
+                        "UnionIndex": 1,
+                        "Data1": {
+                          "$type": "ITeleportDungeonFunction",
+                          "Enable": true
+                        }
+                      },
+                      "ActionId": 3000185,
+                      "ActionGuid": "d5d27e09473d461783fe3a13b9541189",
+                      "NullMask": 2
+                    },
+                    {
+                      "Name": "RestorePlayerCameraAdjustment",
+                      "Params": {
+                        "Data0": {
+                          "$type": "IRestorePlayerCameraAdjustment"
+                        }
+                      },
+                      "ActionId": 3000186,
+                      "ActionGuid": "45513fa0c4f1498392a6551dc27c898c",
                       "NullMask": 2
                     }
                   ],
@@ -4218,6 +4355,17 @@
                     "NullMask": 4
                   }
                 ]
+              },
+              "TrackCustomBoard": {
+                "FastReturnMapPos": {
+                  "ShowButtonConditionGroup": [],
+                  "DefaultPos": {
+                    "$type": "IFastReturnEntityPos",
+                    "EntityId": 277750106
+                  },
+                  "ConditionPositionGroup": [],
+                  "NullMask": 1
+                }
               },
               "Children": [
                 {
